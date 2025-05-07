@@ -1,0 +1,353 @@
+From me  Sun Sep 14 10:42:05 2003
+Return-Path: <me@localhost.localdomain>
+Received: (from me@localhost)
+	by localhost.localdomain (8.11.2/8.11.2) id h8EEg5901200
+	for me; Sun, 14 Sep 2003 10:42:05 -0400
+Date: Sun, 14 Sep 2003 10:42:05 -0400
+From: me@localhost.localdomain
+Message-Id: <200309141442.h8EEg5901200@localhost.localdomain>
+To: me@localhost.localdomain
+Subject: abs
+Status: R
+
+%% 2003 august 4 : One typo corrected after submission
+%%  ``is'' to ``are''
+
+
+%% 2003 august 3 3pm submit
+
+\documentstyle[11pt]{article}
+
+\addtolength{\oddsidemargin}{-1.2in}
+%\addtolength{\textwidth}{1.0in}
+\addtolength{\textwidth}{2.2in}
+\addtolength{\topmargin}{-.35in}
+\addtolength{\textheight}{2.2in}
+
+\begin{document}
+\title{A Version of the
+Second Incompleteness Theorem For Axiom
+Systems that Recognize Addition 
+But Not Multiplication as Total Functions}
+
+
+
+\author{ \normalsize
+{\em Dan E. Willard}}
+
+ 
+\date{}
+\maketitle
+ 
+
+
+\normalsize
+
+
+\baselineskip = 1.0\normalbaselineskip
+%%%%%\baselineskip = 2.0\normalbaselineskip
+
+Let $A(x,y,z)$ and $M(x,y,z)$ denote
+ predicates indicating
+$~x+y=z~$ and $x*y=z~$ respectively. Let us say an
+axiom system $\alpha$ 
+{\it recognizes} Addition and Multiplication
+as {\bf Total Functions} iff it can
+prove:
+\begin{equation}
+\label{start1}
+ \forall x \forall y \exists z ~A(x,y,z)~
+~~\mbox{  {\bf AND}  } ~~  \forall x \forall y \exists z ~M(x,y,z)
+\end{equation}
+We will introduce some new variations of the
+Second Incompleteness Theorem
+for
+axiom systems which 
+recognize Addition
+as a
+``total'' function but which treat
+Multiplication as only a 3-way relation.
+
+Our prior work
+\cite{Wi1,Wis} had  showed that axiom systems,
+viewing Addition as a total function but Multiplication
+as a 3-way relation,
+can partially evade the force of the
+{\bf Semantic Tableaux Version} of the Second Incompleteness Theorem
+by verifying their Semantic Tableaux consistency under
+certain natural definitions of such
+consistency.
+For example, an initial version of this result was
+presented in \cite{Wi1}. Also, the second paper
+\cite{Wis}  replaced the initial ``Level-zero'' definition
+of Semantic Tableaux consistency from \cite{Wi1} with a
+stronger ``Level-1'' style definition --- where this same evasion of
+the Second Incompleteness Theorem continued.
+We will now go beyond the preceding results by
+explaining how the Semantic Tableaux
+version of the Second Incompleteness Theorem
+becomes valid for axiom systems recognizing solely Addition
+as total when one strengthens 
+the definition of Semantic Tableaux consistency up
+one knotch further to
+what is called  ``Level(2+)''.
+
+More precisely, we will now describe
+three versions of the above result 
+ --- as well as some
+complementary Level-1 style exceptions for the Second Incompleteness
+Theorem.
+Define $ F(a_1,a_2...a_j)$ 
+to be a {\bf Non-Growth} function
+iff  
+$ F(a_1,a_2,...a_j) 
+\leq   Maximum(a_1,a_2,...a_j)$
+for all values of $a_1,a_2,...a_j$. Six  examples of  
+non-growth functions are
+{\it Integer Subtraction} 
+(where $~x-y~$ is defined to equal zero when $~x \leq y~),~~$
+{\it Integer 
+Division}
+(where $~x \div y~$ is defined to equal
+$~x~$ when $~y=0~,~$ and
+it equals $~\lfloor ~x/y ~\rfloor~$ otherwise),
+$~~Maximum(x,y),~~$
+$ Logarithm(x)$,$~$
+$Root(x,y) \, =  \, \lceil ~x^{1/y}~ \rceil$ and
+$Count(x,j)$  designating the number of ``1'' bits
+among $~x$'s rightmost $~j~$ bits.
+The term
+{\bf U-Grounding Functions} will refer to this set of six non-growth
+function plus the Growth operations of Addition and
+{\it Double$(x)=x+x~$.} 
+
+
+
+All our results will technically
+be couched in terms of a language that houses function
+symbols for the above eight operations.
+Our language will thus automatically recognize these operations
+(but not Multiplication) as total.
+The use of logic's 
+conventional 
+notation about $\Pi_n$ and $\Sigma_m$ sentences
+is technically
+inappropriate in this context because the latter notation
+(with its Multiplication Function symbol)
+is suitable only for  axiom systems 
+which recognize Multiplication as a total function. Instead, our
+analogs for
+ $\Pi_n$ and $\Sigma_m$ in the U-Grounding Function language
+are called
+$\Pi_n^*$ and $\Sigma_m^*$.
+
+In particular,
+let a
+{\it term} $~\, t \, ~$  be  defined to be a constant, variable
+ or a U-Grounding function symbol (whose input arguments are recursively
+defined
+terms). Also, let
+the quantifiers in the wffs
+$~ \forall ~ v \leq t~~ \Psi (v)~$ and $~ \exists ~ v \leq t~~ \Psi (v)$
+be called {\it bounded quantifiers}.
+If 
+$\Phi$ is a formula that uses
+the U-Grounding
+primitives as its function symbols
+ and the
+two relation symbols of  ``$~=~$'' and
+``$~ \leq ~$'', then this formula will be called both
+ $~\Pi_0^{* }$  and  $~\Sigma_0^{* }$ whenever all its 
+ quantifiers
+are bounded. For $~n \geq 1~$,
+ a formula 
+$\Upsilon$ shall be  called
+ $~\Pi_n^{* }~$
+iff it is 
+written in the form 
+$\forall v_1 ~ \forall v_2 ~...~ \forall v_k ~~~ \Phi,~~~$  where
+$\Phi$ is  $~\Sigma_{n-1}^{* }~$.
+Likewise,
+$\Upsilon$ is called
+ $~\Sigma_n^{* }~$
+iff it is
+written in the form 
+$\exists v_1 ~ \exists v_2 ~...~ \exists v_k ~~~ \Phi,~~~$  where
+$\Phi$ is  $~\Pi_{n-1}^{* }~$. 
+
+Let us call $~\Psi~$ a $~Q_n^{* }$ sentence
+iff it is one of  a  $\Sigma_n^{* }$ sentence,
+a $\Pi_n^{* }$ sentence or a Boolean combination of
+several  $\Sigma_n^{* }$ 
+and $\Pi_n^{* }$ sentences (using the standard connective
+symbols of $~\wedge~,~\vee~,~\neg~$ and $~\rightarrow~~)$.
+A {\bf Level(n) Definition} of an axiom system $~\alpha$'s
+Tableaux consistency is  the statement
+that there does not exist a $~\Pi_n^{* }$ sentence
+$~\Psi~$ 
+supporting  simultaneous Semantic Tableaux proofs
+from $~\alpha~$ of 
+both
+$~\Psi~$ and its negation.
+Also, a 
+{\bf Level(n+) Definition} of an axiom system $~\alpha$'s
+Tableaux consistency is  the statement
+that there exists no $~Q_n^{* }$ sentence
+$~\Phi~$ 
+where
+two simultaneous Semantic Tableaux proofs
+exist for both
+$~\Phi~$ and its negation. All definitions of consistency
+(from Level(0) up to Level(n+) {\it for any $~n~$} ) are equivalent to each other
+under strong enough models of Arithmetic.
+However, the point is
+that many weak axiom systems do not have a mathematical
+strength to formally prove and recognize this equivalence.
+
+
+Translated into this $~\Pi_1^*~$ styled notation convention,
+the core result in   \cite{Wis} was the
+construction of  a
+Boundary-Case Exception to the Second Incompleteness Theorem,
+where a formalism $~\alpha~$ could simultaneously recognize
+ its own Level(1) Tableaux consistency and prove 
+all of Peano
+Arithmetic's  $~\Pi_1^{* }$ theorems --- provided
+$~\alpha~$ recognized Addition but not Multiplication as
+total.
+Our first new result is that no analog of this exception to the
+Second Incompleteness Theorem exists at Level(2+).
+Thus, there exists a 
+ $~\Pi_1^*~$ sentence $~W~$ such that 
+no conventionally-encoded consistent
+$~\alpha~ \supset ~W~$  
+ can recognize
+its own Level(2+) Tableaux consistency.
+
+There is also an interesting cousin of the above paragraph's
+results that we will mention now.
+It requires a small bit of extra notation.
+Let $~Z~$ denote a set of sentences, and
+let $~H~$ denote a sequence of ordered pairs
+$~(t_1,p_1),~(t_2,p_2),~...~(t_n,p_n)~$,
+where $~p_i~$ is a Semantic Tableaux proof of the theorem $~t_i~$.
+For a fixed set $~Z~,~$ define
+$~H~$ to be a 
+R$_{Z }$Tab proof
+of a theorem $~T~$ 
+from the axiom system $~\alpha~$
+  iff $~T=t_n~$
+and also:
+\begin{enumerate}
+\item
+Each axiom in  $~p_i$'s
+proof is
+either one of $~t_1,t_2,...t_{i-1}~$ 
+or comes from $\alpha$.
+\item
+Each of the sentences $~t_1,t_2,...t_{n-1}~$
+lie in the set $\, Z \,$.
+\end{enumerate}
+Also, let $~Z_1~$ denote the union of the set of all
+$\Pi_1^{*}$ and $\Sigma_1^{*}$ sentences.
+
+The cousin of the preceding Level(2+) result also involves a pair
+of tightly contrasting positive and negative effects.
+However, it will
+focus upon Rtab deduction.  The
+main result from our prior paper
+\cite{Wis} can be slightly strengthened from
+conventional Semantic Tableaux deduction to
+R$_{Z_1}$Tab deduction. As noted in the closing page
+of \cite{Wis}, this amounts to the construction of
+an axiom system $~\alpha~$ which can simultaneously
+\begin{enumerate}
+\item
+recognize the Level(1) consistency of 
+R$_{Z_1}$Tab deductive style proofs whose formal axioms are drawn
+from $~\alpha$'s axiom set;
+\item
+recognize Addition as a total function;
+\item
+and be capable of verifying all of Peano
+Arithmetic's  $~\Pi_1^{* }$ theorems.
+\end{enumerate}
+Yet we can prove that the analog of the above does not hold
+at Level(1) and indeed
+(more importantly) at even
+ Level(0) under either of 
+R$\Pi_2^*$Tab
+or R$\Sigma_2^*$Tab
+ deduction.
+ In particular,
+the Rtab
+analogs of our Level(2+) generalization of the
+Second Incompleteness Theorem are that
+ there exists a 
+ $~\Pi_1^*~$ sentence $~W~$ such that 
+no consistent
+$~\alpha~ \supset ~W~$  
+ can prove either: $~$ 1) the non-existence of a
+R$\Pi_2^*$Tab 
+ proof of 0=1
+from its own axiom set,
+$~$ or $~$ 2)  
+the similar assured
+non-existence of a
+R$\Sigma_2^*$Tab 
+ proof of 0=1
+from its own axiom set.
+
+
+We emphasize that all the results mentioned in this abstract
+concern axiom systems $~\alpha~$ that recognize Addition
+but not Multiplication as total. 
+Indeed, if 
+ $~\alpha~$ actually also recognized Multiplication as total, then a yet
+stronger version of the Second Incompleteness Theorem
+would  apply.
+Only in this case
+  ( see reference \cite{Wi2} ) can we identify a precise  
+ $~\Pi_1^*~$ sentence $~V~$ such that 
+every consistent
+$~\alpha~ \supset ~V~$ is automatically unable to 
+prove the non-existence of a
+{\it Semantic Tableaux} 
+ proof of 0=1 from itself.
+
+\begin{thebibliography}{99}
+
+
+\bibitem{Wi1}
+D. E.  Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and the
+Tangibility Reflection Principle'', in
+{\it Journal of Symbolic Logic}
+ 66 (2001) pp. 536-596.
+
+
+\bibitem{Wi2}
+D. E. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem Almost to 
+Robinson's Arithmetic Q'',
+{\it Journal of Symbolic Logic} 67 (2002) pp. 465-496.
+
+\bibitem{Wis}
+D. E. Willard, 
+``Some New Exceptions for
+the Semantic Tableaux Version of the
+Second Incompleteness Theorem'',
+in
+{\it Proceedings of Automated Reasoning with Analytic
+Tableaux  Conference}
+(July 2002 in Copenhagen), 
+{\it Springer Verlag Lecture Notes in
+Computer Science} Vol \#  2381,
+  pp. 281-297.
+
+\end{thebibliography}
+\end{document}
+
+

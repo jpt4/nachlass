@@ -1,0 +1,464 @@
+
+
+
+
+ \Huge{\sffamily
+
+
+ \begin{center}
+ \ducap{A Version of the Second Incompleteness}
+ \end{center}
+ \begin{center}
+ \ducap{Theorem For Axiom
+ Systems}
+ \end{center}
+
+
+ \begin{center}
+ \ducap{Recognizing  Addition 
+ But NOT}
+ \end{center}
+
+
+ \begin{center}
+ \ducap{ Multiplication As ``Total'' Functions}
+ \end{center}
+
+ \bigskip
+
+ \begin{center}
+ by
+ \end{center}
+
+
+ \bigskip
+
+ \begin{center}
+ Dan E. Willard
+ \end{center}
+
+
+ %\begin{center}
+ %University at Albany
+ %\end{center}
+
+ \bigskip
+
+
+ \baselineskip = 1.3\normalbaselineskip
+ {\bf Definition:} $~$
+ Let $A(x,y,z)$ and $M(x,y,z)$ denote
+  predicates indicating
+ $~x+y=z~$ and 
+
+ \noindent
+ $x*y=z~$. $~$An
+ axiom system $\alpha$ 
+ defined to
+
+ \noindent
+ {\it recognize} Addition and Multiplication
+ as 
+
+ \noindent
+ {\bf `` TOTAL FUNCTIONS ''} iff it can
+ prove:
+
+ \bigskip
+ \bigskip
+
+ $ \forall x \forall y \exists z ~A(x,y,z)~
+ ~~\mbox{  {\bf AND}  } ~~  \forall x \forall y \exists z ~M(x,y,z)$
+
+ \clearpage
+ \baselineskip = 1.15\normalbaselineskip
+
+ \ducap{Three Main Themes of This Talk}
+
+ \begin{enumerate}
+ \item There are several different possible definitions
+ of {\bf ``Semantic Tableaux Consistency''.}
+ \item If a definition is sufficiently strong then the
+ Second Incompleteness Theorem is valid for
+ axiom systems recognizing Addition as total.
+ \item BOUNDARY-CASE EXCEPTIONS for Second Incompleteness
+ Theorem  Exist for Weaker 
+
+ Definitions of Tableaux Consistency.
+ \end{enumerate} 
+
+ \medskip
+ \ducap{Organization of This Talk}
+ \begin{itemize}
+ \item Topic 2 is our main new result.
+ Talk spends 35 minutes on this topic.
+ \item Topic 3 is Background Information from our
+ JSL 2001 \& Tableaux 2002 Papers. Talk  spends 10
+ minutes on Topic 3 because {\bf CONTRAST} between
+ Topics 2 and 3 is FASCINATING.
+ \end{itemize}
+ \ducap{Topic 3 discussed First} because It Motivates Topic 2
+ \clearpage
+ \baselineskip = 0.9\normalbaselineskip
+
+
+\begin{center}
+\fbox{\fbox{{\bf Goedel's  1931  Paper Had Two Results:$~$}}}
+\end{center}
+
+\smallskip
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+		No algorithm can list all True Statements of
+		Arithmmetic
+
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+		No Axioms System of Conventional Strength
+		Can Prove a Theorem Formally Confirming
+		Its Own  Self-Consistency.
+\end{description}
+
+\bigskip
+
+ \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Our JSL 2001 Papers Explored:$~$}}}
+
+\medskip
+		Boundary-Case Exceptions to
+the Second Incompleteness Effect
+where an axiom system contains a formal axiom sentence stating:
+\begin{quote}
+		``I am consistent''  $~~$ i.e. the union of the
+other axioms with
+\fbox{\fbox{{\bf THIS STATEMENT$~$}}} $~$ (looking
+at itself) is consistent.
+\end{quote}
+\fbox{\fbox{{\bf MAIN RESULT$~$}}} $~$ OF JSL 2001 AND Tableaux 2002
+Papers was that such Constructions are Reasonable Under Properly and
+Tightly Controlled Circumstances.
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+
+\begin{center}
+\fbox{\fbox{{\bf Definition$~$}}}
+\end{center}
+
+\noindent
+Axiom system $\alpha$ called
+\fbox{\fbox{{\bf Self-Justifying$~$}}}
+iff:
+\begin{enumerate}
+\item  System  $~\alpha~$  can prove the theorem of its
+	own self-consistency, under some reasonable
+	definition of ``consistency''.
+\item The System    $~\alpha~$  is actually consistent.
+\end{enumerate}
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Second Incompleteness Theorem implies$~$}}}
+\begin{itemize}
+\item	Sufficiently Strong Axiom Systems    $~\alpha~$  CANNOT
+	Satisfy  Conditions (1) and (2) Simultaneously.
+\end{itemize}
+
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{Our  JSL-2001 Article}}
+Documents Examples of weak systems  $~\alpha~$  that 
+can satisfy Conditions (1) and (2) 
+and recognize validity of all 
+Peano Arithmetic's $~\Pi_1$          Theorems Simultaneously !
+\begin{quote}
+\fbox{\fbox{Two Tricks}} are to Use Semantic Tableaux Definition of
+Consistency and to Treat Multiplication as Non-Total
+Function.
+\end{quote}
+
+\clearpage
+Next 3 slides from old talk entitled
+
+Definition of Semantic Tableaux
+
+Notation Let A(x,y.z) and M(x,y,z)
+
+Let A= an axiom system (which is definition of IS(A)
+
+
+\clearpage
+blank
+
+
+\clearpage
+blank
+
+
+\clearpage
+
+ \baselineskip = 1.0\normalbaselineskip
+
+%\begin{center}
+%\fbox{\fbox{{\bf Definition$~$}}}
+%\end{center}
+
+\noindent
+Axiom system $\alpha$ called
+\fbox{\fbox{{\bf Self-Justifying$~$}}}
+iff:
+\begin{enumerate}
+\item  System  $~\alpha~$  can prove the theorem of its
+	own self-consistency, under some reasonable
+	definition of ``consistency''.
+\item The System    $~\alpha~$  is actually consistent.
+\end{enumerate}
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Second Incompleteness Theorem implies$~$}}}
+\begin{itemize}
+\item	Sufficiently Strong Axiom Systems    $~\alpha~$  
+\fbox{\fbox{CANNOT}}
+ Satisfy \fbox{\fbox{ BOTH}}  Conditions (1) and (2) 
+\end{itemize}
+
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{Three Examples of Such Prohibitions}}
+\begin{itemize}
+\item
+Pudl\'{a}k 1985 showed 
+showed $\alpha$ cannot recognize its Hilbert
+Consistency 
+and Multiply and Addition as total.
+\item
+Solovay 1994
+showed $\alpha$ cannot recognize its Hilbert
+Consistency and Successor as total.
+\item
+Willard (JSL 2002) constructed $\Pi_1$ sentence $~V~$
+such that no $~ \alpha ~ \supset ~~V~$ Can
+recognize its Semantic Tableaux
+Consistency 
+and Multiply and Addition as total. 
+\end{itemize}
+\fbox{\fbox{Yet Nevertheless IS(A) is Self- Justifying}}
+\clearpage
+\ducap{How Pudl\'{a}k and Solovay Proved Their}
+\ducap{Versions 
+Second Incompleteness Theorem}
+\begin{enumerate}
+\item
+Define $~\phi(x)~$ to be \fbox{{\bf Definable Cut}}  for an
+axiom system $~\alpha~$ iff $~\alpha~$ can prove:
+\begin{center}
+$\phi(0) ~$ AND $~\forall x~~\phi(x)~\supset \phi(x+1)~$
+\end{center}
+This construct has been used by a vareity of authors 
+???? for many
+purposes.
+\item
+Pudl\'{a}k and Solovay Proved Their Incompleteness Results
+by constructing cuts $~\phi~$ where fast-growing functions
+had ranges locally closed within these cuts, so that a conventional
+Goedel-like Diagonalization Argument would provide the
+usual contradictions when applied locally within these cuts.
+\item
+Such Proof Methods Only Applicable to Hilbert-like
+Definitions of Consistency Because they Require Use of
+a Gentzen-like Cut Rule.
+\end{enumerate}
+Different Style of Analysis Therefore Needed  to
+Analyze Semantic Tableaux Consistency.
+\clearpage
+
+
+\begin{center}
+\fbox{\fbox{{\bf Part 2 of Talk:  New Results}}}
+\end{center}
+
+\bigskip
+\bigskip
+\bigskip
+
+Next Two Slides Introduce Notation and Then Announce
+Our Main New Theorem.
+\clearpage
+
+
+ \baselineskip = 1.0\normalbaselineskip
+ {\bf Notation:} $~$
+ Let $A(x,y,z)$ and $M(x,y,z)$ denote
+  predicates indicating
+ $~x+y=z~$ and 
+
+ \noindent
+ $x*y=z~$. Our language employs
+the  $A(x,y,z)$ and $M(x,y,z)$ predicate symbols instead of
+function symbols. Then a Sentence $~\Psi~$ is called:
+\begin{enumerate}
+\item {\bf BOTH } $\Pi_0$ and $\Sigma_0$ iff all
+its quantifiers are bounded (i.e. Of
+form $\forall v \leq x$ or $\exists v \leq x~$.)
+\item $~\Pi_n$ iff it is of form $\forall x \phi(x)$ where
+$\phi(x)$ is $\Sigma_n$
+\item $\Sigma_n$ iff it is of form $\forall x \phi(x)$ where
+$\phi(x)$ is  $~\Pi_n$
+\item $~Q_n~$ iff it is Boolean Combination of  $~\Pi_n$ and
+$\Sigma_n$ sentences.
+\end{enumerate}
+
+\ducap{Different Possible Definitions of an  Axiom}
+\ducap{System's 
+Semantic Tableeaux Consistency}
+\begin{description}
+\item {\bf Level 0$ ~=~$}No proof of 0=1 from $\alpha$.
+\item {\bf Level 0+$ ~=~$}No two proofs exist of a  $\Pi_0$ sentence and its
+negation from $\alpha$.
+\item {\bf Level N$ ~=~$}No two proofs exist of a $\Pi_N$ sentence and its
+negation from $\alpha$.
+\item {\bf Level N+$ ~=~$}No two proofs exist of a  $Q_N$ sentence and its
+negation from $\alpha$.
+\end{description}
+\clearpage
+
+
+\ducap{Different Possible Definitions of an  Axiom}
+\ducap{System's 
+Semantic Tableeaux Consistency}
+\begin{description}
+\item {\bf Level 0$ ~=~$}No proof of 0=1 from $\alpha$.
+\item {\bf Level 0+$ ~=~$}No two proofs exist of a  $\Pi_0$ sentence and its
+negation from $\alpha$.
+\item {\bf Level N$ ~=~$}No two proofs exist of a $\Pi_N$ sentence and its
+negation from $\alpha$.
+\item {\bf Level N+$ ~=~$}No two proofs exist of a  $Q_N$ sentence and its
+negation from $\alpha$.
+\end{description}
+
+
+\bigskip
+
+\noindent
+\ducap{Difference Between Our  JSL 2001 and}
+
+\noindent
+\ducap{Tableaux 2002 and  Papers:}
+
+Former's IS(A) System Verifies \fbox{ \bf ONLY} Its
+Level-O Consistency Whereas Latter's IS*(A) system
+Verifies Its Level-1 Tableaux Consistency.
+
+\bigskip
+
+\noindent
+\ducap{\bf MAIN GOAL OF OUR FOL-75 PAPER}
+
+Prove Tableaux 2002 Result is Near Optimal By
+Showing There Exists $\Pi_1$ Sentence $~W~$
+such that No Consistent $~\alpha \supset W~$
+Can Simultaneously Recognize Addition as a
+Total Function and Prove Its Level 2+
+Tableaux Consistency.
+
+
+\clearpage
+ \baselineskip = 1.15\normalbaselineskip
+%\begin{center}
+%\fbox{\fbox{{\bf Notation: }}} 
+%\end{center}
+\noindent
+$D(\, \alpha \,)~=~ $ Goedel Sentence declaring
+\begin{quote}
+ ``No Semantic Tableaux
+Proof from axiom system $~\alpha~$ of me''
+\end{quote}
+\noindent
+Log$^2x~=~$LogLog$(x),~$
+Log$^3x~=~$LogLogLog$(x),~$etc.
+
+\noindent
+Integer $~i~$ called $~\lambda~$Short$~$ iff $\exists y ~~i~ <~ $log$^\lambda j$
+
+\bigskip
+\noindent
+$D^{\lambda}(\, \alpha \,)~=~ $ Goedel Sentence declaring
+\begin{quote}
+ ``No $\lambda -$ Short Semantic Tableaux
+Proof from axiom system $~\alpha~$ of me''
+\end{quote}
+
+\ducap{Three Uses of $D(\, \alpha \,)$ in Prior Literature}
+\begin{enumerate}
+\item Takeuti used it to connect Buss Arithmetic to Open Questions
+about NP.
+\item
+Adamowicz used it to prove Sem Tab generalization of Second
+Incompleteness Theorem for I$\Sigma_0 ~+~\Omega_1$
+\item
+Willard used it to prove Sem Tab generalization of Second
+Incompleteness Theorem for I$\Sigma_0$ and for his $Q+V$ Theorem.
+\end{enumerate}
+Item 3 \fbox{\fbox{Confirms}} Paris-Wilkie 1981 Conjecture
+
+\clearpage
+ \baselineskip = 1.0\normalbaselineskip
+\noindent
+$D^{\lambda}(\, \alpha \,)~=~ $ Goedel Sentence declaring
+\begin{quote}
+ ``No $\lambda -$ Short Semantic Tableaux
+Proof from axiom system $~\alpha~$ of me''
+\end{quote}
+
+\bigskip
+
+
+\noindent
+\fbox{\fbox{ Difference Between}} Our New FOL 75 Version of Second 
+Incomp Theorem and JSL 2002 Paper:
+\begin{enumerate}
+\item 
+Axiom Systems in JSL 2002 Paper Viewed \fbox{\fbox{ BOTH}}
+Multiply and Addition as Total Funct
+\item
+JSL 2002 Paper could use a Level-0 Definition of Semantic
+Tableaux Consistency to Trigger Incomp Theorem
+Because Multiply Present
+\item
+FOL-75 result does not assume Multiply Total Function, and Its Version
+of Incompleteness Theorem Thus Only Holds when $~\alpha~$ Proves
+Its Level-2+ Tab Consistency.
+\item
+Cannot Do Much Better than Item 3 Because Tableaux 2002
+Paper showed Boundary-Case
+Exceptions to Second Incompleteness
+Theorem at Level-1.
+\end{enumerate}
+
+\bigskip
+
+\noindent
+\fbox{\fbox{Common Approach}} in Both Papers:
+\begin{quote}
+Use $D^\lambda( \alpha)$ Goedel Sentence To Do Proofs.
+\end{quote}
+
+}
+
+
+

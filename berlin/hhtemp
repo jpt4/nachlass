@@ -1,0 +1,252 @@
+
+
+
+
+ \Huge{\sffamily
+
+
+ \begin{center}
+ \ducap{A Version of the Second Incompleteness}
+ \end{center}
+ \begin{center}
+ \ducap{Theorem For Axiom
+ Systems}
+ \end{center}
+
+
+ \begin{center}
+ \ducap{Recognizing  Addition 
+ But NOT}
+ \end{center}
+
+
+ \begin{center}
+ \ducap{ Multiplication As ``Total'' Functions}
+ \end{center}
+
+ \bigskip
+
+ \begin{center}
+ by
+ \end{center}
+
+
+ \bigskip
+
+ \begin{center}
+ Dan E. Willard
+ \end{center}
+
+
+ %\begin{center}
+ %University at Albany
+ %\end{center}
+
+ \bigskip
+
+
+ \baselineskip = 1.3\normalbaselineskip
+ {\bf Definition:} $~$
+ Let $A(x,y,z)$ and $M(x,y,z)$ denote
+  predicates indicating
+ $~x+y=z~$ and 
+
+ \noindent
+ $x*y=z~$. $~$An
+ axiom system $\alpha$ 
+ defined to
+
+ \noindent
+ {\it recognize} Addition and Multiplication
+ as 
+
+ \noindent
+ {\bf `` TOTAL FUNCTIONS ''} iff it can
+ prove:
+
+ \bigskip
+ \bigskip
+
+ $ \forall x \forall y \exists z ~A(x,y,z)~
+ ~~\mbox{  {\bf AND}  } ~~  \forall x \forall y \exists z ~M(x,y,z)$
+
+ \clearpage
+ \baselineskip = 1.15\normalbaselineskip
+
+ \ducap{Three Main Themes of This Talk}
+
+ \begin{enumerate}
+ \item There are several different possible definitions
+ of {\bf ``Semantic Tableaux Consistency''.}
+ \item If a definition is sufficiently strong then the
+ Second Incompleteness Theorem is valid for
+ axiom systems recognizing Addition as total.
+ \item BOUNDARY-CASE EXCEPTIONS for Second Incompleteness
+ Theorem  Exist for Weaker 
+
+ Definitions of Tableaux Consistency.
+ \end{enumerate} 
+
+ \medskip
+ \ducap{Organization of This Talk}
+ \begin{itemize}
+ \item Topic 2 is our main new result.
+ Talk spends 35 minutes on this topic.
+ \item Topic 3 is Background Information from our
+ JSL 2001 \& Tableaux 2002 Papers. Talk  spends 10
+ minutes on Topic 3 because {\bf CONTRAST} between
+ Topics 2 and 3 is FASCINATING.
+ \end{itemize}
+ \ducap{Topic 3 discussed First} because It Motivates Topic 2
+ \clearpage
+ \baselineskip = 0.9\normalbaselineskip
+
+
+\begin{center}
+\fbox{\fbox{{\bf Goedel's  1931  Paper Had Two Results:$~$}}}
+\end{center}
+
+\smallskip
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+		No algorithm can list all True Statements of
+		Arithmmetic
+
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+		No Axioms System of Conventional Strength
+		Can Prove a Theorem Formally Confirming
+		Its Own  Self-Consistency.
+\end{description}
+
+\bigskip
+
+ \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Our JSL 2001 Papers Explored:$~$}}}
+
+\medskip
+		Boundary-Case Exceptions to
+the Second Incompleteness Effect
+where an axiom system contains a formal axiom sentence stating:
+\begin{quote}
+		``I am consistent''  $~~$ i.e. the union of the
+other axioms with
+\fbox{\fbox{{\bf THIS STATEMENT$~$}}} $~$ (looking
+at itself) is consistent.
+\end{quote}
+\fbox{\fbox{{\bf MAIN RESULT$~$}}} $~$ OF JSL 2001 AND Tableaux 2002
+Papers was that such Constructions are Reasonable Under Properly and
+Tightly Controlled Circumstances.
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+
+\begin{center}
+\fbox{\fbox{{\bf Definition$~$}}}
+\end{center}
+
+\noindent
+Axiom system $\alpha$ called
+\fbox{\fbox{{\bf Self-Justifying$~$}}}
+iff:
+\begin{enumerate}
+\item  System  $~\alpha~$  can prove the theorem of its
+	own self-consistency, under some reasonable
+	definition of ``consistency''.
+\item The System    $~\alpha~$  is actually consistent.
+\end{enumerate}
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Second Incompleteness Theorem implies$~$}}}
+\begin{itemize}
+\item	Sufficiently Strong Axiom Systems    $~\alpha~$  CANNOT
+	Satisfy  Conditions (1) and (2) Simultaneously.
+\end{itemize}
+
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{Our  JSL-2001 Article}}
+Documents Examples of weak systems  $~\alpha~$  that 
+can satisfy Conditions (1) and (2) 
+and recognize validity of all 
+Peano Arithmetic's $~\Pi_1$          Theorems Simultaneously !
+\begin{quote}
+\fbox{\fbox{Two Tricks}} are to Use Semantic Tableaux Definition of
+Consistency and to Treat Multiplication as Non-Total
+Function.
+\end{quote}
+
+\clearpage
+Next 2 slides from old talk entitled
+
+Notation Let A(x,y.z) and M(x,y,z)
+
+Let A= an axiom system (which is definition of IS(A)
+
+
+\clearpage
+blank
+
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+
+%\begin{center}
+%\fbox{\fbox{{\bf Definition$~$}}}
+%\end{center}
+
+\noindent
+Axiom system $\alpha$ called
+\fbox{\fbox{{\bf Self-Justifying$~$}}}
+iff:
+\begin{enumerate}
+\item  System  $~\alpha~$  can prove the theorem of its
+	own self-consistency, under some reasonable
+	definition of ``consistency''.
+\item The System    $~\alpha~$  is actually consistent.
+\end{enumerate}
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Second Incompleteness Theorem implies$~$}}}
+\begin{itemize}
+\item	Sufficiently Strong Axiom Systems    $~\alpha~$  
+\fbox{\fbox{CANNOT}}
+ Satisfy \fbox{\fbox{ BOTH}}  Conditions (1) and (2) 
+\end{itemize}
+
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{Three Examples of Such Prohibitions}}
+\begin{itemize}
+\item
+Pudl\'{a}k (1985) showed systems cannot recognize their Hilbert
+Consistency and Multiply and Addition as total.
+\item
+Pudl\'{a}k (1985) showed systems cannot recognize their Hilbert
+Consistency and merely Successor as total.
+ 
+\end{enumerate}
+\clearpage
+
+
+}
+
+
+

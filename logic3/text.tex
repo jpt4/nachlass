@@ -1,0 +1,93 @@
+
+
+\documentstyle[11pt]{article}
+\addtolength{\oddsidemargin}{-0.75in}
+\addtolength{\textwidth}{1.5in}
+\addtolength{\topmargin}{-1.5in}
+\addtolength{\textheight}{2.35in}
+
+
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\underx}[1]{\underbrace{~ {#1} ~}}
+
+\parskip 5 pt
+
+
+\title{On the Interface Between Mathematical Logic and
+Computerized Database Theory}
+
+
+
+
+\author{ \small
+{\em Dan E. Willard, SUNY-Albany CS Department,
+Albany, New York 12222,    Email=dew@cs.albany.edu}}
+
+\begin{document} 
+\date{}
+\maketitle
+
+
+
+\thispagestyle{empty}
+
+\baselineskip = 1.2 \normalbaselineskip
+
+This talk will summarize a 37-page article that we
+recently published
+in the
+{\it Journal of Computer and System Sciences} that is germane to
+the Mathematical Logic Community but unlikely to be seen by most members of
+the ASL if we did not point it out. The topic of \cite{w}
+is the question of how one can efficiently find the subset of records
+$~R~$ that satisfies a First Order Predicate Calculus Query
+$~Q~$ and which is drawn from a base set $~B~$ of finite size.
+Such a language for retrieving data is called the
+Relational Calculus in Database Theory. It is related
+to some of the interests in the Logic Community because
+the Relational Calculus Language contains Universal and
+Existential quantifiers that are analogous to the Predicate
+Calculus's quantifiers --- except for the always-bounded range
+of Relational quantifiers.  The always-finite range of the Relational
+Calculus's quantifiers has led many Computer Scientists to
+conjecture that the study of how to efficiently perform
+Relational Calculus queries could have significant 
+pragmatic implications in Database Theory and
+Applied Finite Model Theory.
+
+There is no known algorithm to perform {\it all Relational Calculus
+queries efficiently,} and it has been widely conjectured that 
+no such algorithm exists. However, our article
+\cite{w} shows that there is a subset of Relational  Calculus
+queries that consists of a very broad class of likely queries that
+occur in a computing environment and which has the property that
+these queries can be performed efficiently. In particular,
+if $~I~$ denotes the size of the input and $~U~$ the
+size of the output, our algorithm can construct the
+set $~R~$ from an {\it unindexed data base} in time
+$O(~U~+~I~$log$^d~I~)~$ for some constant $~d~$
+that depends on the query and usually equals zero or one.
+
+Our summary of \cite{w} in this talk will focus on
+the open questions raised by this article and its connections
+to the Predicate Calculus in Mathematical Logic.
+
+
+\begin{thebibliography}{99}
+
+\small
+
+\bibitem{w}
+D. Willard,
+``An Algorithm for Handling Many Relational Calculus
+Queries Efficiently'',
+{\it Journal of
+Computer and Systems Sciences} 65 (September 2002)
+pp. 295-331.
+\end{thebibliography}
+\end{document}
+
+
+
+

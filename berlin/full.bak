@@ -1,0 +1,2552 @@
+
+%% may 22 8am really done -- minor improvemnts in bibliograohy at 4 pm 
+
+\documentstyle[11pt]{article}
+
+\addtolength{\oddsidemargin}{-1.2in}
+%\addtolength{\textwidth}{1.0in}
+\addtolength{\textwidth}{2.2in}
+%\addtolength{\topmargin}{-1.05in}
+\addtolength{\topmargin}{-.25in}
+\addtolength{\textheight}{2.15in}
+
+
+\newcommand{\newthmwithin}[3]{\newtheorem{#1q}{#2}[#3]
+                         \newenvironment{#1}{\begin{#1q}\sf}{\end{#1q}}}
+
+\newcommand{\newthm}[3]{\newtheorem{#1q}[#2q]{#3}
+                        \newenvironment{#1}{\begin{#1q}\sf}{\end{#1q}}}
+\newcommand{\newthmm}[3]{\newtheorem{#1q}[#2q]{#3}
+                        \newenvironment{#1}{\begin{#1q}\rm}}
+
+%\newtheorem{theorem}{Theorem}[section]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+%\newtheorem{lemma}{Lemma}[section]
+%\newtheorem{corollary}{Corollary}[section]
+\newtheorem{corollary}{Corollary}
+\newtheorem{fact}{Fact}[section]
+\newcommand{\makenewheading}[1]{\begin{tabbing} {\bf #1:}
+\end{tabbing}}
+\newcommand{\set}[1]{\{ #1 \}}
+
+\newcommand{\co}[1]{Corollary \ref{#1}}
+\newcommand{\thx}[1]{Theorem \ref{#1}}
+\newcommand{\lem}[1]{Lemma \ref{#1}}
+%%newcommand{\underx}[1]{\underbrace{~ {#1} ~}}
+%%\newcommand{\underx}[1]{\overline{~ {#1} ~}}
+\newcommand{\underx}[1]{\, \overline{ {#1} } \,}
+
+
+
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\epx}[1]{Eq (\ref{#1})}
+\newcommand{\pr}{{\bf Proof}. }
+\newcommand{\cp}[1]{\mbox{\sc cap}(#1)}
+\newcommand{\dem}[1]{\mbox{\sc dem}(#1)}
+
+\newenvironment{proof}{{\bf Proof:}}{$\Box$}
+\newenvironment{sketchproof}{{\bf Sketch of Proof:}}{$\Box$}
+
+\begin{document}
+\parskip 4 pt
+%\setlength{\parskip}{1ex plus0.5ex minus0.2ex}
+\baselineskip = 1.15\normalbaselineskip
+\title{A Version of the
+Second Incompleteness Theorem For Axiom
+Systems that Recognize Addition 
+But Not Multiplication as Total Functions}
+
+
+\def\beq{\begin{equation}}
+\def\enq{\end{equation}}
+\def\bed{\begin{description}}
+\def\ennd{\end{description}}
+\def\bee{\begin{enumerate}}
+\def\ene{\end{enumerate}}
+\def\bel{\begin{lemma}}
+\def\enl{\end{lemma}}
+\def\bep{\begin{proof}$~$}
+\def\enp{\end{proof}}
+
+
+\author{ \normalsize
+{\em Anonymous Author}}
+
+ 
+\date{}
+\maketitle
+ 
+
+\setcounter{page}{0}
+\thispagestyle{empty}
+
+\normalsize
+
+\setcounter{page}{0}
+\pagestyle{plain}
+
+%\large
+
+\baselineskip = 1.15\normalbaselineskip
+
+{\bf Summary of Results:} $~$
+Let $A(x,y,z)$ and $M(x,y,z)$ denote
+ predicates indicating
+$~x+y=z~$ and $x*y=z~$ respectively. Let us say an
+axiom system $\alpha$ 
+{\it recognizes} Addition and Multiplication
+as {\bf Total Functions} iff it can
+prove:
+\begin{equation}
+\label{start1}
+ \forall x \forall y \exists z ~A(x,y,z)~
+~~\mbox{  {\bf AND}  } ~~  \forall x \forall y \exists z ~M(x,y,z)
+\end{equation}
+We will introduce a new variation of the
+Semantic Tableaux version of the 
+Second Incompleteness Theorem
+that applies to
+axiom systems which 
+recognize Addition
+as a
+``total'' function but which treat
+Multiplication as only a 3-way relation.
+
+In particular, it is known from the prior work of
+%Willard 
+\cite{Wi1,Wis} that axiom systems,
+viewing Addition as a total function but Multiplication
+as a 3-way relation,
+can partially evade the force of the
+Semantic version of the Second Incompleteness Theorem
+by verifying their Semantic Tableaux consistency under
+certain natural definitions of Semantic Tableaux
+consistency.
+For example, an initial version of this result was
+presented in \cite{Wi1}. Also, the second paper
+\cite{Wis}  replaced the initial ``Level-zero'' definition
+of Semantic Tableaux consistency from \cite{Wi1} with a
+stronger ``Level-1'' style definition --- where this same evasion of
+the Second Incompleteness Theorem continued to be present.
+What we show in this paper is that if one further strengthens
+the definition of Semantic Tableaux consistency up to
+what is called  a ``Level(2+)'' threshold then
+the conventional version of the Second Incompleteness
+Theorem takes force for Semantic Tableaux.
+ 
+
+
+The formal definition of Level(2+) Tableaux consistency and
+the statement of our main theorem
+is provided in
+the first
+three pages of this article. Although our discussion 
+technically employs the paradigm of Semantic Tableaux
+deduction, our Level(2+) generalization of the Second Incompleteness
+Theorem applies 
+to all other cut-free methods of deduction as well, including
+Herbrand deduction and the cut-free variant of
+the Sequent Calculus.
+
+
+
+
+\bigskip
+\baselineskip = 1.08\normalbaselineskip
+
+
+\newpage
+
+
+ 
+
+%%subsect
+
+{\bf 1.INTRODUCTION: $~$ }
+The Second Incompleteness Theorem states that sufficiently
+strong axiom systems are unable to formally verify
+their own consistency.
+There has been an extensive amount of research
+ about how the Second Incompleteness Theorem
+can be generalized for weak axiom systems in the context of
+Frege and  Hilbert deduction.
+For instance, Bezboruah-Shepherdson \cite{BS76}
+showed how a version of the Second 
+Incompleteness Theorem is valid for an axiom
+system that
+Tarski-Mostowski-Robinson
+\cite{TMR53}
+called Q. $~~$Pudl\'{a}k \cite{Pu85} proved a  more
+robust version of the Second Incompleteness Theorem
+applied to all extensions of Q and to all
+ versions of
+its G\"{o}del encoding (including
+very importantly
+ localized versions on Definable
+Cuts) involving Frege-Hilbert style deduction. Wilkie-Paris 
+\cite{WP87}
+developed several examples of other versions
+of the Second Incompleteness Theorems involving for example
+the inability of I$\Sigma_0 + Exp$ to prove the consistency of Q.
+Solovay \cite{So94}
+ observed how one could modify the formalism of
+Pudl\'{a}k \cite{Pu85} with certain other techniques used
+by Nelson and Wilkie-Paris \cite{Ne86,WP87} to obtain
+the following result:
+\begin{quote}
+$*~~~$ {\it (Solovay's Extension of Pudl\'{a}k's Generalization of the
+Second Incompleteness
+Theorem \cite{Pu85,So94}) $~$} No reasonable consistent axiom system
+$~\alpha~$ treating {\it  merely Successor} as a total 
+function (and viewing Addition and Multiplication as 3-way relations)
+can recognize the assured non-existence of a 
+Frege-Hilbert style proof of 0=1 employing $~\alpha$'s axioms.
+\end{quote}
+Our research 
+was greatly stimulated  by the Theorem $~*~$  resulting
+from the
+joint work of Nelson, Pudl\'{a}k, Solovay and Wilkie-Paris. It differs
+from the preceding
+  research by examining a Semantic Tableaux style of a proof
+rather than a Frege-Hilbert methodology.
+
+It 
+turns out that some  results from  Theorem $~*~$ 
+concerning Frege-Hilbert deduction generalize for Semantic Tableaux,
+but other aspects of it
+do not generalize.
+Our research  is also relevant to some
+open questions raised by Paris and Wilkie  \cite{PW81} concerning
+the characterization of
+the exact circumstances  where
+the Semantic Tableaux version of the Second Incompleteness Theorem
+applies to {\it
+weak axiom systems.}
+
+There have been a substantial amount of research in
+recent years 
+%\cite{Ad2,AZ1,BI95,HP91,Ka91,Kr95,Ne86,PD83,PW81,Pu85,Pu96,Sa1,Ta0,Vi92,Vi93,WP87,Wi0,Wi2} 
+\cite{Ad2,AZ1,BI95,HP91,Ka91,Kr95,Ne86,PD83,PW81,Pu85,Pu96,Sa1,Ta0,Vi92,Vi93,WP87,Wi2} 
+into this topic.  The 
+main unique contribution of
+\cite{Wi93,Wi1,Wis}
+was their focus
+on axiom systems $~\alpha~$ which
+{\it drop} \ep{start1}'s assumption that 
+%%%%% {\bf both } Addition and Multiplication are total functions.
+ Multiplication is a total function.
+(Most of \cite{Wi93,Wi1,Wis}'s systems regarded
+only Addition as total
+and viewed Multiplication as a 3-way relation.)
+This topic is interesting because significant
+ boundary case exceptions for the 
+Semantic Tableaux version of the
+Second
+Incompleteness Theorem exist
+ when an axiom system recognizes
+merely Addition
+as {\it formally total.} 
+
+
+One of the strongest types of boundary-case exceptions
+to the Second Incompleteness was presented 
+in  \cite{Wis}. It introduced a hierarchy of several
+increasing strong definitions of Semantic Tableaux consistency
+and demonstrated that the prior systems of 
+\cite{Wi93,Wi1} could be improved so that they had a
+capacity to recognize their self-consistency under
+a ``Level(1)'' (rather than conventional Level-zero) definition of
+Semantic Tableaux consistency. Our results in the current
+paper will pleasantly complement this result
+by showing that
+ the opposing properties of the Second Incompleteness
+Theorem will become valid at
+Level(2+).
+
+
+%\smallskip
+
+Some added
+notation is needed to define this leveled hierarchy.
+Define $ F(a_1,a_2...a_j)$ 
+to be a {\bf Non-Growth} function
+iff  
+$ F(a_1,a_2,...a_j) 
+\leq   Maximum(a_1,a_2,...a_j)$
+for all values of $a_1,a_2,...a_j$. Six  examples of  
+non-growth functions are
+{\it Integer Subtraction} 
+(where $~x-y~$ is defined to equal zero when $~x \leq y~),~~$
+{\it Integer 
+Division}
+(where $~x \div y~$ is defined to equal
+$~x~$ when $~y=0~,~$ and
+it equals $~\lfloor ~x/y ~\rfloor~$ otherwise),
+$~~Maximum(x,y),~~$
+$ Logarithm(x)$,$~$
+%%%%%%%%%%%%%%%%%%$Predecessor(x) ~=~\mbox{Max}(\,x-1\,,\,0\,),~~$
+$Root(x,y) \, =  \, \lceil ~x^{1/y}~ \rceil$ and
+$Count(x,j)$  designating the number of ``1'' bits
+among $~x$'s rightmost $~j~$ bits.
+The term
+{\bf U-Grounding Functions} will refer to this set of six non-growth
+function plus the Growth operations of Addition and
+{\it Double$(x)=x+x~$.} 
+
+All our results in this paper will technically
+be couched in terms of a language that houses function
+symbols for the eight operations defined above.
+This notation is technically unnecessary --- because
+a system that uses 
+ the
+combination of \ep{addr} (which implies Addition and Doubling
+are total functions) with our
+ six non-growth U-Grounding operations
+would have properties similar to the U-Grounding language.
+\begin{equation}
+\forall x~
+\forall y ~ \exists z ~~~~ 
+x~=~ z~-~y
+\label{addr}
+\end{equation}
+However, it is much easier to present a short proof of
+our results if our language does employ two function
+symbols for the 
+ operations of Addition and
+{\it Double$(x)=x+x~$.} 
+The virtue of this notation convention
+is that it allows us to formally employ constant symbols
+ only for the numbers of 0 and 1 and to encode every other
+integer $~N \geq 2$  using no more than 
+$~2 \cdot$Log$_2~N$ appearances of the
+function symbols for Addition and Doubling applied to
+these two input symbols.
+Such a mathematical term will be henceforth called the
+{\bf U-Grounded Binary Representation of N}
+ and be denoted as $ \underx{N}$.
+For instance, 25 
+can be encoded in a ``binary-like'' form as:
+%\begin{quote}
+$~1~~+~~\mbox{Double}(~\mbox{Double}
+(~ \mbox{Double}(~ 1+ \mbox{Double}(1)~)~)~).$
+%%%%%\end{quote}
+
+%\baselineskip = 1.05\normalbaselineskip
+
+The use of logic's 
+conventional 
+notation about $\Pi_n$ and $\Sigma_m$ sentences
+is technically
+inappropriate in this paper because the latter notation
+(with its Multiplication Function symbol)
+is suitable only for  axiom systems 
+which recognize Multiplication as a total function. Instead, our
+analogs for
+ $\Pi_n$ and $\Sigma_m$ in the U-Grounding Function language
+are called
+$\Pi_n^*$ and $\Sigma_m^*$.
+Here, 
+a {\it term} $~\, t \, ~$ is  defined to be a constant, variable
+ or a U-Grounding function symbol (whose input arguments are recursively
+defined
+terms). Also, 
+the quantifiers in the wffs
+$~ \forall ~ v \leq t~~ \Psi (v)~$ and $~ \exists ~ v \leq t~~ \Psi (v)$
+are called {\it bounded quantifiers}.
+If 
+$\Phi$ is a formula that uses
+the U-Grounding
+primitives as its function symbols
+ and the
+two relation symbols of  ``$~=~$'' and
+``$~ \leq ~$'', then this formula will be called both
+ $~\Pi_0^{* }$  and  $~\Sigma_0^{* }$ whenever all its 
+ quantifiers
+are bounded. For $~n \geq 1~$,
+ a formula 
+$\Upsilon$ shall be  called
+ $~\Pi_n^{* }~$
+iff it is 
+written in the form 
+$\forall v_1 ~ \forall v_2 ~...~ \forall v_k ~~~ \Phi,~~~$  where
+$\Phi$ is  $~\Sigma_{n-1}^{* }~$.
+Likewise,
+$\Upsilon$ is called
+ $~\Sigma_n^{* }~$
+iff it is
+written in the form 
+$\exists v_1 ~ \exists v_2 ~...~ \exists v_k ~~~ \Phi,~~~$  where
+$\Phi$ is  $~\Pi_{n-1}^{* }~$. 
+
+%% The integer $~k~$ in the preceding definitions is allowed
+%% to  equal zero --- thus all
+%% $~\Sigma_{n-1}^{* }~$ formulae are degenerate forms of 
+%% $~\Pi_n^{* }~$ formats, and all 
+%% $~\Pi_{n-1}^{* }~$ formulae are degenerate forms of 
+%% $~\Sigma_n^{* }~$ formats.
+%% 
+
+Since it is easy to employ the  primitive of Division
+to represent 
+Multiplication as a 3-way relation, 
+every conventional 
+$\Pi_1$ formula can be 
+translated into an  
+$\Pi_1^*$ formula
+ that is equivalent to it under
+sufficiently strong models of Arithmetic. In essence, a
+$\Pi_1^*$ sentence can 
+store the same information as
+a $\Pi_1$ sentence --- except that the latter notation
+automatically 
+assumes  that Multiplications
+is a total function.
+
+
+Let us call $~\Psi~$ a $~Q_n^{* }$ sentence
+iff it is one of  a  $\Sigma_n^{* }$ sentence,
+a $\Pi_n^{* }$ sentence or a Boolean combination of
+several  $\Sigma_n^{* }$ 
+and $\Pi_n^{* }$ sentences (using the standard connective
+symbols of $~\wedge~,~\vee~,~\neg~$ and $~\rightarrow~~)$.
+A {\bf Level(n) Definition} of an axiom system $~\alpha$'s
+Tableaux consistency is  the statement
+that there does not exist a $~\Pi_n^{* }$ sentence
+$~\Psi~$ 
+supporting  simultaneous Semantic Tableaux proofs
+from $~\alpha~$ of 
+both
+$~\Psi~$ and its negation.
+Also, a 
+{\bf Level(n+) Definition} of an axiom system $~\alpha$'s
+Tableaux consistency is  the statement
+that there exists no $~Q_n^{* }$ sentence
+$~\Phi~$ 
+where
+two simultaneous Semantic Tableaux proofs
+exist for both
+$~\Phi~$ and its negation. All definitions of consistency
+(from Level(0) up to Level(n+) {\it for any $~n~$} ) are equivalent to each other
+under strong enough models of Arithmetic.
+However, the point is
+that many weak axiom systems do not have a mathematical
+strength to formally prove and recognize this equivalence.
+
+
+Translated into this $~\Pi_1^*~$ styled notation convention,
+the core result in   \cite{Wis} was the
+construction of  a
+consistent 
+axiom system $~\alpha~$
+which had the following
+% simultaneous
+ properties:
+\begin{enumerate}
+\baselineskip = 0.2\normalbaselineskip
+\item
+$~\alpha~$
+ was capable of recognizing its own Level(1) Tableaux consistency. 
+\item
+$~\alpha~$ was capable of recognizing Addition as a total function.
+\item
+$~\alpha~$ was capable of verifying all of Peano
+Arithmetic's  $~\Pi_1^{* }$ theorems.
+\end{enumerate}
+The above result naturally beckons one to consider whether or not
+it would be possible to develop stronger versions of this effect
+where $~\alpha~$ would recognize higher levels of its
+own Tableaux consistency,
+such as having its
+Level(1) recognition of its own
+Tableaux consistency replaced by  one of say
+Level(1+), Level(2) or perhaps Level(2+).
+We do not know the answer to this question for
+the cases of Level(1+) or  Level(2).
+However, the combination of \thx{ht1} and Remark 1 will
+answer this question for the Level(2+).
+
+
+\baselineskip = 1.0\normalbaselineskip
+
+\begin{theorem}
+ \label{ht1}
+$~$ Let $~\alpha~$ denote an axiom system that uses the language of
+the 
+U-Grounding functions (and thus recognizes Addition as a total
+function). 
+There exists a $\Pi_1^*$ theorem $~W~$ of Peano Arithmetic
+such that
+no consistent  $~\alpha \supset W$ of finite
+cardinality can recognize
+%prove a theorem affirming 
+its own Level(2+) Tableaux consistency.
+
+\end{theorem} 
+
+{\bf Remark 1}. It is also possible to generalize \thx{ht1}
+for essentially all 
+axiom system $~\alpha \supset W~$ 
+of infinite cardinality. In particular, let us say an
+axiom system $~\alpha~$ satisfies the 
+{\bf Conventional Deciphering Property} iff there
+exists a $\Sigma_0^*$ sentence Test$(n)$
+ such that
+$~n~$ represents the G\"{o}del number of an axiom of
+$~ \alpha ~$ iff and only iff  Test$(n)$ is true.
+%It turns out that
+%all axiom systems of computational interest satisfy
+%the Conventional Deciphering Property. 
+We will not have the page space to prove this stronger result
+here, but
+\thx{ht1}
+can be strengthened to indicate
+that no axiom system $~\alpha \supset W~$
+satisfying the Conventional Deciphering Property
+ can 
+prove a theorem affirming
+its own Level(2+) Tableaux consistency. 
+
+%%XX \medskip
+
+{\bf Remark 2.} 
+The Incompleteness effect described by \thx{ht1} and
+Remark 1  should not
+be confused with  prior results published in  \cite{Wi2}.
+They concerned axiom systems that recognized both
+{\it  Addition and Multiplication} as total
+functions
+(i.e. systems that can verify
+\ep{start1}'s validity).
+These systems are
+unlike our current results concerning systems recognizing
+{\it solely} Addition as total.  It is
+substantially more difficult to
+establish the Semantic Tableaux version of
+the Second Incompleteness Theorem for this second case.
+For instance, \cite{Wis}  demonstrated 
+this latter class of systems can
+recognize their Level(1) Tableaux consistency
+while \cite{Wi2} demonstrated that no analog of
+either such a Level(0) or Level(1) 
+evasion is available for the former class.
+It is essentially in the context of such added theoretical hurdles that
+Theorem \ref{ht1}  will illustrate a
+generalization of the Semantic Tableaux version of the Second Incompleteness
+Theorem available for  axiom systems that 
+{\it recognize solely  Addition} 
+as  total.
+ 
+
+\subsubsection*{2. NOTATION AND STRUCTURE of THEOREM \ref{ht1}'s PROOF}
+
+Our proof of \thx{ht1} is simplified by
+ relying upon
+Smullyan's definition of Semantic Tableaux deduction.
+However, 
+{\thx{ht1}'s basic Incompleteness result can  generalize for other
+all cut-free deductive methods as well, including
+Herbrand deduction and the Cut-Free version of the
+Seqeunt Calculus.  
+
+%% The
+%% definition of a semantic tableaux proof used in this paper
+%% is  similar to the definitions appearing in 
+%% Fitting's or  Smullyan's textbooks
+%%  \cite{Fi90,Sm68}.  
+
+In particular following roughly 
+\cite{Fi90,Sm68}'s  notation,   
+define a
+{\bf $\Phi$-Based Candidate Tree} for
+the axiom system $~\alpha~$
+to be a  tree 
+whose root corresponds to
+the sentence $~\neg \, \Phi~$ and whose all other nodes are
+either axioms of $~\alpha~$ or deductions from higher
+nodes of the tree. 
+ Let  the notation
+``$~ \cal{A} ~ \Longrightarrow ~ \cal{B} ~$''  indicate 
+that $~  \cal{B} ~$ is a valid deduction
+when $~ \cal{A} ~$ is an ancestor of $~  \cal{B} ~$.
+%in the  tree $~T~$.  
+In this notation, the Tableaux-Deduction
+rules  are:
+\begin{enumerate}
+\baselineskip = 0.9\normalbaselineskip
+\item $~ \Upsilon \wedge \Gamma \, ~ \Longrightarrow ~ \, \Upsilon
+~$ 
+and 
+$~ \Upsilon \wedge \Gamma \, ~ \Longrightarrow ~ \, \Gamma ~$ .
+\item $ \neg  \,\neg \, \Upsilon ~ \Longrightarrow ~ \Upsilon$.  
+Other rules for
+the $\, \neg \,$ symbol  include:
+$~\neg ( \Upsilon \vee \Gamma ) ~ \Longrightarrow ~ \neg \Upsilon
+\wedge \neg \Gamma~$, $~~~$
+$  \neg ( \Upsilon \rightarrow \Gamma )  \,  \Longrightarrow  \,   \Upsilon
+\wedge \neg \Gamma \, $,
+$ \neg ( \Upsilon \wedge \Gamma )  \,  \Longrightarrow  \,  \neg
+\Upsilon \vee \neg \Gamma \, $,
+ $~~~~ \,   \neg \, \exists v \, \Upsilon  (v)  \,  \Longrightarrow  \,  
+\forall v   \neg \, \Upsilon  (v)  \, $ and
+ $ ~\,   \neg \, \forall v \, \Upsilon  (v)  \,  \Longrightarrow  \,  
+\exists v \,  \neg  \Upsilon  (v)$
+\item A pair of sibling nodes $~ \Upsilon ~$ and $~ \Gamma ~$ is
+allowed
+% in a candidate tree 
+when their ancestor is
+$~\Upsilon \, \vee \, \Gamma~$.
+\item A pair of sibling nodes $ \,  \neg \Upsilon  \, $ and $ \,  \Gamma  \, $ is
+allowed
+% in a candidate tree 
+when their ancestor is
+$ \, \Upsilon \, \rightarrow \, \Gamma$.
+\item $~ \exists v \, \Upsilon  (v) ~ \Longrightarrow ~ \, \Upsilon(u) ~$
+where $\,u \,$ is a newly introduced ``Parameter Symbol''. 
+\item $~ \forall v \, \Upsilon  (v) ~ \Longrightarrow ~ \, \Upsilon(t) ~$
+where $~t~$ denotes a
+``Function Term''. These terms are
+U-Grounding Function objects, whose inputs are
+any set of constant symbols,
+% $c_1,c_2...c_m \, ,$
+ parameter symbols
+% $u_1,u_2...u_m$ 
+or other
+% grounding 
+function-objects.
+%where each symbol $~u_i~$ {\bf was previously}
+%introduced by an ancestor
+%of the node storing the new deduction ``$ ~ \, \Upsilon(t) ~$''.
+\end{enumerate}
+Define a particular leaf-to-root branch in a candidate
+tree $~T~$ to be {\bf Closed} iff it contains both some sentence
+$~ \Upsilon ~$ and its negation $~ \neg \, \Upsilon ~$.  
+ A {\bf  Semantic
+Tableaux} proof of $~\Phi~$  is then defined 
+\cite{Fi90,Sm68}
+to be
+a candidate tree whose root stores the sentence
+$~ \neg \Phi~$ and all of whose  root-to-leaf branches are
+closed. 
+
+
+Our formal method for encoding a Semantic Tableaux proof $~p~$
+as a G\"{o}del number appears in Appendix A. This encoding is
+maximally compressed in that it will encode $~p~$ as an integer whose
+{\bf $\,$``Bit-Length''$ \, $} is 
+approximately
+proportional to the length of such
+ a Semantic Tableaux proof when it is written down by hand.
+It is essentially unnecessary for a reader to examine
+Appendix A during his first
+pass through  this paper.
+
+
+
+%% We  recommend that a
+%% reader skip Appendix A during his first
+%% pass through  this paper
+%% because it contains straightforward
+%% %, technical
+%% details --- which can be ignored during the main
+%% parts of \thx{ht1}'s proof. 
+
+
+
+
+
+%\smallskip
+
+\baselineskip = 1.06\normalbaselineskip
+
+The remainder of this section will describe the overall structure
+of  \thx{ht1}'s proof.
+Let Prf$_{\alpha}(x,y)$ denote a
+$\Sigma_0^{* }$ formula indicating that $  y  $ is a semantic tableaux
+proof of the theorem $  x  $ from the
+axiom system $  \alpha .  $ Also, let
+Log($z$)$  $ 
+denote Base-2 Logarithm,  with
+{\it downwards rounding} to the lowest integer, and
+Log$^\lambda \,(z)$ 
+ denote the operation
+Log(Log(Log...(Log($z$)))) --- where $  \lambda  $ designates an
+integer indicating the number of 
+iterations of Log here.
+It is useful to employ  the notation
+$   $ShortPrf$\, _{\alpha }^\lambda  \,   (  x , y , z )   $ 
+to denote a $\Sigma_0^{*}$
+formula indicating that $  y  $ represents a 
+Semantic Tableaux proof of the
+theorem $  x  $ from the axiom system $  \alpha  $
+ {\bf and} that
+$~ y  =  $Log$^\lambda \,(z)~$.
+
+\baselineskip = 1.03\normalbaselineskip
+
+ Takeuti  \cite{Ta0}introduced a form of
+the
+$\lambda$--Short-Proof concept
+for studying integers $ \, y \,$
+satisfying the condition 
+$\,\exists \, z~$Log$^\lambda (z)  =  y \,$.
+A similar notion was later independently
+reconstructed by Adamowicz and Willard \cite{Ad2,Wi2}.
+Interestingly, these three articles explore the properties
+of $\lambda$--Shortness from quite different perspectives.
+Thus, Takeuti
+observed how this concept can be used to develop
+some generalizations of the Incompleteness Theorem
+concerning the relationship between
+Buss's Bounded Arithmetic,
+ Gentzen's sequent calculus and some of NP's
+properties \cite{Ta0}.
+>From a common sense perspective, all integers $ \, y \,$ are certainly
+$\lambda$--Short.
+ However, the point is that an axiom system
+$\, \alpha\,$, not
+{\it formally recognizing} exponentiation as a total function, is 
+unable to verify  all integer are actually 
+$\lambda$-Short. On the other hand,
+a variety of more conventional generalizations of the
+Second Incompleteness Effect for weak axiom systems
+were derived by
+%\cite{Ad2,AZ1,Sa1,Wi0,Wi2}, 
+\cite{Ad2,AZ1,Sa1,Wi2}, 
+using 
+$~\lambda$-Shortness as an intermediate concept
+to help solve some open questions posed by
+Paris-Wilkie  \cite{PW81}.
+
+%\baselineskip = 0.9\normalbaselineskip
+
+
+\medskip
+
+The  
+ $~\lambda$-Short concept can also help 
+prove \thx{ht1}. Thus, let
+% because any axiom system failing to
+%recognize Multiplication as a total function will
+%certainly be
+%unable to prove Exponentiation is a total function.
+%%%%%%In our discussion, it is useful to let 
+$ D( \alpha ) $ denote the following  G\"{o}del  sentence:
+\begin{center}
+\baselineskip = 0.3\normalbaselineskip
+``There is no Semantic Tableaux proof of {\bf this
+sentence}
+from from $~ \alpha$'s axioms''
+\end{center}
+%\newpage
+%\noindent
+Let
+$D^\lambda ( \alpha )$ denote
+ the 
+``ShortPrf$\, _{\alpha   }^\lambda   (  x,   y  ,  z  )$''
+analog of this  diagonalization
+sentence, defined below:
+\begin{quote}
+``In a context of the
+{\it$~$ShortPrf$\, _{\alpha   }^\lambda   ( x,y,z)~$} notation
+convention, there exists
+no
+code  $~(y,z)~$ that {\it proves} {\bf this
+sentence}
+from $~ \alpha$'s axioms''
+\end{quote}
+{ It is easy to give
+$~D  ^\lambda ( \alpha )~$  a $\Pi_1^{*}$ encoding.
+%by following the example of G\"{o}del's classic paradigm.
+Thus, let 
+Subst($g,h$) denote the following
+$\Sigma_0^{*}$ formula:}
+\begin{description}
+\item{     } {\bf Subst(g,h)} $ ~=~~$The integer  $~ g ~$
+is an encoding of a formula, and $~ h ~$ encodes a sentence identical
+to $~g,~$  except that all $g$'s free variables  are now replaced
+by a term equal to the
+constant $~g~$  {\it itself}.
+\end{description}
+Then following G\"{o}del's example,
+ $~D  ^\lambda ( \alpha )~$ can be formally defined as being 
+the 
+sentence  $~\Gamma ( \, \bar{n} \, ) ~$, where
+\ep{41} 
+%%% on Page 9
+%% !!! ??? save for next draft
+defines the formula $~\Gamma (g)~$  
+and $~ \bar{n}~$
+is a term 
+%(written in the language of U-Grounding Functions) 
+whose numerical value represents
+  $\, \Gamma (g)$'s
+G\"{o}del
+number.
+\begin{equation}
+\forall h ~
+\forall y ~ \forall z ~~~~ 
+\{ ~~~\mbox{Subst}( g,h)~~~ \rightarrow ~~~
+\neg ~
+\mbox{ShortPrf}\,_{{\alpha   }}^\lambda ~( \, h \, , \, y \, , \, z \,) ~~~ \}
+\label{41}
+\end{equation}
+%% ??? MODEST PARAGRAPH COULD BE SWITCHED WITH BOL
+
+
+%  The study of
+%    $D  ^\lambda ( \alpha )$'s properties has
+%   produced a variety of
+%  different types  of
+%  generalizations of
+%  the Incompleteness Theorem 
+%  \cite{Ad2,Ta0,Wi0,Wi2} .
+%(see for example \cite{Ad2,Ta0,Wi0,Wi2} ).
+%%% 
+%%% The sentence 
+%%%   $D  ^\lambda ( \alpha )$ has been documented by
+%%% several articles \cite{Ad2,AZ1,Ta0,Wi0,Wi2}
+%%% to produce a variety of
+%%% different
+%%% generalizations of
+%%% the Incompleteness Theorem. 
+%%%
+
+%%   Our proof of \thx{ht1} has also found the
+%%   examination of  $D  ^\lambda ( \alpha )$ to be a useful
+%%   intermediate step.
+%%   %sentence to be useful.
+%%   %% helpful.
+
+\baselineskip = 1.0\normalbaselineskip
+
+Our proof of \thx{ht1} will use the
+$D  ^\lambda ( \alpha )$ Diagonalization sentence
+as an
+intermediate step
+to  help
+corroborate  \thx{ht1}.
+%% helpful.
+In particular, let {\bf  Pair(s,t)} denote a 
+$\Sigma_0^{*}$ formula indicating 
+%that 
+$~s~$ is the G\"{o}del
+number of a $~Q^{* }_2$ sentence and that $~t~$ is the G\"{o}del
+number of a second $~Q^{* }_2$ sentence which is the
+negation of $~s~$. Also, let
+$~ \lceil \, D  ^\lambda (\alpha) \, \rceil ~$
+denote $ \, D  ^\lambda (\alpha)$'s G\"{o}del number.
+Then the \thx{5.7} (below) will help   prove  \thx{ht1}.
+
+
+\begin{theorem}
+\baselineskip = 0.85\normalbaselineskip
+\label{5.7}
+Suppose
+ $\alpha$ is
+a consistent
+ axiom system
+capable of  proving all
+the $\Sigma_0^{*}$ sentences that are valid in 
+
+\noindent
+the Standard
+Model.
+Suppose there exists two constants,
+$\, \lambda \, $ and $ \, L \,$, such that $\alpha$ can
+also prove:
+\begin{description}
+\baselineskip = 0.1\normalbaselineskip
+\item{   A)  }
+$~~~\forall g~ \, \forall h~ \, \forall h^*~~
+\{~~~[~~ \mbox{Subst}(\, g \, , \,h \,) \, \wedge \, 
+\mbox{Subst}(\, g \, , \,h^* \,) ~ ] ~~ \rightarrow ~~ h \, = \, h^* ~~~\} $  
+
+\medskip
+
+\item{   B)  }
+$~~~ \forall \,  z  >  L ~~~~~\forall \, y~~~~~ \{ ~~~~ 
+$ShortPrf$\, _{\alpha   }^\lambda  \,
+ ( ~ \lceil \, D  ^\lambda (\alpha) \, \rceil ~ , ~ y, ~z ~ )~~ 
+ ~~\rightarrow ~~~$
+\begin{center}
+$ \exists~p<z~~
+ \exists~q<z~~ \exists~s<z~~ \exists~t<z~~$
+$[~\mbox{Pair}(s,t)
+ ~\wedge~ \mbox{Prf}_\alpha(p,s)  ~\wedge~ \mbox{Prf}_\alpha(q,t) ~~]\}$
+\end{center}
+\end{description}
+Then $~\alpha~$ must be incapable of proving:
+$~~~\forall p ~\forall q ~\forall s ~\forall t 
+ ~~ \neg ~ ~ [~\mbox{Pair}(s,t)
+ ~\wedge~ \mbox{Prf}_\alpha(p,s)  ~\wedge~ \mbox{Prf}_\alpha(q,t) ~].$
+%%
+%%\begin{equation}
+%%\label{newiii}
+%%\forall p ~\forall q ~\forall s ~\forall t 
+%% ~~ \neg ~ ~ [~\mbox{Pair}(s,t)
+%% ~\wedge~ \mbox{Prf}_\alpha(p,s)  ~\wedge~ \mbox{Prf}_\alpha(q,t) ~]
+%%\end{equation}
+\end{theorem}
+
+\baselineskip = 1.05\normalbaselineskip
+
+We will not formally prove \thx{5.7} 
+here because its justification is essentially the
+same as  the Theorem 2.3 from \cite{Wi2}.
+A short $~1~\frac{1}{2}~$ page sketch of 
+\thx{5.7}'s proof has been placed in Appendix B for the benefit
+of those readers who are unfamiliar with this type of reasoning.
+The remainder of this article will use
+\thx{5.7} as  an intermediate step to help prove
+\thx{ht1}.
+
+%\baselineskip = 1.07\normalbaselineskip
+
+\subsubsection*{3. The FORMAL PROOF OF THEOREM \ref{ht1}.}
+
+
+
+
+During our proof of \thx{ht1},
+$~\alpha~$ will denote an axiom system and $~\varphi(x)~$ 
+will denote
+a formula free in only $~x~$. The formula
+ $~\varphi(x)~$ is called \cite{HP91} a
+{\bf Definable Cut relative to $~\alpha~$} iff
+$~\alpha~$ can prove the theorem:
+\begin{equation}
+\label{initdef}
+\varphi(0)~~~~\mbox{  AND  }~~~~
+\forall~x~~~\varphi(x)~\rightarrow~\varphi(x+1) 
+ ~~~~\mbox{  AND  }~~~~
+\forall~x ~\forall~y<x
+~~~\varphi(x)~\rightarrow~\varphi(y) 
+\end{equation}
+Definable Cuts have been studied by a very extensive literature
+\cite{Ad2,AZ1,BI95,Ha71,HP91,Ka91,Kr87,Kr95,Ne86,PD83,PW81,Pu85,Pu96,Sv83,Vi92,Vi93,VH73,WP87}.
+This notion  is unrelated to Gentzen's notion
+of a Sequent Calculus
+``Deductive Cut Rule''.
+
+
+It is convenient to call a
+Definable Cut  {\bf trivial  relative} to $~\alpha~$ iff
+$~\alpha$ {\it can formally  prove} $~$``$~\forall~x~~\varphi(x)~$''.
+For example since Peano Arithmetic recognizes the validity of the
+Principle of Induction, all its Definable Cut Formulae are
+automatically trivial. On the other hand, every
+arithmetical logical system strictly weaker than Peano Arithmetic
+contains some non-trivial Definable Cut.
+
+One theme of the literature about Definable Cuts
+is that they
+are  very helpful for developing new versions of
+the Second Incompleteness Theorem, as well as
+for devising
+new types of applications of it.
+For instance, the Theorem $~*~\, ,~$ attributed  in Section 1 to
+the joint work of Nelson, Pudl\'{a}k, Solovay and Wilkie-Paris,
+was derived by using  Definable Cuts as a crucial
+intermediate step.
+As we pointed out in Section 1, 
+our new Theorem \ref{ht1} is
+related to this literature,  and it was
+greatly stimulated by its over-all
+perspective. However, one aspect of our main proof
+will veer in a slightly  different direction.
+
+The distinction arises because the Second Incompleteness Theorem
+is much more difficult to prove and generalize
+for cut-free proof methods, such as
+Semantic Tableaux 
+or the Cut-Free variant of the Sequent Calculus,
+than it is  for Cut-Permissive formalisms, such as 
+the  Hilbert-style methodology
+or the Sequent Calculus
+with a Cut Rule.
+ The intuitive reason for this distinction
+is that most  generalizations of the Second Incompleteness
+Theorem using \ep{initdef}'s formalism require
+a Gentzen-style Deductive Cut Rule
+(or equivalently some Hilbert-style modus ponens deductions) 
+as an intermediate
+step. Since we are not allowed to use these
+methodologies under Semantic Tableaux deductive calculi,
+our strategy for proving \thx{ht1} will
+instead use \thx{5.7}'s  formalism
+as an alternate interim step to facilitate the proof.
+
+We will now summarize the notation used in
+\thx{ht1}'s proof.
+For any fixed integer $~i~,~~$
+let  $~G_i(x)~$ denote 
+the scalar-multiplication
+operation  that maps
+the integer $~x~$ onto the quantity 
+$~ 2^{2^i}\cdot x~$. Let $~\Lambda(i,x,y)~$
+denote a $~\Sigma_0^{* }$ formula 
+which indicates that $~y=G_i(x)~$.
+There are many possible 
+$\Sigma_0^{*}$ encodings for $~\Lambda (i,x,y)$'s
+graph.  \ep{neweq1} provides one  example:
+
+{ \small
+\[ \{ 
+i \neq 0 \, \wedge \, x \neq 0 \, ~ \rightarrow \, ~
+ \exists~v \leq y~ \, [  ~\mbox{LogLog}(v)=i ~ \wedge \, \,
+\mbox{LogLog}(v-1)<i \,  \, \wedge \, \, \frac{y}{v}=x
+\, \,  \wedge \,  \, \frac{y-1}{v}<x  \, \, ]\}
+\]
+\[
+~\mbox{AND}~~~~~\{ ~~ i=0 ~ \wedge ~ x \neq 0~~\rightarrow ~~
+[~~\frac{y}{2}=x
+~~ \wedge ~~ \frac{y-1}{2}<x~~]~~ \}
+\]}
+\begin{equation}
+\label{neweq1}
+\mbox{AND}~~~~~~~~ \{ ~~ x = 0 ~~ \rightarrow~~y=0~~ \}
+\end{equation}
+Let $~\Upsilon_i~$ denote the
+$\Pi_2^{* }$ sentence,
+defined by \ep{def0},
+ which states that the operation
+that maps $~x~$ onto the integer $~G_i(x)~$ is a total function.
+\begin{equation}
+\label{def0}
+\Upsilon_i~
+ ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+\forall x ~ \exists y~~~~\Lambda ( \underx{i} , ~x~,~y~)~~~~]
+\end{equation}
+%It is clear that  
+$G_i$'s definition clearly  implies 
+$\forall i \, \forall x~ G_{i+1}(x) \, = \, G_i(G_i(x))$.
+\ep{we1} encodes this fact
+$~as~ a~ \, \Pi_1^*~\, sentence.$
+\begin{equation}
+\label{we1}
+\forall i~
+\forall x ~ \forall y~
+\forall z ~~~[~\Lambda (i,x,y)~ \wedge ~ \Lambda (i,y,z)~]~~
+\rightarrow ~~ \Lambda (i+1,x,z)
+\end{equation}
+Also,
+for any two fixed integers $~m>0~$ and $~n>0~$,
+let  \eq{def1} and \eq{def2} define the
+sentences $~\Theta_m~$ and $~\mho_n~$ below.
+(\ep{we1}  implies their validity.)
+\begin{equation}
+\label{def1}
+\Theta_m ~~~~~~ =_{\mbox{def}}~~~~~~[~~ \Upsilon_{m-1} \,
+ \rightarrow \, \Upsilon_m ~~]
+\end{equation}
+\begin{equation}\\\\\
+\label{def2}
+\mho_n ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+%\Xi~~\wedge~~ 
+\Upsilon_0~~\wedge~~
+\Theta_1~\wedge~\Theta_2~\wedge~...~\wedge \Theta_n~~]
+\end{equation}
+
+The intuitive reason why
+the Second Incompleteness Theorem is harder to prove
+for the Semantic Tableaux deductive calculus than for the
+Hilbert method of deduction can be 
+appreciated by examining
+an axiom system $~\beta~$ whose only {\it non-trivial} axiom about the
+U-Grounding functions corresponds to \eq{we1}'s axiom.
+This axiom, combined with the built-in
+assumption that
+Addition is a total function, allows one to construct a 
+Hilbert-style proof
+of the theorem $~\Upsilon_n~$ 
+from $~\beta~$
+whose length is no longer
+than $~c \cdot n^c~$ for some constant $~c~$,
+using a methodology that 
+many logicians \cite{BI95,HP91,Ka91,Kr95,Ne86,PD83,Pu85,Pu96,So94,WP87,Wi1}
+ have
+attributed to unpublished private communications from
+Robert Solovay.
+% (via an essentially trivial method). 
+However, it oddly turns out that while  
+the Semantic Tableaux calculus supports 
+equally short proofs
+ of approximate
+length  $~O( \,c \cdot n^c \, )~$ for the sentences
+$~\Theta_n~$  and
+ $~\mho_n~$ from  $~\beta~$,$~$
+there is no  analogously
+short {\it Semantic Tableaux} proof of
+$~\Upsilon_n~$ 
+%{\it (itself)} 
+from $~\beta~~$!
+
+Our proof of Theorem \ref{ht1}
+ is related to
+this fact. It
+will formalize a Level(2+)
+Tableaux-style generalization of
+the Second Incompleteness Theorem that has no analog at
+Level(1)
+essentially because
+ $~\mho_n~$ has a much shorter proof
+than
+$\Upsilon_n$ 
+from  $~\beta~$ (under
+  Semantic Tableaux).
+No  analog of this
+Tableaux-type separation characterizes the
+several Hilbert-style versions of the
+Second Incompleteness Theorem, discussed in say
+\cite{BI95,HP91,Ka91,Kr87,Kr95,PD83,PW81,Pu85,Pu96,Vi92,Vi93,WP87},
+where the Second Incompleteness Theorem is 
+equally valid at all levels $~L~.~$
+The intuitive reason the Semantic Tableaux will
+be shown in the discussion (below) to have contrasting properties
+for the Levels 1 and 2+$~ \,$, unlike
+ Hilbert deduction, will  ultimately
+be because the difference between
+the proof-lengths of 
+$~\Upsilon_n~$  and
+ $~\mho_n~$  is much greater under
+Semantic Tableaux deduction than under Hilbert deduction.
+%%XYZ%%
+
+\bigskip
+
+{\bf ``Formal Analysis''  of the  ``Semantic Tableaux Version'' of the
+Second Incompleteness Theorem.} 
+In the context of our proof of \thx{ht1},
+the symbol $~$``$ \, \alpha \,$''$~$
+in the predicates 
+$~ $ShortPrf$\, _{\alpha }^2  \,   (  x , y , z )~ $ 
+and 
+$~ $Prf$\, _{\alpha }  \,   (  x , y  )~ $
+will have
+a slightly different interpretation than before.
+Rather than treat  $~$``$ \, \alpha \,$''$~$
+as a fixed constant that denotes a finite-sized axiom system, this
+section will
+view it as an integer that designates a G\"{o}del number
+that represents a finite sequence of sentences $~S_1,S_2~...~S_n~$,
+listing $~\alpha$'s axioms. (Under the Appendix's formal method for generating
+G\"{o}del encodings,  a finite list of sentences $~S_1,S_2~...~S_n~$ has
+a bit-length that is proportional 
+to the sum of the lengths of its  components.) 
+
+\smallskip
+
+Our formal analysis will begin by defining the $\Pi_1^*$ sentence
+$~W~$ mentioned in  \thx{ht1}'s hypothesis. This sentence
+$~W~$ will be a conjunction of eight  $\Pi_1^*$ clauses
+$~W_0,W_1~...~W_7~$
+ --- where many of these clauses $~W_i~$ are in turn
+conjunctions of several further $\Pi_1^*$ sub-clauses.
+These clauses are defined below:
+%$~W_0,W_1~...~W_7~$:
+
+ 
+{\bf Definition of $W_0$:$~$} 
+This axiom will be a multi-clause 
+$\Pi_1^*$ sentence which
+provides sufficient information about the eight U-Grounding functions
+so that $~W_0~$ has the capacity to formally prove
+every $\Sigma_0^*$ sentence that is logically valid.
+(Any among several possible finite set of $\Pi_1^*$ clauses
+with this property
+may be used to define $W_0$. It is unimportant
+which is employed.)
+%We will not offer an example of
+%a formal line-by-line definition of
+%$~W_0~$ here for the sake of keeping the presentation
+%brief.)
+
+%\baselineskip = 1.05\normalbaselineskip
+
+{\bf Definitions of $W_1$ through $W_4$:$~$}
+The definition of the $\Pi_1^*$ sentence $W_1$
+was given in \ep{we1}. In a context where the
+$\Sigma_0^*$ formulae defining  Prf$_\alpha(x,y)$,
+ Subst(g,h)
+and $~\Lambda(i,x,y)~$
+appeared  on Pages  4 and 5, the further
+%% Page ??!!???
+definitions of $W_2$ through $W_4$ appear 
+in the Equations \eq{we2} through \eq{we4}.
+\begin{equation}
+\label{we2}
+\forall g~ \, \forall h~ \, \forall h^*~~
+\{~~~[~~ \mbox{Subst}(\, g \, , \,h \,) \, \wedge \, 
+\mbox{Subst}(\, g \, , \,h^* \,) ~ ] ~~ \rightarrow ~~ h \, = \, h^* ~~~\}   
+\end{equation}
+\begin{equation}
+\label{we3} \forall~ i ~~~ \forall z ~~~[~~~
+\Lambda(i,\underx{1},z)~~ \rightarrow ~~ ~\mbox{LogLog}(z)=i~~] 
+\end{equation}
+\begin{equation}
+\label{we4}
+\forall~r~~ \forall~ y ~~  ~~~[~~~
+\mbox{Prf} _r 
+ (\lceil D^2(r)  \rceil , y )~ ~~
+ \vee~ ~~ \neg ~ 
+\mbox{Prf} _r  
+ (\lceil D^2(r)  \rceil , y )~~] 
+\end{equation}
+
+ 
+{\bf Definitions of $W_5$ and $W_6$:$~$}
+We will not provide a formal equational description
+of these two  $\Pi_1^*$ sentences,
+similar to the prior
+ Equations \eq{we2} through \eq{we4}, because their formal
+structures are a bit tedious to encode. Instead, we will provide
+a functional description of them:
+\bee
+\item
+The $\Pi_1^*$ sentence $~W_5~$ will contain sufficient information 
+about the U-Grounding functions so that for each ordered pair
+$~(\alpha,y)~$ where the predicate 
+$~\mbox{Prf} _{\alpha} \, (\lceil D^2( \alpha )  \rceil , y )~$ is true, the proof
+of this fact from $~W_5~$ 
+ will have
+a bit-length no larger than $~C_5 \cdot \, [$Log$(y)]^{C_5}~$
+for some constant $~C_5~$.
+(It is easy to construct a $\Pi_1^*$ axiom  $~W_5~$ 
+and accompanying constant  $~C_5~$ with these
+properties.)
+\item
+Let us recall that
+``U-Grounded Binary-encoded Representations''
+$~\underx{n}~$ of  integers $~n~$ were defined on Page 2.
+%%% ??????!!???? page
+The $\Pi_1^*$ sentence $~W_6~$ will contain sufficient information 
+about the U-Grounding functions so that for any integer $~n>1~$,
+the proof from $~W_6~$ of the identity 
+$~$``$~\underx{n-1}\, + \, \underx{1}\, = \, \underx{n}~$''$~$
+has a   
+bit-length no larger than $~C_6 \cdot \, n^{C_6}~,~$
+for some sufficiently large fixed constant $~C_6~$.
+\ene
+
+{\bf Definition of $W_7$:$~$} 
+The $\Pi_1^*$ definition of $W_7$
+will appear in \ep{g6} later in this section. 
+Its presentation is postponed because
+some
+preliminary lemmas need to first help motivate it.
+
+
+\bel
+\label{ls1}
+Each of  $~W_0~$ through $~W_6~$ are
+$\Pi_1^*$ theorems of Peano Arithmetic.
+\enl
+
+\begin{proof}
+%From their defining equations, 
+It is obvious
+that $W_1$, $W_2$, $W_3$ and $W_4$ are
+$\Pi_1^*$ theorems of Peano Arithmetic. 
+Also, it is trivial  to construct 
+$\Pi_1^*$ sentences $W_0$, $W_5$ and $W_6$ that satisfy their functional
+requirements.
+%$~~\Box$
+\enp
+
+
+\bel
+\baselineskip = 0.8\normalbaselineskip
+\label{ls2}
+Let us recall that
+$~\Theta_m~$
+ and $~\mho_n~$ 
+were defined by Equations
+\eq{def1} and \eq{def2}. Then
+there exists two constants $~K_1~$ and $~K_2~$ such that:
+\bed
+\baselineskip = 0.1\normalbaselineskip
+\item{    i)  }  A proof of  $~\Theta_m~$
+from W requires a bit-length no greater than $~K_1 \cdot m^{K_1}$.  
+\item{    ii)  }  A proof of  $~\mho_n~$
+from W requires a bit-length no greater than $~K_2 \cdot n^{K_2}$.  
+\ennd
+\enl 
+
+\bep
+It is immediate from the definition of the sentences $~W_1~$
+and $~W_6~$ that these two parts of $~W~$
+are sufficient to assure that  $~\Theta_m$'s proof will have a length
+satisfying constraint (i).
+The assertion (ii)  follows from (i)
+because  the proof of   $~\mho_n~$
+has a length essentially no greater than the sum of the proof lengths
+for 
+$~\Upsilon_0~$ and for
+$~\Theta_1~,~\Theta_2~... ~\Theta_n~.~$
+% $~~\Box$
+\enp
+
+Our proof of \thx{ht1} will
+be  centered around  showing
+ that the axiom system $~\alpha~$
+satisfies the requirement (B) of
+\thx{5.7} when
+$~\lambda = 2~$. After establishing this fact, the remainder
+of \thx{ht1}'s proof will be quite easy. 
+Paraphrased into
+the English Language, 
+ \thx{5.7}'s Part-B requirement, with $~\lambda = 2~$
+and $~L~$ representing a fixed constant,
+is the statement:
+\begin{quote}
+$+~~~$ If  an ordered pair $~(y,z)~$ 
+(with $~z \,> \,L~~)~$
+ encodes
+a ``2-short proof'' 
+(from $\alpha~)~$ of the G\"{o}del-like diagonalization sentence 
+$~D^2 ( \alpha )~,~$ then
+there will exist some corresponding 
+$Q_2^{* }$ sentence (called say $~S~~)~$
+such that both $~S~$ and $~\neg \, S~$
+ will have Semantic Tableaux
+proofs from $~\alpha~$ whose G\"{o}del numbers are smaller than $~z~$.
+\end{quote}
+Our proof of this statement  will
+rest on showing that for some integer $~n~$ (whose exact value will
+depend only on the ordered pair $~(y,z)~\, )$, 
+one adequate
+sentence $~S~$ satisfying the
+above assertion is \ep{def2}'s sentence 
+ $~\mho_n~$. In order to complete
+\thx{ht1}'s proof, we will need
+to show that any axiom system satisfying \thx{ht1}'s hypothesis
+{\it will both} satisfy  $~+$'s
+requirements {\it and recognize this fact about itself.}
+
+\smallskip
+
+Some added notation will be employed by our
+next two lemmas. The symbol $~W^*~$ will denote
+a multi-clause axiom, similar to $~W~$, except
+that $~W^* \,$'s clauses will consist of
+$~W_0~$ through $~W_6~$ (and thus omit the
+$~W_7~$ condition).
+Also,  $~p~$ will be called a 
+{\bf Partial Proof} of the theorem $~\Phi~$ from
+ $~\alpha~$ iff its structure is identical to
+a Semantic Tableaux proof tree {\bf except} that
+one of its branches is released from the requirement of containing
+a pair of contradictory nodes. This unique branch will be
+called $~p$'s {\bf Open Branch}.
+Its lowest node
+will be called $~p$'s 
+{\bf Bottom Node.} Our proof of $~+~$
+will have a nicely compartmentalized modular nature,
+ where it develops  a sequence
+of increasing complex partial proof trees
+$~P_1~,~P_2~,~...~P_m~~,~$ where each tree $~P_{i+1}~$ is an
+extension of the prior tree $~P_i~$ and the final object
+$~P_m~$ is the well-defined Semantic Tableaux proof of the
+sentence  $~\neg \, S~$ required by Statement +.
+
+
+\bel
+\label{ls3}
+There exists a constant $~K_3 >0~$
+(whose exact numeric value will be unimportant to our main theorem)
+such that for each $~n \geq 1$ it is possible
+to construct a Partial Proof $~P_1~$ of $~\neg~\mho_n~$
+from the axiom system $~W^*~$
+whose bottom node is the sentence $ ~  \Upsilon_n~$
+and where $~P_1$'s length is bounded by $~K_3 \, \cdot \, n^{K_3}$.
+\enl
+
+\bep Since $~P_1~$ represent a proof of  $~\neg ~ \mho_n~$, its
+ root will consist of the sentence
+  $~\neg~ \neg ~ \mho_n~$.  The root's
+child  will be the
+sentence  $ ~ \mho_n~$, $~$which is formally derived via the 
+$\neg \, ~$Elimination rule (i.e. Item 2 from Page 3).
+%%%% ??????!!???? page above and below
+Then via several  applications of Page 3's
+%%%% ??????!!???? page
+$~\wedge ~ \, $Elimination rule,
+\ep{def2}'s
+$~\mho_n~$ sentence will be broken repeatedly into smaller
+and smaller  components until
+each of the sentences of $~\Upsilon_0$, 
+$~\Theta_1~$, $~\Theta_2~$, ... $~\Theta_n~$ is enumerated
+along $~P_1$'s open branch.
+The last $~n~$ steps of $~P_1$'s proof  will consist 
+in chronological order of $~n~$ repeated applications
+of the $~\rightarrow ~\, $Elimination Rule, whose
+$i -$th iteration splits \ep{def1}'s $~\Theta_i~$ sentence into a
+left sibling nodes of the form $~ \neg ~\Upsilon_{i-1}~$ 
+and a right sibling of $~\Upsilon_{i}~$.
+(These splits will be performed so that the sentences
+$ \, \Upsilon_1 \, $, $ \, \Upsilon_2 \, $, ... $ \, \Upsilon_n \, $ are 
+enumerated in chronological order
+along $P_1$'s open branch.)
+
+
+
+To verify the above tree  is  a
+``Partial Proof'' whose ``Bottom Node'' is  
+$~\Upsilon_{n}~$, we need to 
+confirm that each of the preceding
+paragraph's 
+``left sibling nodes'' of the form $~ \neg ~\Upsilon_{i-1}~$
+are indeed leaves lying at the bottom of closed branches. 
+This last
+fact is an immediate consequence of our inductive
+construction  because the parent of each leaf storing a
+sentence  $~ \neg ~\Upsilon_{i-1}~$ will store
+its negation
+$ ~\Upsilon_{i-1}.$
+
+Hence,  $~P_1~$  certainly 
+represents a Partial Proof of 
+ $~\neg~\mho_n~$. It is trivial to confirm
+that
+for some constant $K_3 >0,$ its proof  length is 
+ bounded by $K_3 \, \cdot \, n^{K_3}$.
+%$~~\Box$
+\enp
+
+
+\bel
+\label{ls4}
+There exists a constant $~K_4 >0~$
+%(whose exact numeric value will be important to our main theorem)
+such that for every $~n \geq 1$ it is possible
+to construct a Partial Proof $~P_2~$ of the
+sentence $~\neg~\mho_n~$
+from the axiom system $~W^*~$ ---
+where this proof's
+bit-length is bounded by $~K_4 \, \cdot \, n^{K_4}$ and 
+where for some parameter $~u~$
+(created during existential quantifier elimination)
+the Bottom Node of this Partial Proof is a sentence of the form
+$~$``$~$LogLog$(u)\, = \, \underx{n}~$''$~$.
+\enl
+
+\bep
+The proof $~P_2~$ is constructed by taking
+\lem{ls1}'s partial proof  $~P_1~$ 
+(whose Bottom node had stored the 
+sentence $~\Upsilon_n~)$ and adding seven nodes 
+below this bottom node.
+The first two of these seven nodes will
+store the sentences indicated by Equations
+\eq{add1} and \eq{add2}. In particular, \eq{add1} is deduced from
+\ep{def0}'s sentence $~\Upsilon_n~$ via the $~\forall ~$ Elimination Rule,
+and \eq{add2} is deduced from \eq{add1} 
+via the $~\exists ~$ Elimination Rule.
+\begin{equation}
+\label{add1}
+ \exists y~~~~\Lambda ( \underx{n} , ~\underx{1}~,~y~)
+\end{equation}
+\begin{equation}
+\label{add2}
+\Lambda (~ \underx{n}~ , ~\underx{1}~,~u~)
+\end{equation}
+The next three sentences in $~P_2$'s proof tree
+will consist of the axiom $~W_3~$ (whose formal statement was
+listed in \ep{we3}) and then two deductions from this axiom
+based on applying the $~\forall~$ Elimination
+Rule so that \ep{we3}'s universally quantified variable
+$~i~$ is replaced by $~\underx{n}~$ and $~z~$ is similarly
+replaced by $~u~$. The final sentence at the bottom of these three
+steps is thus:
+\begin{equation}
+\label{add3} 
+\Lambda( ~ \underx{n}~,~\underx{1}~,~u~)~~ \rightarrow ~~ ~\mbox{LogLog}(u)
+ \,= \, \underx{n}
+\end{equation}
+The last two nodes of $~P_2$'s proof tree will be deduced from
+\eq{add3} via the $~\rightarrow~$ Elimination rule. These two nodes
+will thus be sibling nodes storing the sentences of
+$~$``$~\neg~\Lambda( ~ \underx{n}~,~\underx{1}~,~u~)~$''$~$
+and
+$~$``$~\mbox{LogLog}(u) \,= \, \underx{n}~$''$~$.
+
+This tree $ \, P_2 \, $ (defined  above) is 
+a Partial Tree because
+``$~\mbox{LogLog}(u) \,= \, \underx{n}~$'' will be defined
+as its Bottom Node and the
+vertex
+storing 
+$~$``$~\neg~\Lambda( ~ \underx{n}~,~\underx{1}~,~u~)~$''$~$
+is directly contradicted by 
+\ep{add2}'s sentence (and thus represents the needed leaf closing a
+branch). Since  $~P_2~$ differs from $~P_1~$ by
+only having seven additional nodes, both trees have the same approximate
+bit-length (thereby establishing that   $~P_2$'s
+length is sufficiently small to satisfy \lem{ls4}'s claim).
+\enp
+
+
+\bel
+\label{ls5}
+Let $~\alpha~$ denote an axiom system that is an extension
+of $~W^*~$ and let us recall that the
+Diagonalization Sentence $~D^2(~\alpha~)$ was defined
+in Section 2 (on Page 4).
+%%%% ??????!!???? page
+Suppose $~N~$ denotes the G\"{o}del
+number of a proof of  $~D^2(~\alpha~)$ 
+from $~\alpha~$. Then there will exist a proof $~P~$ 
+of the sentence  $~\neg~\mho_N~$
+from  $~\alpha~$ 
+whose bit-length  is bounded by $~K_5 \, \cdot \, N^{K_5}$ 
+for some fixed constant $~K_5>0~$.
+\enl
+
+\bep
+The proof $~P~$ is built by taking
+the Partial Proof $~P_2~$
+(which  \lem{ls4} had   constructed)
+and inserting directly below $~P_2$'s Bottom Sentence 
+%an additional structure consisting of 
+five additional nodes and two further
+subtrees.
+The first of these five nodes will be \ep{we4}'s $W_4$ axiom sentence.
+The next two nodes will represent reductions from this axiom,
+using the $~\forall~$ Elimination Rule to replace
+\eq{we4}'s universally quantified variables $~r~$ and $~y~$
+with $~\underx{ \alpha }$ and $~\underx{ N }$. The resulting sentence
+at the end of these  reductions is thus:
+\begin{equation}
+\label{le5.1}
+\mbox{Prf} _{~\underx{ \alpha }~}
+ (~\lceil D^2(\underx{ \alpha })  \rceil~ ,~ \underx{N}~ )~ ~~
+ \vee~ ~~ \neg ~ 
+\mbox{Prf} _{~\underx{ \alpha }~}
+ (~ \lceil D^2(\underx{ \alpha })  \rceil ~ , ~\underx{N}~ )
+\end{equation}
+Below node \eq{le5.1}, $~P$'s proof will apply the
+$ \, \vee \,$ Elimination rule to produce the
+following two sibling nodes
+\begin{equation}
+\label{5.1a}
+\neg ~
+\mbox{Prf} _{~\underx{ \alpha }~}
+ (~\lceil D^2(\underx{ \alpha })  \rceil~ ,~ \underx{N}~ )~ ~~
+\end{equation}
+\begin{equation}
+\label{5.1b}
+\mbox{Prf} _{~\underx{ \alpha }~}
+ (~\lceil D^2(\underx{ \alpha })  \rceil~ ,~ \underx{N}~ )~ ~~
+\end{equation}
+It is easy to  inject a
+closed subtree $~T_1~$ below node \eq{5.1a} which 
+meets \lem{ls5}'s requirements.
+This is because the lemma's hypothesis states
+$\mbox{Prf} _{\underx{ \alpha }}
+ ( \lceil D^2(\underx{ \alpha })  \rceil  ,  \underx{N}  )$ is true,
+and the axiom $~W_5~$ 
+then implies
+the subtree $~T_1~$ can have
+a small enough bit-length to satisfy \lem{ls5}'s requirements.
+
+In order to construct an analogous second subtree $~T_2~$ below
+\eq{5.1b}'s sentence, we will use the fact that $~N~$ represents
+a proof of the theorem $~D^2( \alpha)~$. The 
+footnote \footnote{
+%%\baselineskip = 2.2 \normalbaselineskip
+Since a Semantic Tableaux 
+proof of $~D^2( \alpha)~$ begins by storing the
+sentence  $~ \neg ~D^2( \alpha)~$ in its root,
+we can assume without a significant loss in
+generality that the first five nodes of this proof
+will begin with this sentence followed by two applications
+of the $\neg $ Elimination Rule and two applications
+of the $\exists $ Elimination Rule --- whose net effect is
+to produce two new parameter symbols $~u~$ and $~u^*$
+appearing in a sentence of the
+form $~$``$~$ShortPrf$ _{~\underx{ \alpha }~}
+ (~\lceil D^2(\underx{ \alpha })  \rceil, u,u^*)~$''$~$.
+Moreover since by definition, this ``Short-Proof'' predicate
+is a conjunction of \eq{5.1c} and \eq{5.1d},
+we can  assume without a  loss of generality
+that two applications of 
+the $~\wedge ~$ Elimination Rule
+to this predicate will generate the sentences in Equations
+\eq{5.1c} and \eq{5.1d}.
+Omitting some routine details, 
+%due to a lack of page space, 
+it turns out that every proof $~N~$ of
+ $~D^2( \alpha)~$ either contains the straight-line path outlined
+here, $~$ or its functional equivalent.} 
+explains that $~N~$ can be viewed as a 2-part tree whose
+top segment is a straight-line path ending with the sentences
+\eq{5.1c} and \eq{5.1d} and whose lower section is a subtree
+$~T^*~$ showing that the conjunction of 
+\eq{5.1c} and \eq{5.1d} 
+is  contradictory.
+\begin{equation}
+\label{5.1c}
+\mbox{Prf} _{~\underx{ \alpha }~}
+ (~\lceil D^2(\underx{ \alpha })  \rceil~ ,~ u^*~ )~ ~~
+\end{equation}
+\begin{equation}
+\label{5.1d}
+\mbox{LogLog}(u)~ = ~ u^*
+\end{equation}
+Let us define $~T_2~$ as a tree  identical to
+$~T^*~$ except that each appearance of $~u^*~$ in $~T^*~$ is
+replaced by $~\underx{N}~$
+ in $~T_2~$.
+It is immediately obvious that
+$~T_2~$ is a suitable structure for closing the portion
+of the $P$'s proof tree that descends from 
+\ep{5.1b} (simply because
+\ep{5.1b}
+and  $~P_2$'s Bottom Sentence are
+identical to the sentences \eq{5.1c} and \eq{5.1d} except that they
+replace  $~u^*~$ with $~\underx{N}~$).
+Moreover since the replacement of $~u^*~$ with
+the longer expression of  $~\underx{N}~$ will cause
+$~T_2$'s bit-length to have an
+$O[~($Log$~N~)^2~]~$ magnitude, the resulting proof $~P~$ will be short
+enough to satisfy 
+\lem{ls5}'s claim. 
+%$~~\Box$
+\enp
+
+\baselineskip = 1.02\normalbaselineskip
+\bel
+\label{ls6}
+Let Min6$(~\alpha~)$ denote
+a $\Sigma_0^*$ formula that indicates 
+$~\alpha~$ is an axiom system
+of finite cardinality which includes
+the $\Pi_1^*$ sentences of $~W_0,~W_1~...~W_6~$.
+Then there exists a suitably large constant $~L>0~$ such that
+\ep{g6}'s $\Pi_1^*$ sentence is both valid and a theorem of
+Peano Arithmetic:
+\enl
+\begin{center} 
+$ \forall \, z  >  L ~ \, \forall \, y ~\,
+\forall \, r 
+~~~ \{ ~~~[~~ 
+$ShortPrf$\, _{r   }^2  \,
+ (  \lceil \, D  ^2 (r) \, \rceil  ,  y, z )~~\,
+\wedge \, ~~$Min6$(r)~~] 
+ ~~~\rightarrow $
+\end{center}
+\begin{equation}
+\label{g6}
+ \exists~p<z~~
+ \exists~q<z~~ \exists~s<z~~ \exists~t<z~~
+[~\mbox{Pair}(s,t)
+ ~\wedge~ \mbox{Prf}_r(p,s)  ~\wedge~ \mbox{Prf}_r(q,t) ~~]\}
+\end{equation}
+
+\bep
+The combination of Lemma \ref{ls2} (part ii) and \lem{ls5}
+easily implies that \ep{g6} is valid for sufficiently
+large enough $~L~$. This is because
+these two lemmas
+imply that if
+$~(z,y, r)~$ satisfies the
+ left side of \eq{g6}'s implication clause,
+then (for  suitably large enough $~L~)~$ 
+the $Q_2^*$ sentence $~\mho_y~$ will have
+short enough proofs of both itself and its negation to
+automatically satisfy
+the right side of \eq{g6}'s implication clause.
+(Moreover, \eq{g6} is a $\Pi_1^*$ theorem of Peano Arithmetic
+because all the lemmas presented in this chapter can 
+be formally proven by  Peano Arithmetic.) 
+%$~~\Box$
+\enp
+
+\smallskip
+
+{\bf Finishing the Definition of  $~W~$.}
+The final clause $~W_7~$ of the system $~W~$ will be
+defined as \ep{g6}'s $\Pi_1^*$ sentence with a large enough
+value assigned to the constant $~L~$ to make this sentence
+valid. (We had not  provided  $~W_7$'s 
+definition earlier in this section because it seemed
+more appropriate to first
+introduce the \lem{ls6} --- indicating the correctness
+of  $~W_7~$ 
+--- before  defining it.)
+
+\medskip
+
+{\bf Finishing the Proof of  \thx{ht1}.}
+The combination of Lemmas \ref{ls1} through \ref{ls6}
+indicates that all the clause of $~W~$ are valid $~\Pi_1^*$
+theorems of Peano Arithmetic (as the hypothesis of
+ \thx{ht1} had required). To finish the proof of \thx{ht1},
+we must show that every finite and consistent axiom system
+$~\alpha \supset W~$ 
+is unable to prove its Level(2+) consistency.
+
+This fact is an easy consequence of \thx{5.7}. In particular,
+any $~\alpha \supset W~$ 
+must be able to prove the two sentences
+(A) and (B) required by
+\thx{5.7} because the sentence (A) is identical to
+$~\alpha$'s $~W_2$ axiom clause
+and because $~\alpha~$ can verify (B)
+by taking \ep{g6}'s  $~W_7~$ axiom-sentence
+and observing that it reduces to (B) when one sets
+ $~r= \underx{ \alpha}~$ (and uses the fact that 
+Min6$( \underx{ \alpha})=$True).
+Hence since $~\alpha~$ can prove
+(A) and (B), \thx{5.7} indicates
+that $~\alpha~$ is 
+automatically 
+unable to verify its Level(2+)
+Tableaux consistency. $~~\Box$
+
+
+\bigskip
+
+{\bf Clarification Concerning  \thx{ht1}'s Proof and Meaning.}
+The preceding paragraph showed how it was
+relatively easy to derive from
+\thx{5.7} the conclusion that no consistent 
+ $~\alpha \supset W~$ 
+can  verify its own Level(2+)
+Tableaux consistency.
+This result would 
+actually
+{\it be totally meaningless}  if $~W~$ was an
+invalid statement
+because there
+ would then be no example of a consistent
+ $~\alpha \supset W~$ {\it actually existing }!
+The  more subtle aspect of \thx{ht1}'s proof was thus not
+its second paragraph (which explored the properties of
+systems satisfying  $~\alpha \supset W~$) but rather it was
+its first paragraph (which noted
+ Lemmas \ref{ls1} through \ref{ls6} imply
+ $ \, W \,$
+is a logically valid $\Pi_1^*$ sentence). 
+Without
+this latter fact,
+\thx{ht1} would be devoid of
+meaningful,  non-trivial structural implications.
+ 
+%%%assuring that \thx{ht1} must have a
+%%%meaningful structural implication).
+%%%meaningful structural implication).
+
+%endowing \thx{ht1} with concrete structural implications).
+
+%\bigskip
+  
+{\bf Overall Perspective.} For the sake of brevity, our discussion
+%in this paper 
+had focused on proving \thx{ht1} for the
+case where
+$~\alpha~$ was an axiom
+system of finite cardinality. A longer
+version of this paper
+has generalized \thx{ht1}
+to establish that all axiom systems   $~\alpha \supset W~$
+of infinite cardinality satisfying Remark 1's
+``Conventional Deciphering Property''
+ are also unable to
+prove their Level(2+) Tableaux consistency.
+The  reason  \thx{ht1}'s   Level(2+)
+result is interesting is because
+ \cite{Wis} had shown that
+an opposite type of boundary-case exception
+to the Semantic Tableaux version of Second Incompleteness
+Theorem prevails at Level(1).
+
+A remaining open question  concerns
+the Levels (1+) and (2) and studying how to
+close the 
+gap between \thx{ht1}'s Level(2+) generalization of the Second
+Incompleteness Theorem and \cite{Wis}'s Boundary-Case exceptions
+to it for  Level(1). Remark 2's observations should help
+clarify the nature of this open question.
+Also,  \thx{ht1}'s main
+result can generalize from Semantic Tableaux to 
+ all other cut-free methods of deduction
+(such as Herbrand deduction and the cut-free variant of
+the Sequent Calculus).
+
+\footnotesize
+
+\baselineskip = 0.95 \normalbaselineskip
+
+
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Ad2}
+Z. Adamowicz,
+``Herbrand Consistency and Bounded
+Arithmetic'', {\it Fundamenta Mathematica}
+171 (2002) pp. 279-292.
+
+
+\bibitem{AZ1}
+Z. Adamowicz and P. Zbierski,
+``On Hebrand consistency in weak theories'', 
+{\it Archive for Mathematical Logic}
+40 (2001) pp. 399-413.
+
+
+
+\bibitem{BS76}
+A. Bezboruah and J. C. Shepherdson,
+``G\"{o}del's Second Incompleteness Theorem for Q'',
+{\it Journal of Symbolic Logic} 41 (1976) pp. 503-512.
+
+
+%%1\bibitem{Bu86}
+%%1S. R. Buss, {\it Bounded Arithmetic,}
+%%1Proof Theory Lecture Notes \#3, published
+%%1by Bibliopolic (1986).
+
+\bibitem{BI95}
+S. R. Buss and A. Ignjatovic,
+``Unprovability of Consistency Statements in Fragments of
+Bounded Arithmetic'', 
+{\it Annals of Pure and Applied Logic} 74 (1995) pp. 221-244.
+
+\bibitem{Fi90}
+M. Fitting, {\it  First Order Logic \& Automated Theorem Proving,}
+SpringerVerlag 1996.
+
+
+\bibitem{Ha71}
+P. H\'{a}jek,
+``On  Intrepretability in Set Theory'',
+Part I in {\it Comm, Math, Univ. Carol} Vol 12 (1971) pp. 73--79
+and 
+Part II in {\it Comm, Math, Univ. Carol} Vol 13 (1972) pp. 445-455.
+
+
+
+\bibitem{HP91}
+P. H\'{a}jek and P. Pudl\'{a}k,
+{\it Metamathematics of First Order Arithmetic,}
+Springer Verlag 1991. 
+
+
+%% \bibitem{Je71}
+%% R. Jeroslow, ``Consistency Statements in Formal Mathematics'', 
+%% {\it Fundamenta Mathematica}  72 (1971) pp. 17-40.
+
+
+\bibitem{Ka91}
+R. Kaye, 
+{\it Models of Peano Arithmetic},
+Oxford University Press 1991.
+
+
+%% 
+%% \bibitem{Kl38}
+%% S.  Kleene,
+%% ``On the Notation of Ordinal Numbers'',
+%% {\it Journal of Symbolic Logic}
+%% 3 (1938),  pp. 150-156.
+
+\bibitem{Kr87} J. Kraj\'{i}cek,
+``A Note on Proofs of Falsehood'', 
+{\it Archives on Math Logic} 26 (1987) pp. 169-176.
+
+
+\bibitem{Kr95} J. Kraj\'{i}cek,
+{\it Bounded Propositional Logic and Complexity Theory,} Cambridge University
+Press, 1995.
+
+
+
+%%1 
+%%1 \bibitem{KT74}
+%%1 G. Kreisel and G. Takeuti,
+%%1 ``Formally Self-Referential Propositions  for Cut-Free Classical
+%%1 Analysis'',
+%%1 Dissertationes Mathematicae
+%%1 118
+%%1 (1974) pp. 1--55
+
+%% \bibitem{Lo55} M. H. L\"{o}b, A Solution to a Problem by Leon Henkin,
+%% {\it Journal of Symbolic Logic}
+%% 20 (1955) pp. 115-118.
+%%  
+
+%%1 \bibitem{Me97} E. Mendelson, {\it Introduction to 
+%%1 Mathematical Logic}, Chapman \& Hall (1997).
+
+
+\bibitem{Ne86}
+E. Nelson, {\it  Predicative Arithmetic,} Math Notes,
+Princeton Press, 1986.
+
+
+\bibitem{Pa71}
+R. Parikh, ``Existence and Feasibility in Arithmetic'',
+{\it Journal of Symbolic Logic}
+ 36 (1971), pp.494-508.
+
+
+\bibitem{PD83}
+J. B. Paris and C. Dimitracopoulos,
+``A Note on the Undefinability of Cuts'', {\it Journal of Symbolic Logic}
+48 (1983) pp. 564-569.
+
+
+
+\bibitem{PW81}
+J. B. Paris and A. J. Wilkie,
+``$\Delta_0$ Sets and Induction'', Proceedings of the
+Jadswin Logic Conference (Poland), Leeds University
+Press (1981) pp. 237-248.
+
+
+\bibitem{Pu84}
+P. Pudl\'{a}k,
+``On the Lengths of Finistic Consistency Statements in First Order
+Theories'',
+{\it Logic Colloquium 1984},
+North Holland Press, pp. 165-196.
+
+\bibitem{Pu85}
+P. Pudl\'{a}k,
+``Cuts, Consistency Statements and Interpretations'',
+{\it Journal of Symbolic Logic}
+ 50 (1985) pp.423-442.
+
+
+
+%%\bibitem{Pu87}
+%% P. Pudl\'{a}k,
+%% ``Improved Bounds to the Lengths of the Proofs of 
+%% Finistic Consistency Statements
+%% {\it Contemporary Mathematics} 65 (1987)
+%% pp. 309-331.
+%% 
+
+
+\bibitem{Pu96}
+P. Pudl\'{a}k,
+``On the Lengths of Proofs of Consistency'',
+in {\it Colleqium Logicum: Annals of the Kurt G\"{o}del
+Society Volume 2}, published (1996) by Springer-Wien-NewYork,
+pp 65-86.
+
+%% 
+%% \bibitem{Ro67}
+%% H. Rogers, {\it 
+%% Recursive Functions and Effective 
+%% Compatibility,} McGrawHill 1967.
+
+
+%% 
+%% \bibitem{Ro50}
+%% R. M. Robinson, ``An Essentially Undecidable Axiom
+%% System'',
+%% {\it Proceedings of the International Congress on Mathematics}
+%% (1950). pp. 729-730 (see also reference \cite{TMR53}). 
+%% 
+%% \bibitem{Ro36}
+%% J. B. Rosser,
+%% ``Extensions of Some Earlier Theorems by
+%% G\"{o}del and Church'',
+%% {\it Journal of Symbolic Logic}
+%% 1 (1936) pp. 87-91.
+%% 
+%% \bibitem{Ro67}
+%% H. Rogers, {\it Theory of Recursive Functions and Effective 
+%% Compatibility,} McGraw Hill 1967.
+%% 
+
+
+\bibitem{Sa1}
+S. Salehi, Herbrand Consistency in Arithmetics with
+Bounded Induction, Ph D thesis at Polish Academy of
+Sciences, October 2001.
+
+%% 
+%% 
+%% %\bibitem{Sh66} 
+%% %J. Shoenfeld, Mathematical Logic, Addison-Wesley, 1967.
+%% 
+%% 
+%% %\bibitem{Sh83}
+%% %H. Schwichtenberg,
+%% %``Proof Theory; Some Applications in Cut Elimination'',
+%% %Handbook on Mathematical Logic,
+%% % pp. 867-896, 1983.
+%% 
+%% 
+%% 
+%% \bibitem{Sm83}
+%% C. A. Smorynski, ``The Incompleteness Theorem'', 
+%% {\it Handbook on Mathematical Logic},
+%%  North 
+%% Holland Publishing House (1983) pp. 821-866.
+%% 
+
+\bibitem{Sm68} 
+R. Smullyan, {\it  First Order Logic,} Springer Verlag, 1968.
+
+
+\bibitem{So94}
+R. Solovay, Some detailed telephone conversations between
+Robert Solovay and Dan Willard (in April of 1994), 
+subsequently summarized and published in Appendix
+A of \cite{Wi1}. During these conversations,
+Solovay described
+his generalization of one of  Pudl\'{a}k's  theorems from
+\cite{Pu85}. Solovay 
+ never published any 
+of his 
+observations about ``Definable Cuts''
+that
+numerous logicians \cite{BI95,HP91,Ka91,Kr95,Ne86,PD83,Pu85,Pu96,WP87}
+have 
+attributed to his
+private communications.
+A 1-sentence summary of  Solovay's idea
+communicated in these telephone conversations 
+was provided by
+the Theorem $~*~$ on Page 1 of the current article.
+See the Appendix A of
+\cite{Wi1} for 
+a much longer 4-page summary of these  telephone conversations
+and
+an
+interpretation of how the
+joint work of Nelson, Pudl\'{a}k, Solovay and Wilkie-Paris
+had collectively produced the basic result of Theorem $~*~$.
+
+
+
+\bibitem{Sv83}
+V. \v{S}vejdar, Modal Analysis of Generalized
+Rosser Sentences'',
+{\it Journal of Symbolic Logic} 48 (1983) pp. 986-999.
+
+
+
+%% \bibitem{St83}
+%% R. Statman, ``Herbrand's theorem and Gentzen's Notion of a 
+%% Direct Proof'', in {\it Handbook on Mathematical Logic,} North 
+%% Holland Publishing House (1983) pp. 897-913.
+
+%%
+%%\bibitem{Sv83}
+%%V. \v{S}vedjar,
+%%Modal Analysis of Generated Rosser Sentences,
+%%{\it Journal of Symbolic Logic} 48 (1983)
+%%pp. 986-999.
+
+
+%\bibitem{Ta87}
+%G. Takeuti, {\it Proof Theory,} Studies in Logic Volume 81, 
+%North Holland, 1987.
+
+%%1 \bibitem{Ta96} 
+%%1 G. Takeuti, 
+%%1 ``Incompleteness Theorems and $S_2^i$ versus
+%%1 $S_2^{i+1}$,%%1 {\it Proceedings of Logic Colloquium 1996},
+%%1 Springer Lecture Notes in Logic \# 12 (1998),
+%%1 pp. 247--261.
+
+
+\bibitem{Ta0} 
+G. Taekuti,
+``G\"{o}del Sentences of Bounded Arithmetic'',
+{\it Journal of Symbolic Logic} 65 (2000) pp. 1338-1346
+(A preliminary version of this result had earlier appeared in
+the {\it Proceedings of the Logic 1996 conference,} pp. 247--261, held
+in Barcelona, Spain.) 
+
+
+
+% \bibitem{Ta53}
+% G. Takeuti, ``On a Generalized Logical Calculus'',
+% Japan Journal on Mathematics
+% 23 (1953) pp. 39-96.
+
+\bibitem{TMR53}
+A. Tarski, A. Mostowski and R. M. Robinson,
+{\it Undecidable Theories}, North Holland Press, 1953.
+
+
+%% \bibitem{Ur87}
+%% A. Urquhart,
+%% ``Hard Examples for Resolution''
+%% {\it Journal of ACM} 34 (1987) pp. 209-219.
+
+
+%% \bibitem{Ur92}
+%% A. Urquhart,
+%% ``The Relative Complexity of 
+%% Resolution and Cut-Free Gentzen Systems'',
+%% {\it Annals of Mathematics and Artificial Intelligence}
+%% 6 (1992) pp. 1157-1168.
+
+
+
+
+\bibitem{Vi92}
+A. Visser,
+``An Inside View of Exp'',
+{\it Journal of Symbolic Logic} 57 (1992)
+131--165
+
+
+\bibitem{Vi93}
+A. Visser,
+The Unprovability of Small Inconsistency,
+{\it Archive for Mathematical Logic}
+32 (1993) pp. 275-298.
+
+%%1 
+%%1 \bibitem{Vi2}
+%%1 A. Visser,
+%%1 ``Faith and Falsity'',
+%%1 Utrecht University Technical Report (October 2002).
+
+\bibitem{VH73}
+P. Vop\v{e}nka and P. H\'{a}jek,
+``Existence of  a Generalized Semantic Model of
+G\"{o}del-Bernays Set Theory'',
+{\it Bulletin de l'Academie Polonaise des
+Sciences,
+Mathmatiques, Astromiques et Physiques}
+12 (1973) pp.1079-1086.
+
+
+\bibitem{WP87}  
+A. J. Wilkie and J. B. Paris,  ``On the Scheme of Induction for Bounded
+Arithmetic'', {\it
+Annals of Pure and Applied Logic} (35) 1987, 261-302
+
+
+
+\bibitem{Wi93}
+D. Willard,
+``Self-Verifying Axiom Systems'', {\it   Third Kurt G\"{o}del
+Colloquium}
+(1993),
+Springer-Verlag LNCS\#713,  pp. 325-336.
+
+
+%% \bibitem{Wi97}
+%% D. Willard,  ``The Tangibility Reflection Principle'',
+%% {\it Fifth
+%% Kurt G\"{o}del Colloquium} (1997),
+%% Springer-Verlag LNCS\#1289, pp. 319--334.
+%% 
+%% 
+%% \bibitem{Wi98}
+%% D. Willard,  ``Self-Reflection Principles'',
+%% {\it Dimacs Series}  \# 39 (1998),  pp. 297--320 (AMS Press).
+
+
+%%% \bibitem{Wi0}
+%%% D. Willard, 
+%%% ``The Semantic Tableaux Version of the Second
+%%% Incompleteness Theorem Extends Almost to 
+%%% Robinson's 
+%%% Arithmetic 
+%%% Q'', in
+%%% {\it   Semantic Tableaux 2000 Conference Proceedings},
+%%% SpringerVerlag LNAI\#1847, pp. 415-430. 
+
+\bibitem{Wi1}
+D. Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and the
+Tangibility Reflection Principle'', in
+{\it Journal of Symbolic Logic}
+ 66 (2001) pp. 536-596.
+
+
+\bibitem{Wi2}
+D. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem Almost to 
+Robinson's Arithmetic Q'',
+A fast-reading Extended Abstract version
+of this paper can  be found in the
+ {\it   Semantic Tableaux 2000 Conference Proceedings},
+SpringerVerlag LNAI\#1847, pp. 415-430, and its more detailed full-length
+version is published in the
+{\it Journal of Symbolic Logic} 67 (2002) pp. 465-496.
+
+\bibitem{Wis}
+D. Willard, 
+``Some New Exceptions for
+the Semantic Tableaux Version of the
+Second Incompleteness Theorem'',
+ in
+{\it Automated Reasoning with Semantic Tableaux and
+Related Methods},
+Springer--Verlag LNAI\#2381, (2002) pp. 281-297.
+
+
+ %\bibitem{Wr78}
+ %C. Wrathall, ``Rudimentary Predicates and Relative Computation'',
+ %Siam J. on Comp 7 (1978),  194-209.
+ \end{thebibliography}
+
+\normalsize
+
+
+\baselineskip = 1.03\normalbaselineskip
+
+\section*{Appendix A:  G\"{o}del Numbers  and their ``Bit-Lengths''}
+
+
+This appendix will describe our formal method
+for encoding Logical Sentences,  Semantic Tableaux trees
+and finite-sized lists of axioms as   G\"{o}del numbers.
+This encoding scheme  will be roughly similar to
+analogs described by 
+H\'{a}jek-Pudl\'{a}k \cite{HP91} and
+Wilkie-Paris \cite{WP87} --- insofar as it will 
+use a
+number of bits to encode a
+semantic object that is  approximately
+proportional to the length of such an expression written
+by hand. This Appendix is somewhat unnecessary because a
+reader should be able to appreciate the gist
+of our article without examining
+this  1-page 
+% $~1~\frac{1}{2}~$ page 
+formal description of a  G\"{o}del encoding method.
+The reason
+it is beneficial to put
+into an Appendix
+a  summary of this encoding method
+is because the main text of our article
+often alludes to the ``Bit-Length'' of a  syntactic object,
+
+
+
+\bigskip
+
+\noindent
+Our encoding scheme will use  
+the following
+24 symbols to encode a Semantic Tableaux proof
+tree:
+\begin{enumerate}
+\baselineskip = .96\normalbaselineskip
+\item The standard connective symbols of
+$\wedge ,~ \vee ,~ \neg ,~ \rightarrow ,~ \forall$
+and $~ \exists$.
+\item Two 
+left and two right parenthesis symbols
+denoted as: $~(~$ , $~)~$
+$~\underline{\, ( \,}~$ and $~\underline{\, ) \,}~$.
+\item 
+Two symbols to represent the special constants of ``0'' and ``1''.
+\item
+Eight function symbols for representing for representing
+the eight U-grounding functions of Addition, Doubling, Subtraction,
+Division, Logarithm, etc.
+\item 
+%The punctuation symbol ``$~,~$''  and
+The relation symbols of
+``$~=~$'' and ``$~ \leq ~$''.
+\item The symbol $~ \hat{V} ~$  for designating
+the presence of a  basic variable $~v~$
+in a logical sentence.
+\item The symbol $~ \hat{U} ~$  for designating
+the presence of a parameter constant $~u~$
+in a logical sentence (which is  introduced when 
+a Semantic Tableaux proof tree 
+employs  Page 3's  deduction rule for
+``eliminating''
+existential quantifiers).
+%%%  ?????!!??? check page
+\end{enumerate}
+Define a byte to be an unit consisting of six bits. 
+We will think of a proof as either comprising a sequence of
+bytes (or equivalently being an integer,
+written in base 64).
+Each of the 24 symbols (above) will be given
+some  unique 6-bit  code, ranging between  32 and
+55.
+Our method for representing the presence of
+the i-th variable $~v_i$
+will be to encode it is as
+a string of 
+$\, \lceil \, log_{\, 32 \,}(i+1) \, \rceil ~+~1~$ bytes, where the
+first byte is the ``$\, \hat{V} \,$'' symbol and the remaining bytes
+encode
+i as a base-32 number, with the convention that the lead bit in each 
+byte's 6-bit sequence  is ``0''.
+The same convention will be used to denote the presence of
+the i-th parameter  $~u_i~$
+except its first byte will be the ``$\, \hat{U} \,$'' symbol.
+
+
+
+The reason our notation has employed {\it two types} of
+parenthesis symbols is that the first pair of
+parenthesis symbols will have their usual meaning in punctuating a 
+mathematical
+sentence, whereas the latter pair of symbols
+ $~\underline{\, ( \,}~$ and  $~\underline{\, ) \,}~$
+will {\it separate} the individual sentences in
+a Semantic Tableaux proof tree.  For example,
+consider a tree which stores
+1) the sentence $~\psi_1~$ as its root, 2)
+the sentences $~\psi_2~$ and $~\psi_3~$ as the root's children, and 3)
+$~\psi_4~$ as the child of $~\psi_3~$. There are several
+possible notation conventions for using the
+parenthesis symbols 
+ $~\underline{\, ( \,}~$ and  $~\underline{\, ) \,}~$ 
+to encode a Semantic Proof tree. For instance, one possibility
+is to use
+the  convention,
+ that $~\psi_i~$
+is an ``ancestor'' of $~\psi_j~$ {\it if and only} the range beginning
+with the
+parenthesis to $\psi_i$'s immediate left and continuing
+to the matching right parenthesis includes
+$~\psi_j~.~$ 
+ \ep{paren} illustrates how our tree would  be encoded
+in this example.
+%(as illustrated in the example below).
+\begin{equation} 
+\label{paren}
+ ~~\underline{\, ( \,}~~ \psi_1
+ ~~\underline{\, ( \,}~~ \psi_2~
+ ~\underline{\, ) \,}~ 
+ ~~\underline{\, ( \,}~~ \psi_3
+ ~~\underline{\, ( \,}~~ \psi_4~
+ ~\underline{\, ) \,}~~ \underline{\, ) \,}~~ \underline{\, ) \,}~ 
+\end{equation}
+
+Lastly, Section 3 also requires  a scheme to assign
+a  G\"{o}del number
+ $~g~$ to each 
+finite-size
+axiom system $~\alpha~$. If $~\alpha~$ represents the list
+of axiom sentences $~S_1,S_2,...S_n~$ and if
+$~\lceil \, S_i \, \rceil~$ represents $~S_i$'s  G\"{o}del number
+then our convention will encode $~\alpha$'s   
+as  the byte-sequence of
+$~\lceil S_1 \rceil ,~
+\underx{63},~\lceil S_2 \rceil ,~\underx{63},~...~
+\underx{63},~\lceil S_n  \rceil~$. 
+Thus if $~g~$ is either a
+proof or an axiom-list,  then $~1+\lfloor \,$Log$_2(g) \, \rfloor~$
+will  denote its formal ``Bit-Length''.
+
+\baselineskip = 1.06\normalbaselineskip
+\section*{Appendix B:  Sketch of \thx{5.7}'s Proof} 
+
+The proof of  \thx{5.7} is roughly analogous to
+a similar construction  appearing in Section 2 of the article
+\cite{Wi2}. This appendix will offer a brief summary of
+this construction that should be useful to readers unfamiliar
+with \cite{Wi2}'s formalism. Our discussion will begin with one
+preliminary lemma:
+
+\medskip
+
+\begin{lemma}
+\label{5.8}.
+Suppose  the 
+ axiom system 
+ $~\alpha~$ is capable of  proving all
+the $\Sigma_0^{*}$ sentences that are valid in the Standard
+Model of the Natural Numbers. Also 
+suppose there exists a constant
+$~\lambda$ such that $~\alpha~$ can
+prove the
+three theorems listed below. 
+ Then 
+$~\alpha~$  is inconsistent.
+\begin{description}
+\medskip
+%\small
+\item{   I.  }
+$~~~\forall g~ \, \forall h~ \, \forall h^*~~
+\{~~~[~~ \mbox{Subst}(\, g \, , \,h \,) \, \wedge \, 
+\mbox{Subst}(\, g \, , \,h^* \,) ~ ] ~~ \rightarrow ~~ h \, = \, h^* ~~~\} $  
+
+\medskip
+
+\item{   II.  }
+$~~~ \forall y ~\forall z~~~ \{ ~~ 
+$ShortPrf$\, _{\alpha   }^\lambda  \,
+ ( ~ \lceil \, D  ^\lambda (\alpha) \, \rceil ~ , ~ y, ~z ~ )~~ 
+ ~~\rightarrow ~~~$
+\begin{center}
+$ \exists~p<z~~
+ \exists~q<z~~ \exists~s<z~~ \exists~t<z~~$
+$[~\mbox{Pair}(s,t)
+ ~\wedge~ \mbox{Prf}_\alpha(p,s)  ~\wedge~ \mbox{Prf}_\alpha(q,t) ~~]\}$
+\end{center}
+
+\medskip
+
+\item{   III.  }
+$~~ ~\forall p ~\forall q ~\forall s ~\forall t 
+ ~~ \neg ~ ~ [~\mbox{Pair}(s,t)
+ ~\wedge~ \mbox{Prf}_\alpha(p,s)  ~\wedge~ \mbox{Prf}_\alpha(q,t) ~]$
+\end{description}
+\end{lemma}
+
+
+{\bf Justification.} We will not offer a
+detailed proof of  \lem{5.8} here because
+its proof is quite
+similar to a result that
+appeared on pages 471-472 of \cite{Wi2}.
+Instead, we will roughly summarize the
+intuition behind \lem{5.8}'s proof in the next two paragraphs.
+
+\bigskip
+
+Our proof-sketch begins with the observation 
+that the combination of II and III
+immediately imply the validity of the following statement:
+\begin{equation}
+\label{nop}
+\forall y~ ~\forall z~~~ \neg ~~~~
+\mbox{ShortPrf}\, _{\alpha   }^\lambda  \, ( ~ \lceil \, D  ^\lambda (\alpha) \, \rceil ~ , ~ y, ~z ~ )
+\end{equation}
+Hence since $~\alpha~$ supports Semantic Tableaux proofs for
+the sentences II and III, $~$it must
+certainly possess
+ a Semantic Tableaux proof for \eq{nop} --- although the latter
+proof could
+be very plausibly super-exponentially longer than the preceding
+proofs.
+(This is because  Semantic Tableaux proofs are not allowed to use
+Gentzen-style deductive cuts.)
+
+
+
+The point is that since $~\alpha~$
+ has a
+Semantic Tableaux
+ proof for the   diagonalization
+statement, given in  \ep{nop}, 
+which states roughly that
+{\it ``There is no proof of me''} --- one should certainly
+ intuitively expect a
+conventional G\"{o}del-like argument to establish that $~\alpha~$ must
+be inconsistent.
+%%, because it proves a self-negating statement.
+In particular, the needed formal proof can be 
+constructed by using the two facts
+that 
+\bee
+\item
+ the hypothesis of
+\lem{5.8} indicates that $~\alpha~$ can prove the Sentence I, $~$
+and
+\item
+ $~\alpha~$ can use  the Sentence I to easily
+formally verify
+that the diagonalizing sentence
+$~ D  ^\lambda (\alpha)~$ 
+is logically equivalent to the formal
+mathematical sentence appearing in \ep{nop}.
+\ene
+Thus since
+$~\alpha~$ can prove \ep{nop}'s sentence, 
+Observations (1) and (2) imply that $~\alpha~$
+ can also prove
+$~ D  ^\lambda (\alpha)~$. The latter is essentially exactly what
+we need to establish that $~\alpha~$ is inconsistent
+(on account of the fact that
+$~\alpha~$
+ proves
+a classical G\"{o}del-like self-contradicting sentence). $~\Box$
+
+\bigskip
+
+No more details about
+\lem{5.8}'s proof will be provided here because 
+a
+ $1 \frac{1}{2}$ page more rigorous proof of a similar ``Theorem 2.3''
+is available
+on pages 471--472 
+in \cite{Wi2}. The remainder of this appendix will
+examine the 
+\thx{5.7} (whose statement had appeared
+on Page 4) and explain
+how \lem{5.8} may be applied to help prove this theorem.
+
+
+\bigskip
+
+{\bf Summary of \thx{5.7}'s Proof.} $~$
+Let $~\phi(p,q,s,t)~$ denote the following $\Sigma_0^{* }$ formula
+\begin{equation}
+\label{phib}
+\neg ~(~~
+\mbox{Pair}(s,t)
+ ~\wedge~ \mbox{Prf}_\alpha(p,s)  ~\wedge~ \mbox{Prf}_\alpha(q,t)~~) 
+\end{equation}
+Since the hypothesis of \thx{5.7} indicates that $~\alpha~$ is
+consistent, it follows that for each particular 4-tuple of integers
+ $~(p,q,s,t)~$, the corresponding sentence  $~\phi(p,q,s,t)~$
+must be a logically valid statement. This in turn implies that
+\ep{phib2} is also  a logically valid statement.
+\begin{equation}
+\label{phib2}
+\forall ~p \leq L~~~\forall ~q \leq L~~~\forall ~s \leq L~~~
+\forall ~t \leq L~~~~~\phi(p,q,s,t)
+\end{equation}
+ Moreover  the hypothesis
+of \thx{5.7} indicates $~\alpha~$ is capable of proving every
+logically valid
+$\Sigma_0^{* }$ sentence. Hence, $~\alpha~$ can prove
+\eq{phib2}.
+
+It is easy to see that the combination of \ep{phib2}
+with Statement (B) from \thx{5.7}'s hypothesis immediately implies
+the validity of the Sentence II from \lem{5.8}'s hypothesis.
+(This is
+simply because the square bracket expressions appearing in
+both statements
+B and II are equivalent to 
+$~\neg~ \phi(p,q,s,t)~~)$.
+Hence since the axiom system $~\alpha~$ has separate Semantic
+Tableaux proofs of \ep{phib2} and Statement (B),
+Gentzen's Cut Elimination theorem implies it
+can also prove
+Sentence II (although II's  Semantic Tableaux proof can possibly
+be super-exponentially longer than its predecessors).
+
+Since the statement (A) in  \thx{5.7}'s hypothesis is
+identical to the sentence (I) in \lem{5.8}'s hypothesis,
+we have thus established that $~\alpha~$
+can prove both
+the sentences I and II from \lem{5.8}'s hypothesis.
+The key point is that \lem{5.8} asserts that if $~\alpha~$
+proves both I and II then it is impossible for  $~\alpha~$
+ to
+be {\it simultaneously} consistent and capable of proving III.
+Hence  since \thx{5.7}'s hypothesis indicates that
+$~\alpha~$ is consistent, we are forced to conclude  $~\alpha~$
+cannot
+prove III. This  observation completes the proof of
+ \thx{5.7} because it  claimed $~\alpha~$
+was incapable of proving
+precisely this sentence.
+$~\Box$
+
+\bigskip
+
+\end{document}
+
+

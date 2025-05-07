@@ -1,0 +1,30 @@
+
+For fixed integer $~i~,~~$
+let  $~G_i(x)~$ denote 
+the scalar-multiplication
+operation  that maps
+the integer $~x~$ onto the quantity 
+$~ 2^{2^i}\cdot x~$. Let $~\Lambda(i,x,y)~$
+denote a $~\Sigma_0$ formula 
+which indicates that $~y=G_i(x)~$.
+Then Equation 1 defines a $\Pi_2$ sentence,
+and Eqautions 2-4 are $~Q_2~$ Sentences.
+\begin{equation}
+\label{def0}
+\Upsilon_i~
+ ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+\forall x ~ \exists y~~~~\Lambda ( \underx{i} , ~x~,~y~)~~~~]
+\end{equation}
+(\ep{we1}  implies their validity.)
+\begin{equation}
+\label{def1}
+\Theta_m ~~~~~~ =_{\mbox{def}}~~~~~~[~~ \Upsilon_{m-1} \,
+ \rightarrow \, \Upsilon_m ~~]
+\end{equation}
+\begin{equation}\\\\\
+\label{def2}
+\mho_n ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+%\Xi~~\wedge~~ 
+\Upsilon_0~~\wedge~~
+\Theta_1~\wedge~\Theta_2~\wedge~...~\wedge \Theta_n~~]
+\end{equation}

@@ -1,0 +1,20 @@
+A Version of the
+Second Incompleteness Theorem For Axiom
+Systems that Recognize Addition 
+But Not Multiplication as Total Functions}
+
+
+{\bf Summary of Results:} $~$
+Let $A(x,y,z)$ and $M(x,y,z)$ denote
+ predicates indicating
+$~x+y=z~$ and $x*y=z~$ respectively. Let us say an
+axiom system $\alpha$ 
+{\it recognizes} Addition and Multiplication
+as {\bf Total Functions} iff it can
+prove:
+\begin{equation}
+\label{start1}
+ \forall x \forall y \exists z ~A(x,y,z)~
+~~\mbox{  {\bf AND}  } ~~  \forall x \forall y \exists z ~M(x,y,z)
+\end{equation}
+

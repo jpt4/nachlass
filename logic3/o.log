@@ -1,0 +1,140 @@
+This is TeX, Version 3.14159 (Web2C 7.3.1) (format=latex 2001.3.27)  11 AUG 2003 04:00
+**o
+(o.tex
+LaTeX2e <1999/12/01> patch level 1
+Babel <v3.6Z> and hyphenation patterns for american, french, german, ngerman, i
+talian, portuges, russian, spanish, nohyphenation, loaded.
+(/usr/share/texmf/tex/latex/base/article.cls
+Document Class: article 1999/09/10 v1.4a Standard LaTeX document class
+(/usr/share/texmf/tex/latex/base/size11.clo
+File: size11.clo 1999/09/10 v1.4a Standard LaTeX file (size option)
+)
+\c@part=\count79
+\c@section=\count80
+\c@subsection=\count81
+\c@subsubsection=\count82
+\c@paragraph=\count83
+\c@subparagraph=\count84
+\c@figure=\count85
+\c@table=\count86
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+\bibindent=\dimen102
+)
+\c@lecctr=\count87
+ (o.aux)
+\openout1 = `o.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+ (ss.tex
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <24.88> on input line 10.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <20.74> on input line 10.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <17.28> on input line 10.
+ [1
+
+]
+Overfull \hbox (9.80208pt too wide) in paragraph at lines 80--81
+[]\OT1/cmss/m/n/24.88 similar to Logic's Pred-i-cate Cal-cu-lus ex-cept that: 
+ []
+
+LaTeX Font Info:    Try loading font information for OMS+cmss on input line 84.
+
+LaTeX Font Info:    No file OMScmss.fd. on input line 84.
+
+LaTeX Font Warning: Font shape `OMS/cmss/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead
+(Font)              for symbol `textbullet' on input line 84.
+
+
+Overfull \hbox (18.24861pt too wide) in paragraph at lines 90--91
+[]\OT1/cmss/m/n/24.88 membership re-la-tions \OT1/cmr/bx/n/24.88 BUT NO \OT1/cm
+ss/m/n/24.88 Func-tion sym-
+ []
+
+
+Overfull \hbox (17.2451pt too wide) in paragraph at lines 97--98
+$[]$ 
+ []
+
+
+Overfull \hbox (51.60565pt too wide) in paragraph at lines 110--111
+$[]$ 
+ []
+
+[2
+
+]
+Overfull \hbox (19.9779pt too wide) in paragraph at lines 130--131
+$[]$ 
+ []
+
+[3
+
+]
+Overfull \hbox (5.70624pt too wide) in paragraph at lines 187--192
+\OT1/cmss/m/n/24.88 can be con-structed in Time $ []\OML/cmm/m/it/24.88 O []\OT
+1/cmr/m/n/24.88 ( []\OML/cmm/m/it/24.88 I []$\OT1/cmss/m/n/24.88 (Log$ []\OML/c
+mm/m/it/24.88 I []\OT1/cmr/m/n/24.88 )[] [] +  []\OML/cmm/m/it/24.88 U []\OT1/c
+mr/m/n/24.88 )$ 
+ []
+
+[4
+
+]
+Overfull \hbox (36.42639pt too wide) in paragraph at lines 221--223
+$[]$ 
+ []
+
+[5
+
+]
+Overfull \hbox (5.70624pt too wide) in paragraph at lines 291--296
+\OT1/cmss/m/n/24.88 can be con-structed in Time $ []\OML/cmm/m/it/24.88 O []\OT
+1/cmr/m/n/24.88 ( []\OML/cmm/m/it/24.88 I []$\OT1/cmss/m/n/24.88 (Log$ []\OML/c
+mm/m/it/24.88 I []\OT1/cmr/m/n/24.88 )[] [] +  []\OML/cmm/m/it/24.88 U []\OT1/c
+mr/m/n/24.88 )$ 
+ []
+
+[6
+
+] [7
+
+]
+Overfull \hbox (43.16994pt too wide) in paragraph at lines 384--390
+\OT1/cmss/m/n/24.88 all Rel Calc Queries in Time $ []\OML/cmm/m/it/24.88 O []\O
+T1/cmr/m/n/24.88 ( []\OML/cmm/m/it/24.88 I []$\OT1/cmss/m/n/24.88 (Log$ []\OML/
+cmm/m/it/24.88 I []\OT1/cmr/m/n/24.88 )[] [] +  []\OML/cmm/m/it/24.88 U []\OT1/
+cmr/m/n/24.88 )$\OT1/cmss/m/n/24.88 . 
+ []
+
+) [8
+
+] (o.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 236 strings out of 20863
+ 2327 string characters out of 196073
+ 48322 words of memory out of 350001
+ 3239 multiletter control sequences out of 10000+15000
+ 7593 words of font info for 27 fonts, out of 400000 for 1000
+ 26 hyphenation exceptions out of 10000
+ 21i,8n,19p,103b,237s stack positions out of 3000i,100n,1500p,50000b,4000s
+
+Output written on o.dvi (8 pages, 11264 bytes).

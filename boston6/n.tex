@@ -1,0 +1,170 @@
+%% Dan Willard's talk in Boston logic conference march 13, home 9 am
+
+
+
+\documentstyle[11pt]{article}
+\addtolength{\oddsidemargin}{-1.1in}
+\addtolength{\textwidth}{1.9in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{2.35in}
+
+
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\underx}[1]{\underbrace{~ {#1} ~}}
+
+
+
+\title{On the Nature of G\"{o}del's
+Second Incompleteness Theorem}
+
+
+\author{ \small
+{\em Dan E. Willard, SUNY-Albany,
+Albany, New York 12222,    Email=dew@cs.albany.edu}}
+
+\begin{document} 
+\date{}
+\maketitle
+
+\thispagestyle{empty}
+
+%\large
+
+%\baselineskip = 2.7 \normalbaselineskip 
+
+Let $A(x,y,z)$ denote a 3-way predicate relation indicating that
+$~x+y=z,~$ 
+ and let  $M(x,y,z)$ indicate that
+$~x*y=z.~$ Let us say an
+axiom system $\alpha$ 
+{\it recognizes} addition and multiplication
+as {\bf ``Total''} functions iff it can
+prove: 
+%\begin{equation}
+%\label{totdef}
+$~~\forall x ~\forall y~ \exists z ~A(x,y,z)~~
+\mbox{   AND   } ~~\forall x ~\forall y ~\exists z ~M(x,y,z)~.~~$
+In several recent articles, we have shown how 
+such totality conditions are
+related to both generalizations and boundary-case exceptions
+for the Second Incompleteness Theorem.
+
+\smallskip
+
+For instance, our article \cite{ww2} showed how essentially all
+axiom systems recognizing  addition and multiplication
+as ``total'' functions are unable to prove a theorem affirming
+their semantic tableaux consistency.
+In contrast, \cite{ww1}
+showed exceptions to the semantic tableaux
+version of the Second Incompleteness Theorem are feasible when an axiom
+system recognizes addition but not multiplications as a total function.
+In this talk, we will outline several more recent results we have
+published  during the last 2 years:
+\begin{enumerate}
+\item
+Consider a language that has function symbols for the operations
+of addition and doubling, but which treats multiplication
+instead as a 3-way predicate.
+Let $\Pi_n^*$ and $\Sigma_n^*$
+denote the analog of classic arithmetic's
+$\Pi_n$ and $\Sigma_n$ sentences except that we now insist that
+the bounded quantifiers of these sentences are built out of
+addition and doubling (rather than
+from addition and multiplication).
+Let Level-n deduction refer to a hybrid deduction system that 
+resembles semantic tableaux except it has a modus ponens
+cut-rule available for  $\Pi_n^*$ and $\Sigma_n^*$ sentences.
+Then we have established the Second Incompleteness Theorem
+generalizes for most axiom systems using Level-2 deduction 
+\cite{ww4},
+but it
+admits significant boundary-case exceptions for Level-1
+deduction under axiom
+systems that recognize
+ addition but not multiplications as a total function \cite{ww5}.
+\item
+An infinitized analog of a computer's floating point multiplication operation
+is very different from integer multiplication because the
+preceding boundary-case exception to the Second Incompleteness
+Theorem is compatible with floating point multiplication
+treated as a total function \cite{ww5b}. 
+\item
+Also, 
+\cite{ww6} shows that 
+{\it both the positive and negative results} of
+our research 
+%articles \cite{ww1,ww2}
+generalize from semantic tableaux to Hilbert deduction when 
+one has ``naming conventions'' replace totality
+axioms.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\footnotesize
+
+\baselineskip = 0.7 \normalbaselineskip 
+
+
+\bibitem{ww1}
+D. Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and the
+Tangibility Reflection Principle'',
+{\it Journal of Symbolic
+Logic} 66 \#2 (2001) pp. 536-596
+
+
+\bibitem{ww2}
+D. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem Almost to 
+Robinson's Arithmetic Q'',
+{\it Journal of Symbolic Logic} 67 \#1 (2002) pp. 465-496.
+
+\bibitem{ww4}
+D. Willard, 
+``A Version of the
+Second Incompleteness Theorem For Axiom
+Systems that Recognize Addition 
+But Not Multiplication as a Total Function'',
+{\it First Order Logic Revisited,}
+%(Year 2003 Proceedings 
+%FOL-75 Conference),}
+Logos Verlag (Berlin) 2004, pp. 337--368.
+
+
+\bibitem{ww5}
+D. Willard, 
+``An Exploration of the Partial Respects in which an Axiom
+System Recognizing Solely Addition as a Total Function Can
+Verify Its Own Consistency'', 
+{\it Journal of Symbolic Logic} 70 \#4 (2005) pp. 1171-1209. 
+
+
+
+\bibitem{ww5b}
+D. Willard, 
+''On the Partial Respects in which a
+Real Valued  Arithmetic System Can Verify its Tableaux Consistency''
+%{\it Automated Reasoning with Analytic Tableaux and Related
+%Methods (Year 2005 Conference Proceedings),}
+SpringerVerlag LNCS\#3702, (September 2005),
+pp. 292-306.
+
+
+
+
+\bibitem{ww6}
+D. Willard,  
+``A New Variant of Hilbert Styled Generalization of the Second Incompleteness 
+Theorem and Some Exceptions to It'',
+to appear  in 2006 in 
+{\it Annals of Pure and Applied Logic}
+ (Elsevier's galley proofs  already posted). 
+
+\end{thebibliography}
+\end{document}
+

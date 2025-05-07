@@ -1,0 +1,229 @@
+This is TeX, Version 3.14159 (Web2C 7.3.1) (format=latex 2001.3.27)  20 AUG 2006 15:28
+**o
+(o.tex
+LaTeX2e <1999/12/01> patch level 1
+Babel <v3.6Z> and hyphenation patterns for american, french, german, ngerman, i
+talian, portuges, russian, spanish, nohyphenation, loaded.
+(/usr/share/texmf/tex/latex/base/article.cls
+Document Class: article 1999/09/10 v1.4a Standard LaTeX document class
+(/usr/share/texmf/tex/latex/base/size11.clo
+File: size11.clo 1999/09/10 v1.4a Standard LaTeX file (size option)
+)
+\c@part=\count79
+\c@section=\count80
+\c@subsection=\count81
+\c@subsubsection=\count82
+\c@paragraph=\count83
+\c@subparagraph=\count84
+\c@figure=\count85
+\c@table=\count86
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+\bibindent=\dimen102
+)
+\c@lecctr=\count87
+ (o.aux)
+\openout1 = `o.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+ (ss.tex
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <24.88> on input line 14.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <20.74> on input line 14.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <17.28> on input line 14.
+ [1
+
+] [2
+
+]
+Overfull \hbox (20.8471pt too wide) in paragraph at lines 90--91
+ [] 
+ []
+
+
+Overfull \hbox (56.20709pt too wide) in paragraph at lines 96--99
+[]\OT1/cmr/bx/n/24.88 FIRST IN-COM-PLETE-NESS THEOREM:$ []$
+ []
+
+
+Overfull \hbox (39.22485pt too wide) in paragraph at lines 111--113
+[] 
+ []
+
+
+Overfull \hbox (34.99706pt too wide) in paragraph at lines 119--123
+\OT1/cmss/m/n/24.88 other ax-ioms with []
+ []
+
+
+Overfull \hbox (31.45859pt too wide) in paragraph at lines 124--130
+\OT1/cmss/m/n/24.88 Un-der Some Very Spe-cial and []
+ []
+
+[3
+
+]
+Overfull \hbox (6.63602pt too wide) in paragraph at lines 148--156
+\OT1/cmss/m/n/24.88 ci-ple of In-duc-tion for $\OT1/cmr/m/n/24.88 ^^A[]$ \OT1/c
+mss/m/n/24.88 for-mu-lae. Thus if $\OML/cmm/m/it/24.88 ^^^\OT1/cmr/m/n/24.88 (\
+OML/cmm/m/it/24.88 x; y\OT1/cmr/m/n/24.88 )$
+ []
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 159.
+
+Overfull \hbox (7.82504pt too wide) in paragraph at lines 174--177
+\OT1/cmss/m/n/24.88 Does I$\OT1/cmr/m/n/24.88 ^^F[]$ \OT1/cmss/m/n/24.88 sat-is
+fy the cut-free ver-sion of the G^^?odel's
+ []
+
+[4
+
+]
+Overfull \hbox (18.3745pt too wide) in paragraph at lines 207--212
+\OT1/cmss/m/n/24.88 prove $\OML/cmm/m/it/24.88 Q$\OT1/cmss/m/n/24.88 's Hilbert
+ con-sis-tency and asked whether
+ []
+
+
+Overfull \hbox (2.74945pt too wide) in paragraph at lines 212--216
+\OT1/cmss/m/n/24.88 sat-is-fies cut-free ver-sion of Sec-ond In-com-plete-
+ []
+
+[5
+
+]
+Overfull \hbox (7.7099pt too wide) in paragraph at lines 279--282
+\OT1/cmss/m/n/24.88 tion of the Sec-ond In-com-plete-ness The-o-rem would
+ []
+
+
+Overfull \hbox (6.44609pt too wide) in paragraph at lines 286--287
+ [] 
+ []
+
+[6
+
+]
+Overfull \hbox (8.21652pt too wide) in paragraph at lines 311--320
+\OT1/cmss/m/n/24.88 ax-iom sys-tem and $ []\OML/cmm/m/it/24.88 D []$ \OT1/cmss/
+m/n/24.88 de-note a de-duc-tion method.
+ []
+
+
+Overfull \hbox (5.35666pt too wide) in paragraph at lines 322--326
+[] $ []\OT1/cmr/m/n/24.88 (\OML/cmm/m/it/24.88 A; D\OT1/cmr/m/n/24.88 ) []$ \OT
+1/cmss/m/n/24.88 is an \OT1/cmr/m/it/24.88 Anti-Threshold
+ []
+
+[7
+
+]
+Overfull \hbox (28.23724pt too wide) in paragraph at lines 362--365
+\OT1/cmss/m/n/24.88 Man-age to have fully op-po-site Her-bran-dized Thresh-
+ []
+
+[8
+
+] [9
+
+] [10
+
+] [11
+
+]
+Overfull \hbox (8.93929pt too wide) in paragraph at lines 540--541
+[][] 
+ []
+
+LaTeX Font Info:    Try loading font information for OMS+cmss on input line 551
+.
+LaTeX Font Info:    No file OMScmss.fd. on input line 551.
+
+LaTeX Font Warning: Font shape `OMS/cmss/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead
+(Font)              for symbol `textbullet' on input line 551.
+
+[12
+
+] [13
+
+] [14
+
+] [15
+
+]
+Overfull \hbox (2.66197pt too wide) in paragraph at lines 699--701
+[][] $\OT1/cmr/m/n/24.88 ^^A[]$ \OT1/cmss/m/n/24.88 sen-tence same as Logic's
+ []
+
+
+Overfull \hbox (21.82034pt too wide) in paragraph at lines 722--724
+[]\OT1/cmss/m/n/24.88 JSL-2005 pa-per showed sys-tems prov-ing all Peano
+ []
+
+
+Overfull \hbox (31.18025pt too wide) in paragraph at lines 722--724
+\OT1/cmss/m/n/24.88 Arith-metic's $\OT1/cmr/m/n/24.88 ^^E[]$ \OT1/cmss/m/n/24.8
+8 the-o-rems can rec-og-nize their Tab(1)
+ []
+
+[16
+
+]
+Overfull \hbox (31.18025pt too wide) in paragraph at lines 738--740
+\OT1/cmss/m/n/24.88 Arith-metic's $\OT1/cmr/m/n/24.88 ^^E[]$ \OT1/cmss/m/n/24.8
+8 the-o-rems can rec-og-nize their Tab(1)
+ []
+
+
+Overfull \hbox (11.26021pt too wide) in paragraph at lines 755--759
+\OT1/cmss/m/n/24.88 og-nize Floating-Point Mul-ti-pli-ca-tion, \OT1/cmr/m/it/24
+.88 al-beit not
+ []
+
+[17
+
+] [18
+
+]
+Overfull \hbox (20.17819pt too wide) in paragraph at lines 830--837
+\OT1/cmss/m/n/24.88 sented a per-haps 0.1 % Re-Interpretation of G^^?odel's
+ []
+
+
+Overfull \hbox (17.72542pt too wide) in paragraph at lines 842--848
+[] \OT1/cmss/m/n/24.88 If this com-bined re-search
+ []
+
+[19
+
+] (o.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ ) )
+(\end occurred inside a group at level 1) 
+Here is how much of TeX's memory you used:
+ 243 strings out of 20863
+ 2428 string characters out of 196073
+ 49322 words of memory out of 350001
+ 3245 multiletter control sequences out of 10000+15000
+ 9159 words of font info for 32 fonts, out of 400000 for 1000
+ 26 hyphenation exceptions out of 10000
+ 21i,8n,19p,109b,239s stack positions out of 3000i,100n,1500p,50000b,4000s
+
+Output written on o.dvi (19 pages, 28264 bytes).

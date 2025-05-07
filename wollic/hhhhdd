@@ -1,0 +1,639 @@
+%%%%    10 july 2006, 4.30  am
+
+
+
+%%%%% title page in text n.tex
+
+%% stanford talk with one typo fixed afterwards on march 28,2005
+ \Huge{\sffamily
+ \baselineskip = 2.0\normalbaselineskip
+%On the Partial Respects in which a
+%Real Valued  Arithmetic System Can Verify its Tableaux Consistency}
+\begin{center}
+A Counter-Intuitive Incompleteness Property of
+the Axiom System  $I \Sigma_0$
+\end{center}
+\begin{center}
+by
+\end{center}
+\begin{center}
+Dan E. Willard
+\end{center}
+\begin{center}
+University at Albany
+\end{center}
+
+ \baselineskip = 1.5\normalbaselineskip
+
+\bigskip
+\bigskip
+
+This talk will discuss both generalizations and boundary-case
+exceptions permitted by 
+G\"{o}del's
+Second Incompleteness Theorem.
+It will show that two logically equivalent axiomatizations for
+ $I \Sigma_0$ have opposite incompleteness properties !
+\clearpage
+ \baselineskip = 1.1\normalbaselineskip
+%On the Partial Respects in which a
+%Real Valued  Arithmetic System Can Verify its Tableaux Consistency}
+\begin{center}
+A Counter-Intuitive Incompleteness Property of
+the Axiom System $I \Sigma_0$
+\end{center}
+\begin{center}
+by
+\end{center}
+\begin{center}
+Dan E. Willard
+\end{center}
+\begin{center}
+University at Albany
+\end{center}
+
+
+
+
+\bigskip
+
+
+\noindent
+\fbox{\fbox{{\bf 3  Themes of This Talk:$~$}}}
+\begin{enumerate}
+\item 
+G\"{o}del's  Incompleteness
+Theorem is an astonishingly powerful result.
+\item 
+Our Prior Research has found both generalizations and
+\fbox{\fbox{$~$partial$~$}}
+ exceptions to 
+G\"{o}del's  Second Incompleteness
+Theorem.
+\item
+New Research
+will show that {\it Two Logically Equivalent} axiomatizations for
+ $I \Sigma_0$ have fully opposite incompleteness properties!
+\begin{quote}
+This surprising result will hold because our two
+``equivalent'' axiomatizations,
+ $\alpha$ and $\beta$, will prove identical sets of theorems
+{\it BUT NOT KNOW THAT } they
+prove identical sets of theorems !  
+\end{quote}
+\end{enumerate}
+ \clearpage
+ \baselineskip = 0.9\normalbaselineskip
+
+
+\begin{center}
+\fbox{\fbox{{\bf G\"{o}del's  1931  Paper Had Two Results:$~$}}}
+\end{center}
+
+\smallskip
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+		No algorithm can list all True Statements of
+		Arithmetic
+
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+		No Axiom System of Conventional Strength
+		Can Prove a Theorem Formally Confirming
+		Its Own  Self-Consistency.
+\end{description}
+
+\bigskip
+
+ \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Our JSL 2001 \& 2005 Papers Explored:$~$}}}
+
+\medskip
+		Boundary-Case Exceptions to
+the Second Incompleteness Effect
+where an axiom system contains a formal axiom sentence stating:
+\begin{quote}
+		``I am consistent''  $~~$ i.e. the union of the
+other axioms with
+\fbox{\fbox{{\bf THIS STATEMENT$~$}}} $~$ (looking
+at itself) is consistent.
+\end{quote}
+\fbox{\fbox{{\bf MAIN RESULT$~$}}} $~$ OF $~$JSL $\,$2001 $~$AND  
+\newline JSL 2005
+was
+such Constructions are Reasonable Under Some Very Special and
+\fbox{\fbox{$~$
+Tightly Controlled$~$}} Circumstances.
+
+
+
+\clearpage
+%% page4
+ \baselineskip = 1.3\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Definition 1$\,$.$~$}}} 
+A formula in the language
+or arithmetic (using the addition and multiplition
+symbols) {\it  is called $\Delta_0$} iff all its quantifiers
+are bounded.
+\begin{quote}
+i.e. they look like 
+$~\forall ~x \, \leq t~$ or 
+$~\exists ~x \, \leq t~$
+\end{quote}
+
+\noindent
+\fbox{\fbox{{\bf Definition 2$\,$.$~$}}} 
+The axiom system I$\Sigma_0$ 
+is defined to be an extension of
+Robinson's Axiom System Q that recognizes the validity of the
+Princible of Induction for $\Delta_0$ formulae. 
+Thus if $\phi(x,y)$ is $\Delta_0$ then
+I$\Sigma_0$ contains the axiom:  
+
+{\LARGE
+\begin{center}
+$
+ \forall x ~  ~~\{~~ ~\{~~
+ \phi(x,0)~~\wedge~~ \forall y ~[~
+\phi(x,y) \, \Longrightarrow \, \phi(x,y+1)~ \, ] ~\,  \}$ 
+\end{center}}
+{\LARGE
+\begin{center}
+ $  \Longrightarrow ~~
+ \forall y ~ \phi(x,y)~~~~~ \}$
+\end{center}}
+
+
+\noindent
+\fbox{\fbox{{\bf 1981 Paris-Wilkie Open Question : $~$}}}
+
+\noindent
+Does I$\Sigma_0$ satisfy the cut-free version of the
+G\"{o}del's Second Incompleteness Theorem?
+
+\begin{quote}
+Prior Literature has sometimes used term ``I$\Delta_0$'' to refer to
+ I$\Sigma_0$
+\end{quote}
+
+
+\clearpage
+ \baselineskip = 1.2\normalbaselineskip
+
+
+
+\noindent
+\fbox{\fbox{{\bf 1981 Paris-Wilkie Open Question : $~$}}}
+
+\noindent
+Does I$\Sigma_0$ 
+satisfy the cut-free version of the
+G\"{o}del's Second Incompleteness Theorem?
+
+\medskip
+
+
+\noindent
+\fbox{\fbox{{\bf Summary of Prior research : $~$}}}
+\begin{enumerate}
+\item
+Wilkie-Paris 1987 showed 
+ I$\Sigma_0+Exp$ cannot prove $Q$'s Hilbert consistency. 
+\item
+Adamowicz-Zbierski 2001 showed 
+ I$\Sigma_0+\Omega_1$ satisfies cut-free version of Second
+Incompleteness Theorem 
+\item
+Willard-2002  showed conventional axiomatization
+for
+ I$\Sigma_0$ satisfies the cut-free version of the
+Second Incompleteness Theorem.
+\end{enumerate}
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Our New Result : $~$}}}
+{\it  Unconventional axiomatizations
+for  I$\Sigma_0$ } Are Anti-Thresholds for
+the Cut-Free Version of 2nd Incomp Theorem.
+\begin{quote}
+{\it Although they are logicially equivalent to its conventional
+axiomatizations !}
+\end{quote}
+
+\clearpage
+%% page55
+ \baselineskip = 1.05\normalbaselineskip
+
+
+
+\noindent
+\fbox{\fbox{{\bf Definition 3$\,$.$~$}}}
+Let   $\phi(x,y)$ again denote a  $\Delta_0$ 
+formula. There exists two logically equivalent
+axiomatizations for 
+ I$\Sigma_0$, called Ax-1 \& Ax-2,
+based on the two different induction schemes
+below:
+
+{\LARGE
+\begin{center}
+$
+ \forall x ~  ~~\{~~ ~\{~~
+ \phi(x,0)~~\wedge~~ \forall y ~[~
+\phi(x,y) \, \Longrightarrow \, \phi(x,y+1)~ \, ] ~\,  \}$ 
+\end{center}}
+{\LARGE
+\begin{center}
+ $  \Longrightarrow ~~
+ \forall y ~ \phi(x,y)~~~~~ \}~~~~~~~~~~~~~~~(1)$
+\end{center}}
+
+\bigskip
+
+
+{\LARGE
+\begin{center}
+$\forall x  \,  \forall z  \,    \{  \,  \,   
+ \{ \,  \,  \phi(x,0) \,  \, \wedge \,  \,  \forall y \leq z \, [ \, 
+\phi(x,y) \, \Longrightarrow \, \phi(x,y+1) \,  \, ]  \, \, \}$
+\end{center}}
+{\LARGE
+\begin{center}
+ $  \Longrightarrow ~~
+ \forall y \leq z ~~ \phi(x,y)~~~~~ \}~~~~~~~~~~~~~~~(2)$
+\end{center}}
+
+\noindent
+{\it Ko{\l}odziejczyk's Email to Willard asked the following question:}
+
+How difficult would it be to generalize Willard's
+JSL-2002 article so that its cut-free generalization of the Second
+Incompleteness Theorem would extend from Ax-1 to Ax-2 ?
+
+\begin{center}
+\fbox{\fbox{{\bf Surprising Answer to  this
+Question:
+$~$}}}
+\end{center}
+
+While it is not difficult to generalize JSL-2002's methods to Ax-2,
+there exists a {\it third 
+axiomatization for 
+ I$\Sigma_0$,} called Ax-3, which is an {\it anti-threshold}
+for the  cut-free version of the Second
+Incompleteness Theorem.
+
+\clearpage
+
+%% page66
+ \baselineskip = 1.2\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Definition 4$\,$.$~$}}}
+The statement ``$~\alpha~\supset ~\beta~$'' means that
+the axiom system $~\alpha~$ contains all 
+$~\beta \,$'s formal axioms.
+
+{\it Above is much stronger} $~$than the statement that
+``$~\alpha~$ can prove all $~\beta \,$'s theorems''.
+
+
+\noindent
+\fbox{\fbox{{\bf Definition 5$\,$.$~$}}}
+Let $~A~$ denote a
+consistent axiom system and $~D~$ denote a deduction 
+method. Then $~(A,D)~$ is an 
+{\it Incompleteness Threshold$~$} iff every consistent
+$~\alpha ~ \supset~A~$ is unable to prove the theorem
+statement that $~\alpha~$ is consistent under the deduction
+method $~D$.
+
+
+\noindent
+\fbox{\fbox{{\bf Definition 6$\,$.$~$}}}
+$~(A,D)~$ is an {\it Anti-Threshold}
+when Definition 5's condition fails.
+\begin{quote}
+i.e. there exists a consistent 
+$~\alpha ~ \supset~A~$ able to prove the theorem
+statement that $~\alpha~$ is consistent under  deduction
+method $~D$.
+\end{quote}
+
+\noindent
+\fbox{\fbox{{\bf Main Surprising Result$\,$.$~$}}}
+One  axiomatization for
+I$\Sigma_0$  is
+a Herbrandized Threshold --- {\it and oddly another is an
+Anti-Threshold}. 
+
+\clearpage
+
+  \baselineskip = 1.3\normalbaselineskip
+
+
+\noindent
+\fbox{\fbox{{\bf Main Surprising Result$\,$.$~$}}}
+One  axiomatizations for
+I$\Sigma_0$  is
+a Herbrandized Threshold ---  and oddly another is an
+Anti-Threshold. 
+
+\begin{center}
+{\it
+A Quiet Question that Needs To}
+\end{center}
+
+\begin{center}
+{\it
+Be Seriosly Asked ?}
+\end{center}
+
+How do two equivalent axiomatizations for 
+I$\Sigma_0$ Manage to  have fully opposite
+Herbrandized Threshold properties ???
+
+\noindent
+\fbox{\fbox{{\bf Answer$\,$.$~$}}}
+The statement $~\alpha ~ \cong ~\beta~$ 
+merely means that $~\alpha~$ and $~\beta~$ 
+prove the same set of theorems. {\it It does not
+indicate} that they can prove the formal
+statement ``$~\alpha ~ \cong ~\beta~$''.
+\begin{quote}
+Our result about 
+I$\Sigma_0$'s puzzling  Herbrandized Threshold   and 
+Anti-Threshold properties
+will involve constructing
+two equivalent systems, 
+ $~\alpha~$ and $~\beta~$, unable to prove
+that
+ ``$~\alpha ~ \cong ~\beta~$''.
+\end{quote}
+
+
+\clearpage
+
+
+ \baselineskip = 1.2\normalbaselineskip
+
+
+
+\noindent
+\fbox{\fbox{{\bf Definition 7}}}
+Bounded Quantifiers 
+$~\forall ~x  \leq T$ and 
+$~\exists ~x \, \leq T~$
+{\it are called Restricted} when  $\,T \,$
+consist of {\it one single variable only.}
+\begin{quote}
+i.e. function symbols are not allowed in T
+\end{quote}
+
+
+\noindent
+\fbox{\fbox{{\bf Definition 8$\,$.$~$}}}
+A formula is called $\Delta_0^R$ iff it is a
+ $\Delta_0$ formula --- all of whose 
+bounded quantifiers are so restricted. 
+
+
+\noindent
+\fbox{\fbox{{\bf Definition 9$\,$.$~$}}}
+Let us recall that Ax-2 was defined as the axiomatization of
+I$\Sigma_0$ that consisted of the union of axiom system Q
+with the following induction scheme 
+{\it for all $\Delta_0$ formula $\phi(x,y)~$:}
+
+{\LARGE
+\begin{center}
+$\forall x  \,  \forall z  \,    \{  \,  \,   
+ \{ \,  \,  \phi(x,0) \,  \, \wedge \,  \,  \forall y \leq z \, [ \, 
+\phi(x,y) \, \Longrightarrow \, \phi(x,y+1) \,  \, ]  \, \, \}$
+\end{center}}
+{\LARGE
+\begin{center}
+ $  \Longrightarrow ~~
+ \forall y \leq z ~~ \phi(x,y)~~~~~ \}$
+\end{center}}
+
+\noindent
+The axiom system Ind$^R$ will have an identical definition as
+Ax-2 except it will use the preceding induction scheme only
+when  $\phi(x,y)~$ is $\Delta_0^R$.
+
+
+
+\fbox{\fbox{{\bf Theorem 1$\,$.$~$}}}
+Exists set of $\Pi_1^R$ sentences, called Trivial-R,
+where Ax-2 $\cong$ Ind$^R+$Trivial-R.
+
+
+\clearpage
+%% page 99
+ \baselineskip = 1.1\normalbaselineskip
+
+Below again is Ax-2's  $\Delta_0$ induction axiom:
+
+{\LARGE
+\begin{center}
+$\forall x  \,  \forall z  \,    \{  \,  \,   
+ \{ \,  \,  \phi(x,0) \,  \, \wedge \,  \,  \forall y \leq z \, [ \, 
+\phi(x,y) \, \Longrightarrow \, \phi(x,y+1) \,  \, ]  \, \, \}$
+\end{center}}
+{\LARGE
+\begin{center}
+ $  \Longrightarrow ~~
+ \forall y \leq z ~~ \phi(x,y)~~~~~ \}$
+\end{center}}
+
+\noindent
+The axiom system Ind$^R$ will have an identical definition as
+Ax-2 except it will use the preceding induction scheme only
+when  $\phi(x,y)~$ is $\Delta_0^R$.
+
+\bigskip
+
+\fbox{\fbox{{\bf Theorem 1$\,$.$~$}}}
+Exists set of $\Pi_1^R$ sentences, called Trivial-R,
+where Ax-2 $\cong$ Ind$^R+$Trivial-R.
+
+\bigskip
+
+{\it Proof Sketch:} In one direction this equality holds because
+each induction axiom of Ind$^R$ is an induction axiom of Ax-2.
+In other direction, equality holds 
+because each 
+ induction axiom of Ax-2 with $~n~$ logical symbols has a proof
+from Ind$^R+$Trivial-R with length $O(~2^n~).$ 
+
+
+\bigskip
+
+\fbox{\fbox{{\bf Clarifying Comment$\,$.$~$}}}
+This  $O(~2^n~)$ expansion in proof  length
+is the reason we are able to construct
+two equivalent axiom systems, one of which will be 
+a {\it threshold} for the Herbrandized version of the Second Incompleteness
+Theorem --- {\it and the other an anti-threshold !}
+
+
+
+\clearpage
+
+
+
+%% page100
+ \baselineskip = 1.5\normalbaselineskip
+
+\begin{center} {\it  List of Main Theorems}
+\end{center}
+
+
+\fbox{\fbox{{\bf Theorem 1$\,$.$~$}}}
+There exists a formal set of $\Pi_1^R$ sentences, called Trivial-R
+such that :
+\begin{center} Ax-2 $\cong$ Ind$^R+$Trivial-R
+\end{center}
+
+\smallskip
+
+\fbox{\fbox{{\bf Theorem 2$\,$.$~$}}}
+Let Ax-3 denote the system 
+Ind$^R+$Trivial-R.
+This system Ax-3 is an {\it Anti-Threshold}
+relative to the Cut-Free versions of the
+Second Incompleteness Theorem.
+
+\bigskip
+
+\fbox{\fbox{{\bf Theorem 3$\,$.$~$}}}
+In contrast, Ax-1 and Ax-2 are
+{\it Thresholds}
+for the Cut-Free version of the
+Second Incompleteness Theorem.
+
+\bigskip
+Intutition behind contrast betweens Theorem 2
+and Theorem 3 on next slide.
+
+
+\clearpage
+
+{\it Sharp Difference Between $\Delta_0$ and $\Delta_0^R$
+Formulaez:}
+
+Let $~~\Psi_K~~~=~~~ \exists ~y~\leq 2^{2^K}~\phi(y). ~$ It has
+following two properties:
+%\begin{enumerate}
+\begin{itemize}
+\item $~~\Psi_K$'s formal encoding has a $~2^K~$ length
+when it is written as a  $\Delta_0^R$ formula (because 
+$~2^k~$ digites are needed to formally encode
+``$~ 2^{2^K}~$''.
+\end{itemize}
+
+\clearpage
+
+
+
+ \baselineskip = 1.3\normalbaselineskip
+ 
+
+\noindent
+\fbox{\fbox{{\bf Main Surprising Result$\,$.$~$}}}
+One  axiomatizations of
+I$\Sigma_0$  is
+a Herbrandized Threshold ---  and another is an
+Anti-Threshold. 
+
+\begin{center}
+{\it
+A Quiet Question that Needs To}
+\end{center}
+
+\begin{center}
+{\it
+Be Seriosly Asked ?}
+\end{center}
+
+How do two equivalent axiomatizations for 
+I$\Sigma_0$  manage to have$~$ {\it Fully$~$ Opposite$~$}
+Threshold properties ???
+
+\noindent
+\fbox{\fbox{{\bf Answer$\,$.$~$}}}
+The statement $~\alpha ~ \cong ~\beta~$ 
+merely means that $~\alpha~$ and $~\beta~$ 
+prove the same set of theorems. {\it It does not
+indicate} that they can prove the formal
+statement ``$~\alpha ~ \cong ~\beta~$''.
+\begin{quote}
+Our result about 
+I$\Sigma_0$'s puzzling  Herbrandized Threshold   and 
+Anti-Threshold properties
+involves constructing
+two equivalent systems, 
+ $~\alpha~$ and $~\beta~$, unable to prove
+that
+ ``$~\alpha ~ \cong ~\beta~$''.
+\end{quote}
+
+
+
+
+
+
+
+
+\clearpage
+
+%%%% page 1166
+
+
+ \baselineskip = 1.0\normalbaselineskip
+\begin{center}
+\fbox{\fbox{{\bf Concluding Remark : $~$}}}
+\end{center}
+
+Generalizations of 
+G\"{o}del's 
+Second Incompleteness Theorem
+are much more important than its occasional boundary-case
+exceptions. However in a context where 
+the  Incompleteness Theorem has been called the centennial theorem
+of 20-th century mathematics, the latter topic should also be explored
+to help sharpen our knowledge of the exact meaning of 
+G\"{o}del's result.
+
+
+\begin{center}
+\fbox{\fbox{{\bf Concluding Joke : $~$}}}
+\end{center}
+
+My original 1993 paper on this topic represented a perhaps
+0.1 \% Re-Interpretation of 
+G\"{o}del's Centennial Incompleteness Theorem. The 
+combined
+new work in the
+last 12 years is perhaps a Factor-30 Improvement over the initial
+work
+\begin{center}
+... i.e.  $~$a$~$ perhaps$~$
+3$~$ \% $~$Re-Interpretation of 
+G\"{o}del's Centennial  Theorem. 
+\end{center}
+\noindent
+\fbox{\fbox{{\bf Serious Remark : $~$}}}
+If this combined research does represent a 
+``3 \% Re-Interpretation'' of the meaning 
+G\"{o}del's Centennial  Theorem, then it is
+a {\it serious, albeit  limited, result.}
+
+\end{document}
+

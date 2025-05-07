@@ -1,0 +1,137 @@
+%% Dan Willard's ASL talk in Montreal
+
+
+
+\documentstyle[11pt]{article}
+\addtolength{\oddsidemargin}{-0.75in}
+\addtolength{\textwidth}{1.5in}
+\addtolength{\topmargin}{-1.6in}
+\addtolength{\textheight}{2.35in}
+
+
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\underx}[1]{\underbrace{~ {#1} ~}}
+
+
+
+\title{A Counter-Intuitive Incompleteness Property of
+the Axiom System $I \Sigma_0$}
+
+
+\author{ \small
+{\em Dan E. Willard, SUNY-Albany,
+Albany, New York 12222,    Email=dew@cs.albany.edu}}
+
+\begin{document} 
+\date{}
+\maketitle
+
+\thispagestyle{empty}
+
+
+Consider a  version of I$\Sigma_0$,
+called Ax-1, that corresponds to the union
+of the axiom system $Q$ with \ep{hp}'s induction scheme for any
+$\Delta_0$ formula
+$\phi(x,y)$. 
+Our article 
+ \cite{ww2} 
+showed that
+G\"{o}del's Second Incompleteness Theorem is valid for Ax-1
+when either  Herbrand deduction or semantic tableaux corresponds
+to the deductive rule of inference. We recently received 
+some inquires about whether \cite{ww2}'s methodologies
+will generalize for an equivalent definition of
+I$\Sigma_0$,
+called Ax-2,  which  replaces \eq{hp}'s induction scheme with
+\ep{wp}?
+\begin{equation}
+\label{hp}
+ \forall x ~  ~~\{~~ ~\{~~
+ \phi(x,0)~~\wedge~~ \forall y ~[~
+\phi(x,y) \, \Longrightarrow \, \phi(x,y+1)~ \, ] ~\,  \} ~~  \Longrightarrow ~~
+ \forall y ~ \phi(x,y)~~ \}
+\end{equation}
+\begin{equation}
+\label{wp}
+\forall x  \,  \forall z  \,    \{  \,  \,   
+ \{ \,  \,  \phi(x,0) \,  \, \wedge \,  \,  \forall y \leq z \, [ \, 
+\phi(x,y) \, \Longrightarrow \, \phi(x,y+1) \,  \, ]  \, \, \}  \,  \,   \Longrightarrow  \,  \, 
+ \forall y \leq z \,  \phi(x,y)  \, \}
+\end{equation}
+The simple answer  is  
+our prior  formalism can be adapted also to 
+Ax-2,  with some additional work.
+However, this is not the 
+issue we shall focus upon in this abstract.
+Rather it is that a
+third axiomization of I$\Sigma_0$ has been discovered, called Ax-3, that 
+partially 
+evades the
+Herbrandized version of the Second Incompleteness Theorem.
+ 
+
+Ax-3
+has been designed by us to prove the identical set of theorems as Ax-1 and Ax-2
+(although not with a comparable Herbrand proof length efficiency).
+Consequently, Ax-3 will
+ possesses the anomalous property that there exists an axiom system
+$\alpha$ that recognizes its own Herbrand consistency, and 
+which is a {\bf strict
+superset} of Ax-3's 
+ axioms. 
+(The 
+techniques from \cite{ww1,ww5} are used to construct
+this system $\alpha$.)
+Our main theorem will  state that 
+a  {\bf strict superset} $\alpha$ of  Ax-3's axioms
+can recognize its own  Herbrand
+consistency, {\it but an analogous system} $\alpha$ likewise
+super-setting  Ax-1 and Ax-2 is
+provably impossible.
+
+The intuitive reason for these counter-intuitive
+opposing  effects is that
+none of Ax-1, 2 or 3 can prove 
+``Ax-3$\cong$Ax-1''
+or ``Ax-3$\cong$Ax-2'', although these three systems do actually prove
+the same theorems as each other.
+
+
+
+\begin{thebibliography}{99}
+
+\footnotesize
+
+ \baselineskip = 0.7 \normalbaselineskip 
+
+
+\bibitem{ww1}
+D. Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and the
+Tangibility Reflection Principle'',
+{\it Journal of Symbolic
+Logic} 66 \#2 (2001) pp. 536-596
+
+
+\bibitem{ww2}
+D. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem Almost to 
+Robinson's Arithmetic Q'',
+{\it Journal of Symbolic Logic} 67 \#1 (2002) pp. 465-496.
+
+
+
+\bibitem{ww5}
+D. Willard, 
+``An Exploration of the Partial Respects in which an Axiom
+System Recognizing Solely Addition as a Total Function Can
+Verify Its Own Consistency'', 
+{\it Journal of Symbolic Logic} 70 \#4 (2005) pp. 1171-1209. 
+
+\end{thebibliography}
+\end{document}
+

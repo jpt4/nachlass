@@ -1,0 +1,172 @@
+This is TeX, Version 3.14159 (Web2C 7.3.1) (format=latex 2001.3.27)  16 MAY 2006 10:07
+**o
+(o.tex
+LaTeX2e <1999/12/01> patch level 1
+Babel <v3.6Z> and hyphenation patterns for american, french, german, ngerman, i
+talian, portuges, russian, spanish, nohyphenation, loaded.
+(/usr/share/texmf/tex/latex/base/article.cls
+Document Class: article 1999/09/10 v1.4a Standard LaTeX document class
+(/usr/share/texmf/tex/latex/base/size11.clo
+File: size11.clo 1999/09/10 v1.4a Standard LaTeX file (size option)
+)
+\c@part=\count79
+\c@section=\count80
+\c@subsection=\count81
+\c@subsubsection=\count82
+\c@paragraph=\count83
+\c@subparagraph=\count84
+\c@figure=\count85
+\c@table=\count86
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+\bibindent=\dimen102
+)
+\c@lecctr=\count87
+ (o.aux)
+\openout1 = `o.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+ (ss.tex
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <24.88> on input line 14.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <20.74> on input line 14.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <17.28> on input line 14.
+ [1
+
+] [2
+
+]
+Overfull \hbox (20.8471pt too wide) in paragraph at lines 87--88
+ [] 
+ []
+
+
+Overfull \hbox (56.20709pt too wide) in paragraph at lines 93--96
+[]\OT1/cmr/bx/n/24.88 FIRST IN-COM-PLETE-NESS THEOREM:$ []$
+ []
+
+
+Overfull \hbox (39.22485pt too wide) in paragraph at lines 108--110
+[] 
+ []
+
+
+Overfull \hbox (34.99706pt too wide) in paragraph at lines 116--120
+\OT1/cmss/m/n/24.88 other ax-ioms with []
+ []
+
+
+Overfull \hbox (31.45859pt too wide) in paragraph at lines 121--127
+\OT1/cmss/m/n/24.88 Un-der Some Very Spe-cial and []
+ []
+
+[3
+
+]
+Overfull \hbox (6.63602pt too wide) in paragraph at lines 145--153
+\OT1/cmss/m/n/24.88 ci-ble of In-duc-tion for $\OT1/cmr/m/n/24.88 ^^A[]$ \OT1/c
+mss/m/n/24.88 for-mu-lae. Thus if $\OML/cmm/m/it/24.88 ^^^\OT1/cmr/m/n/24.88 (\
+OML/cmm/m/it/24.88 x; y\OT1/cmr/m/n/24.88 )$
+ []
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 156.
+
+Overfull \hbox (7.82504pt too wide) in paragraph at lines 171--174
+\OT1/cmss/m/n/24.88 Does I$\OT1/cmr/m/n/24.88 ^^F[]$ \OT1/cmss/m/n/24.88 sat-is
+fy the cut-free ver-sion of the G^^?odel's
+ []
+
+[4
+
+]
+Overfull \hbox (7.82504pt too wide) in paragraph at lines 189--193
+\OT1/cmss/m/n/24.88 Does I$\OT1/cmr/m/n/24.88 ^^F[]$ \OT1/cmss/m/n/24.88 sat-is
+fy the cut-free ver-sion of the G^^?odel's
+ []
+
+
+Overfull \hbox (2.74945pt too wide) in paragraph at lines 204--208
+\OT1/cmss/m/n/24.88 sat-is-fies cut-free ver-sion of Sec-ond In-com-plete-
+ []
+
+[5
+
+]
+Overfull \hbox (7.7099pt too wide) in paragraph at lines 271--274
+\OT1/cmss/m/n/24.88 tion of the Sec-ond In-com-plete-ness The-o-rem would
+ []
+
+
+Overfull \hbox (6.44609pt too wide) in paragraph at lines 278--279
+ [] 
+ []
+
+[6
+
+]
+Overfull \hbox (8.21652pt too wide) in paragraph at lines 303--312
+\OT1/cmss/m/n/24.88 ax-iom sys-tem and $ []\OML/cmm/m/it/24.88 D []$ \OT1/cmss/
+m/n/24.88 de-note a de-duc-tion method.
+ []
+
+
+Overfull \hbox (5.35666pt too wide) in paragraph at lines 314--318
+[] $ []\OT1/cmr/m/n/24.88 (\OML/cmm/m/it/24.88 A; D\OT1/cmr/m/n/24.88 ) []$ \OT
+1/cmss/m/n/24.88 is an \OT1/cmr/m/it/24.88 Anti-Threshold
+ []
+
+[7
+
+]
+Overfull \hbox (28.23724pt too wide) in paragraph at lines 354--357
+\OT1/cmss/m/n/24.88 Man-age to have fully op-po-site Her-bran-dized Thresh-
+ []
+
+[8
+
+] [9
+
+] [10
+
+] [11
+
+] [12
+
+]
+Overfull \hbox (20.17819pt too wide) in paragraph at lines 604--611
+\OT1/cmss/m/n/24.88 sented a per-haps 0.1 % Re-Interpretation of G^^?odel's
+ []
+
+
+Overfull \hbox (17.72542pt too wide) in paragraph at lines 616--622
+[] \OT1/cmss/m/n/24.88 If this com-bined re-search
+ []
+
+[13
+
+] (o.aux) ) )
+(\end occurred inside a group at level 1) 
+Here is how much of TeX's memory you used:
+ 237 strings out of 20863
+ 2362 string characters out of 196073
+ 49322 words of memory out of 350001
+ 3241 multiletter control sequences out of 10000+15000
+ 9159 words of font info for 32 fonts, out of 400000 for 1000
+ 26 hyphenation exceptions out of 10000
+ 21i,8n,19p,109b,239s stack positions out of 3000i,100n,1500p,50000b,4000s
+
+Output written on o.dvi (13 pages, 20812 bytes).

@@ -1,0 +1,507 @@
+% Uses Matt Welsh's PDF Latex slide generation tools
+% with some local updates
+% Matt Welsh, mdw@cs.berkeley.edu
+% See http://www.cs.berkeley.edu/~mdw/proj/texslides for details.
+
+% The basic document style is 'foils' from the FoilTeX package
+\documentclass[20pt,landscape]{foils}
+% These are my macros for creating slides
+\usepackage{wamslides}
+
+% Basic things that we need are below
+\usepackage{amsmath}
+\usepackage{amstext}
+\usepackage[english]{babel}
+\usepackage{times}
+\usepackage{hyperref}
+\hypersetup{
+  pdfmenubar=true,
+  pdftoolbar=true,
+  pdfpagemode={None}
+}
+\usepackage{pause}
+\usepackage{graphicx}
+
+%%%%% Definitions for lemmas, theorems, definitions and such %%%%%
+\newtheorem{theorem}{Theorem}
+%\newtheorem{lemma}{Lemma}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{note}[theorem]{Note}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set headers
+\MyLogo{CSI 500, William A. Maniatty, Dept. of Computer Science, University at Albany}
+\rightfooter{\quad\textsf{\thepage}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Introduction to Fault Tolerance}
+\LogoOn
+\begin{list1}
+\item Failures - Cause a machine to give the wrong result for some inputs
+  \begin{list2}
+  \item Persistent or Intermittent
+  \item Node Failure vs. Communication Failure
+  \item Security intrusions can be modeled as failures
+  \end{list2}
+\item A formal model of a distributed system
+  \begin{list2}
+  \item Modeled as a graph $G=(V,E)$
+    \begin{list3}
+    \item $ |V|=N $, i.e. there are $ N $ nodes.
+    \item $ |E| \leq \frac{N^2 - N}{2} $, where $ E $ is the number
+      of communication channels (links).
+    \end{list3}
+  \end{list2}
+\item A \emph{fault tolerant} system can continue to operate
+  properly in the presence of a reasonable number of failures.
+ \begin{list2}
+  \item \emph{Fail Stop} - Failed nodes/links shut down
+  \item \emph{Byzantine} - Failed links/nodes give incorrect values
+  \item Note: undetected faults cannot be tolerated
+  \end{list2}
+\end{list1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Fault Tolerance in Distributed Systems}
+
+\begin{list1}
+\item By definition distributed systems don't have a centralized controller
+\item Thus distributed solution methods require reaching consensus
+  (voting)
+\item Distributed systems can be characterized as:.
+  \begin{list2}
+  \item \emph{Asynchronous} - Makes no assumption about timing, no
+    time outs.
+  \item \emph{Synchronous} - Permits time outs
+  \end{list2}
+\end{list1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Fault Tolerance in Asynchronous Systems}
+
+\begin{list1}
+\item Fisher, et al. proved~\cite{FLP:1985}
+  Cannot be guaranteed even under ideal conditions
+  \begin{list2}
+  \item Fail stop model.
+  \item Only one failure in $N$ nodes
+  \end{list2}
+\item Why?
+  \begin{list2}
+  \item Remember no timing assumptions allowed in Asynchronous Model
+  \item Hence can't time out
+  \item During a long wait for a message or is the node/link just
+    really slow?
+  \item However, G. Bracha and S. Toueg~\cite{BT:1985} demonstrated that
+    probabilistic consensus is possible
+    \begin{list3}
+      \item the probability of indefinite delay can be made negligible
+        (have probability 0).
+    \end{list3}
+  \end{list2}
+\item Asynchronous systems are of a more theoretical interest.
+  \begin{list2}
+  \item Probabilistic consensus is possible
+    \begin{list3}
+      \item the probability of indefinite delay can be made negligible
+        (have probability 0).
+    \end{list3}
+    \item Adding failure detectors (so that you know if a node or link is
+      dead) can help.
+    \item Relaxing asynchrony (by allowing atomic operations) helps.
+  \end{list2}
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Byzantine Fault Tolerance in Synchronous Systems}
+
+\begin{list1}
+\item Lamport et al.~\cite{LSP:82} defined the Byzantine Generals Problem
+  (BGP) as:
+  \begin{list2}
+  \item Consider a city under siege by $ N $ divisions of the
+    Byzantine Army
+  \item Each division has a General.
+    \begin{list3}
+    \item There is one commanding general.
+    \item The commander has $ N - 1 $ lieutenant generals
+    \end{list3}
+  \item Generals communicate by messengers
+  \item Have to agree on a common strategy (or globally fail)
+  \item What if some generals are traitors? Our goals are:
+    \begin{list3}
+    \item All loyal generals should agree on the same strategy
+    \item A small number of traitors should not be able to
+      trick the loyal generals into using a bad strategy.
+    \end{list3}
+  \end{list2}
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{BGP Formalized}
+
+\begin{list1}
+\item One possibility the commander is  traitor.
+\item This gives rise to Lamport et al's formalization using
+  Interactive Consistency Conditions
+  \begin{list2}
+  \item IC1) All loyal lieutenants obey the same order
+  \item IC2) If the commander is loyal, all loyal lieutenants obey the
+    order he sends.
+  \end{list2}
+\end{list1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{A question}
+
+\begin{list1}
+  \item Consider a case where there is 1 traitor and 3 generals,
+    can we guarantee a correct outcome?
+    \begin{list2}
+      \item (HINT) Lieutenants can relay the commander's order.
+    \end{list2}
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{An Answer}
+
+
+
+\begin{list1}
+  \item Given:  1 traitor and 3 generals.
+  \item To Prove: A correct outcome is not guaranteed
+  \item The idea: Prove One Lieutenant Gets Conflicting Reports And
+    Doesn't know what to do
+\end{list1}
+
+\begin{center}
+  \colorbox{white}{\includegraphics[width=0.9\hsize]{./bgp3.pdf}}  
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Answer Details}
+
+\begin{list1}
+  \item In both cases Loyal Lieutenant 1 receives:
+    \begin{list2}
+      \item Attack order directly from Commander
+      \item Retreat order directly from Lieutenant 2
+    \end{list2}
+  \item Case 1: Lieutenant 2 defects
+    \begin{list2}
+    \item IC2) implies Lieutenant 1 should attack
+    \item Suggests a (faulty) rule: Listen only to the commander
+    \end{list2}
+  \item Case 2: Commander defects
+    \begin{list2}
+    \item If Lieutenant 1 obeys commander he must attack
+    \item If Lieutenant 2 obeys commander he must retreat
+    \item But this violates IC1)
+      \begin{list3}
+        \item Thus, lieutenants need to listen to each other to detect a
+          traitorous commander
+      \end{list3}
+    \end{list2}
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Generalizing the Result}
+
+\begin{list1}
+  \item What if we have $ N > 3 $ generals and $ m < N $ traitors?
+  \item To distinguish this from the 3 general Byzantine General Problem
+    we call these generals \emph{Albanian Generals}.
+   \item In general if $ N < 3 m + 1 $, there is no solution
+     \begin{list2}
+       \item Suppose $ N = 3m $
+       \item Without loss of generality
+         we can model this by partitioning the Albanians
+         \begin{list2}
+           \item 2 Byzantine Lieutenants,
+             each representing  $ m $ Albanian Lieutenants
+           \item 1 Byzantine Commander, representing
+             $ 1 $ Albanian commander and $ m-1 $
+             Albanian Lieutenants
+         \end{list2}
+       \item But this representation is exactly  the unsolvable
+         Byzantine Generals Problem
+     \end{list2}
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Approach to Conflicting Messages}
+
+\begin{list1}
+\item So what should a node do if it gets conflicting messages?
+\item Explode in a fiery cataclysm of doom? No...
+\item Each node  picks a ``representative'' message value
+  using a voting method.
+  \begin{list2}
+  \item Majority
+  \item Median value
+  \item Mean value (for continuous values)
+  \end{list2}
+\item Picking a voting method depends on application and message type
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Approximate Agreement in the BGP 1 of 2}
+
+\begin{list1}
+\item If we have $ N $ generals and $ m \geq \frac{N}{3} $
+  approximate agreement is impossible.
+\item Consider a scenario with 3  Generals and one traitor where they
+  \begin{list2}
+  \item Have synchronized clocks
+  \item All loyal lieutenants  must attack within 10 minutes of each other
+  \end{list2}
+\item This gives rise to modified versions of IC1) and IC2)
+  \begin{list2}
+  \item IC1$)'$ All loyal lieutenants must attack within 10 minutes of
+    each other
+  \item IC2$)'$ If the commander is loyal, all loyal lieutenants must
+    attack within 10 minutes of the time given in his order.
+  \end{list2}
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Approximate Agreement in the BGP 2 of 2}
+
+\begin{list1}
+\item The commander sends a message with a time
+  \begin{list2}
+  \item 1:00 means attack at 1:00
+  \item 2:00 means retreat
+  \end{list2}
+\item Lamport Suggests Each Lieutenant does the following:
+  \begin{list2}
+  \item Step 1) If the commander's message is
+    \begin{list3}
+    \item (a) 1:10 or earlier, attack
+    \item (b) 1:50 or later, retreat
+    \item (c) Otherwise do step 2
+    \end{list3}
+  \item Step 2) Ask other lieutenant what they decided
+    \begin{list3}
+    \item If the other lieutenant decided, do the same action
+    \item Otherwise retreat
+    \end{list3}
+  \end{list2}
+\item It can be shown that this approach fails if the commander
+  is a traitor.
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Oral Message BGP}
+
+\begin{list1}
+\item Oral messages use a reliable channel where:
+  \begin{list2}
+  \item Every sent message is correctly delivered
+  \item The receiver of a message knows who sent it
+  \item The absence of a message can be detected
+  \end{list2}
+\item Lamport et al. developed an Oral Message Algorithm $
+  \mathrm{OM}(m)$, where
+  \begin{list2}
+  \item There are $ N $ generals with
+    \begin{list3}
+    \item 1 Commander
+    \item $ N  - 1 $ Lieutenants
+    \item $ m $ of the generals are loyal
+    \end{list3}
+  \item Each pair of generals has a channel for oral messages
+  \item Can't have too many traitors, requires  $ N \geq 3 m + 1 $
+  \item Use a function to obtain representative value
+    $\mathrm{majority}(v_1, v_2, \dots, v_{N-1})$
+    \begin{list3}
+    \item Can use simple majority,  median for ordered sets or average
+      for continuous values
+    \end{list3}
+  \end{list2}
+\end{list1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{The Oral Message tolerating $m$ traitors,$ \mathrm{OM}(m) $ algorithm}
+\begin{enumerate}
+\item  $ \mathrm{OM}(0) $ ($m = 0$ case, i.e. there are no traitors)
+  \begin{enumerate}
+  \item The commander sends his value to every lieutenant
+  \item Each lieutenant receiving a command uses the value received, if
+    a message does not arrive, uses the value RETREAT
+    
+    
+  \end{enumerate}
+\item  $ \mathrm{OM}(m) $ ($ m > 0$ case, i.e. there are $m$ traitors`)
+  \begin{enumerate}
+  \item The commander sends his value to every lieutenant
+  \item \label{OMstep2} For each Lieutenant $i, 1 \leq i \leq N$ let $v_i$ be the value
+    $i$ receives from the commander or RETREAT if no such value
+    was received.
+    
+    In the next stage, Lieutenant $ i $ will act as a commander of
+    the remaining $ n - 2 $ Lieutenants in $\mathrm{OM}(m-1)$ with
+    order $ v_i $.
+  \item For each node $ i $, let $ j \neq i, 1 \leq j \leq N $,
+    be some other Lieutenant.  Let $ v_j $ be the value $j$ sends to
+    $i$ in Step~\ref{OMstep2} (using $\mathrm{OM}(m-1)$) or else
+    retreat if he receives no such value.
+    
+    Lieutenant $ i $ uses $\mathrm{majority}(v_1, v_2, \dots, v_{N-1})$.
+  \end{enumerate}
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Examples of $\mathrm{OM}(1)$ for $N=4$}
+
+\begin{center}
+  \colorbox{white}{\includegraphics[height=0.9\vsize]{./bgp4.pdf}}  
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Remarks on Correctness of $ \mathrm{OM}(m)$}
+
+\begin{list1}
+\item Theorem: Algorithm  $ \mathrm{OM}(m) $ satisfies IC1 and IC2
+  if there are no more than $m$ traitors and at least $3m$ generals
+  (i.e. $ n > 3m $).
+\item Proof by induction on  $m$.
+  \begin{list2}
+  \item Base Case: $ m = 0 $ means there are no traitors,
+    so $ \mathrm{OM}(0) $ satisfies IC1 and IC2.
+  \item Induction Step: Show that theorem holds for $ \mathrm{OM}(m) $
+    case if the theorem holds for  $ \mathrm{OM}(m-1) $ where $ m > 0 $.
+  \item Case 1: The Commander is loyal.
+    \begin{list3}
+    \item Lemma: For any $m$ and $k$, $ \mathrm{OM}(0) $ satisfies IC2 if
+      there are at least $ 2k + m $ generals and no more than $ k $
+      traitors.
+    \item If $ k = m $ then $ \mathrm{OM}(m) $ satisfies IC2 and
+      since the commander is loyal IC1 holds.
+    \end{list3}
+  \item Case 2: The commander is a traitor.
+    \begin{list3}
+    \item Then there are at most $ m - 1 $ traitorous lieutenants
+      and 1 traitorous commander.
+    \item From our hypothesis are  $ n - 1 >  3m - 1 $ lieutenants,
+      and $ m - 1 $ traitors. $ \mathrm{OM}(m-1) $ on the
+      lieutenants obeys our constraint since $ n - 1 > 3 m - 1 > 3 (m - 1) $.
+    \end{list3}
+  \end{list2}
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Some Cost Measures in Distributed/Parallel Algorithms}
+
+\begin{list1}
+\item Common measures of parallel algorithm resource efficiency are:
+  \begin{list2}
+  \item Run Time - when the last processor finishes
+  \item Number of rounds (for algorithms that synchronize on iterations).
+  \item Number of messages transmitted
+  \item Operations performed by a single processor
+  \item $ \text{Work} = \text{Operations per processor} \times
+    \text{num processors} $.
+  \item Memory needed (per node or global memory required).
+  \end{list2}
+\end{list1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Remarks on Cost/Complexity of $ \mathrm{OM}(m)$}
+
+
+\begin{list2}
+\item Time: The algorithm runs for $ m + 1 $ rounds.
+  \begin{list2}
+  \item Work per round is proportional to the number of messages
+  \end{list2}
+\item Message Count: $O(N^{(m + 1)}) $.
+  \begin{list3}
+  \item Round 1: Commander sends $ N - 1 $ messages
+  \item Round 2: $ N - 1 $ lieutenants act as commanders for $ N - 2
+    $ of their peers for a total of $ (N - 1)(N - 2) $ messages.
+  \item By induction Round $ k, 1 \leq k \leq m + 1 $ requires
+    \begin{equation}
+      \prod_{i=1}^k (N - i) = (N - 1)(N - 2) \dots (N - k)
+    \end{equation}
+  \end{list3}
+\item So the total number of messages is:
+  \begin{equation}
+    \text{Number of Messages} = 
+    \sum_{i=1}^{m+1} \prod_{j=1}^i (N - j) = O(N^{(m + 1)})
+  \end{equation}
+\end{list2}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Concluding Remarks and Alternatives}
+
+\begin{list1}
+\item Number of rounds is inherently $ m+1 $ for this class of problem
+  \begin{itemize}
+  \item Even if the faults happen to be fail stop instead of Byzantine
+  \end{itemize}
+\item Message count is large, since generals must check for altered messages
+  \begin{list2}
+  \item If faults are fail stop, the message count can be reduced to
+   (I think to $ O(m N^2) $ but I'm not sure).
+  \item Lamport et al~\cite{LSP:82}  developed a \emph{written message
+      protocol} (assumes Byzantine Faults)
+    \begin{list3}
+    \item The messages exchanged have tamper resistant signatures appended
+      \begin{list3}
+      \item Forging signatures is hard (correctly guessing has
+        negligible probability)
+      \item Readers of messages can use the signature to detect
+        tampering.
+      \item Increases message size
+      \end{list3}
+    \item For $ N $ generals tolerates up to $ m < \frac{N}{3} $
+      traitors.
+    \item Still takes $ O(m+1) $ rounds and $ O(N^{(m+1)}) $ total messages.
+    \item Can append signatures to message
+    \item In 3 general case, can now detect 1 traitor.
+    \item Dolev and Strong~\cite{DS:83} were able to reduce the number
+      of messages to $ O(N^2) $ messages by avoiding retransmitting
+      messages that were already sent.
+    \end{list3}
+  \end{list2}
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Signed Messages Allow Byzantine Agreement with $ N = 3m $ Generals}
+
+\begin{center}
+  \colorbox{white}{\includegraphics[width=0.9\hsize]{./bgpwm3.pdf}}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{Review and Conclusions}
+
+\begin{list1}
+\item Administrative Details Covered
+\item Brief intro to Ubiquitous Computing (more coverage next lecture)
+\item Review some Background material
+  \begin{list2}
+  \item Lampson's paper on your own.
+  \item Byzantine Generals Problem/Distributed Fault Tolerance
+  \end{list2}
+\item Conclusions on Fault Tolerance
+  \begin{list2}
+  \item Byzantine Generals Problem is a very strong result
+  \item However, reaching consensus is expensive
+  \item Especially for large systems
+  \item Or systems with expensive data communication
+  \item But some applications need it $\dots$.
+  \end{list2}
+\end{list1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\slide{Bibliiography}
+\bibliographystyle{plain}
+\bibliography{master}
+
+\end{document}
+
+
+
+\end{document}

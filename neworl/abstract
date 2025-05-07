@@ -1,0 +1,163 @@
+%% home 8am
+
+%\meettitle{An Umbrella Formalism for Examining Generalizations
+% and Boundary-Case Exceptions for the Second Incompleteness Theorem}
+
+% September 9, 2011
+
+% Dan Willard's talk at the ASL-2012 Conference in Boston
+
+
+\documentclass[bsl,meeting]{asl}
+
+\AbstractsOn
+
+\pagestyle{plain}
+
+\def\urladdr#1{\endgraf\noindent{\it URL Address}: {\tt #1}.}
+
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\NP}{}
+
+\begin{document}
+\thispagestyle{empty}
+
+
+\NP  
+\absauth{Dan E. Willard}
+\meettitle{An Umbrella Formalism for Examining 
+Self-Justifying Systems}
+\affil{Computer Science \& Mathematics Departments, 
+University at Albany, NY 12222}
+\meetemail{dew@cs.albany.edu}
+
+
+
+\thispagestyle{empty}
+
+% \large
+
+\baselineskip = 1.5 \normalbaselineskip 
+
+Let 
+ $Add(x,y,z)$ and    $Mult(x,y,z)$ 
+denote 
+atomic predicates
+ indicating
+$x+y=z$ and
+$x*y=z$. Let  $L^-$ 
+denote a revised language for encoding
+arithmetic that replaces the addition and multiplication
+function symbols with the 
+ $Add(x,y,z)$ and    $Mult(x,y,z)$  predicates.
+During the last ten years, we have published a series of several
+papers,
+ about generalizations and boundary-case exceptions for the
+Second Incompleteness Theorem under such a language $~L^-~$,
+including four papers in the {\it Journal of Symbolic Logic}
+(2001,2002,2005,2006), two in 
+{\it Annals of Pure and Applied Logic} (2006,2007) and one
+in {\it Information and Computation} (2009).
+Among our results were that an
+axiom system
+\cite{ww5}
+ could recognize its
+semantic tableaux consistency while simultaneously proving all
+Peano Arithmetics $\Pi_1$ styled theorems in  
+ $L^-~$'s revised language and recognizing the validity of
+\ep{tota}'s axiom that addition is a total function.
+\begin{equation}
+\label{tota}
+\forall x ~\forall y~ \exists z ~~~Add(x,y,z)~~
+\end{equation}
+At the same time, \cite{ww2,ww7,ww9} showed that analogs
+of this boundary-case exception to the Second Incompleteness
+Theorem 
+for semantic tableaux deduction
+were 
+essentially
+infeasible when the germane axiom system either included
+the analog of \ep{tota}'s totality axiom for multiplication
+or incorporated one of three encodings for I$\Sigma_0$'s axiom
+system. (Part of the reason such generalizations for the 
+Second Incompleteness Theorem were of interest was because
+\cite{ww9} showed that some
+unusual encodings for  I$\Sigma_0$
+were compatible with certain types of boundary-case exceptions
+to the Second Incompleteness Theorem under
+Herbrandized
+ but not semantic tableaux deduction.)
+
+We have recently produced a new 47-page technical report
+\cite{wwnew} 
+that
+provides an umbrella formalism that simplifies, extends and
+unifies several of the preceding results
+from the prior mentioned articles. The Appendix F of 
+\cite{wwnew} also explains the epistemological significance and inherent
+limitations of self-justifying axiom systems. The
+current talk will 
+offer a brief summary of 
+the material in
+\cite{wwnew}'s  47-page technical report.
+
+%\end{document}
+
+
+\begin{thebibliography}{99}
+
+
+
+\bibitem{ww2}
+D. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem 
+Almost 
+to 
+Robinson's Arithmetic'',
+{\it Journal of Symbolic Logic}
+67 (2002) pp. 465--496.
+
+
+\bibitem{ww5}
+D. Willard, 
+``An Exploration of the Partial Respects in which an Axiom
+System Recognizing Solely Addition as a Total Function Can
+Verify Its Own Consistency'', 
+{\it Journal of Symbolic Logic} 70  (2005) pp. 1171-1209. 
+
+\bibitem{ww7}
+D. Willard,  
+``Passive induction and a solution to a Paris-Wilkie 
+question'',
+{\it Annals of Pure and Applied Logic}
+146(2007) 
+pp. 124-149.
+
+\bibitem{ww9}
+D. Willard,  
+``Some Specially Formulated Axiomizations for
+I$\Sigma_0$ 
+Manage to
+Evade
+the Herbrandized Version of the Second Incompleteness Theorem'',
+{\it Information and Computation}
+207(2009)  1078-1093
+
+
+
+\bibitem{wwnew}
+D. Willard,  
+``A Detailed Examination
+of Methods for Unifying, Simplifying and Extending 
+Several
+Results About Self-Justifying Logics'' ................
+
+
+\end{thebibliography}
+
+ 
+
+\end{document}
+

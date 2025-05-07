@@ -1,0 +1,49 @@
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+		
+\begin{center}
+\fbox{\fbox{{\bf Definition$~$}}}
+\end{center}
+
+\noindent
+Axiom system $\alpha$ called
+\fbox{\fbox{{\bf Self-Justifying$~$}}}
+iff:
+\begin{enumerate}
+\item  System  $~\alpha~$  can prove the theorem of its
+	own self-consistency, under some reasonable
+	definition of ``consistency''.
+\item The System    $~\alpha~$  is actually consistent.
+\end{enumerate}
+
+\bigskip
+
+\bigskip
+
+		
+
+\fbox{\fbox{{\bf Kleene's 1938 Lemma$~$}}} For each base axiom
+system $~\alpha,~$ there exists $~\alpha^* \supset \alpha~$
+where $\alpha^*$ satisfies Part-1 of above definition.
+
+
+\bigskip
+
+\bigskip
+\fbox{\fbox{{\bf Proof:$~$}}} Simply set $\alpha^*~=~$Union of $\alpha$
+with {\it added} sentence saying ``This axiom system is consistent''.
+
+
+		
+\begin{center}
+\fbox{\fbox{{\bf But the ``Catch'' is:$~$}}}
+\end{center}
+
+$\alpha^*$ may fail ``Part-2'' condition ... i.e.
+G\"{o}del diagonalization effect causes $\alpha^*$ to be
+inconsistent (and thus useless !! )
+
+
+

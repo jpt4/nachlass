@@ -1,0 +1,880 @@
+%%% sept 8 1pm +1
+
+%WAM - Change the document style and packages used.
+% Uses Matt Welsh's PDF Latex slide generation tools
+% with some local updates
+% Matt Welsh, mdw@cs.berkeley.edu
+% See http://www.cs.berkeley.edu/~mdw/proj/texslides for details.
+
+% The basic document style is 'foils' from the FoilTeX package
+\documentclass[20pt,landscape]{foils}
+% These are my macros for creating slides
+\usepackage{wamslides}
+
+% Basic things that we need are below
+\usepackage{amsmath}
+\usepackage{amstext}
+\usepackage[english]{babel}
+\usepackage{times}
+\usepackage{hyperref}
+\hypersetup{
+  pdfmenubar=true,
+  pdftoolbar=true,
+  pdfpagemode={None}
+}
+\usepackage{pause}
+\usepackage{graphicx}
+
+%%  2006 sept 5  8.20 am 
+%\documentstyle[landscape]{article}
+%\documentstyle[12pt]{article}
+%\documentstyle{article}
+
+%Jerry Mintz 621 2195 and 625 3257
+
+
+% Dan's Macros go here
+
+\def\rrr{\mbox{\bf R}}
+\def\srrr{\mbox{\bf S}}
+\def\mxm{\mbox{\bf m}}
+
+\def\beq{\begin{equation}}
+\def\enq{\end{equation}}
+
+\def\bel{\begin{lemma}}
+\def\enl{\end{lemma}}
+\def\ent{\end{theorem}}
+
+
+\def\bec{\begin{corollary}}
+\def\enc{\end{corollary}}
+
+\def\bed{\begin{description}}
+\def\ennd{\end{description}}
+\def\bee{\begin{enumerate}}
+\def\ene{\end{enumerate}}
+
+% Commented out margin setting overrides
+%\setlength{\textwidth}{6.5 in}
+%%\setlength{\textwidth}{6.5 in}
+%%\setlength{\textwidth}{5.5 in}
+%\setlength{\oddsidemargin}{-0.1 in}
+%\setlength{\evensidemargin}{.0 in}
+%%\setlength{\topmargin}{-.55 in}
+%\setlength{\topmargin}{-1.0 in}
+
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+
+\def\bed{\begin{description}}
+\def\ennd{\end{description}}
+\def\bee{\begin{enumerate}}
+\def\ene{\end{enumerate}}
+
+
+\author{Dan E. Willard}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set headers
+\MyLogo{Dan Willard, Dept. of Computer Science, University at Albany}
+\rightfooter{\quad\textsf{\thepage}}
+
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\slide{On the Mysterious Nature of Logic's Two Incompleteness Theorems}
+
+\LogoOn
+
+\begin{center}
+\vskip 11ex
+Prof. Dan Willard \\
+Department of Computer Science \\
+University at Albany
+
+\vskip 1ex
+{\small dew@cs.albany.edu}
+
+\vskip 7ex
+{\mdwsmall\tt http://www.cs.albany.edu/\verb+~+dew}
+\end{center}
+
+
+\slide{On the Mysterious Nature of Logic's Two Incompleteness Theorems}
+
+
+\begin{list1}
+\item The March 29, 1999 issue of {\it Time Magazine} 
+  stated G\"{o}del's  
+Incompleteness Theorem 
+was one of the
+``20 Greatest Discoveries of the 20th Century''. 
+
+\item
+Albert Einstein has stated
+that  he used to visit the Institute
+of Advanced Studies
+on a  daily basis
+{\it ``just to have the privilege of 
+walking home with Kurt G\"{o}del'' .}
+
+\item Three goals of this talk:
+
+\begin{list3}
+
+\item Provide an informal summary of 
+G\"{o}del's  
+Incompleteness Theorem that is comprehensible to
+the laymen.
+
+\item Explain intuitively why 
+G\"{o}del's  
+Incompleteness Theorem {\it shocked} the world of 1931.
+
+\item 
+Summarize the speaker's four 
+recent
+articles in the
+{\it Journal of Symbolic Logic} that 
+offer a {\it new interpretation} of the significance of
+G\"{o}del's Incompleteness Theorem for philosophy, computer science
+and epistemology.
+\end{list3}
+\item Third subject will help explain 
+{\it to what extent} 
+futuristic computers are likely to possess
+some form (?) of self awareness. 
+
+\end{list1}
+
+
+\slide{Kurt Godel's Two Famous Theorems}
+
+
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+                No logical axiom system or 
+computerized algorithm can identify all
+the True Statements of
+                `` Simple Arithmetic''
+\begin{list3}
+\item \normalsize Here  `` Simple Arithmetic'' designates a language known to
+\newline
+elementary school children, comprising merely the primitives
+of Integer-Addition and Multiplication combined with the
+logical primitives of AND, OR, NOT and an universally
+quantified variable, such as $~$``$~\forall~v~$''.
+\end{list3}
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+                No  Conventional Axiom System 
+                Can Prove a Theorem Formally Confirming
+                Its Own  Self-Consistency.
+\begin{list3}
+\item \normalsize 
+But this defies common sense because human beings would not
+be able to muster the
+psychological energy and physical stamina to think if they did not think
+it was useful !
+\end{list3}\end{description}
+
+\slide{Analogy Between Liar's Paradox and Incompleteness}
+
+\begin{description}
+\item
+{\bf LIAR's PARADOX:$~$} (from ancient Greece) is the
+statement $~${\it ``This sentence is False}''.  $~~$ Is it true
+or false ?
+\begin{list3}
+\normalsize
+\item
+It can't be true because then it is false !
+\item
+It can't be false because then it is tree !
+\item
+{\it Therefore, it can't be true or false !}
+\end{list3}
+\item
+You might think that the Liar's Paradox (LP) 
+{\bf IS UNIMPORTANT} because human speech is 
+{\bf INHERENTLY AMBIGUOUS}, producing some statements that
+are neither true or false.
+\begin{list3}
+\normalsize
+\item
+But the {\it troubling point} is that the language of mathematics
+is supposed to be unambiguous, and there are analogs of LP
+in the language of mathematics, such as:
+\end{list3}
+\end{description}
+\begin{center}
+%\large
+``THE AXIOM SYSTEM $~$``A''$~$ CANNOT PROVE 
+{\bf THIS SENTENCE}''.
+\end{center}
+
+\slide{More About Liar's Paradox (LP) and Incompleteness}
+\normalsize
+\begin{description}
+\item
+You might think that the Liar's Paradox (LP) 
+{\bf IS UNIMPORTANT} because human speech is 
+{\bf INHERENTLY AMBIGUOUS}, producing some statements that
+are neither true or false.
+\begin{list3}
+\normalsize
+\item
+But the {\it troubling point} is that the language of mathematics
+is supposed to be unambiguous, and there are analogs of LP
+in the language of mathematics, such as:
+\begin{center}
+%\large
+$*~~$ ``The axiom system $~$``A''$~$ cannot prove 
+{\bf THIS SENTENCE}''.
+\end{center}
+\end{list3}
+\item
+Analog of LP's puzzling characteristics implies that
+\begin{list3}
+\normalsize
+\item
+$~~$``A''$~$ CANNOT PROVE SENTENCE $~*~$.
+\item
+Hence $*$ is a true statement not provable
+from $~$``A''$~$
+\item Yet G\"{o}del could prove $~*~$ is a well defined sentence
+(using a {\bf VERY COMPLICATED} construction).
+\end{list3}
+\item
+Thus, every axiom system is unable to prove some true sentence!
+\end{description}
+
+
+
+\slide{Summarized Proofs of the Two Incomp Theorems}
+
+
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+                No logical axiom system or 
+computerized algorithm can identify all
+the True Statements of Arithmetic
+                `` Simple Arithmetic''
+\begin{list3}
+\item \normalsize 
+Let $D(A)$ denote the statement that says ``There is no proof
+of this sentence from axiom system A''. G\"{o}del showed how
+$D(A)$ can be encoded in language of arithmetic (which is
+actually a quite complicated point). After that,
+he constructed  a
+proof, analogous to the 
+analysis of the
+Liar's Paradox issue, showing that A cannot prove $D(A)$.
+\end{list3}
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+                No  Conventional Axiom System 
+                Can Prove a Theorem Formally Confirming
+                Its Own  Self-Consistency.
+\begin{list3}
+\item \normalsize 
+{\bf ROUGH INTUITION} is
+G\"{o}del showed that if A could prove its own consistency,
+then it would also prove $D(A)$. But Theorem 1
+shows latter impossible.
+\end{list3}
+\item
+More detailed formal proofs in CSI 430/530 this semester.
+\end{description}
+
+\slide{Retrospective on Liar's Paradox and Incompleteness}
+
+\begin{description}
+\item
+{\bf LIAR's PARADOX:$~$} (from ancient Greece) is the
+statement $~${\it This sentence is False}''.  $~~$ Is it true
+or false ?
+\begin{list3}
+\normalsize
+\item
+It can't be true because then it is false !
+\item
+It can't be false because then it is tree !
+\item
+{\it Therefore, it can't be true or false !}
+\end{list3}
+\item
+You might think that the Liar's Paradox (LP) 
+{\bf IS UNIMPORTANT} because human speech is 
+{\bf INHERENTLY AMBIGUOUS}, producing some statements that
+are neither true or false.
+\begin{list3}
+\normalsize
+\item
+But the {\it troubling point} is that the language of mathematics
+is supposed to be unambiguous, and there are analogs of LP
+in the language of mathematics, such as:
+\end{list3}
+\begin{center}
+%\large
+``THE AXIOM SYSTEM $~$``A''$~$ CANNOT PROVE 
+{\bf THIS SENTENCE}''.
+\end{center}
+\item
+Thus, mathematics has Hidden Ambiguity
+similar to spoken human languages!
+\end{description}
+\slide{Shock Waves Produced by 2 Incompl. Theorems}
+\bee
+\item 
+Large part of 20-th Century Mathematics was stimulated by
+22 Open Questions raised by David Hilbert in 1900.
+\begin{list3}
+\item
+Incompleteness Theorem and its generalizations would solve
+3 of Hilbert's Open Questions.
+\end{list3}
+\item 
+Solution to Hilbert's Second Open Question (about the inability of
+axiom systems to recognize their own consistency) was 
+{\bf THE OPPOSITE} of what Hilbert and also G\"{o}del initially
+anticipated. For example, Hilbert (1922) said:
+\begin{list3}
+\item
+``Where else would the reliability and truth be found 
+if {\bf even mathematical thinking} fails ?  The definitive nature
+of the infinite has become necessary, {\bf NOT MERELY} for the special
+interests of individual sciences, but rather {\bf FOR THE
+HONOR} of human understanding itself$~$ ! ''
+\end{list3}
+\item
+G\"{o}del inserted the following 
+cautious  conclusion in his seminal 1931 paper
+indicating he was uncertain what to conclude ?
+\begin{list3}
+\item
+``It must be expressly noted that
+Proposition XI 
+represents no contradiction of the formalistic
+standpoint of Hilbert. For this standpoint
+presupposes only the existence of a consistency
+proof by finite means, and {\it there might
+conceivably be finite proofs} which cannot
+be stated in P''
+\end{list3}
+\ene
+\clearpage
+\noindent
+{\bf Two Interpretations about 2nd Incompleteness Theorem's Meaning:}
+\bee
+\item
+No {\bf REASONABLE} axiom system can verify its own consistency.
+\item Some unconventional axioms systems {\bf DO EVADE} G\"{o}del's
+Second Theorem.
+\begin{list3}
+\item
+And latter are essential for understanding how humans have a
+{\bf GUT and BLOOD} instinctive ``faith'' in the usefulness
+of their own cogitations.
+\end{list3}
+\ene
+G\"{o}del initially considered (2) possible, and Von Neumann preferred
+(1)'s stronger position. Thus Yourgrau's biography of G\"{o}del states: 
+\begin{list3}
+\item
+``It was Von Neumann however, who argued,
+{\it against G\"{o}del himself,} that the unprovability of
+consistency, as G\"{o}del had demonstrated (in 1931paper), 
+left {\bf no wiggle room} for the Hilbert program.
+{\it Whereas for several years,}
+% (after the publication of his 1931 paper), 
+%%$~$ 
+$\,$G\"{o}del was
+{ cautious not to prejudge} the question of whether
+Hilbert might discover a finitary proof of consistency
+to which G\"{o}del's Second Theorem did not apply. 
+{\it  Von Neumann from the beginning was confident}
+that this would not happen.'' 
+\end{list3}
+Most logicians since 1939 have leaned towards Interpretation (1)
+\begin{list3}
+\item \normalsize
+The speakers 4 recent articles in the 
+{\it Journal of Symbolic Logic} argue that either
+Interpretation (2) or some compromise between
+(1) and (2) is more reasonable.
+\end{list3}
+\slide{\small Summary of Speaker's Philosophical Views}
+\bee
+\item 
+Hilbert was correct when he wrote that:
+\begin{list3} \normalsize
+\item
+``Where else would the reliability and truth be found 
+if {\bf even mathematical thinking} fails ?  The definitive nature
+of the infinite has become necessary, {\bf NOT MERELY} for the special
+interests of individual sciences, but rather {\bf FOR THE
+HONOR} of human understanding itself$~$ ! ''
+\item Otherwise, one cannot explain how humans have a
+gut-and-blood instinct that cogitation is a useful process.
+\item Above {\bf MUST BE TRUE} because 
+it is
+ well-known  that the ``usefulness'' of cogitation implies
+its automatic consistency.
+\end{list3}
+\item
+On the other hand, there is a reason why modern logicians have
+adapted Von Neumann's broader interpretation of the 2nd
+Incompleteness Theorem
+\begin{list3}
+\item
+``Conventional Logics'' are simply unable to verify their own
+consistency.
+\end{list3}
+\ene
+{\bf Forced Conclusion:$~$ } Humans use {\bf UNCONVENTIONAL LOGICS} and
+so will computers in the future, $~$...$~$  as we shall now explain $~$....
+%\slide{\small Notation Used in Willard's Logic Formalisms}
+\clearpage
+\begin{list1}
+\small
+\item  {\bf MAIN NOTATION: }  
+An axiom
+system
+           $~$``A''$~$ is said to
+{\bf recognize}  addition  and multiplication
+as 
+{\bf ``TOTAL FUNCTIONS''} iff it can
+prove:
+\begin{center} 
+%\small
+%\parskip 0 pt
+$~\forall  x ~\forall y~ \exists z ~~A(x,y,z)~~$
+$~~$AND$~~$ $~\forall x ~\forall y ~\exists z ~~M(x,y,z)~$
+\end{center}
+\item
+{\bf Truncated Decimal Multiplication} is an operation which 
+produces a 
+{\bf rounded} scientific number with Max$(n,m)$ digits
+when given
+two  input numbers with $~n~$ and $~m~$ digits.
+\begin{list3}
+\item
+i.e. the product of $2.0001~\times~10^7~$
+with  $3.0002~\times~10^8~$ is approximated as
+ $6.0007~\times~10^{15}~$ (because rounding is employed).
+\end{list3}
+\item
+{\bf Long Decimal Multiplication} is an operation which 
+calculates the multiplicative product of two decimal
+numbers with  full precision.
+\begin{list3}
+\item
+i.e. $~$ $2.0001~\times~10^7~$
+with  $3.0002~\times~10^8~$ is then 
+ $6.00070002~\times~10^{15}~$.
+\end{list3}
+\item
+Our ``unconventional'' axiom systems that 
+{\bf evade} the 2nd Incompleteness Theorem and recognize
+their own consistency will:
+\begin{list3}
+\item
+Treat integer addition and truncated decimal multiplication as
+``total functions''.
+\item
+Treat integer-multiplication and Long Decimal Multiplication as
+3-way relationships {\bf which are not presumed} to be 
+automatically total.
+\end{list3}
+Above formalizes most of applied math's needs and
+can recognize its self consistency 
+under at least some circumstances.
+\end{list1}
+\slide{\small Summary of Willard's Four JSL articles}
+\begin{list1}
+\small
+\item
+JSL 2002 proved essentially all axiom systems recognizing
+integer-multiplication as total function are unable to recognize
+their semantic tableaux consistency.
+\begin{list3}
+\item Thereby answering 1981 open question posed by member
+of Royal Academy of Sciences (Alex Wilkie)
+\end{list3}
+\item
+JSL 2001 proved some axiom systems recognizing {\bf ONLY}
+Addition as a total function can verify their own 
+semantic tableaux consistency.
+\begin{list3}
+\small
+\item Thus partially evading G\"{o}del's 1931 famous result
+\end{list3}
+\item
+JSL 2006 showed distinction between truncated and untruncated
+decimal multiplication {\bf ANALOGOUS} to distinction between
+integer addition and multiplication.
+\begin{list3}
+\small
+\item Former evades and latter reinforces G\"{o}del's 2nd Theorem
+\end{list3}
+\item
+JSL 2005 too complicated to summarize here.
+\begin{list3}
+\item Concerns how semantic tableaux deduction has different
+properties than Frege-Hilbert deduction
+\end{list3}
+\item
+Above 4 topics covered in second semester of Willard's logic course.
+\begin{list3}
+\item 
+\small
+First semester meet TTh 2.45-4PM and studies G\"{o}del's work and classical
+logic.
+\end{list3}
+\end{list1}
+%\end{list3}
+\slide{\small Two Definitions Used in Willard's JSL papers}
+\begin{list1}
+\small
+\item
+For  any initial axiom system, let us define $~$ : 
+\begin{list2}
+\normalsize
+\item {\bf Ref(A)} $~=~$ The union of the axiom system $~A~$ with
+this sentence (looking at itself) is unable to prove
+a theorem affirming the ``inconsistency condition'' $~0=1~$  
+\item {\bf Dizzy(A)} $~=~$ The union of the axiom  $~A~$ with
+the sentence Ref(A).
+\end{list2}
+Kleene (1938) told his students
+that the
+ above concepts were ``well defined'',
+{\bf BUT THEY SHOULD NOT BE USED.}
+\begin{list3}
+\item
+\normalsize
+Difficulty is that Dizzy(A) is typically inconsistent 
+{\rm (thus UTTERLY USELESS) }
+although
+its Ref(A) sentence formally states the contrary.
+%%\begin{quote}
+%%Thus they are both typically silly \& useless ideas
+%% \end{quote}
+\end{list3}
+{\bf Contributions of Willard's JSL-2001 and JSL-2002 papers:}
+\bee
+\item If $~A~$ is an axiom system that recognizes addition {\bf BUT NOT}
+multiplication as a total function then Dizzy(A) works correctly
+(JSL 2001)
+\item In contrast, Dizzy(A) 
+is not viable if $~A~$ recognizes multiplication
+as total (JSL 2002)
+\ene
+{\bf Thus, Item 1 illustrates how formal axiom systems can
+at least partially
+ mimic a
+human's instinctive biological notion
+of  } {\bf ``self righteousness''  !}
+\end{list1}
+\begin{list2}
+\item
+{ Does this indicate that {\bf computers} can
+mimic}  {\bf ``biological self righteousness''  ?}
+\end{list2}
+
+
+\slide{\small Restatement of Prior Slide's Confusing Remarks}
+\begin{list1}
+%\small
+\item
+The concepts of ``Ref(A)'' and ``Dizzy(A)'' are always
+well-defined in a ``syntactic'' sense.
+\begin{list3}
+\normalsize
+\item
+But the latter does not imply that they are
+meaningful in a ``semantic'' sense.
+\item
+For example, Ref(A)'s statement that 
+{\rm ``Dizzy(A) IS CONSISTENT''} could be {\bf FALSE !}
+\end{list3}
+Our  JSL 2001 and 2002 papers show that the question of
+whether Dizzy(A) is consistent 
+{\bf DEPENDS ON WHETHER OR NOT} ``$~A~$'' recognizes
+multiplication as a total function.
+ \begin{list3}
+\normalsize
+\item
+If ``yes'' then Dizzy(A) is inconsistent and hence
+useless.
+\item
+If ``no'' then Dizzy(A) is consistent and hence
+possibly useful.
+\end{list3}
+{\bf FASCINATING OPEN QUESTION : $~$}
+Does this explain how human's have an instinctive 
+appreciation of the usefulness of their cogitation
+processes despite the Liar's Paradox and
+G\"{o}del's two  incompleteness theorems ?
+ \begin{list3}
+\normalsize
+\item
+And can computers mimic a human's biological ``self righteousness''?
+\end{list3}
+\end{list1}
+\slide{\small Why integer addition and multiplication are so different?}
+\begin{list1}
+%\small
+\item
+Consider two sequence of
+non-negative integers, 
+$~a_0,~a_1,~a_2,~~...~$ and  $~b_0,~b_1,~b_2,~~...~$
+defined by the
+following identities:
+\item
+\begin{list3}
+\item
+\normalsize
+$~a_0~=~2~=~  b_0~$ and 
+$~a_{n+1}=~a_{n}~+~a_n~$ and
+$~b_{n+1}~=~b_{n}~*~b_n~$
+\end{list3}
+Then easy to see that
+ $~a_k~=~2^{k+1}~$
+and
+ $~b_k~=~2^{2^k}~$.
+\begin{list3}
+\item
+\normalsize
+Difference between these two magnitudes is striking.
+If $~k~=~100~$ both $~a_{100}~$  and
+$~b_{100}~$ can have their existence proved in an
+approximate 100-line proof.
+However,   $~a_{100}~$  has 100 digits when written
+as a binary number --- while 
+$~b_{100}~$  has $~2^{100}$ digits.
+\begin{list2}
+\item
+\normalsize
+i.e. {\bf MORE DIGITS} that there are atoms in the universe !
+\end{list2}
+\end{list3}
+\item
+Analog of this distinction 
+in JSL papers
+ shows that axiom systems
+recognizing their own consistency 
+{\bf COMPATIBLE} with Addition 
+{\bf BUT NOT} Integer-Multiplication recognized as total.
+\begin{list3}
+\item
+{\bf CLARIFICATION :} $~$We are not denying multiplication is
+a total function.
+\end{list3}
+\item
+Rather point is that axiom systems recognizing their own
+self consistency {\bf ARE CONFUSED} by multiplication's 
+fast growth
+\end{list1}
+\slide{\small Good Questions and Half Decent Answers}
+\begin{list1}
+\item
+Is it problematic that Willard's Four JSL articles do not
+recognize multiplication as a total function .... i.e.
+they are uncertain whether 
+ ``$~\forall x ~\forall y ~\exists z ~~M(x,y,z)~$'' is true ?
+\begin{list3}
+\item
+Part of the answer is that for any 
+{\bf TWO FIXED INTEGERS} $~a~$ and $~b~$, our systems
+ can verify that there exists a third integer
+$~c~$ satisfying $M(a,b,c)$ and the usual associative,
+commutative and distributive principles.
+\item
+Moreover, all usual calculations with integers involve
+quantities less than say $~2^{1,000}~~.~$ Our axiom systems
+can recognize multiplication is ``total'' on this
+localized domain, i.e. that
+ ``$~\forall~ x \, \leq\,  2^{1,000}~~
+ ~\forall~ y \, \leq\,  2^{1,000}~~
+  ~\exists z ~~~M(x,y,z)~$''.
+\end{list3}
+\item
+But can't numbers ever get larger than 
+ $~2^{1,000}~$ in the applied domain of practical mathematics?
+\begin{list3}
+\item
+They certainly can, but those larger quantities are
+typically real
+numbers with bounded precision, where truncated
+decimal multiplication can be applied.
+\end{list3}
+\item { \small
+Thus, most of the practical problems in mathematics involve
+either small integers and/or real numbers of bounded precision,
+{\bf and those are precisely the domains where our 
+``self-justifying'' axiom systems can evade G\"{o}del's
+theorem}.}
+\begin{list3}
+\item
+\small
+Moreover, our approach of truncating away the low order digits
+has many analogs in the techniques used in Calculus and
+Numerical Analysis.
+\end{list3}
+\end{list1}
+\clearpage
+%\slide{\small More Good Questions and Half Decent Answers}
+%\begin{list1}
+%\item
+\noindent
+{\bf ANOTHER QUESTION: $~$} Are there
+more examples
+where a 
+``self justifying''
+axiom system can
+produce the same answers as conventional logics?
+\begin{list3}
+\normalsize
+\item
+One example is that
+ a human being
+clearly does not know the precise number of
+atoms lying in the objects he lifts, their precise weight
+or the precise distance and velocity 
+with which he moves an
+object. Instead, these entities are treated as approximated
+quantities, similar to 
+our truncated
+real numbers.
+\item
+Another example is that
+Bill Gates  can
+{\bf $\,$EASILY$\,$} 
+determine his Microsoft stock is worth 50 billion dollars by
+multiplying 1 billion shares of stock by a say 50-dollar-per-share
+price
+(because our formalism can multiply together two numbers
+when each has a size less than $~2^{1,000}~~),~$
+ Only when one considers integers which have
+{\bf  A
+DAUNTING SIZE}, such as
+having a bit-length proportional to
+ the numbers of atoms in the universe,
+does our formalism 
+drop the axiom 
+that multiplication is a total
+function.
+\end{list3}
+%\end{list1}
+In other words,
+essentially all a human's decisions in manipulating 
+{\bf normal-sized numbers} 
+ can be formalized by a self-justifying 
+axiom system 
+.... Does this mean {\bf  Future Computers} can imitate
+a human's {\bf Gut-and-Blood} biological instincts ?
+
+%ffffffffffffffff
+
+\slide{ \small An Enticing Philosophical Summary}
+\begin{list1}
+\normalsize
+\item
+No one has seriously proposed doing repeated multiplications
+{\bf without rounding} in a pragmatic environment.
+\begin{list3}
+\item
+\normalsize
+The difficulty is that the repeated doubling of the digit
+length of numbers under multiplication causes the
+resultant to gain a digit-length larger than the number atoms
+in the universe --- after only roughly 100 generations.
+\end{list3}
+However in the past, most scholars have dismissed
+this issue as essentially an {\bf  unimportant tiny detail} 
+---- needed to
+pragmatically justify a moderate  element of
+  laziness in the interests of sanity.
+\begin{list3}
+\item
+\normalsize
+In contrast, our 4 JSL articles see such rounding
+operations
+ as
+being {\bf EPISTEMOLOGICALLY ESSENTIAL}
+for Thinkig Beings be able to justify:
+$~~1)~~$ 
+their own consistency and
+$~~2)~~$ 
+the usefulness of their own cogitation processes.
+\end{list3}
+In summary, it is what is needed to
+protect what Hilbert declared was the fundamental
+{\bf ``honor''} of intellectual thought.
+\begin{list3}
+\item
+%\normalsize
+i.e. a ``finitic'' sense in which a Thinking Being, whether
+human or computer, can recognize its
+own consistency !
+
+\end{list3}
+
+\end{list1}
+
+\slide{Concluding Remarks and
+Concluding Joke}
+
+\begin{list1}
+\item 
+Willard's original 1993
+conference
+ paper on this topic represented a perhaps
+0.1 \% Re-Interpretation of 
+G\"{o}del's Centennial 
+Incompleteness
+ Theorem. 
+\item 
+{\bf Ironic Joke : $~$ } 
+The new work in the
+last 13 years is perhaps a Factor-40 Improvement over the prior
+work
+\begin{list3}
+\normalsize
+\item
+i.e.  $~$a$~$ perhaps$~$
+4$~$ \% $~$Re-Interpretation of 
+G\"{o}del's Centennial Incompleteness
+  Theorem. 
+\end{list3}
+\item 
+{\bf Three Serious Remarks : $~$}
+\begin{list3}
+%\normalsize
+\small
+\item
+If this work does represent a 
+``4 \% Re-Interpretation'' of the meaning 
+G\"{o}del's Centennial  Theorem, then this work
+represents a {\bf serious, albeit  limited, result.}
+\item
+Thus while G\"{o}del's work will always be seen as
+historic, it also allows for some serious extensions 
+and  re-interpretations.
+\item
+Our 4 JSL papers are significant because they explain how
+humans and future computers can 
+conceptualize their own self consistencies.
+\end{list3}
+\end{list1}
+More about these topics in CSI 430/530 $~~~$ TTh 2.45--4 PM
+
+
+\end{document}
+

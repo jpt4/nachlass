@@ -1,0 +1,471 @@
+
+%%% sept 5 11 pm
+
+%WAM - Change the document style and packages used.
+% Uses Matt Welsh's PDF Latex slide generation tools
+% with some local updates
+% Matt Welsh, mdw@cs.berkeley.edu
+% See http://www.cs.berkeley.edu/~mdw/proj/texslides for details.
+
+% The basic document style is 'foils' from the FoilTeX package
+\documentclass[20pt,landscape]{foils}
+% These are my macros for creating slides
+\usepackage{wamslides}
+
+% Basic things that we need are below
+\usepackage{amsmath}
+\usepackage{amstext}
+\usepackage[english]{babel}
+\usepackage{times}
+\usepackage{hyperref}
+\hypersetup{
+  pdfmenubar=true,
+  pdftoolbar=true,
+  pdfpagemode={None}
+}
+\usepackage{pause}
+\usepackage{graphicx}
+
+%%  2006 sept 5  8.20 am 
+%\documentstyle[landscape]{article}
+%\documentstyle[12pt]{article}
+%\documentstyle{article}
+
+%Jerry Mintz 621 2195 and 625 3257
+
+
+% Dan's Macros go here
+
+\def\rrr{\mbox{\bf R}}
+\def\srrr{\mbox{\bf S}}
+\def\mxm{\mbox{\bf m}}
+
+\def\beq{\begin{equation}}
+\def\enq{\end{equation}}
+
+\def\bel{\begin{lemma}}
+\def\enl{\end{lemma}}
+\def\ent{\end{theorem}}
+
+
+\def\bec{\begin{corollary}}
+\def\enc{\end{corollary}}
+
+\def\bed{\begin{description}}
+\def\ennd{\end{description}}
+\def\bee{\begin{enumerate}}
+\def\ene{\end{enumerate}}
+
+% Commented out margin setting overrides
+%\setlength{\textwidth}{6.5 in}
+%%\setlength{\textwidth}{6.5 in}
+%%\setlength{\textwidth}{5.5 in}
+%\setlength{\oddsidemargin}{-0.1 in}
+%\setlength{\evensidemargin}{.0 in}
+%%\setlength{\topmargin}{-.55 in}
+%\setlength{\topmargin}{-1.0 in}
+
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+
+
+\author{Dan E. Willard}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set headers
+\MyLogo{Dan Willard, Dept. of Computer Science, University at Albany}
+\rightfooter{\quad\textsf{\thepage}}
+
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\slide{On the Mysterious Nature of Logic's Two Incompleteness Theorems}
+
+\LogoOn
+
+\begin{center}
+\vskip 11ex
+Prof. Dan Willard \\
+Department of Computer Science \\
+University at Albany
+
+\vskip 1ex
+{\small dew@cs.albany.edu}
+
+\vskip 7ex
+{\mdwsmall\tt http://www.cs.albany.edu/\verb+~+dew}
+\end{center}
+
+
+\slide{On the Mysterious Nature of Logic's Two Incompleteness Theorems}
+
+
+\begin{list1}
+\item The March 29, 1999 issue of {\it Time Magazine} 
+  stated Godel's  
+Incompleteness Theorem 
+was one of the
+``20 Discoveries of the 20th Century''. 
+
+\item
+Albert Einstein has stated
+that  he used to visit the Institute
+of Advanced Studies
+on a  daily basis
+{\it ``just to have the previlidge of 
+walking home with Kurt Godel'' .}
+
+\item Three goals of this talk:
+
+\begin{list3}
+
+\item Provide an informal summary of 
+Godel's  
+Incompleteness Theorem that is comprehensible to
+the laymen.
+
+\item Explain ituitively why 
+Godel's  
+Incompleteness Theorem {\it shocked} the world of 1931.
+
+\item 
+Summarize the speaker's four 
+recent
+articles in the
+{\it Journal of Symbolic Logic} that 
+offer a {\it new interpretation} of the significance of
+Godel's Incompleteness Theorem for philosophy, computer science
+and epistemology.
+\end{list3}
+\item Third subject will help explain 
+{\it to what extent} 
+futuristic computers are likely to possess
+some form (?) of self awareness. 
+
+\end{list1}
+
+\large
+
+\slide{Kurt Godel's Two Famous Theorems}
+
+%\small
+
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+                No logical axiom system or 
+computerized algorithm can identify all
+the True Statements of
+                `` Simple Arithmetic''
+\begin{list3}
+\item \normalsize Here  `` Simple Arithmetic'' designates a language known to
+elementary school children, comprising merely the primitives
+of Integer-Addition and Multiplication combined with the
+logical primitives of AND, OR, NOT and an universally
+quantified variable, such as $~$``$~\forall~v~$''.
+\end{list3}
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+                No  Conventional Axiom System 
+                Can Prove a Theorem Formally Confirming
+                Its Own  Self-Consistency.
+\begin{list3}
+\item \normalsize 
+But this defies common sense because human beings would not
+be able to muster the
+psychological energy and physical stamina to think if they did not think
+it was useful !
+\end{list3}\end{description}
+
+\slide{Analogy Between Liar's Paradox and Incompleteness}
+
+\begin{description}
+\item
+{\bf LIAR's PARADOX:$~$} (from ancient Greece) is the
+statement $~${\it This sentence is False}''.  $~~$ Is it true
+or false ?
+\begin{list3}
+\normalsize
+\item
+It can't be true because then it is false !
+\item
+It can't be false because then it is tree !
+\item
+{\it Therefore, it can't be true or false !}
+\end{list3}
+\item
+You might think that the Liar's Paradox (LP) 
+{\bf IS UNIMPORTANT} because human speech is 
+{\bf INHERENTLY AMBIGUOUS}, producing some statements that
+are neither true or false.
+\begin{list3}
+\normalsize
+\item
+But the {\it troubling point} is that the language of mathematics
+is supposed to be unambiguous, and there are analogs of LP
+in the language of mathematics, such as:
+\end{list3}
+\end{description}
+\begin{center}
+%\large
+``THE AXIOM SYSTEM $~$A$~$ CANNOT PROVE 
+{\bf THIS SENTENCE}.
+\end{center}
+
+\slide{More About Liar's Paradox (LP) and Incompleteness}
+\normalsize
+\begin{description}
+\item
+You might think that the Liar's Paradox (LP) 
+{\bf IS UNIMPORTANT} because human speech is 
+{\bf INHERENTLY AMBIGUOUS}, producing some statements that
+are neither true or false.
+\begin{list3}
+\normalsize
+\item
+But the {\it troubling point} is that the language of mathematics
+is supposed to be unambiguous, and there are analogs of LP
+in the language of mathematics, such as:
+\begin{center}
+%\large
+$*~~$ ``The axiom system $~$A$~$ cannot prove 
+{\bf THIS SENTENCE}.
+\end{center}
+\end{list3}
+\item
+Analog of LP's puzzling charactersistics implies that
+\begin{list3}
+\normalsize
+\item
+$~~$A$~$ CANNOT PROVE SENTENCE $~*~$.
+\item
+Hence $*$ is a true statement not proveable
+from $~$A$~$
+\item Yet Godel could prove $~*~$ is a well defined sentence
+(using a {\bf VERY COMPLICATED} constuction).
+\end{list3}
+\item
+Thus, every axiom system is unable to prove some true sentence!
+\end{description}
+
+
+
+
+\end{document}
+\end{quote}
+\end{list3}
+\item The point is that 
+axiom system $~$A$~$ cannot prove or disprove $~*~$ without running
+into trouble, analogous to LP.
+%
+
+% \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Our JSL 2001 \& 2005 Papers Explored:$~$}}}
+
+\medskip
+                Boundary-Case Exceptions to
+the Second Incompleteness Effect
+where an axiom system contains a formal axiom sentence stating:
+\begin{quote}
+                ``I am consistent''  $~~$ i.e. the union of the
+other axioms with
+\fbox{\fbox{{\bf THIS STATEMENT$~$}}} $~$ (looking
+at itself) is consistent.
+\end{quote}
+\fbox{\fbox{{\bf MAIN RESULT$~$}}} $~$ OF $~$JSL $\,$2001 $~$AND  
+\newline JSL 2005
+was
+such Constructions are Reasonable Under Some Very Special and
+\fbox{\fbox{$~$
+Tightly Controlled$~$}} Circumstances.
+
+\clearpage
+
+
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Definition$\,$:$~$}}} 
+Let $A(x,y,z)$ and    $M(x,y,z)$ 
+denote 
+%%two 
+predicates
+ indicating that
+$~x+y=z~$ and
+$x*y=z$. An
+Axiom system is
+said to
+{\bf recognize} addition  and multiply
+as \fbox{\fbox{{\bf  Total Functions  }}} 
+%being 
+iff it can
+prove: 
+\begin{center}
+\LARGE
+$\forall x ~\forall y~ \exists z ~A(x,y,z)~$AND
+$~\forall x ~\forall y ~\exists z ~M(x,y,z)$
+\end{center}
+%%%%%
+%\noindent
+%\fbox{\fbox{{\bf Def: $~$}}} 
+Also, axiom system recognizes Successor as total function
+iff it can prove $~~\forall x ~ \exists z ~A(x,1,z)$.
+
+
+\bigskip
+\bigskip
+
+
+\noindent
+\fbox{\fbox{{\bf Pudl\'{a}k-Solovay Incompleteness Theorem}}}
+No natural axiom system can recognize successor as a total
+function and prove a theorem affirming its
+Hilbert  consistency.
+
+\bigskip
+\bigskip
+
+
+\noindent
+\fbox{\fbox{{\bf Facts about Pudl\'{a}k-Solovay  Theorem}}}
+\begin{enumerate}
+\item
+Never published by either 
+ Pudl\'{a}k or Solovay. 
+\item It is implicit     consequence of combined
+work of Nelson,  Pudl\'{a}k,
+ Solovay and Wilkie-Paris.
+%\item
+% Next transparency summarizes its main idea.
+\end{enumerate}
+
+
+\clearpage
+ \baselineskip = 1.2\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Definition$\,$:$~$}}} 
+Let $A(x,y,z)$ and    $M(x,y,z)$ 
+denote 
+%%two 
+predicates
+ indicating that
+$~x+y=z~$ and
+$x*y=z$. An
+Axiom system is
+said to
+{\bf recognize} addition  and multiply
+as \fbox{\fbox{{\bf  Total Functions  }}} 
+%being 
+iff it can
+prove: 
+\begin{center}
+\LARGE
+$\forall x ~\forall y~ \exists z ~A(x,y,z)~$AND
+$~\forall x ~\forall y ~\exists z ~M(x,y,z)$
+\end{center}
+%%%%%
+%\noindent
+%\fbox{\fbox{{\bf Def: $~$}}} 
+Also, axiom system recognizes Successor as total function
+iff it can prove $~~\forall x ~ \exists z ~A(x,1,z)$.
+
+
+
+
+xxxx
+\slide{An Examination of Godel'a Second Incompleteness Theorem}
+\LogoOn
+
+\begin{center}
+\vskip 11ex
+Prof. Dan Willard \\
+Department of Computer Science \\
+University at Albany
+
+\vskip 1ex
+{\small dew@cs.albany.edu}
+
+\vskip 7ex
+{\mdwsmall\tt http://www.cs.albany.edu/\verb+~+dew}
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{A. Project Summary:}
+
+\begin{list1}
+\item Our main planned research will have two related twin goals.
+  They will be to:
+  \begin{list2}
+  \item Develop new generalizations of G\"{o}del's
+    Second Incompleteness Theorem, and 
+  \item Study unorthodox 
+    axiom systems that partially evade the
+    Second Incompleteness
+    Theorem.
+  \end{list2}
+\item The PI has already  published 15 refereed papers on this subject.
+\end{list1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\slide{On the Mysterious Nature of Godel's Second Incompleteness Theorem
+  and Its Permitted Boundary-Case Exceptions} 
+
+
+\begin{list1}
+\item This talk will discuss both generalizations and boundary-case
+  exceptions permitted by  G\"{o}del's
+  Second Incompleteness Theorem.
+\item It summarizes results published in four recent
+  articles in the JSL (2001,2002,2005,2006)
+\item The 30-page CD-rom version of this talk
+  also discusses philosophical
+  significance of our results. 
+\item  No time to do such  {\it also} in this talk.
+\end{list1}
+
+voodoo
+
+{
+\tiny 
+
+test footnote
+
+
+\small
+
+test small
+
+
+\normalsize
+
+test normal
+
+
+\large
+
+test large
+
+
+\LARGE
+
+test LARGE
+
+
+\small
+
+test small
+
+\clearpage
+
+ccccc
+
+}
+
+ccccc
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "lectnotes"
+%%% End: 

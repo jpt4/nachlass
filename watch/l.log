@@ -1,0 +1,240 @@
+This is pdfTeX, Version 3.14159-13d (Web2C 7.3.1) (format=pdflatex 2001.3.27)  6 SEP 2006 09:42
+**l
+(l.tex[/usr/share/texmf/pdftex/config/pdftex.cfg]
+LaTeX2e <1999/12/01> patch level 1
+Babel <v3.6Z> and hyphenation patterns for american, french, german, ngerman, i
+talian, portuges, russian, spanish, nohyphenation, loaded.
+(/usr/share/texmf/tex/latex/base/latex209.def
+File: latex209.def 1998/05/13 v0.52 Standard LaTeX file
+
+
+          Entering LaTeX 2.09 COMPATIBILITY MODE
+ *************************************************************
+    !!WARNING!!    !!WARNING!!    !!WARNING!!    !!WARNING!!   
+ 
+ This mode attempts to provide an emulation of the LaTeX 2.09
+ author environment so that OLD documents can be successfully
+ processed. It should NOT be used for NEW documents!
+ 
+ New documents should use Standard LaTeX conventions and start
+ with the \documentclass command.
+ 
+ Compatibility mode is UNLIKELY TO WORK with LaTeX 2.09 style
+ files that change any internal macros, especially not with
+ those that change the FONT SELECTION or OUTPUT ROUTINES.
+ 
+ Therefore such style files MUST BE UPDATED to use
+          Current Standard LaTeX: LaTeX2e.
+ If you suspect that you may be using such a style file, which
+ is probably very, very old by now, then you should attempt to
+ get it updated by sending a copy of this error message to the
+ author of that file.
+ *************************************************************
+
+\footheight=\dimen102
+\@maxsep=\dimen103
+\@dblmaxsep=\dimen104
+\@cla=\count79
+\@clb=\count80
+\mscount=\count81
+(/usr/share/texmf/tex/latex/base/tracefnt.sty
+Package: tracefnt 1997/05/29 v3.0j Standard LaTeX package (font tracing)
+\tracingfonts=\count82
+LaTeX Info: Redefining \selectfont on input line 96.
+)
+\symbold=\mathgroup4
+\symsans=\mathgroup5
+\symtypewriter=\mathgroup6
+\symitalic=\mathgroup7
+\symsmallcaps=\mathgroup8
+\symslanted=\mathgroup9
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 288.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 289.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 290.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 296.
+LaTeX Info: Redefining \em on input line 306.
+
+(/usr/share/texmf/tex/latex/base/latexsym.sty
+Package: latexsym 1998/08/17 v2.2e Standard LaTeX package (lasy symbols)
+\symlasy=\mathgroup10
+LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
+(Font)                  U/lasy/m/n --> U/lasy/b/n on input line 42.
+)
+LaTeX Font Info:    Redeclaring math delimiter \lgroup on input line 370.
+LaTeX Font Info:    Redeclaring math delimiter \rgroup on input line 372.
+LaTeX Font Info:    Redeclaring math delimiter \bracevert on input line 374.
+
+(/usr/share/texmf/tex/latex/config/latex209.cfg)
+(/usr/share/texmf/tex/latex/tools/rawfonts.sty
+Package: rawfonts 1994/05/08 Low-level LaTeX 2.09 font compatibility
+
+(/usr/share/texmf/tex/latex/tools/somedefs.sty
+Package: somedefs 1994/06/01 Toolkit for optional definitions
+)
+LaTeX Font Info:    Try loading font information for U+lasy on input line 44.
+
+(/usr/share/texmf/tex/latex/base/ulasy.fd
+File: ulasy.fd 1998/08/17 v2.2eLaTeX symbol font definitions
+)))
+(/usr/share/texmf/tex/latex/base/article.cls
+Document Class: article 1999/09/10 v1.4a Standard LaTeX document class
+(/usr/share/texmf/tex/latex/base/size10.clo
+File: size10.clo 1999/09/10 v1.4a Standard LaTeX file (size option)
+)
+\c@part=\count83
+\c@section=\count84
+\c@subsection=\count85
+\c@subsubsection=\count86
+\c@paragraph=\count87
+\c@subparagraph=\count88
+\c@figure=\count89
+\c@table=\count90
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+Compatibility mode: definition of \rm ignored.
+Compatibility mode: definition of \sf ignored.
+Compatibility mode: definition of \tt ignored.
+Compatibility mode: definition of \bf ignored.
+Compatibility mode: definition of \it ignored.
+Compatibility mode: definition of \sl ignored.
+Compatibility mode: definition of \sc ignored.
+LaTeX Info: Redefining \cal on input line 501.
+LaTeX Info: Redefining \mit on input line 502.
+\bibindent=\dimen105
+)
+(/usr/share/texmf/tex/latex/misc/landscape.sty) (l.aux)
+\openout1 = `l.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 79.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 79.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 79.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <14.4> on input line 83.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 83.
+ [1
+
+[/usr/share/texmf/dvips/config/pdftex.map]] [2] [3]
+Overfull \hbox (68.9636pt too wide) in paragraph at lines 158--160
+[]\OT1/cmr/m/n/14.4 It sum-ma-rizes re-sults pub-lished in four re-cent ar-ti-c
+les in the JSL (2001,2002,2005,2006) 
+ []
+
+[4] [5]
+Overfull \hbox (69.3589pt too wide) in paragraph at lines 214--219
+[]\OT1/cmr/m/n/14.4 New Re-search has found Float-ing Point Arith-metics sup-po
+rt []
+ []
+
+[6
+
+] [7]
+Overfull \hbox (95.88016pt too wide) in paragraph at lines 255--259
+[]\OT1/cmr/m/n/14.4 ``I am con-sis-tent'' $ [] []$ i.e. the union of the other 
+ax-ioms with []
+ []
+
+[8
+
+] [9] [10
+
+] [11]
+Overfull \hbox (12.63272pt too wide) in paragraph at lines 307--319
+\OT1/cmr/m/n/14.4 Although Di-ag-o-nal(A) is well de-fined, Kleene told his stu
+-dents []
+ []
+
+
+Overfull \hbox (11.34657pt too wide) in paragraph at lines 346--352
+[]\OT1/cmr/m/n/14.4 Let us say ax-iom sys-tem $ []\OML/cmm/m/it/14.4 A []$ \OT1
+/cmr/m/n/14.4 can ver-ify ad-di-tion is a []
+ []
+
+[12
+
+]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <17.28> on input line 376.
+ [13
+
+] [14] [15
+
+] [16]
+LaTeX Font Info:    Try loading font information for OMS+cmr on input line 474.
+
+ (/usr/share/texmf/tex/latex/base/omscmr.fd
+File: omscmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <14.4> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 474.
+
+Overfull \hbox (3.13794pt too wide) in paragraph at lines 495--498
+[]\OT1/cmr/m/n/14.4 More ad-vanced method (JSL 2005) uses hy-brid be-tween se-m
+an-tic tableaux
+ []
+
+[17
+
+] [18
+
+] [19] [20
+
+] [21
+
+] [22] [23
+
+] [24] [25
+
+] [26
+
+] [27
+
+] [28
+
+] [29
+
+] [30
+
+] [31]
+[32
+
+] [33
+
+] [34
+
+] [35] [36
+
+] [37] [38
+
+] [39
+
+] [40
+
+] (l.aux) )
+(\end occurred inside a group at level 2) 
+Here is how much of TeX's memory you used:
+ 554 strings out of 50593
+ 5842 string characters out of 692055
+ 48990 words of memory out of 1500001
+ 3540 multiletter control sequences out of 10000+25000
+ 27183 words of font info for 100 fonts, out of 400000 for 1000
+ 26 hyphenation exceptions out of 10000
+ 25i,7n,22p,255b,377s stack positions out of 3000i,500n,3000p,50000b,5000s
+<cmr7.pfb><cmmi7.pfb><cmmi10.pfb><cmsy
+10.pfb><cmmi12.pfb><cmti12.pfb><cmr10.pfb><cmbx12.pfb><cmr12.pfb><cmr17.pfb>
+Output written on l.pdf (40 pages, 144197 bytes).

@@ -1,0 +1,507 @@
+%From ravi@cs.albany.edu Tue Sep  5 17:56:57 2006
+%Date: Tue, 5 Sep 2006 17:10:42 -0400 (EDT)
+%From: S.S.Ravi <ravi@cs.albany.edu>
+%To: dew@cs.albany.edu
+%Subject: latex file for talk (landscape mode)
+
+\documentclass[18pt,landscape]{article}
+
+\setlength{\textheight}{6.5 in}
+\setlength{\textwidth}{9 in}
+\setlength{\oddsidemargin}{-0.25in}
+\setlength{\evensidemargin}{-0.25 in}
+\setlength{\topmargin}{-0.9 in}
+\newcommand{\dunder}[1]{\underline{\underline{#1}}}
+\newcommand{\tcolor}[1]{\textcolor{#1}}
+\newcommand\bulletcolour{\color{MediumBlue}}
+
+%\pagestyle{empty}
+\usepackage{verbatim,array,multicol,palatino,color}
+\usepackage[pdftex]{graphicx}
+%\usepackage{lscape}
+\begin{document}
+
+%\include{mdwslides}
+\include{colourmacros}
+
+\Huge{\sf
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Understanding Protocol Performance and
+                    Robustness}} \\ \medskip
+\tcolor{MediumBlue}{\textbf{of Ad Hoc Networks Through Structural Analysis}}
+\end{center}
+
+\bigskip\bigskip
+
+\noindent
+\textbf{Authors:}
+
+\bigskip
+\begin{itemize}
+\item
+\tcolor{MediumBlue}{C. L. Barrett, M. V. Marathe,
+                              V. S. Anil Kumar} \\
+\tcolor{DarkGreen}{(VBI, Virginia Tech)}
+
+\medskip
+\item
+\tcolor{MediumBlue}{M. Drozda}
+\tcolor{DarkGreen}{(University of Hannover, Germany)}
+
+\medskip
+\item
+\tcolor{MediumBlue}{D. Englehart}
+\tcolor{DarkGreen}{(Penn State University)}
+
+\medskip
+\item
+\tcolor{MediumBlue}{M. Morin}
+\tcolor{DarkGreen}{(University of New Mexico)}
+
+\medskip
+\item
+\tcolor{DarkOrange3}{S. S. Ravi}
+\tcolor{DarkGreen}{(State University of New York at Albany)}
+
+\medskip
+\item
+\tcolor{MediumBlue}{J. P. Smith}
+\tcolor{DarkGreen}{(Los Alamos National Laboratory)}
+\end{itemize}
+
+\vspace*{0.5in}
+
+\begin{center}
+\tcolor{IndianRed1}{\Large{WiMob 2005 -- August 23, 2005}}
+\end{center}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Talk Outline}}
+\end{center}
+
+\bigskip
+\begin{itemize}
+\item  \tcolor{MediumBlue} {Graphs and Structural Analysis}
+
+\bigskip
+\item  \tcolor{MediumBlue} {Random Distribution (RD) and
+       Structured Distribution (SD)}
+
+\bigskip
+\item  \tcolor{MediumBlue} {Structural Analysis}
+
+\bigskip
+\item  \tcolor{MediumBlue} {Protocol Performance}
+
+\bigskip
+\item  \tcolor{MediumBlue} {Network Robustness}
+
+\bigskip
+\item  \tcolor{MediumBlue} {Conclusions}
+\end{itemize}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Graph Model for Ad Hoc Networks}}
+\end{center}
+
+\bigskip
+\begin{itemize}
+\item \tcolor{MediumBlue}{\textbf{Assumptions:}}
+    \begin{itemize}
+       \item \tcolor{MediumBlue}{All nodes have the same transmission range.}
+       \item \tcolor{MediumBlue}{The communication links are bidirectional.}
+       \item \tcolor{MediumBlue}{No obstacles.}
+    \end{itemize}
+
+\bigskip
+\item \tcolor{MediumBlue}{Unit Disk Graphs (or Interference Graphs) -- 
+                          Undirected.}
+\end{itemize}
+
+\bigskip\bigskip
+\vfill\centerline{\includegraphics[width=0.8\textwidth]
+                       {udisk.pdf}}
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Some Structural Parameters for Graphs}}
+\end{center}
+
+\bigskip
+\begin{itemize}
+\item \textbf{Clustering Coefficient} \tcolor{MediumBlue}{($C_v$)}
+
+\begin{center}
+\tcolor{MediumBlue}{$N_v$~:~~  Set of neighbors of node $v$.}
+\end{center}
+
+\tcolor{MediumBlue}{
+\[
+C_v ~~=~~ \frac{\textsf{No.~of~edges~among~}N_v}{|N_v|(|N_v|-1)/2}
+\]
+}
+\tcolor{MediumBlue}{
+\begin{center}
+$0 ~~\leq~~ C_v ~~\leq~~ 1$.
+\end{center}
+}
+\bigskip
+  \begin{itemize}
+     \item \tcolor{MediumBlue}{Provides an indication of the 
+                               connectivity of \\ the nodes in $N_v$.}
+     \bigskip
+     \item \tcolor{MediumBlue}{Studied in [Barrett et al. 2004] for
+                               several \\ mobility models.}
+  \end{itemize}
+\end{itemize}
+
+\clearpage
+\vspace*{1in}
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Structural Parameters (continued)}}
+\end{center}
+
+\bigskip
+\noindent
+\begin{itemize}
+\item \textbf{Diameter}
+
+  \begin{itemize}
+     \item \tcolor{MediumBlue}{Maximum of the shortest path lengths.}
+
+     \bigskip
+     \item \tcolor{MediumBlue}{Indicative of the worst-case
+                               end-to-end delay.}
+
+     \bigskip
+     \item \tcolor{MediumBlue}{Distribution of shortest path lengths
+                               is also of interest.}
+  \end{itemize}
+\end{itemize}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Structural Parameters (continued)}}
+\end{center}
+
+\bigskip
+\noindent
+\begin{itemize}
+\item \textbf{Distance-2~ Matching}
+
+\vspace*{0.5in}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{d2matching.pdf}
+\end{center}
+
+\bigskip\bigskip
+  \begin{itemize}
+     \item \tcolor{MediumBlue}{Maximum size of distance-2 matching is
+            a good  \newline approximation for the instantaneous capacity of
+            \newline the MAC layer [Balakrishnan et al. 2004].}
+  \end{itemize}
+\end{itemize}
+
+\clearpage
+\noindent
+\vspace*{1in}
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Spatial Distributions Considered}}
+\end{center}
+
+\bigskip
+\noindent
+\begin{itemize}
+\item \textbf{Random Distribution (RD)}
+
+  \bigskip\bigskip
+  \begin{itemize}
+     \item \tcolor{MediumBlue}{Nodes distributed uniformly
+            over a rectangular grid.}
+     \bigskip
+     \item \tcolor{MediumBlue}{Nodes move according to
+            Random Waypoint model.}
+  \end{itemize}
+\end{itemize}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Spatial Distributions (continued)}}
+\end{center}
+
+\bigskip
+\noindent
+\begin{itemize}
+\item \textbf{Structured Distribution (SD)}
+
+  \bigskip\bigskip
+  \begin{itemize}
+     \item \tcolor{MediumBlue}{Nodes distributed in an urban region
+            (Downtown of \newline Portland, OR).}
+     \medskip
+     \item \tcolor{MediumBlue}{Size of region:~ 2900m $\times$ 2950m.} 
+  \end{itemize}
+
+\bigskip\bigskip
+\centerline{\includegraphics[width=0.4\textwidth,height=3.5in]
+                       {figs/roads_zoomin.pdf}}
+\end{itemize}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Spatial Distributions (continued)}}
+\end{center}
+
+\bigskip\bigskip
+\noindent
+\begin{itemize}
+     \item \tcolor{MediumBlue}{Mobility model for SD provided by 
+            TRANSIMS, a software tool developed at Los Alamos National
+            Laboratory.}
+     \medskip
+     \item \tcolor{MediumBlue}{Nodes include vehicles and pedestrians.} 
+\end{itemize}
+
+\bigskip\bigskip
+\noindent
+\textbf{Notes:}
+
+\bigskip
+\noindent
+\begin{itemize}
+     \item \tcolor{MediumBlue}{Grid size for RD:~ 2900m $\times$ 2950m.}
+     \medskip
+     \item \tcolor{MediumBlue}{Number of nodes used ~$\approx$~ 2250.} 
+\end{itemize}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Results from Structural Analysis}}
+\end{center}
+
+\vspace*{0.5in}
+
+\noindent
+\textbf{(a) Distribution of Shortest Path Lengths}
+
+\vspace*{-3.5in}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figs/sp5.pdf}
+\end{center}
+
+%\bigskip
+\begin{center}
+\tcolor{MediumBlue}{Range ~~=~~ 150m.}
+\end{center}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Results from Structural Analysis (continued)}}
+\end{center}
+
+\vspace*{0.5in}
+\noindent
+\textbf{(b) Size of Distance-2 Matching}
+%\vspace*{-3.5in}
+\bigskip\bigskip
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figs/rw-trans-d2m.pdf}
+\end{center}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Spatial Variation in Parameters}}
+\end{center}
+
+\vspace*{0.5in}
+\noindent
+\textbf{(a) Shortest Path Distribution}
+
+\bigskip
+%\vspace*{-3.5in}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figs/portland-parts-sp.pdf}
+\end{center}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Spatial Variation in Parameters (continued)}}
+\end{center}
+
+\vspace*{0.5in}
+\noindent
+\textbf{(b) Size of Distance-2 Matching}
+
+\bigskip
+%\vspace*{-3.5in}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figs/portland-d2m.pdf}
+\end{center}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Protocol Performance}}
+\end{center}
+
+\bigskip
+\noindent
+\textbf{Experimental Setup:}
+
+\bigskip
+\begin{itemize}
+\item \tcolor{MediumBlue}{Simulator:~ GloMoSim.}
+
+\medskip
+\item \tcolor{MediumBlue}{IEEE 802.11 for MAC and DSR for routing.}
+
+\medskip
+\item \tcolor{MediumBlue}{No. of connections = 10; at most 15 hops
+              between source and destination.}
+\medskip
+\item \tcolor{MediumBlue}{4000 packets, each of size 128 bytes; 
+              injection rate = 0.025 second.}
+\medskip
+\item \tcolor{MediumBlue}{Simulation time = 100 seconds.}
+
+\medskip
+\item \tcolor{MediumBlue}{Several performance measures including
+       average latency, average number of packets received, average
+       number of control packets in MAC and routing layers.}
+\end{itemize}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Protocol Performance (continued)}}
+\end{center}
+
+\vspace*{0.5in}
+\noindent
+\textbf{(a) Average Latency}
+
+\bigskip
+\vspace*{-3.5in}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figs/2.pdf}
+\end{center}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Protocol Performance (continued)}}
+\end{center}
+
+\vspace*{0.5in}
+\noindent
+\textbf{(b) Number of Routing Layer Control Packets}
+
+\bigskip
+\vspace*{-3.5in}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figs/7.pdf}
+\end{center}
+
+\clearpage
+\vspace*{1in}
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Network Robustness}}
+\end{center}
+
+\vspace*{0.25in}
+\begin{itemize}
+\item \tcolor{MediumBlue}{To study the impact of node/edge 
+       deletions on structural parameters.}
+
+\bigskip
+\item \tcolor{MediumBlue}{Nodes/edges deleted uniformly with
+      a chosen probability.}
+\end{itemize}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Network Robustness (continued)}}
+\end{center}
+
+\vspace*{0.5in}
+\noindent
+\textbf{(a) Average Diameter}
+
+\bigskip
+%\vspace*{-3.5in}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figs/diameter-node.pdf}
+\end{center}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Network Robustness (continued)}}
+\end{center}
+
+\vspace*{0.5in}
+\noindent
+\textbf{(b) Size of Distance-2 Matching}
+
+\bigskip
+%\vspace*{-3.5in}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figs/avg-d2m.pdf}
+\end{center}
+
+\clearpage
+\noindent
+\begin{center}
+\tcolor{MediumBlue}{\textbf{Conclusions and Future Work}}
+\end{center}
+
+\vspace*{0.5in}
+
+\noindent
+\textbf{Conclusions:}
+
+%\medskip
+\begin{itemize}
+\item \tcolor{MediumBlue}{Structural analysis is useful in
+       obtaining a basic understanding of the behavior of an
+       ad~hoc network.}
+
+\bigskip
+\item \tcolor{MediumBlue}{Structural analysis in combination with
+      simulation is very useful in understanding the performance
+      of an ad~hoc \newline network.}
+\end{itemize}
+
+\vspace*{0.5in}
+
+\noindent
+\textbf{Future Work:}
+
+%\medskip
+\begin{itemize}
+\item \tcolor{MediumBlue}{Identify other useful structural parameters.}
+
+\bigskip
+\item \tcolor{MediumBlue}{Study structured distributions with obstacles.} 
+
+\bigskip
+\item \tcolor{MediumBlue}{Allow non-uniform ranges for nodes.}
+\end{itemize}
+
+}
+\end{document}

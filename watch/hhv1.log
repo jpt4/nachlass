@@ -1,0 +1,30 @@
+This is TeX, Version 3.14159 (Web2C 7.3.1) (format=latex 2001.3.27)  6 SEP 2006 23:04
+**hhv1
+(hhv1.tex
+LaTeX2e <1999/12/01> patch level 1
+Babel <v3.6Z> and hyphenation patterns for american, french, german, ngerman, i
+talian, portuges, russian, spanish, nohyphenation, loaded.
+
+! LaTeX Error: File `foils.cls' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: cls)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+         
+l.13 \usepackage
+                {wamslides}^^M
+End of file on the terminal!
+
+ 
+Here is how much of TeX's memory you used:
+ 8 strings out of 20863
+ 69 string characters out of 196073
+ 46322 words of memory out of 350001
+ 3026 multiletter control sequences out of 10000+15000
+ 3640 words of font info for 14 fonts, out of 400000 for 1000
+ 26 hyphenation exceptions out of 10000
+ 10i,0n,7p,72b,7s stack positions out of 3000i,100n,1500p,50000b,4000s
+No pages of output.

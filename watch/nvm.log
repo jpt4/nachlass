@@ -1,0 +1,344 @@
+This is TeX, Version 3.14159 (Web2C 7.3.1) (format=latex 2001.3.27)  8 SEP 2006 22:50
+**nvm
+(nvm.tex
+LaTeX2e <1999/12/01> patch level 1
+Babel <v3.6Z> and hyphenation patterns for american, french, german, ngerman, i
+talian, portuges, russian, spanish, nohyphenation, loaded.
+(/usr/share/texmf/tex/latex/base/article.cls
+Document Class: article 1999/09/10 v1.4a Standard LaTeX document class
+(/usr/share/texmf/tex/latex/base/size10.clo
+File: size10.clo 1999/09/10 v1.4a Standard LaTeX file (size option)
+)
+\c@part=\count79
+\c@section=\count80
+\c@subsection=\count81
+\c@subsubsection=\count82
+\c@paragraph=\count83
+\c@subparagraph=\count84
+\c@figure=\count85
+\c@table=\count86
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+\bibindent=\dimen102
+)
+(/usr/share/texmf/tex/latex/graphics/graphicx.sty
+Package: graphicx 1999/02/16 v1.0f Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texmf/tex/latex/graphics/keyval.sty
+Package: keyval 1999/03/16 v1.13 key=value parser (DPC)
+\KV@toks@=\toks14
+)
+(/usr/share/texmf/tex/latex/graphics/graphics.sty
+Package: graphics 1999/02/16 v1.0l Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texmf/tex/latex/graphics/trig.sty
+Package: trig 1999/03/16 v1.09 sin cos tan (DPC)
+)
+(/usr/share/texmf/tex/latex/config/graphics.cfg)
+Package graphics Info: Driver file: pdftex.def on input line 80.
+
+(/usr/share/texmf/tex/latex/graphics/pdftex.def
+File: pdftex.def 1999/10/13 v0.02r graphics/color for pdftex
+\Gread@gobject=\count87
+
+
+Package graphics Warning: pdftex option does not work with standard TeX.
+
+))
+\Gin@req@height=\dimen103
+\Gin@req@width=\dimen104
+) (/usr/share/texmf/tex/latex/graphics/color.sty
+Package: color 1999/02/16 v1.0i Standard LaTeX Color (DPC)
+
+(/usr/share/texmf/tex/latex/config/color.cfg)
+Package color Info: Driver file: dvips.def on input line 125.
+
+(/usr/share/texmf/tex/latex/graphics/dvips.def
+File: dvips.def 1999/02/16 v3.0i Driver-dependant file (DPC,SPQR)
+)
+(/usr/share/texmf/tex/latex/graphics/dvipsnam.def
+File: dvipsnam.def 1999/02/16 v3.0i Driver-dependant file (DPC,SPQR)
+))
+
+! LaTeX Error: File `pause.sty' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: sty)
+
+Enter file name: 
+Package color Info: Redefining color Salmon on input line 63.
+Package color Info: Redefining color white on input line 96.
+Package color Info: Redefining color black on input line 97.
+Package color Info: Redefining color grey on input line 102.
+Package color Info: Redefining color MidnightBlue on input line 104.
+Package color Info: Redefining color NavyBlue on input line 106.
+Package color Info: Redefining color CornflowerBlue on input line 107.
+Package color Info: Redefining color RoyalBlue on input line 113.
+Package color Info: Redefining color blue on input line 114.
+Package color Info: Redefining color SkyBlue on input line 117.
+Package color Info: Redefining color LightBlue on input line 121.
+Package color Info: Redefining color cyan on input line 127.
+Package color Info: Redefining color LightCyan on input line 128.
+Package color Info: Redefining color CadetBlue on input line 129.
+Package color Info: Redefining color DarkGreen on input line 132.
+Package color Info: Redefining color SeaGreen on input line 135.
+Package color Info: Redefining color PaleGreen on input line 138.
+Package color Info: Redefining color SpringGreen on input line 139.
+Package color Info: Redefining color green on input line 141.
+Package color Info: Redefining color GreenYellow on input line 144.
+Package color Info: Redefining color LimeGreen on input line 145.
+Package color Info: Redefining color YellowGreen on input line 146.
+Package color Info: Redefining color ForestGreen on input line 147.
+Package color Info: Redefining color yellow on input line 154.
+Package color Info: Redefining color gold on input line 155.
+Package color Info: Redefining color brown on input line 171.
+Package color Info: Redefining color orange on input line 175.
+Package color Info: Redefining color OrangeRed on input line 180.
+Package color Info: Redefining color red on input line 181.
+Package color Info: Redefining color DeepPink on input line 183.
+Package color Info: Redefining color pink on input line 184.
+Package color Info: Redefining color VioletRed on input line 189.
+Package color Info: Redefining color magenta on input line 190.
+Package color Info: Redefining color DarkOrchid on input line 195.
+Package color Info: Redefining color BlueViolet on input line 197.
+\c@theorem=\count88
+\c@definition=\count89
+\c@example=\count90
+(nvm.aux)
+\openout1 = `nvm.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 598.
+LaTeX Font Info:    ... okay on input line 598.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 598.
+LaTeX Font Info:    ... okay on input line 598.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 598.
+LaTeX Font Info:    ... okay on input line 598.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 598.
+LaTeX Font Info:    ... okay on input line 598.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 598.
+LaTeX Font Info:    ... okay on input line 598.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 598.
+LaTeX Font Info:    ... okay on input line 598.
+ (/usr/share/texmf/tex/context/base/supp-pdf.tex
+(/usr/share/texmf/tex/context/base/supp-mis.tex
+loading : Context Support Macros / Missing
+\protectiondepth=\count91
+\scratchcounter=\count92
+\scratchdimen=\dimen105
+\scratchskip=\skip43
+\scratchmuskip=\muskip10
+\scratchbox=\box26
+\scratchread=\read1
+\scratchwrite=\write3
+\nextbox=\box27
+\nextdepth=\dimen106
+\everyline=\toks15
+\!!counta=\count93
+\!!countb=\count94
+\recursecounter=\count95
+)
+loading : Context Support Macros / PDF
+! Undefined control sequence.
+<write> \m!systems 
+                    : Why not use pdf(e)TeX binaries?
+l.59 ...!systems}{Why not use pdf(e)TeX binaries?}
+                                                  
+? 
+ : Why not use pdf(e)TeX binaries?
+\nofMPsegments=\count96
+\nofMParguments=\count97
+)
+\openout2 = `colourmacros.aux'.
+
+
+No file colourmacros.tex.
+
+! LaTeX Error: File `titlepgl' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.613   \hspace{-2cm}\includegraphics{titlepgl}
+                                               
+? 
+[1
+
+
+
+]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <17.28> on input line 623.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 623.
+
+
+! LaTeX Error: File `talklogo' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.627     \hspace{-2cm}\includegraphics{talklogo}
+                                                 
+? 
+! Undefined control sequence.
+l.642 \pause
+            
+? 
+LaTeX Font Info:    Try loading font information for OMS+cmr on input line 646.
+
+(/usr/share/texmf/tex/latex/base/omscmr.fd
+File: omscmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <17.28> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 646.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <14.4> on input line 646.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 646.
+
+! Undefined control sequence.
+l.659 \pause
+            
+? 
+! Undefined control sequence.
+l.679 \pause
+            
+? 
+! Undefined control sequence.
+l.692 \pause
+            
+? 
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line 703.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 703.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 703.
+[2]
+
+! LaTeX Error: File `talklogo' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.713     \hspace{-2cm}\includegraphics{talklogo}
+                                                 
+? 
+! Undefined control sequence.
+l.726 \pause
+            
+? 
+! Undefined control sequence.
+l.735 \pause
+            
+? 
+! Undefined control sequence.
+l.743 \pause
+            
+? 
+! Undefined control sequence.
+l.752 \pause
+            
+? 
+[3]
+
+! LaTeX Error: File `talklogo' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.778     \hspace{-2cm}\includegraphics{talklogo}
+                                                 
+? 
+! Undefined control sequence.
+l.801 \pause
+            
+? 
+[4]
+
+! LaTeX Error: File `talklogo' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.837     \hspace{-2cm}\includegraphics{talklogo}
+                                                 
+? 
+! Undefined control sequence.
+l.861 \pause
+            
+? 
+[5]
+
+! LaTeX Error: File `talklogo' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.897     \hspace{-2cm}\includegraphics{talklogo}
+                                                 
+? 
+! Undefined control sequence.
+l.912 \pause
+            
+? 
+! Undefined control sequence.
+l.916 \pause
+            
+? 
+! Undefined control sequence.
+l.920 \pause
+            
+? 
+! Undefined control sequence.
+l.924 \pause
+            
+? 
+! Undefined control sequence.
+l.928 \pause
+            
+? 
+! Undefined control sequence.
+l.932 \pause
+            
+? 
+[6]
+
+! LaTeX Error: File `talklogo' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.965     \hspace{-2cm}\includegraphics{talklogo}
+                                                 
+? 
+! Undefined control sequence.
+l.980 \pause
+            \item
+? 
+! Undefined control sequence.
+l.987 \pause
+            \item
+? 
+! Undefined control sequence.
+l.995 \pause
+            \item
+? 
+[7] (nvm.aux (colourmacros.aux)) ) 
+Here is how much of TeX's memory you used:
+ 1585 strings out of 20863
+ 20837 string characters out of 196073
+ 67796 words of memory out of 350001
+ 4544 multiletter control sequences out of 10000+15000
+ 9768 words of font info for 34 fonts, out of 400000 for 1000
+ 26 hyphenation exceptions out of 10000
+ 25i,9n,21p,194b,306s stack positions out of 3000i,100n,1500p,50000b,4000s
+
+Output written on nvm.dvi (7 pages, 11812 bytes).

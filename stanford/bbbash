@@ -1,0 +1,256 @@
+From me  Wed Mar 16 10:36:00 2005
+Return-Path: <me@localhost.localdomain>
+Received: (from me@localhost)
+	by localhost.localdomain (8.11.2/8.11.2) id j2GFa0c01276
+	for me; Wed, 16 Mar 2005 10:36:00 -0500
+Date: Wed, 16 Mar 2005 10:36:00 -0500
+From: me@localhost.localdomain
+Message-Id: <200503161536.j2GFa0c01276@localhost.localdomain>
+To: me@localhost.localdomain
+Status: R
+
+
+# .bash_profile
+
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+	. ~/.bashrc
+fi
+
+# User specific environment and startup programs
+
+PATH=$PATH:$HOME/bin
+BASH_ENV=$HOME/.bashrc
+
+export BASH_ENV PATH
+set me
+
+alias dirx='dir -t -o |more'
+
+alias emat=' emacs text.tex'
+
+alias mzip=' mount /mnt/zip100.0'
+alias uzip=' umount /mnt/zip100.0'
+
+alias meee=' mount /eee'
+alias ueee=' umount /eee'
+
+
+
+alias sbash=' source bbbash'
+
+alias ebash=' emacs bbbash'
+
+
+alias emm=' emacs n.tex'
+alias emff=' emacs foo.tex'
+
+alias ess=' emacs ss.tex '
+
+alias eplay=' emacs play.tex'
+
+alias cpss=' cp ss.tex '
+
+
+alias cdzz=' cd /mnt/zip100.0'
+alias cdff=' cd /eee/ff'
+
+alias cdwxw=' cd /mnt/zip100.0/work'
+alias cdwxxw=' cd /eee/ppp/apal.5b'
+alias cdww=' cd ~/ppp/pete5'
+alias cdysl=' cd ~/yyy/slide'
+alias cdyd=' cd ~/yyy/slide/dean'
+alias cdss=' cd ~/yyy/slide/stanford'
+alias cdla=' cd ~/yyy/lance'
+alias cdy4=' cd ~/ppp/y4'
+alias cdy5=' cd ~/ppp/y5'
+alias cdja=' cd ~/ppp/y5/jaja'
+alias cdli=' cd ~/ppp/y5/lics'
+alias cdli2=' cd ~/ppp/y5/lics/new2'
+alias cdli3=' cd ~/ppp/y5/lics/new3'
+alias cdli4=' cd ~/ppp/y5/lics/new4'
+alias cdli5=' cd ~/ppp/y5/lics/new5'
+alias cdli6=' cd ~/ppp/y5/lics/new6'
+alias cdli7=' cd ~/ppp/y5/lics/new7'
+alias cdoo=' cd ~/ppp/y5/omega'
+
+
+alias cd6=' cd /mnt/zip100.0/work/ch6'
+
+alias cdph=' cd ~/csi530/phd'
+
+alias cd3=' cd /mnt/zip100.0/work/ch3'
+alias cd1=' cd /mnt/zip100.0/work/ch12'
+
+
+alias cdes=' cd /eee/eeestore'
+alias cdia=' cd /eee/diary'
+
+
+alias cpps=' cd /eee/eeestore ; cp ~/csi530/phd/n.tex'
+alias xxcpes=' cd /eee/eeestore ; cp /mnt/zip100.0/work/n.tex' 
+alias cpes=' cd /eee/eeestore ; cp ~/ppp/y5/lics/n.tex' 
+alias cpds=' cd /eee/eeestore ; cp ~/yyy/slide/dean/ss.tex' 
+alias cp1s=' cd /eee/eeestore ; cp /mnt/zip100.0/work/ch12/n.tex' 
+alias cp3s=' cd /eee/eeestore ; cp /mnt/zip100.0/work/ch3/n.tex' 
+alias cp6s=' cd /eee/eeestore ; cp /mnt/zip100.0/work/ch6/n.tex' 
+
+
+
+
+alias cpnn=' cp n.tex '
+alias cpss=' cp ss.tex '
+alias cpff=' cp foo.tex '
+
+alias mcc=' mcopy n.tex '
+
+alias mconn=' mcopy n.tex '
+
+
+alias emss=' emacs s.tex'
+
+
+
+alias oxww=' cd emacs weight'
+alias xww=' cd ~/ttt ;  emacs weight'
+alias xtt=' cd ~/ttt ;  emacs telephone'
+
+
+alias embb=' cd
+emacs bbbash'
+
+
+alias lzm=' latex n
+dvips n'
+
+alias lzte=' latex tempn
+dvips tempn'
+
+alias prii=' pr n > tempnn
+lpr tempnn'
+
+alias prii2=' pr n2 > tempnn
+lpr tempnn'
+
+alias priin=' latex n
+dvips n'
+
+
+alias priinn=' latex n
+dvips n -pp 0-5'
+
+alias lann=' latex n'
+
+alias lapp=' latex play'
+
+alias cppp=' cp n.tex play.tex '
+
+alias laff=' latex frame'
+
+
+alias gvnn=' latex n
+dvips n -o 
+gv n.ps '
+
+alias gvoo=' latex o
+dvips o -o 
+gv o.ps '
+
+
+alias gvff=' latex foo
+dvips foo -o 
+gv foo.ps '
+
+
+
+alias gvpp=' latex play
+dvips play -o 
+gv play.ps '
+
+
+alias gvxff=' latex frame
+dvips frame  -o 
+gv frame.ps '
+
+
+alias gvoo=' latex o
+dvips o -o 
+gv o.ps '
+
+
+alias proo=' latex o
+dvips o -pp' 
+
+
+alias prnn=' latex n
+dvips n -pp' 
+
+
+alias prff=' latex foo
+dvips foo -pp' 
+
+
+
+alias gvte=' latex tempn
+dvips tempn -o 
+gv tempn.ps '
+
+
+alias cdhh=' cd ~/haller '
+
+alias cdll=' cd ~/lenore '
+
+
+alias cd44=' cd ~/csi403/done '
+
+alias cd53=' cd ~/courses/c530 '
+
+alias cdn4=' cd ~/csi403/newdone '
+
+
+alias cdmath=' cd ~/slidetalk/math '
+
+
+
+alias cdns=' cd ~/nsf/nsf04 '
+
+
+alias cd530=' cd ~/csi530/handout2004'
+
+alias cdset=' cd ~/csi530/handout2004/set.theory'
+
+
+alias cds3=' cd ~/slidetalk/logic3 '
+
+
+
+alias cdbb=' cd ~/slidetalk/berlin '
+
+
+alias cdrr=' cd ~/rebuttal/scg.reply '
+
+alias cdfxf=' cd ~/ppp/fol75b '
+
+alias cd0jj=' cd ~/ppp/jsl4 '
+alias cdjj=' cd ~/ppp/y4/jsl4 '
+alias cdtalk=' cd ~/gggn/talks '
+alias cdasl5=' cd ~/gggn/talks/asl5 '
+
+
+alias cdpp=' cd ~/ppp/pete4 '
+
+alias cdppo=' cd ~/ppp/pete4/old.drafts '
+
+alias cdppl=' cd ~/ppp/pete4/literature '
+
+alias cdppa=' cd ~/ppp/pete4/b.area '
+
+
+alias cdii=' cd ~/ppp/inter '
+
+alias cdfxfa=' cd ~/ppp/fol75/abstract '
+
+alias cdsod=' cd ~/ppp/soda '
+
+alias cdgg=' cd ~/ppp/god3 '
+

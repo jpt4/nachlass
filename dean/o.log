@@ -1,0 +1,283 @@
+This is TeX, Version 3.14159 (Web2C 7.3.1) (format=latex 2001.3.27)  16 MAR 2005 11:10
+**o
+(o.tex
+LaTeX2e <1999/12/01> patch level 1
+Babel <v3.6Z> and hyphenation patterns for american, french, german, ngerman, i
+talian, portuges, russian, spanish, nohyphenation, loaded.
+(/usr/share/texmf/tex/latex/base/article.cls
+Document Class: article 1999/09/10 v1.4a Standard LaTeX document class
+(/usr/share/texmf/tex/latex/base/size11.clo
+File: size11.clo 1999/09/10 v1.4a Standard LaTeX file (size option)
+)
+\c@part=\count79
+\c@section=\count80
+\c@subsection=\count81
+\c@subsubsection=\count82
+\c@paragraph=\count83
+\c@subparagraph=\count84
+\c@figure=\count85
+\c@table=\count86
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+\bibindent=\dimen102
+)
+\c@lecctr=\count87
+ (o.aux)
+\openout1 = `o.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+ (ss.tex
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <24.88> on input line 10.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <20.74> on input line 10.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <17.28> on input line 10.
+ [1
+
+
+]
+Overfull \hbox (20.8471pt too wide) in paragraph at lines 75--76
+ [] 
+ []
+
+
+Overfull \hbox (56.20709pt too wide) in paragraph at lines 81--84
+[]\OT1/cmr/bx/n/24.88 FIRST IN-COM-PLETE-NESS THEOREM:$ []$
+ []
+
+[2
+
+]
+Overfull \hbox (48.2324pt too wide) in paragraph at lines 137--139
+[] 
+ []
+
+LaTeX Font Info:    Try loading font information for OMS+cmss on input line 140
+.
+LaTeX Font Info:    No file OMScmss.fd. on input line 140.
+
+LaTeX Font Warning: Font shape `OMS/cmss/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead
+(Font)              for symbol `textbullet' on input line 140.
+
+
+Overfull \hbox (5.85779pt too wide) in paragraph at lines 155--158
+\OT1/cmss/m/n/24.88 Def-i-ni-tion of Proof Con-sis-tency and to Treat
+ []
+
+[3
+
+]
+Overfull \hbox (22.16682pt too wide) in paragraph at lines 168--169
+[]\OT1/cmss/m/n/24.88 All Branches Con-clude with Con-tra-dict-ing Nodes 
+ []
+
+[4
+
+] [5
+
+]
+Overfull \hbox (6.06332pt too wide) in paragraph at lines 225--229
+[]\OT1/cmr/bx/n/24.88 Definition 1 : $ []$ \OT1/cmss/m/n/24.88 Let $\OML/cmm/m/
+it/24.88 A\OT1/cmr/m/n/24.88 (\OML/cmm/m/it/24.88 x; y; z\OT1/cmr/m/n/24.88 )$ 
+\OT1/cmss/m/n/24.88 and $\OML/cmm/m/it/24.88 M\OT1/cmr/m/n/24.88 (\OML/cmm/m/it
+/24.88 x; y; z\OT1/cmr/m/n/24.88 )$
+ []
+
+
+Overfull \hbox (26.13478pt too wide) in paragraph at lines 246--248
+[]$\OMS/cmss/m/n/24.88 8\OML/cmm/m/it/24.88 x\OMS/cmss/m/n/24.88 8\OML/cmm/m/it
+/24.88 y\OMS/cmss/m/n/24.88 9\OML/cmm/m/it/24.88 z []A\OT1/cmr/m/n/24.88 (\OML/
+cmm/m/it/24.88 x; y; z\OT1/cmr/m/n/24.88 ) [] [] [][] [] []\OMS/cmss/m/n/24.88 
+8\OML/cmm/m/it/24.88 x\OMS/cmss/m/n/24.88 8\OML/cmm/m/it/24.88 y\OMS/cmss/m/n/2
+4.88 9\OML/cmm/m/it/24.88 z []M\OT1/cmr/m/n/24.88 (\OML/cmm/m/it/24.88 x; y; z\
+OT1/cmr/m/n/24.88 )$ 
+ []
+
+
+Overfull \hbox (20.37474pt too wide) in paragraph at lines 255--257
+[] 
+ []
+
+
+Overfull \hbox (3.54958pt too wide) in paragraph at lines 260--264
+\OT1/cmss/m/n/24.88 as to-tal and its Se-man-tic Tableaux con-sis-tency. 
+ []
+
+[6
+
+]
+Overfull \hbox (20.37474pt too wide) in paragraph at lines 267--269
+[] 
+ []
+
+
+Overfull \hbox (3.54958pt too wide) in paragraph at lines 272--276
+\OT1/cmss/m/n/24.88 as to-tal and its Se-man-tic Tableaux con-sis-tency. 
+ []
+
+[7
+
+]
+Overfull \hbox (45.38448pt too wide) in paragraph at lines 342--344
+[] 
+ []
+
+[8
+
+] [9
+
+] [10
+
+] [11
+
+] [12
+
+]
+Overfull \hbox (20.6871pt too wide) in paragraph at lines 476--480
+[]\OT1/cmss/m/n/24.88 Hilbert proofs can be super-exponentially shorter
+ []
+
+[13
+
+] [14
+
+] [15
+
+]
+Overfull \hbox (26.8605pt too wide) in paragraph at lines 545--551
+[]\OT1/cmr/bx/n/24.88 Definition 2 : $ []$ \OT1/cmss/m/n/24.88 Let $ []\OML/cmm
+/m/it/24.88 A\OT1/cmr/m/n/24.88 (\OML/cmm/m/it/24.88 x; y; z\OT1/cmr/m/n/24.88 
+) []$ \OT1/cmss/m/n/24.88 and $ []\OML/cmm/m/it/24.88 M\OT1/cmr/m/n/24.88 (\OML
+/cmm/m/it/24.88 x; y; z\OT1/cmr/m/n/24.88 ) []$
+ []
+
+[16
+
+] [17
+
+] [18
+
+] [19
+
+] [20
+
+]
+Overfull \hbox (13.68561pt too wide) in paragraph at lines 609--613
+$[]$ \OT1/cmss/m/n/24.88 ``Level-i Hy-brids'' be-
+ []
+
+[21
+
+]
+Overfull \hbox (3.65057pt too wide) in paragraph at lines 636--639
+\OT1/cmss/m/n/24.88 Full Hilbert De-duc-tion where an Un-lim-ited Modus
+ []
+
+
+Overfull \hbox (2.84938pt too wide) in paragraph at lines 646--651
+\OT1/cmss/m/n/24.88 the Prin-ci-ple of In-duc-tion (or con-tain any other
+ []
+
+
+Overfull \hbox (16.86508pt too wide) in paragraph at lines 651--654
+[][] \OT1/cmss/m/n/24.88 No
+ []
+
+[22
+
+]
+Overfull \hbox (15.18782pt too wide) in paragraph at lines 665--671
+[]\OT1/cmss/m/n/24.88 Determine what are Hilbert De-duc-tion's analogs
+ []
+
+
+Overfull \hbox (0.92963pt too wide) in paragraph at lines 665--671
+\OT1/cmss/m/n/24.88 Ex-cep-tions to the Sec-ond In-com-plete-ness The-
+ []
+
+
+Overfull \hbox (48.55333pt too wide) in paragraph at lines 675--679
+\OT1/cmss/m/n/24.88 ti-ply as ``To-tal Func-tions'' is for Se-man-tic Tableaux.
+ 
+ []
+
+
+Overfull \hbox (40.48845pt too wide) in paragraph at lines 679--684
+\OT1/cmss/m/n/24.88 of ``Named Con-stant Sym-bols'' $ []\OML/cmm/m/it/24.88 C[]
+ [];  []C[] [];  []C[] [];  [] []::: []$
+ []
+
+[23
+
+] [24
+
+] [25
+
+]
+Overfull \hbox (6.06332pt too wide) in paragraph at lines 722--726
+[]\OT1/cmr/bx/n/24.88 Definition 1 : $ []$ \OT1/cmss/m/n/24.88 Let $\OML/cmm/m/
+it/24.88 A\OT1/cmr/m/n/24.88 (\OML/cmm/m/it/24.88 x; y; z\OT1/cmr/m/n/24.88 )$ 
+\OT1/cmss/m/n/24.88 and $\OML/cmm/m/it/24.88 M\OT1/cmr/m/n/24.88 (\OML/cmm/m/it
+/24.88 x; y; z\OT1/cmr/m/n/24.88 )$
+ []
+
+
+Overfull \hbox (26.13478pt too wide) in paragraph at lines 743--745
+[]$\OMS/cmss/m/n/24.88 8\OML/cmm/m/it/24.88 x\OMS/cmss/m/n/24.88 8\OML/cmm/m/it
+/24.88 y\OMS/cmss/m/n/24.88 9\OML/cmm/m/it/24.88 z []A\OT1/cmr/m/n/24.88 (\OML/
+cmm/m/it/24.88 x; y; z\OT1/cmr/m/n/24.88 ) [] [] [][] [] []\OMS/cmss/m/n/24.88 
+8\OML/cmm/m/it/24.88 x\OMS/cmss/m/n/24.88 8\OML/cmm/m/it/24.88 y\OMS/cmss/m/n/2
+4.88 9\OML/cmm/m/it/24.88 z []M\OT1/cmr/m/n/24.88 (\OML/cmm/m/it/24.88 x; y; z\
+OT1/cmr/m/n/24.88 )$ 
+ []
+
+[26
+
+] [27]
+Overfull \hbox (34.99706pt too wide) in paragraph at lines 778--782
+\OT1/cmss/m/n/24.88 other ax-ioms with []
+ []
+
+
+Overfull \hbox (39.24532pt too wide) in paragraph at lines 783--786
+[] $ []$ \OT1/cmss/m/n/24.88 OF JSL 2001 AND Tableaux
+ []
+
+
+Overfull \hbox (10.7796pt too wide) in paragraph at lines 783--786
+\OT1/cmss/m/n/24.88 Rea-son-able Un-der Prop-erly and Tightly Con-trolled
+ []
+
+[28
+
+]) [29
+
+] (o.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ )
+(\end occurred inside a group at level 1) 
+Here is how much of TeX's memory you used:
+ 238 strings out of 20863
+ 2351 string characters out of 196073
+ 49322 words of memory out of 350001
+ 3240 multiletter control sequences out of 10000+15000
+ 7940 words of font info for 28 fonts, out of 400000 for 1000
+ 26 hyphenation exceptions out of 10000
+ 21i,8n,19p,111b,237s stack positions out of 3000i,100n,1500p,50000b,4000s
+
+Output written on o.dvi (29 pages, 25772 bytes).

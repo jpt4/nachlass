@@ -1,0 +1,3692 @@
+% 2005 Jan 30 5am I added word ``Possibly'' to second to last paragraph
+% 2005 Jan 24 6.2 am
+
+% changed 2b-1 to 2b on jan24 
+
+%another minor correcton done on jan 20 in example 3
+
+
+
+%%%%  3 MINOR CORRECTIONS ON JANUARY 11 OF DRAFT
+%%%    and more fixups on janaury 11 involvinbg changing x to m in
+%%%       exaple 2
+%%%%  SUBMITTED ON JANUARY 10.
+
+%%%%%  IMPORTANT BELOA
+
+%%%%  I also include old for doing
+%%%%   garbage file after document end for doing a future
+%%%%  draft, and alternate starting form. 
+
+
+\documentclass{ieee}
+%\documentclass{wlncs}
+
+%------------------------------------------------------------------------- 
+% 
+% Use \documentclass[pagenumbers]{ieee}
+%
+% to produce page numbers, bottom centered, in the output. Default is 
+% no page numbers for camera-ready copy.
+%
+%------------------------------------------------------------------------- 
+\usepackage{amssymb}
+\usepackage{latexsym}
+
+\usepackage{times}
+
+
+
+\newcommand{\newthmwithin}[3]{\newtheorem{#1q}{#2}[#3]
+                        \newenvironment{#1}{\begin{#1q}\sf}{\end{#1q}}}
+
+\newcommand{\newthm}[3]{\newtheorem{#1q}[#2q]{#3}
+                        \newenvironment{#1}{\begin{#1q}\sf}{\end{#1q}}}
+\newcommand{\newthmm}[3]{\newtheorem{#1q}[#2q]{#3}
+                        \newenvironment{#1}{\begin{#1q}\rm}}
+
+\newtheorem{theorem}{Theorem}
+%\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{fact}{Fact}[section]
+\newcommand{\makenewheading}[1]{\begin{tabbing} {\bf #1:} \end{tabbing}}
+\newcommand{\set}[1]{\{ #1 \}}
+
+\newcommand{\cp}[1]{\mbox{\sc cap}(#1)}
+\newcommand{\dem}[1]{\mbox{\sc dem}(#1)}
+
+%\newenvironment{proof{{\it Proof:}}
+%\newenvironment{proofx}{{\it Proof:}}{$\Box$}
+%\newenvironment{sketchproof}{{\it Sketch of Proof:}}{$\Box$}
+
+\newcommand{\order}[1]{$\mbox{O}\left(#1\right)$}                   
+
+\newcommand{\rootm}{\sqrt{m}}
+
+\newcommand{\floorz}{$ (\lfloor|Z|/2  \rfloor -1) $}
+\newcommand{\mfloorz}{ (\lfloor|Z|/2  \rfloor -1)}
+\newcommand{\mceilz}{ (\lceil|Z|/2 \rceil + 1)}
+\newcommand{\ceilz}{$ (\lceil|Z|/2 \rceil ) $}
+
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\lbound}[1]{$\Omega\left(#1\right)$}
+
+\newcommand{\mod}[1]{\left| #1 \right|}
+\newcommand{\belongs}{$\in$}
+
+
+
+\newcommand{\co}[1]{Corollary \ref{#1}}
+\newcommand{\thx}[1]{Theorem \ref{#1}}
+\newcommand{\lem}[1]{Lemma \ref{#1}}
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\underx}[1]{\underbrace{~ {#1} ~}}
+
+
+
+\begin{document}
+
+ 
+\title{On the Partial Respects in Which an Axiomization
+for Real Valued  Arithmetic Can Verify its own Consistency}
+
+
+\newcommand{\txl}[1]{Tab$- {#1}$}
+
+\def\thasp{Theorem 1's}
+
+\def\thsp{Theorem 1 $\,$ }
+\def\rrr{\mbox{\bf R}}
+\def\srrr{\mbox{\bf S}}
+\def\mxm{\mbox{\bf m}}
+
+\def\beq{\begin{equation}}
+\def\enq{\end{equation}}
+
+\def\bel{\begin{lemma}}
+\def\enl{\end{lemma}}
+
+
+\def\bec{\begin{corollary}}
+\def\enc{\end{corollary}}
+
+\def\bed{\begin{description}}
+\def\ennd{\end{description}}
+\def\bee{\begin{enumerate}}
+\def\ene{\end{enumerate}}
+
+
+
+\author{ 
+{\em Dan E. Willard}
+\thanks{Email=dew@cs.albany.edu;
+State University at Albany, New York 1222;
+Supported Partially by NSF Grant CCR
+99-02726}}
+
+
+
+\maketitle
+\pagestyle{plain}
+
+%\baselineskip =  1.2 \normalbaselineskip
+\baselineskip =  1.1 \normalbaselineskip
+
+
+
+{\bf Abstract.} $~$
+G\"{o}del's Second Incompleteness Theorem states that axiom systems of
+sufficient strength are not able to verify their
+own 
+consistency. We will display a
+% type of 
+partial
+ exception to the
+Second Incompleteness Theorem
+%that is 
+$\, applicable \,$ to a computer's
+instruction set for $\,$floating$\,$ point $\,$arithmetic.
+Our formalism will possess a 
+{\it partial} (although not full) understanding of its own  consistency. 
+
+.
+%and which has provably \cite{ww2}  {\it no formal  analog for integer arithmetic.}
+
+
+%------------------------------------------------------------------------- 
+
+%\baselineskip =  1.05 \normalbaselineskip
+%\baselineskip =  1.03 \normalbaselineskip
+%\baselineskip =  1.01 \normalbaselineskip
+\parskip 2 pt
+%\baselineskip =  2.1 \normalbaselineskip
+
+
+%gggggg
+
+
+%baselineskip = 3.4 \normalbaselineskip 
+
+\baselineskip =  1.0 \normalbaselineskip
+
+
+\section{Introduction}
+%% 2222222222}
+
+
+
+
+
+Let $A(x,y,z)$ 
+denote a 3-way predicate
+{\it about integers}
+ indicating
+$~x+y=z~$.
+Let  $M(x,y,z)$ indicate 
+% denote
+$x*y=z~$.
+%%%  (We will assume that our base axiom system $~\alpha~$
+%%% is able to prove that integer arithmetic
+%%%  satisfies the usual associative, communative, distributive and identity
+%%% axioms associated with the
+%%%  $A(x,y,z)$ 
+%%%  and  $M(x,y,z)$ predicates.)
+An {\it integer arithmetic} axiom system
+	      $~\alpha~$ 
+will be said to
+{\bf recognize} successor, addition  or  multiplication
+as {\bf Total Functions} iff it can
+prove 
+%Equations
+\eq{totdefx1}, 
+\eq{totdefx2} 
+or \eq{totdefx3} respectively.
+\beq 
+\label{totdefx1}
+\forall x ~           \exists z ~~A(x,1,z)~~
+\enq
+\beq 
+\label{totdefx2}
+\forall x ~\forall y~ \exists z ~~A(x,y,z)~~
+\enq
+\beq 
+\label{totdefx3}
+\forall x ~\forall y ~\exists z ~~M(x,y,z)~
+\enq
+Let us say that an
+{\it integer arithmetic} axiom system $~\alpha~$ is of:
+\bed
+\item{    i. }
+{\bf Type-M} iff it can
+formally prove 
+ Equations
+\eq{totdefx1} 
+-- \eq{totdefx3};
+%\item{    2. }
+\item{   ii. }
+{\bf Type-A}
+iff it can prove that addition 
+satisfies
+ Equations
+\eq{totdefx1} 
+and
+ \eq{totdefx2}, but $~\alpha~$ cannot formally prove
+multiplication satisfies 
+ \ep{totdefx3}.
+%\item{    3. }
+\item{  iii. }
+{\bf Type-S}
+iff $~\alpha~$ can prove successor is a total function
+(as specified by \ep{totdefx1}), but it is uncertain about the validity of
+Equations   
+\eq{totdefx2} 
+and
+ \eq{totdefx3}.
+\item{   iv. }
+{\bf Type-NS}
+iff $~\alpha~$
+is unable to prove that any of addition, multiplication or successor
+are total functions
+\ennd
+
+
+ 
+
+
+Fitting's textbook \cite{Fi90} provides
+some formal definitions for semantic tableaux and Hilbert deduction.
+The main prior research about
+generalizations and boundary-case
+exceptions for the Second Incompleteness Theorem
+concerned
+{\it integer arithmetics.}
+Section 2 will offer a
+detailed
+survey of this literature.
+For the purposes of this current introductory
+section, the main points are that:
+%%% We will provide a 
+%%% detailed  literature 
+%%% survey in
+%%% Section 2. For the purposes of this introductory
+%%% section, the salient points are that:
+\bed
+\item{    a)  } 
+Solovay \cite{So94} 
+observed how to modify a formalism of Pudl\'{a}k \cite{Pu85}
+with some additional techniques due to Nelson and Wilkie-Paris
+\cite{Ne86,WP87}
+to demonstrate that 
+consistent Type-S axiom systems $~\alpha~$ are never able to
+prove the non-existence of
+a Hilbert proof of 0=1 from their own set of proper
+axioms.
+The analog of this result for
+Type-M systems under a
+ {\it cut-free deductive
+method}, similar to semantic tableaux,
+appeared in our  article
+\cite{ww2}. It is essentially a
+strengthened version of a formalism  by
+Adamowicz-Zbierski  \cite{Ad2,AZ1}.
+\item{    b)  } 
+On the other hand,
+our second JSL article \cite{ww1}  approached this
+subject in a direction almost  
+opposite to  \cite{ww2}.
+It explored boundary-case exceptions for 
+G\"{o}del's Second Incompleteness Theorem for both
+Type-A and Type-NS systems. It showed that
+Type-A axiom systems
+%%$~\alpha~$
+ are capable of verifying the non-existence of
+a cut-free proof of 0=1 from themselves, and
+Type-NS systems can
+verify the non-existence of
+a Hilbert-proof of 0=1 from themselves.
+\ennd
+In other words, the Items (a) and (b)  list two
+pairs of nearly matching 
+opposing positive and negative
+results.  For Hilbert-deduction \cite{HP91}, this 
+contrast concerns Type S and NS systems.
+For  semantic tableaux \cite{Fi90},
+Herbrand deduction \cite{St77}
+and Gentzen-like cut-free methods \cite{Ta87},
+the above contrast concerns
+Type-M and Type-A systems.
+
+
+
+
+During the last several years, our published articles
+cautiously  used the term
+{\bf ``boundary-case exception''} for the Second Incompleteness Theorem
+to describe our results in say \cite{ww93,ww1,wwis,ww4}.
+This {\it cautious terminology} was employed
+because the contrast between 
+Item (a) and (b)'s opposing
+positive and negative results 
+cannot be ignored. It  indicates
+that there is a {\it strident limit} as to how far Item (b)'s
+partial exceptions to G\"{o}del's Second Incompleteness Theorem
+can be
+plausibly 
+extended {\it for integer arithmetics.}
+
+
+%%%%%  In view of this limitation as to how far Item (b)'s results
+%%%%%  can be 
+%%%%%  extended, several logicians 
+%%%%%  have asked us whether or not Item (b)'s
+%%%%%  boundary-case exceptions has any  significance
+%%%%%  besides being a  mathematical-style result that
+%%%%%  sharpens one's understanding of the Second Incompleteness
+%%%%%  Theorem
+%%%%%  (by defining its boundary limits),
+%%%%%  %(It clearly helps to more precisely identify the  boundary
+%%%%%  %threshold where the Second Incompleteness
+%%%%%  %Theorem ceases to become valid.) 
+%%%%%  
+%%%%%  The answer
+%%%%%  we gave 
+%%%%%  %during  the last several years  
+%%%%%  was quite properly 
+%%%%%  cautious.
+%%%%%  This was mostly
+%%%%%  because the  
+%%%%%  generalizations of the Second Incompleteness Theorem,
+%%%%%  mentioned in Item (a), have considerable implications.
+%%%%%  
+
+In this current article, we will show 
+that there is a
+surprising  type of boundary-case exception to the
+Second Incompleteness Theorem, involving 
+numerical analysis and a computer's instruction set 
+{\it for doing floating point arithmetic.} There is provably no analog
+of this exception for integer arithmetic because 
+\cite{ww2} had essentially proved that
+Type-M axiom systems {\it never 
+verify their own semantic tableaux consistency.} Our new theorem
+will state that 
+an axiom system can evade the semantic tableaux version
+of the Second Incompleteness Theorem and 
+{\it simultaneously recognize}
+all four of the basic arithmetic operations of a computer's
+floating point instruction set to be total functions.
+
+\parskip 4 pt
+
+
+\smallskip
+
+{\bf Intuition Behind Our New Result:} $~$
+As the reader examines the remainder of this article, he should
+keep in mind that most articles  generalizing
+G\"{o}del's Second
+Incompleteness Theorems  have focused
+on the paradigm of {\it integer arithmetic.}
+To avoid the scope of the  Second
+Incompleteness Theorems, we will need to change the
+venue of application from integer arithmetic
+to a computer's floating point
+arithmetic instruction set and to numerical
+analysis.
+
+
+The goal of numerical analysis is to
+examine continuous and 
+differentiable functions, with the aim of finding
+ within an error factor
+denoted as $~\epsilon~,~$ a class of real-number solutions to
+a variety of problems in computational mathematics.
+More precisely for a 
+computation of length $~N~,~$ nearly
+ all problems in
+numerical analysis involve taking limits where  $~\epsilon~$ approaches
+zero as
+  $~N~$ approaches infinity.
+The basic goal of numerical analysis is to find the
+computational algorithms $~A~$ that make
+  $~\epsilon~$ approaches
+zero as fast as possible when
+  $~N~$ approaches infinity.
+
+%The  error factor $~\epsilon~$ typically becomes infinitely small 
+%as the length $~N~$
+%of the computation asymptotically approaches infinity.
+
+Within such a context, all the
+algorithms of numerical analysis \cite{At93,BC3,CB80}
+since the 1950's have used some variant of 
+a computer's floating
+point arithmetic instruction set. 
+Under this formalism,
+real numbers are stored in the computer as  finite 
+bit strings. These finite  strings should
+perhaps be called {\bf ``simulated real-numbers''}
+(because a computer can  never formally represent 
+the 
+ full uncountably large set of real numbers from
+set theory).
+
+
+A simulated
+  real-number $~\rrr~,~$
+using a computer's floating point
+ convention, with a ``mantissa'' $~ \mxm~$ and an ``exponent'' $~E~,~$
+ can thus be formally defined 
+by the equation $~\rrr \, = \,  \mxm \cdot 2^E~$
+--- in a context where
+$~ \mxm~$ is a b-bit binary representation of a real number
+satisfying \eq{mantdef}'s inequality.
+\beq
+\frac{1}{2}~ \leq ~ \mxm~<~ 1 ~~~~~\mbox{OR} ~~~~~ 
+- \, \frac{1}{2}~ \geq ~ \mxm~> ~- 1 
+\label{mantdef}
+\enq
+Our convention for representing floating point arithmetic
+is thus the same as the usual computer
+machine language
+ --- except that we will not place any
+fixed formal limit on the bit-lengths of the mantissa or exponent.
+%Thus unlike modern day computers, we will not place any formal
+%limit on the size of the number $~b~$ (such as a
+% 64 bit length).  
+
+When performing an arithmetic addition, multiplication, subtraction
+or division operation among two real numbers $~\rrr_1~$ and $~\rrr_2~,~$
+whose mantissas  $~ \mxm_1~$ and $~ \mxm_2~$ have lengths equal to
+$~b_1~$   and $~b_2~,~$ we will assume that the resulting computed
+number $~\rrr~$ will have a mantissa whose length 
+equals Max$(b_1,b_2)$.
+Our set of arithmetic operations will be slightly more flexible
+than a
+computer's standard floating point hardware-oriented operations
+because we will 
+have available a fifth 
+floating point
+function, called {\bf  Expand$( \mxm)$}.
+It will  add one
+additional bit of precision to the mantissa by putting a
+new zero digit on its right side.
+For instance, if we take two input simulated real numbers with
+$~b~$ bits of precision and wish to calculate their multiplicative
+product with $~b+j~$ bits of precision then such is feasible
+by first applying $~j~$ iterations of the Expand function and
+then applying Floating-Point multiplication.
+ 
+With the Expand$( \mxm)$ instruction available, we can implement
+all the common 
+numerical analysis textbook algorithms  
+\cite{At93,BC3,CB80}
+and obtain comparable error rates $~\epsilon$.
+% 
+%(The function of Expand$( \mxm)$ is to assure that the  
+%computational error $~\epsilon~$ can be made
+%arbitrarily small.)
+%
+%%%%   
+%%%% (Our results would also hold if $\rrr$'s mantissa had a length of either
+%%%% say Max$(b_1,b_2)+1$ or  Min$(b_1,b_2)$, but the formalism
+%%%% seems more natural
+%%%% when we assume this length is
+%%%% Max$(b_1,b_2)~~)$.  
+%%%% 
+%%%% 
+%%%% Regardless of which  of the three above numeric conventions
+%%%% is used, the floating point
+%%%%  arithmetic operations of addition, multiplication, subtraction
+%%%% or division will need to implement some type of rounding function
+%%%% to formalize their numeric computations of these four arithmetic
+%%%% operations under our defined framework. A pleasing fact is
+%%%% that this error factor will turn out 
+%%%% to be satisfactorily small  when doing the
+%%%% computations of $~\rrr_1\, + \, \rrr_2~,$
+%%%%  $~\rrr_1\, \times \, \rrr_2~,$
+%%%%  $~\rrr_1\, - \, \rrr_2~$ or
+%%%%  $~\rrr_1\, \div \, \rrr_2~$ because 
+%%%% our ability to choose the lengths $~b_1~$   and $~b_2~$ for the 
+%%%%  mantissas of  $~M_1~$ and $~ \mxm_2~$ will be sufficient to 
+%%%% assure that the associated computational algorithms can have 
+%%%% their final error factors $~\epsilon~$ be made arbitrarily tiny
+%%%% --- provided that one is willing to pay the obvious price for doing 
+%%%% computations with slightly larger mantissas. 
+%
+%\bigskip
+%
+%Using this notation, we can now describe our main
+Our main result is that the IS(A) axiom
+system from our JSL-2001 paper \cite{ww1} is capable of
+simultaneously proving its own semantic tableaux 
+consistency and 
+of proving that the operations of Expand$( \mxm)$, 
+addition, multiplication, subtraction
+and division among simulated real-numbers
+are each formally total functions. This result is surprising because
+\cite{ww2} had demonstrated that
+IS(A) 
+and all its possible modifications are unable to prove
+\ep{totdefx3}'s identity 
+ that {\it integer multiplication}
+is a total function.
+
+
+
+Hence, our chief result is that
+the  simulated arithmetic of a computer's
+floating point instruction set is
+quite unlike
+integer arithmetic. The former
+permits semantic-tableaux (or  cut-free) exceptions
+to the Second Incompleteness Theorem
+ --- {\it while the latter
+cannot possibly do the same} because of
+the  problematic nature of
+integer multiplication \cite{ww2}.
+
+\bigskip
+
+For the sake of clarity, our partial evasions of the
+Second Incompleteness
+Theorem {\it do clearly have their limitations.} Our axiom system
+can only partially formalize the notion of an integer
+because it is only a type-A axiom system. Thus,
+it will  recognize
+the operations of successor, integer-addition, integer-subtraction 
+and integer-division (with
+downwards rounding) as total functions
+among integers.
+However, it {\it will not be able} to
+prove integer-multiplication is  total
+(although it can actually recognize 
+integer-multiplication is a
+3-way relation satisfying the usual
+{\it commutative, associative and
+distributive axioms}).
+The key point is that such
+an  axiom system, evading the Second Incompleteness
+Theorem,
+is capable of analyzing a good part of the 
+algorithms from numerical analysis
+--- since it includes the preceding
+capacities {\it together with an ability}
+to recognize that the 
+computerized 
+hardware
+operations
+for simulated real-number arithmetic
+are total functions.
+
+%%%% \begin{enumerate}
+%%%% \item 
+%%%% an ability to prove that 
+%%%%  all four of the
+%%%% basic 
+%%%%  operations of
+%%%%  simulated real-arithmetic
+%%%% are total functions,
+%%%% \item
+%%%% an added ability to  prove that 
+%%%% the three  operations of integer-addition,  integer-subtraction and 
+%%%% integer-division are also  total functions and that integer-multiplication
+%%%% represents a 3-way relation.
+%%%% \end{enumerate}
+
+
+\section{Literature Survey}
+
+It is well known that
+G\"{o}del's famous 1931 paper on incompleteness 
+\cite{Go31}
+was divided
+into two results, called the First and Second Incompleteness
+Theorems. The former theorem (after Rosser
+\cite{Ro36} strengthened it)
+stated that
+it was impossible to construct a recursively enumerable
+and consistent axiom system that could identify all the true statements of
+Integer Arithmetic. (G\"{o}del's initial 1931 version of this theorem
+differed from the
+final G\"{o}del-Rosser result by containing an 
+$\omega -$consistency assumption.) 
+
+\baselineskip = 1.01  \normalbaselineskip 
+%%??? \baselineskip = 1.01  \normalbaselineskip 
+
+The ``Second Incompleteness Theorem''
+in  G\"{o}del's initial 1931 paper 
+had
+stated that neither Peano Arithmetic nor
+any extension of it can confirm its own self-consistency. 
+According to 
+Dawson's
+ biography \cite{Da97} of G\"{o}del,
+the Incompleteness Theorem was not the initial
+goal 
+which G\"{o}del 
+ (in 1929-1930)
+sought. Instead following essentially
+Hilbert's conjecture,   G\"{o}del  sought
+to proceed in the opposite direction (and to
+to extend the Completeness Theorem
+from his 1929 dissertation \cite{FG}
+ so that Peano Arithmetic could
+confirm its own consistency).
+In the end,  G\"{o}del's 1931 research project reached
+a goal opposite to what  both he and Hilbert
+had anticipated.
+It introduced into modern mathematics,  the First and Second
+Incompleteness Theorems. It showed that neither
+Peano Arithmetic nor any of its
+extensions was capable of verifying their own 
+self-consistency.
+
+Let
+$~\alpha~$  denote an axiom system and $~D~$  denote a
+ deduction method. The pair $~( \, \alpha \, , \, D \, )~$
+will be called an {\bf Introspectively Unified Logic} iff
+\begin{description}
+  \item{  A )} one of $~\alpha \,$'s formal theorems
+%% (or alternatively one of its axioms)
+will state that the deduction method $~D~,~$ applied to the
+axiom system $~\alpha~~,~$ will produce a consistent set of theorems,
+%%(using some reasonable definition of consistency), 
+\item{  B ) } and the axiom system $~\alpha ~$ is in fact consistent.
+\end{description}
+Also, an axiom system $~\alpha~$ will be called 
+{\bf Self-Justifying} iff there exists some natural
+deduction method $~D~$ where the ordered pair 
+ $~( \, \alpha \, , \, D \, )~$
+is an Introspectively Unified Logic.
+
+Kleene's Fixed Point Theorem
+%% \cite{Je71,Kl38,Ro67}  
+implies that
+ every
+r.e. axiom system
+$\alpha$ can be easily extended into a broader system
+$\alpha ^{*} $ which satisfies Part-A of the definition
+for Introspective Unification.
+For a fixed deduction method $~D~,~$
+ Kleene essentially proposed
+\cite{Kl38}
+to let  $\alpha ^{*} $ 
+contain all $\, \alpha $'s$\,$ 
+axioms plus the one added axiom sentence below$~$:
+\begin{description}
+\parskip 0 pt
+%\small
+\baselineskip = 1.2 \normalbaselineskip
+\item{} $+~~~$There is no proof 
+(using deduction method $~D~$)$~$
+of the absurdity-sentence ``0=1'' 
+from the  union of
+the axiom system $\alpha $
+%%  $~\alpha~ $
+with
+$\, ~this~ \, $ 
+%(self-referencing)
+sentence  ``+''(looking at itself).
+\end{description}
+%\end{description}
+Kleene explained how
+to apply the Fixed Point Theorem to 
+%formally 
+encode
+a self-referencing statement, similar to the 
+%sentence $~ \, +\,$'s axiom.
+axiom (above).
+However, he pointed out that
+the 
+catch is that
+$\alpha ^{*}$ 
+may be inconsistent even while its added axiom
+formally asserts $\alpha ^{*}$ 's
+consistency. 
+
+For this reason,
+ Kleene,
+Rogers  and 
+Jeroslow 
+\cite{Je71,Kl38,Ro67} 
+each warned their readers
+that most axiom systems, similar to
+$\alpha ^{*}$,
+were  useless
+on account of their inconsistency,
+{\it although they were technically
+well-defined.} 
+In the notation used in this section, the difficulty is that 
+$~(\alpha ^{*},D)~$ may satisfy Part-A but not the
+equally important Part-B of the definition of 
+``introspective unification''. 
+
+This problem arises in
+settings considerably more general than 
+ G\"{o}del's original paradigm,
+where $~\alpha~$  was an extension of Peano Arithmetic.
+For instance,
+\cite{Ad2,AZ96,AZ1,BS76,Bu86,BI95,Fe60,Fr79a,HP91,Lo55,PD83,PW81,Pu85,Pu96,Sm77,So94,Ta0,TMR53,Vi93,WP87,ww2,ww4}
+discuss a variety of
+generalizations of the Second Incompleteness Theorem
+where a similar paradigm occurs.
+
+Our interest in this topic began with the observation
+that there are certain 
+well-defined
+settings where it is feasible
+to construct introspectively unified logics
+$~(~\alpha~,~D~)~$ using the Kleene-like
+``I am consistent'' axioms, analogous to the sentence
+$~+~.~$
+As mentioned by Item (b) in the Introduction chapter,
+ these boundary-case exceptions to the Second Incompleteness
+Theorem include the 
+cases where 
+\bee 
+\item
+ $~\alpha~$ is a Type-NS axiom system and
+$~D~$ represents Hilbert deduction, 
+\item
+$~\alpha~$ is a Type-A axiom system and
+$~D~$ represents some cut-free deductive method, such as
+either semantic tableaux or Herbrand deduction.
+%\cite{Fi90,HP91,St77}. 
+\ene	
+
+As was noted in Section 1,
+the above boundary-case exceptions to the Second Incompleteness
+Theorem interface against two types of generalizations of
+it for cut-permissive and cut-free deduction methods.
+Below is a more detailed
+account about
+these generalizations of the  Second Incompleteness
+Theorem:
+\bed
+\item{   I.  }
+Several generalizations of the  Incompleteness
+Theorem for the case where 
+$~D~$ denotes Hilbert deduction and $~\alpha~$ 
+is a weak axiom system for formalizing integer arithmetic
+have been developed over the last 50
+years. The earliest work on this subject included the proof
+by  Tarski-Mostowski-Robinson \cite{TMR53} that an axiom system
+called Q had the property that Q
+(but none of its proper subsets) were ``essentially undecidable''.
+Bezboruah and  Shepherdson \cite{BS76}  showed
+that a version of the Second Incompleteness Theorem was valid for
+Q. More recent and much stronger results on this subject
+have included Pudl\'{a}k's observation \cite{Pu85} that
+every consistent Type-M axiom system is
+automatically unable to prove  its
+own Hilbert consistency in both a global  and
+a cut-localized sense,
+Wilkie-Paris's observation \cite{WP87}
+that the axiom system I$\Sigma_0+Exp$ is unable to prove the Hilbert
+consistency of $~Q~$, and Nelson's observation
+\cite{Ne86} that
+that many of the properties of the 
+ Tarski-Mostowski-Robinson \cite{TMR53}  axiom system
+Q can be extended to also hold for Type-S axiom systems.
+In 1994, Robert 
+ Solovay \cite{So94} observed that one
+could modify the general methods appearing in Pudl\'{a}k's
+1985 paper \cite{Pu85} with the additional methodologies
+of Nelson and Wilkie-Paris to obtain the following 
+quite universal  generalization of the Second Incompleteness
+theorem:
+\begin{quote}
+{\bf Theorem 1.} $~~$
+{\rm (Solovay's 1994 generalization \cite{So94} of Pudl\'{a}k's Theorem 2.3
+from \cite{Pu85} using the additional
+mathematical methodologies 
+of  Nelson and Wilkie-Paris \cite{Ne86,WP87}.)} $~~$
+{\it No consistent Type-S axiom system,
+formalizing Addition and Multiplication as 3-way
+relations A(x,y,z) and M(x,y,z),
+ can possibly
+	   prove the non-existence of a Hilbert-proof of $~0=1~$
+from itself.}
+\end{quote}
+\item{   II. }
+An open question that Paris-Wilkie
+\cite{PW81} posed in 1981 was to
+determine to what extent an
+analog of the above  \thsp would hold when $~D~$ denoted
+a 
+ cut-free method of deduction, such as
+semantic tableaux \cite{Fi90,Sm68}, Herbrand deduction
+\cite{St77} or the cut-free version of
+the Gentzen's sequent calculus \cite{Ta87}.
+The answer to this question was obtained  by
+Adamowicz-Zbierski
+ and Willard \cite{Ad2,AZ1,ww2}. Thus,
+Adamowicz-Zbierski  developed a cut-free generalization of the
+Second Incompleteness Theorem for the axiom system
+I$\Sigma_0 +\Omega_1$, and Willard generalized 
+it  for  I$\Sigma_0$ and weaker derivatives
+of this system. The main result in
+\cite{ww2} was to construct
+a particular $\Pi_1$ sentence $~V~$ such that no consistent
+Type-M axiom system
+$~\alpha \supset V~$ can prove its own semantic
+tableaux consistency.
+%%%%%%%% ????SAVE FOR LATER
+%%%%%(The initial abbreviated 16-page 
+%%%%%conference-style of
+%%%%%\cite{ww0}'s  result,
+%%%%%with its theorem describing $~V$'s properties,
+%%%%%was shown to Salehi in the year 2000, who then later
+%%%%%in the year 2001 constructed an interesting 
+%%%%%alternate proof of  
+%%%%%I$\Sigma_0$'s incompleteness properties.)
+\ennd
+
+There is also a second class of partial exceptions to the Second
+Incompleteness Theorem. It is not directly related to
+our use of Sentence $~+$'s ``I am consistent'' Kleene-like
+axiom.
+However, it is relevant to Item I and II's
+generalizations of the Second Incompleteness Theorem.
+Therefore, our summary of this topic will be brief.
+
+%It will be helpful to researchers investigating the
+%Second Incompleteness Theorem if we briefly review
+%this further class of results.
+
+
+Let us say a formula $~\varphi(x)~$ 
+is an {\bf Inductive Segment} for the
+axiom system $~\alpha~$ iff $~\alpha~$ can prove:
+\begin{equation}
+\label{dwdw.initdef}
+\label{sc1}
+\small
+\varphi(0)~~~~\mbox{  AND  }~~~~
+\forall~x~~~\varphi(x)~\rightarrow~\varphi(x+1) 
+%% ~~~~\mbox{  AND  }~~~~
+%% \forall~x ~\forall~y<x
+%% ~~~\varphi(x)~\rightarrow~\varphi(y) 
+\end{equation}
+Also, 
+ $~\varphi(x)~$ is 
+called
+a {\bf non-trivial inductive segment}
+relative to $~\alpha~$   if  $~\alpha~$  
+cannot prove $~\forall~x~\varphi(x)~.~$
+Peano Arithmetic has no non-trivial inductive segments,
+but it is known that many other axiom systems do.
+(Some of the prior literature has used the term
+``definable cut'' to  refer to a  
+non-trivial ``inductive segment''.
+We prefer the term ``inductive segment''  because
+the word ``cut'' has a different use
+in the context of
+ Gentzen's
+``cut-free'' sequent calculus \cite{Ta87}.)
+
+
+Let
+$~\lceil ~ \Psi ~ \rceil ~$
+denote $~\Psi\,$'s
+G\"{o}del number,
+and 
+Prf$_\alpha^D \, \,(t,p)$
+denote $~p~$ is a proof
+of the theorem $~t~$ from the axiom system $~\alpha~$ using the
+deduction method $~D~$. Then
+$~\alpha~$ will be said to recognize its 
+{\bf localized $(\alpha,D)-$consistency property} if
+$~\alpha~$ can prove simultaneously the validity 
+of  Equations \eq{sc1} and \eq{sc2}. 
+\begin{equation}
+\label{sc2}
+\forall~p~~~~~~ \{ ~~~\varphi(p)~~\rightarrow~~
+\neg~\mbox{Prf}_\alpha^D \, ~(~\lceil 0=1 \rceil~,~p~)~~~ \}
+\end{equation}
+A large literature
+\cite{Fr79b,Ha71,HP91,Kr87,KT74,Ne86,PD83,Pu85,PW81,Pu96,So94,Sv83,Vi90,Vi93,VH73,WP87}
+has studied such 
+localized $(\alpha,D)-$consistency statements. The strongest results
+about this topic were obtained by Pudl\'{a}k \cite{Pu85}.
+He noted that all finite sequential axiom systems have
+an inductive segment $~\varphi~$ such that 
+$~\alpha~$ can prove simultaneously the validity 
+of  Equations \eq{sc1} and \eq{sc2} when $~D~$ denotes a
+cut-free method of deduction, similar to say semantic tableaux
+or Herbrand deduction. Pudl\'{a}k also
+demonstrated that
+no analog of this result holds
+when $~D~$
+denotes a cut-permissive method of deduction, similar to
+Hilbert deduction.
+
+The partial analogy between 
+the above local consistency formalism
+ and our notion of an ``introspectively unified logic''
+is that they both represent types of exceptions to the
+Second Incompleteness Theorem  --- {\it which are prohibited
+from becoming 
+excessively strong
+by the Second Incompleteness 
+Theorem.} However, the two approaches otherwise
+differ
+greatly.
+They possess different goals,
+advantages and disadvantages. For instance,
+our use of Kleene-like
+``I am consistent'' axioms has the virtue of allowing an
+axiom system to recognize its self-consistency in a global
+sense (not  relying upon
+\ep{sc2}'s localized consistency formalism.)
+On the other hand,  axiom systems relying upon
+\ep{sc2}'s localized consistency
+property are not prohibited from
+recognizing integer multiplication as a total
+function.
+
+While not germane to our particular goals in this article,
+the 
+literature
+\cite{Fr79b,Ha71,HP91,Kr87,KT74,Ne86,PD83,Pu85,PW81,Pu96,So94,Sv83,Vi90,Vi93,VH73,WP87}
+about Equation \eq{sc2} 
+%about Equations \eq{sc1}  and \eq{sc2} 
+is fascinating. We strongly recommend it to the
+reader.
+
+
+%%% It is difficult to compare these two
+%%% approaches in further detail because the immense power of the
+%%% Second Incompleteness prevents the construction of
+%%% a type of idealized hybrid formalism that combines their
+%%% different advantages and goals. 
+%%% In essence, these two
+%%% approaches differ fundamentally from each other 
+%%% because they
+%%% are exploring different types of boundary-case
+%%% circumstances where the 
+%%% force of the Second Incompleteness Theorem can be
+%%% evaded. In each of our published articles, we 
+%%% have cited the literature about 
+%%% \ep{sc2}'s alternate method of evading the Second Incompleteness
+%%% Theorem because the research community can benefit from being
+%%% aware of these two different approaches.
+
+
+
+\section{Description of Main Results}
+% 33333333}
+
+Define a mapping $ ~ \, F(a_1,a_2...a_j)~ \, $ 
+to be a {\bf Non-Growth} function
+iff  
+$ F(a_1,a_2,...a_j) 
+\leq   Maximum(a_1,a_2,...a_j)$
+for all values of $a_1,a_2,...a_j$. Six  examples of  
+non-growth functions are
+{\it Integer Subtraction} 
+(where $~x-y~$ is defined to equal zero when
+ $~x \leq y~),~~$
+{\it Integer 
+Division}
+(where $~x \div y~$ is defined to equal
+$~x~$ when $~y=0~,~$ and
+it equals $~\lfloor ~x/y ~\rfloor~$ otherwise),
+$~~Maximum(x,y),~~$
+$ Logarithm(x)$,$~$
+$Root(x,y) \, =  \, \lceil  \, x^{1/y} \,  \rceil$ and
+$Count(x,j)$  designating the number of ``1'' bits
+among $ \, x$'s rightmost $ \, j \, $ bits.
+These function are called the
+{\bf Grounding Functions}.
+
+The term
+{\bf U-Grounding Function} will refer to 
+a set of eight operations, which includes the
+six non-growth ``Grounding''
+functions plus the {\it growth operations} of addition and
+{\it Double$(x)=x+x$.} 
+For simplicity, we will use such a  U-Grounding language.
+Its notation is technically unnecessary --- because
+a system that uses 
+ the
+combination of \ep{dwdw.addr} (which implies Addition and Doubling
+are total functions) along with our first
+ six non-growth U-Grounding operations
+would have properties similar to the U-Grounding language.
+\begin{equation}
+\forall x~
+\forall y ~ \exists z ~~~~ 
+x~=~ z~-~y
+\label{dwdw.addr}
+\end{equation}
+However,
+the U-Grounded notation convention makes it easier to
+present our results.
+
+
+
+The use of logic's 
+conventional 
+notation about $\Pi_n$ and $\Sigma_m$ sentences
+is technically
+inappropriate in this paper because this notation
+(with its Multiplication Function symbol)
+is suitable only for  axiom systems 
+which recognize multiplication as a total function. Instead, our
+analogs for
+ $\Pi_n$ and $\Sigma_m$ in the U-Grounding language
+are called
+$\Pi_n^*$ and $\Sigma_m^*$.
+Here, 
+a {\it term} $~\, t \, ~$ is  defined to be a constant, variable
+ or a U-Grounding function symbol (whose input arguments are recursively
+defined
+terms). Also, 
+the quantifiers in the wffs
+$~ \forall ~ v \leq t~~ \Psi (v)~$ and $~ \exists ~ v \leq t~~ \Psi (v)$
+are called {\it bounded quantifiers}.
+If 
+$\Phi$ is a formula that uses
+the U-Grounding
+primitives as its function symbols
+ and the
+two relation symbols of  ``$~=~$'' and
+``$~ \leq ~$'', then this formula will be called
+$\Delta_0^*$. 
+Following logic's conventional notation, every
+$\Delta_0^*$ formula, will also be considered to
+satisfy the 
+``$~\Pi_0^{* }~$''  and  ``$~\Sigma_0^{* }~$'' conditions.
+For $~n \geq 1~$,
+ a formula 
+$\Upsilon$ shall be  called
+ $~\Pi_n^{* }~$
+iff it is 
+written in the form 
+$\forall v_1 ~ \forall v_2 ~...~ \forall v_k ~~~ \Phi,~~~$  where
+$\Phi$ is  $~\Sigma_{n-1}^{* }~$.
+Likewise,
+$\Upsilon$ is called
+ $~\Sigma_n^{* }~$
+iff it is
+written in the form 
+$\exists v_1 ~ \exists v_2 ~...~ \exists v_k ~~~ \Phi,~~~$  where
+$\Phi$ is  $~\Pi_{n-1}^{* }~$. 
+
+Several of our papers have also used a notation convention
+referring to  $~\Pi_n^-~$ and 
+ $~\Sigma_n^-~$ sentences. This construct is defined as the
+same as the preceding paragraph's 
+ $~\Pi_n^*~$ and 
+ $~\Sigma_n^*~$ sentences except that the 
+ $~\Pi_n^-~$ and 
+ $~\Sigma_n^-~$ sentences use  a notation convention based around the
+six Grounding functions --- instead of the eight U-Grounding functions.
+
+In essence, either notation is reasonable. They produce essentially the
+same style of results for axiom systems
+that recognize addition as a total function.
+More precisely, a Grounding
+system $~\alpha~$ {\it that formally includes
+\ep{dwdw.addr}
+as a proper axiom} has similar properties to a U-Grounding
+axiom system  $~\alpha^*.~$ 
+
+The reason  our  articles
+have vacillated 
+between these two notation conventions
+is that
+each has its separate advantages.
+The U-Grounding notation leads to somewhat
+simpler proof-constructions
+ for axiom systems that recognize addition as a total
+function. On the other hand the
+slightly more cumbersome Grounding language
+notation allows us to also discuss 
+axiom systems
+that fail to recognize addition as a total function, such as
+for example 
+Page 1's Type-S and Type-NS axiom systems.
+
+In the current article, we will focus exclusively on
+axiom systems that recognize addition as a total
+function. It will therefore be more convenient to
+employ the U-Grounding notation.
+In this notation, the main result from our JSL-2001 paper
+is the following theorem:
+
+\setcounter{theorem}{1}
+
+\begin{theorem}
+\label{t2001}. $\,$ \cite{ww1}  $\,$
+Let $~A~$ denote any consistent axiom system employing the
+U-Grounding language. Then there exists a
+second self-justifying axiom
+system, called IS(A), that  can $~1)~$ prove all the
+$\Pi_1^*$ theorems of $~A~,$  $~2)~$
+recognize integer addition as a total function, and  
+simultaneously $~3)~$recognize the non-existence of semantic proof of 0=1
+from itself.
+\end{theorem}
+
+The Appendix A gives a 2-page summarized
+description of the above axiom
+system IS(A) and the underlying intuition behind it.
+A formal proof 
+of \thx{t2001} appears in both \cite{ww1} and also
+in a more abbreviated form in
+ \cite{wwis}. 
+It is unnecessary for a reader to examine any
+of these sources provided he is  willing
+to simply
+take as a given
+the validity of
+\thx{t2001}. 
+
+\medskip
+
+
+{\bf Definition 1. }
+There will be two formalizations of an integer used in this
+section, called NN and IPN. The first definition ``NN'' 
+will represent the set of
+non-negative integers. (It is the usual definition
+appearing in the literature about
+G\"{o}del's Incompleteness Theorem.)
+Our alternate definition ``IPN'' will regard an integer
+to be any positive or negative whole number, as well as reserve
+a special symbol to represent the quantity $~\infty~.~$
+
+\medskip
+
+{\bf Definition 2. }
+The symbol $~F~$ will denote
+a 1-1 function $~F~$ that maps the set of
+NN integers onto  IPN integers. In particular, let
+Even$(x)$ denote a function that equals $~1~$ if $~x~$
+is an even number and  $~-1~$ if $~x~$
+is odd. Let Half$(x)$ denote the
+integer-truncated
+ quantity $~\lfloor \, x \div 2 \, \rfloor ~.~$
+In this context, $~F(x)~$ is defined by the
+conventions that:
+\bee
+\item
+$~~F(1) ~ = ~ \infty~$
+\item 
+$~~F(x) ~ = ~$Even$(x) \, \cdot \,$Half$(x) ~$ when $~x \neq 1$.
+\ene
+We will 
+use lower case letters $~x~$ to denote 
+NN-integers and  
+upper case letters $~X~$ to  denote 
+IPN-integers.
+
+\medskip
+
+{\bf Definition 3. }
+The $~i-$th simulated real-number
+will be defined to be
+an ordered pair $~(M_i,E_i)~$ where $~M_i~$ is an IPN number
+storing the mantissa and  $~E_i~$ stores the exponent.
+(We will sometimes denote this ordered pair as
+ $~(m_i,e_i)~$ when we use the NN rather than IPN notation.)
+The 
+bold-face
+symbol $\rrr _i$
+will denote the $i-$th
+simulated  real-number.
+It is  formally defined by the following conventions:
+\bee
+\item
+If $~E_i ~ \neq~ \infty~$ 
+and $~M_i~\neq~0~$
+then $~\rrr _i ~~=~~ M_i
+~ \cdot~2^{~ - \, \lfloor\, Log_2(~M_i~) \, \rfloor}~ \cdot ~2^{~E_i }~.$
+\item 
+If $ \, E_i  \,  = \,  \infty \, $ 
+and $ \, M_i \, $ is a power of $ \, 2 \, $,
+then 
+ $\rrr _i$ 
+represents the real number $ \, 0 \, $ written in a binary
+notation with Log$( \, M_i \, )$ digits to the right of the decimal point.
+\item
+Otherwise,  $\rrr _i$ represents the 
+symbol $~$``$~${\bf ?}$~$''$~$ that indicates an overflow
+from  attempting to divide by zero.
+\ene
+
+
+
+{\bf Definition 4.} Let us recall that the basic purpose of
+numerical analysis is to determine whether a real number
+$~\rrr~$ produced, by some computational algorithm $\cal{A}$, falls
+within an error factor of $~\epsilon~$ of the true
+answer. In a context where
+  $\rrr _1$,   $\rrr _2$ and   $\epsilon$ denote three
+simulated real numbers, the symbol 
+Test$(\, \rrr _1 \, ,\, \rrr _2 \, ,\, \epsilon\,)~$ will
+denote the following formula:
+\beq
+\frac{|~ \rrr _1 ~ - ~ \rrr_2~|}{\mbox{Max}(~|\, \rrr _1 \,| ~ , ~|\, \rrr_2 \,|~~)}
+~~~ \leq ~~~ \epsilon
+\label{testdd}
+\enq
+
+
+\bel
+\label{lem1}
+The  predicate Test$(\, \rrr _1 \, ,\, \rrr _2 \, ,\, \epsilon\,)~$
+has
+a formal $\Delta_0^*$ encoding.
+\enl
+
+{\it Proof}.
+Somewhat tedious and postponed until a longer version of this paper.
+
+\medskip %b
+
+%\noindent
+{\bf Definition 5.} Let  $\rrr _1$,   $\rrr _2$ and   $\rrr _3$
+denote three simulated real-numbers that are encoded
+by the respective ordered pairs
+$(m_1,e_1)$, $(m_2,e_2)$  and $(m_3,e_3)$  when written in the
+NN-integer notation. Let $~S~$ denote one of the four
+arithmetic symbols of  $~+~,~$  $~\times~,~$ $~-~$ or $~\div~$.
+Then $~\Theta_S(m_1,e_1,m_2,e_2,m_3,e_3)~$
+will henceforth denote a formula which states that the 
+two real numbers 
+ $\rrr _1$ and  $\rrr _2$, combined under the
+arithmetic operation of $~S~$ will produce the third
+simulated real of   $\rrr _3$.
+
+\bel
+\label{lem2}
+The predicate 
+ $~\Theta_S(m_1,e_1,m_2,e_2,m_3,e_3)~$ can be encoded as
+a $\Delta_0^*$ formula.
+\enl
+
+{\it Proof}.
+Also to appear in a longer version of this paper.
+
+
+
+\bel
+\label{lem3}
+Let $~S~$ again denote one of the four
+arithmetic symbols of  $~+~,~$  $~\times~,~$ $~-~$ or $~\div~$
+under simulated real arithmetic. 
+In each of these four cases
+using the 
+NN-integer notation, the statement that $~S~$ is a total
+function can be encoded as a $\Pi_1^*$ sentence.
+\enl
+
+{\it Proof Sketch:}
+If the statement of \lem{lem3} was changed so that
+the totality of $~S~$ would be encoded as
+a  $\Pi_2^*$ rather than $\Pi_1^*$ sentence then \lem{lem3}
+would be an obvious consequence of  
+ \lem{lem2}. This is because the following formula would
+suffice:
+\beq
+\forall \,m_1~ \forall \,e_1~ 
+\forall \,m_2~ \forall \,e_2~ 
+\exists \,m_3~ \exists \,e_3~~~ 
+\label{fg1}
+\Theta_S(m_1,e_1,m_2,e_2,m_3,e_3)
+\enq
+However in a context where  \lem{lem3} specifies the
+target formula is 
+  $\Pi_1^*$ rather than $\Pi_2^*$, we must confront a more
+complicated task. It will be needed that there exist a term
+$~t~$ (in the U-Grounding language) where $~t~$ is a function
+of the four parameter of 
+$m_1, \, e_1, \, m_2$ and $e_2$ and where each of the four
+arithmetic symbols $~S~$ satisfy:
+
+\begin{center}
+$\forall ~ m_1~~~ \forall ~e_1~~~ 
+\forall ~ m_2~~~ \forall ~e_2~~~ 
+\exists ~m_3 \, \leq \, t~~~ \exists ~e_3 \, \leq \, t$
+\end{center}
+\beq
+\label{fg2}
+\Theta_S(m_1,e_1,m_2,e_2,m_3,e_3)
+\enq
+A longer version
+of this article will show that
+all four of the arithmetic operations of 
+ $~+~,~$  $~\times~,~$ $~-~$ or $~\div~$ 
+satisfy this condition when the term $~t~$ is
+the functional object of
+Double(Max$(m_1,e_1,m_2,e_2))$.
+$~~~\Box$
+
+
+\bel
+\label{lem4}
+{\rm (An initial result that will be 
+made {\it more robust} 
+during the second half of
+this section):}
+For each axiom system $~A~$
+employing the U-Grounding functions,
+ it is possible to construct an  axiom system $~\alpha~$ that can
+$~1)~$
+ prove all
+$~A$'s $\Pi_1^*$ theorems,
+$~2)~$
+ recognize integer-addition as a total function,
+$~3)~$ 
+ confirm that simulated real arithmetic
+satisfies  Lemmas \ref{lem1}  -- \ref{lem3},
+and $~4)~$
+ recognize its own semantic tableaux
+consistency.
+\enl
+
+{\it Proof Sketch:}
+It immediately follows from the preceding Lemmas
+\ref{lem1}-\ref{lem3} that
+\thx{t2001}'s  axiom
+system IS(A) satisfies the above
+conditions when $~A~$ is an extension of Peano Arithmetic
+(or even of I$\Sigma_0$ ). Leaving out  some details, one can also prove
+\lem{lem4} 
+for weaker axiom systems 
+{\it housing the U-Grounding functions}
+by finding a superset of
+them for which \lem{lem4} is valid.
+ $~~~\Box$
+
+\smallskip %b
+
+\lem{lem4}'s formalism can be  strengthened
+very considerably, but it
+is  helpful to first
+explore some examples illustrating its use. 
+
+%visit some motivating examples. 
+
+\smallskip %b
+
+
+{\bf Example 1.} $~$
+There are many 
+well-known
+numerical methods for calculating 
+the  $~\sqrt{2}~$, including Taylor's Theorem,
+Newton's method for calculating roots,
+an improvement over Newton's method called the ``modified method of
+regula falsi'', etc.
+ Each  method will produce a
+sequence of real numbers $~\rrr_1,~\rrr_2,~\rrr_3,~...~$ converging upon
+the true answer with a decreasing error
+rate denoted as 
+ $~\epsilon_1,~\epsilon_2,~\epsilon_3,~...~$.
+When formally implemented on a computer, these methods
+will  produce
+a sequence of simulated reals 
+ $~\rrr_1^* ,~\rrr_2^* ,~\rrr_3^* ,~...~$ with
+error factors denoted as
+ $~\epsilon_1^* ,~\epsilon_2^* ,~\epsilon_3^* ,~...~$.
+The difference between the computational error
+ $~\epsilon_i^*~$ 
+and the theoretical error
+ $~\epsilon_i~$ can be made arbitrarily small
+when one adjusts the mantissa's length.
+This topic has been explored
+extensively in  textbooks
+on numerical analysis \cite{At93,BC3,CB80}.
+
+
+%%% The distinction between the theoretical error 
+%%%  $~\epsilon_i~$ and the computed error 
+%%%  $~\epsilon_i^*~$ is present on essentially all versions of numerical
+%%% algorithms running on standard computer
+%%% floating-point hardware.
+%%% It is certainly not unique to the axiom systems  studied
+%%% in this paper. From a pragmatic perspective,
+%%% the difference between these quantities is
+%%% almost inconsequential because it can be made 
+%%% arbitrarily tiny by choosing a mantissa length sufficiently
+%%% large.
+
+Let us now consider how
+to test for the error associated with
+ $~\sqrt{2}\,$'s estimated value. 
+Let $~\rrr_n^*~$ denote our $n-$th approximation for the
+value of $~\sqrt{2}~$ and let 
+$\srrr_n^*~=~ \rrr_n^* \, \times \, \rrr_n^*~$.
+Assuming that $~n~$ is chosen to be sufficiently large,
+there should be an arbitrarily small difference between
+the values of $~\srrr_n^*~$ and $~2~$
+(since $~\sqrt{\srrr_N^*} ~ \cong ~ \sqrt{2}~~).~$
+ The machinery for formally testing the size of this error is
+ \ep{testdd}'s
+and \lem{lem1}'s ``Test'' predicate. $~~~\Box$
+
+\medskip %b
+
+{\bf Example 2.}
+Let  $~(\,m \,,\, e\,)~$ 
+denote a simulated real number, and
+Expand$(m)$ 
+denote a function that constructs a new 
+NN-integer, called say $~m^*~,~$
+such that  $~(\,m^* \,,\, e\,)~$ 
+differs from
+ $~(\,m \,,\, e\,)~$ by having one
+extra zero bit 
+added to its right side (thereby extending its precision).
+Using Definition 2's notation,
+\ep{ex2}  illustrates how to encode
+Expand$(m)$
+in the U-Grounding language:
+\beq
+\label{ex2}
+\mbox{Expand}(m)~~~=~~~ \mbox{Double}(m)~+
+ ~\frac{\mbox{Even}(m) \, - \, 1}{2}
+\enq
+Also, let Expand$^d(m)$ = Expand(Expand(...Expand$(m)))~$, where there
+are $~d~$ iterations of the Expand operation.
+The operation Expand will enable us to implement essentially all
+the textbook algorithms from numerical analysis
+\cite{At93,BC3,CB80} so 
+that the  
+computational error $~\epsilon~$ can be made
+arbitrarily small. Below are two simple examples:
+\bee
+\parskip 0pt
+\item 
+If the exponent $~d~$ in the operation
+ Expand$^d(m)$ is set equal to say 300
+so as to enlarge every mantissa in a particular numerical
+computation,
+ then the
+resulting error will be negligible in all practical applications.
+\item
+Suppose that  $~(\,m_1 \,,\, e_1 \,)~$ 
+and  $~(\,m_2 \,,\, e_2 \,)~$ denote two simulated reals
+whose mantissas have length $~b.~~$
+Suppose we wish to calculate their multiplicative product
+with $~b+d~$ digits of accuracy (instead of the
+usual $~b~$ digits).
+This can be done
+by setting  
+$~m^* \, = \, $Expand$^d(m_1)~$ and then taking the multiplicative
+product
+of  $~(\,m^* \,,\, e_1 \,)~$ 
+and  $~(\,m_2 \,,\, e_2 \,)~$.
+\ene
+
+
+
+
+{\bf Example 3.} $~$ Let us recall that  \cite{ww2}
+showed that no natural
+axiom system $~\alpha~$ can simultaneously recognize
+integer multiplication as a total function and  prove
+its own semantic tableaux consistency. 
+It is thus surprising Lemmas \ref{lem1}--\ref{lem4}
+had shown that
+{\it  it is  feasible} to 
+develop self-justifying
+logics recognizing all four of the
+basic atomic operations of
+simulated 
+real-number 
+arithmetic.
+This example will explain the intuition behind this
+surprising contrast.
+
+Let us assume  $~p~$ and $~q~$ denote two NN-integers
+whose bit-lengths are bounded by $~b.~$
+Then  $~p+q~$ will have a bit-length no larger
+than $~b+1~~,~$ while $~p \times q~$ will have its bit-length
+bounded by $~2b~.~~$
+%was 2b-1
+The proofs in our years 2001 and 2002 JSL articles
+were quite long \cite{ww1,ww2}. However,
+their gist is quite easy to summarize. The
+difference between
+these two growth rates is the reason \cite{ww2} generalized the
+Second Incompleteness Theorem while \cite{ww1} found an exception
+to it.
+(Indeed, one can generalize \cite{ww2}'s result to show that
+if an operator $~\Box~$ has the property that
+ $~p \Box q~$ has a bit-length greater than $~c\, \cdot \, b~$
+for any constant $~c>1~$ then there are no interesting axiom
+systems that can simultaneously recognize $~\Box~$ as
+a total function and recognize their own semantic
+tableaux consistency.) 
+
+The central point is that the four operators 
+of addition, multiplication, subtraction and division
+in simulated
+real arithmetic display a growth rate more analogous to
+integer addition than
+to integer multiplication. In particular, if
+$~(m_1,e_1)~$ and $~(m_2,e_2)~$ represent two simulated real
+numbers with $~b~$ bounding the length of their NN-integers,
+then Example 2's Expand operator and the four conventional
+arithmetic operations in a computer's floating point
+instruction set will each 
+automatically produce a simulated real number $~(m,e)~$
+whose associated
+bit lengths are bounded by $~b+1~$.$~$ 
+This is the intuitive reason for why
+\cite{ww1}'s theorems about
+ semantic tableaux  exceptions
+to the Second Incompleteness Theorem
+will generalize for
+the floating point operations of simulated real arithmetic.
+
+
+\medskip %b
+{\bf Example 4.} The preceding Example 3 may raise almost as many
+question as it resolves. For instance, suppose we were to change
+our definition of Floating Point Multiplication so that 
+two input mantissas of length $~b~$ will produce an output
+mantissa of length
+ $~2b~.~~$
+%was 2b-1
+Then the paradigm of our
+year-2002 JSL article \cite{ww2} will replace that of our
+year-2001 JSL paper \cite{ww1}. In other
+words, the conventional force of the
+Second Incompleteness Theorem will return.
+{\it Does this mean that the preceding Example 3 was using an
+artificial paradigm ? }
+
+
+The answer to this question is of course that 
+Example 3's paradigm was justified because it was relying upon
+the conventional instruction set for floating point arithmetic.
+The designers of modern computers had
+no choice but to use this instruction set  because the
+alternate instruction set (from the preceding paragraph) would
+have caused the length of the mantissa to grow 
+at an impractical
+exponential rate (during a sequence of repeated
+multiplications).
+
+
+In essence, the computational model used in Example 3 is the
+same as that appearing in working computers and
+in modern textbooks
+about numerical analysis
+\cite{At93,BC3,CB80}.
+
+
+%%% In essence, the computational model used in Example 3
+%%% and most of the rest of this paper
+%%%  is the
+%%% same as model employed in working computers and
+%%% modern textbooks
+%%% about numerical analysis
+%%% \cite{At93,BC3,CB80}.
+
+
+
+\medskip %b
+{\bf Adding Robustness to \lem{lem4}: $~$}
+The remainder of this section will explore how to develop
+a yet stronger variant of a self-justifying logic.
+We will
+employ results from two recent conference
+papers 
+\cite{wwis,ww4}, one of which was just published
+during  the summer of 2004.
+
+
+For any integer $~i,~$ let us use the term 
+{\bf Level-i} deduction to refer to a hybrid deductive
+method that
+ differs from semantic tableaux
+by allowing for modus ponens deductions (or equivalently a Gentzen-style
+\cite{Ta87}
+cut rule) for $\Pi_i^*$ and $\Sigma_i^*$ sentences.
+A formal half-page definition of this construct appears in 
+Appendix B, but the
+reader should be able to follow the gist of our discussion without
+reading this appendix.
+The combined formalisms of \cite{wwis,ww4}
+establish the following 
+ pair of  positive and negative
+results:
+\bed
+\item{   A.  }
+The year-2001 
+axiom system IS(A), that was mentioned in
+\thx{t2001}, can be strengthened so that it
+can recognize its own self-consistency relative to
+Level-1 deduction (instead of relative to  semantic
+tableaux deduction). 
+The term 
+``IS-1*(A)'' was used in
+\cite{wwis,ww4} to describe 
+this revised version of  IS(A).
+\item{   B.  }
+On the other hand, the Pudl\'{a}k-Solovay version of the
+Second Incompleteness Theorem can be strengthened in
+the reverse direction to apply to Level-2 deduction.
+Thus the result, which our
+literature survey chapter had
+called \thsp , $~$
+has been strengthened by  \cite{ww4} to indicate
+that all reasonable axiom systems recognizing
+addition as a total function are unable to prove their
+self-consistency under Level-2 deduction.
+\ennd
+There are several stronger theorems in \cite{wwis,ww4},
+but we will omit mentioning them
+here. Since
+ Items (A) and (B) represent
+ near-opposing results, 
+one must be very cautious before drawing any
+quick conclusions from them.
+
+\baselineskip = 1.0  \normalbaselineskip 
+
+
+In order to provide one
+possible interpretation for these opposing
+results, it is helpful to step 
+backwards  and to examine them from
+the perspective of different axiom systems.
+For example,
+Item B's generalization
+of the Second Incompleteness Theorem appears to be the
+mostly dominant
+result when one explores the properties of integer arithmetics.
+However,
+Item A's boundary-case exception to the Second Incompleteness
+Theorem gains at least some
+level of non-trivial credibility 
+when one explores simulated arithmetic representations
+of real numbers.
+
+
+
+%% However although there are certainly limitation over how far
+%% our boundary-case exceptions to the Second Incompleteness
+%% Theorem can apply to simulated real arithmetic, it
+%% will turn out that these limitations will be much
+%% less severe than the constraints imposed upon integer
+%% arithmetic. In order to appreciate why
+%% there is a significant distinction, we need to return
+%% to the exact definitions of a U-Grounding language
+%% and its $\Pi_1^*$ and $\Sigma_1^*$ sentences.
+
+The justification of the above perspective is a bit complicated.
+It will require us to look at the 
+exact
+nature of the U-grounding 
+language  to justify it. We will need to inquire what is the
+exact mathematical meaning of a $\Pi_1^*$ or a
+$\Sigma_1^*$ sentence in this language?
+
+For simplicity, let us assume that the term $~t~$ has
+only one input variable, denoted as $~x~,~$
+and let us take a close look at the bounded
+quantifiers in a U-Grounded language using
+one of the forms of 
+$~ \forall ~ v \leq t(x)~$ or $~ \exists ~ v \leq t(x)~$.
+Let Double$^k(x)$ denote the term
+Double(Double$~...~($Double(x))) --- where there are $~k~$
+iterations of the Doubling function. Since the Double operation is
+the fastest growing of our eight U-Grounding functions, it follows
+that the fastest growing term $~t(x)~$ in the U-Grounding language
+that uses precisely $~k~$ function symbols is, in fact, the
+term  Double$^k(x)$.
+
+The above fact is the essential reason why
+Level-1 represents
+a quite weak form of deduction {\it for integer arithmetics.}
+It is because the
+terms $~t(x)~,~$ defined by the preceding paragraph's
+bounded quantifiers, simply grow at such a  slow rate
+that they force each bounded variable $~v~$
+ to  represent
+an unduly small quantity. 
+This was the reason
+why the articles
+\cite{wwis,ww4}  had
+quite deliberately 
+ used the cautious terminology
+of ``boundary-case exception'' to describe 
+their certainly very limited partial
+evasions of the Second Incompleteness Theorem$\,$
+{\it for integer arithmetic.}
+
+
+%%%
+%%%The paragraph below is terrible (I now realize)
+%%%but I wanted to save it as an example 
+%%%AS WHAT NOT TO DO.
+%%%
+%%%Before discussing the very different 
+%%%properties of  simulated real numbers, I want
+%%%to state unambiguously  that the reason why my
+%%%previous articles have repeatedly used the cautious terminology
+%%%``boundary-case exception'' to describe previous partial
+%%%evasions of the Second Incompleteness Theorem is that
+%%%the preceding constraints on $~v \,$'s permitted value
+%%%were so sharp that it would seem
+%%%to be excessive not to add the caveat
+%%%``boundary-case'' when exploring the properties of such forms
+%%%of integer
+%%%arithmetic.
+
+A fascinating feature of {\it simulated real numbers} is that
+the preceding U-Grounding language does not impose as
+large a constraint on their properties as it does on
+NN-integers. To appreciate this last point,
+it is useful to review  Definitions 1 through 3. 
+We need to explore 
+exactly
+how the
+U-Grounding language will treat
+ NN integers, IPN integers and simulated
+real numbers.
+
+
+
+Technically, every sentence in the U-Grounding
+language will have its variables $~v~$ refer to objects
+that are NN-integers (using Definition 1's terminology).
+Since Definition 2 indicated there was
+an 1-to-1 mapping between the sets of NN and IPN integers,
+each U-Grounding sentence  can be also 
+inferred to stipulate a
+relationship between IPN integers.
+However, the simulated 
+real numbers  from Definition 3
+have more subtle properties.
+Since they represent
+ordered
+pairs
+ of  NN-integers,
+some care shall be needed to decipher their
+exact meaning
+in the context of the
+ $\Pi_1^*$ and $\Sigma_1^*$ sentences of a
+ U-Grounding language.
+
+\medskip %b
+
+{\bf Example 5.} 
+This point is best illustrated by looking
+at a concrete example. 
+Let   $~\rrr_1~$ and $~\rrr_2~$ denote two simulated real
+numbers, and suppose we wish to encode 
+\ep{nono}'s counterpart in the U-Grounding language: 
+\beq
+\forall ~ \rrr_1 ~~\exists ~ \rrr_2~ 
+ ~~~ \Psi(~   \rrr_1 ~,  \rrr_2~)
+\label{nono}
+\enq
+Since  $~\rrr_1~$ and $~\rrr_2~$ can be encoded via Definition 3's
+notation as ordered pairs of NN-integers,
+written as $~(m_1,e_1)~$ and $~(m_2,e_2)~,~$
+\ep{yesyes} will 
+represent
+the formalized U-Grounding encoding of
+\eq{nono}'s sentence:
+\beq
+\forall ~ m_1~~
+\forall ~ e_1~~
+\exists ~ m_2~~
+\exists ~ e_2~~
+ ~~~ \Psi(~m_1~,~e_1~,~m_2~,~e_2~)
+\label{yesyes}
+\enq
+The preceding \ep{yesyes} 
+is of course a $~\Pi_2^*~$ sentence.
+However, the point is that \ep{yesyes} 
+will be equivalent to
+ a $~\Pi_1^*~$ sentence if we can 
+construct two U-grounding terms
+$~t_1(e_1,m_1)~$  
+and $~t_2(e_1,m_1)~$ such that \ep{yesyes} can be shown to
+be equivalent to the sentence:
+\begin{center}
+$\forall ~ m_1~~
+\forall ~ e_1~~
+\exists ~ m_2 \, \leq \, t_1(e_1,m_1)     ~~
+\exists ~ e_2~~  \, \leq \, t_2(e_1,m_1)$ 
+\end{center}
+\beq
+ \Psi(~m_1~,~e_1~,~m_2~,~e_2~)
+\label{yes1}
+\enq
+
+In order to decipher the meaning of \ep{yes1}, let us now consider
+two fixed constants $~J~$ and $~K~$ such that 
+the above terms  $~t_1~$ and $~t_2~$
+are defined by the respective identities of
+$~t_1~=~$Double$^J(m_1)~$  
+and $~t_2~=~$Double$^K(e_1).~$
+Then \ep{yes1}'s resulting bounds of
+$~m_2~ \leq ~$Double$^J(m_1)~$  
+and 
+$~e_2~=~$Double$^K(e_1)~$
+will cause the bit lengths of $~m_2~$ and $~e_2~$  
+to exceed the comparable 
+lengths of $~m_1~$ and $~e_1~$ by additive increments
+of $~J~$ and $~K~$ respectively.   
+In a context where $~L \, = \, 2^K~,~$
+such a seemingly minor 
+additive increment in $~e_2$'s length, will allow the
+real number $~\rrr_2~$ in \ep{yes1} to exceed
+  $~\rrr_1$'s 
+magnitude
+ by a polynomial increase of
+degree  $~L \, = \, 2^K~.~$ In other words,
+\ep{yes2} summarizes the potential differences
+between the magnitudes of $~ \rrr_2~$
+and  $~ \rrr_1~$.
+\beq
+\mbox{It is possible that: }
+ ~\rrr_2 ~~ \cong ~~ ( \rrr_1)^L~~ =~~( \rrr_1)^{2^K}
+\label{yes2}
+\enq
+The point of this example is that while
+the $\Pi_1^*$ sentences of our U-grounding language
+will allow an existentially quantified NN-integer 
+$~e_2~$ to exceed the value of an initial universally
+quantified NN-integer $~e_1~$ {\it only by a relatively small}
+multiplicative  scalar
+quantity of  $~L \, = \, 2^K~,~$
+the comparable difference in
+the magnitudes among two simulated real numbers
+$~\rrr_1~$  and $~\rrr_2~$ is {\it of a much greater polynomial
+type size-increase,} characterized by \ep{yes2}'s identity. $~~~\Box$
+
+\medskip %b
+
+The type of increase appearing in  \ep{yes2}'s example lies
+at the heart of the distinction between simulated real numbers
+and NN-integers in the context of an U-grounding language.
+{\it From the standpoint of integer arithmetic,} it can be 
+argued that our exploration of partial exceptions
+to the Second Incompleteness Theorem is a mostly very theoretical
+endeavor.  This research has produced two articles in the
+years 2001 and 2002 volumes of the 
+{\it Journal of Symbolic Logic} displaying closely matching
+positive and negative results. However,
+we do not wish to ignore the strong
+theoretical slant
+of \cite{ww1,ww2}'s approach.
+It can be 
+quite cogently argued that 
+\cite{ww1}'s theory-type result
+does not fully
+connect the dots between theory and applied reality 
+because an ordered pair $~(\alpha,D)~$ 
+is inherently  weak when its axiom system $~\alpha~$ and its deduction
+method $~D~$ possess the following two 
+%cumbersome 
+problematic
+characteristics:
+\bee
+\item 
+$\alpha$ cannot prove
+{\it integer multplication} is a total function
+%{\it integer multiplication} is a total function.
+\item
+The deduction method $~D~$ 
+of the introspectively unified logic $~(\alpha,D)~$
+has been shown by the article \cite{ww4} to be inherently unable
+to formalize a Gentzen-style deductive cut rule for
+$\Pi_2^*$ sentences.
+This point is a
+{\it significant restriction} because
+a Level-1 deductive method $~D~$
+is applicable to only a {\it very narrow range}
+of integer sentences (on account of the fact that
+the  bounded quantifiers
+in the U-Grounded language prohibit their 
+{\it NN-integer variables} from exceeding the sizes of the
+input variables by more than a small magnitude).
+\ene
+
+We certainly recognize the
+ significance and underlying importance of  Items 1 and 2.
+%and do not wish to evade their significance. 
+However at the same time, it needs to be noted that {\it if one
+shifts the venue of application} from integer arithmetic to
+simulated real numbers,
+then some new dots
+become available for  bridging the gap between
+theory and applied reality.
+
+In particular, there is at least
+a partial answer to the
+dilemmas posed by
+Items (1)
+and (2) {\it when one changes the venue of application}
+from integer arithmetic to the investigation of 
+simulated real numbers. It is as follows:
+\bed
+\item{   a)  }
+When assisted by \lem{lem4}'s formalism,
+both \cite{ww1}'s
+axiom system IS(A) and
+\cite{wwis,ww4}'s  improvement upon it, called IS-1*(A), 
+can recognize all the arithmetic operations over
+ simulated real numbers to be total
+functions.
+Moreover, {\it both}
+IS(A) and IS-1*(A) 
+can   recognize integer multiplication as a 3-way relation
+and 
+integer-addition, integer-subtraction and integer-division
+as fully total functions. Together
+these combined facts, 
+about NN-integers and simulated real numbers,
+suggest it is possible for
+a  self-justifying logic
+to
+apply a good part of the techniques from
+numerical analysis onto
+a computer's floating point  instruction
+set.
+\item{   b)  }
+An introspectively unified logic $~(\alpha,D)~$
+ is clearly of little
+use unless its deductive method $~D~$ has a power to apply an
+analog of a Gentzen-style deductive cut rule to a large fraction
+of the theorems proven by that logic. We already
+ noted in the preceding Item (2)
+that our introspective formalisms  
+ $~(\alpha,D)~$ do not contain the desired flexibility in their
+deductive cut rule {\it from the perspective of a conventional
+integer arithmetic.}
+However,  Example 5 also illustrated that simulated real numbers
+have very different properties in regards to their growth
+characteristics (because the U-Grounded language's bounded
+quantifiers restrict much more greatly the size of NN-integers
+than they do the magnitudes of simulated reals).
+As a result of this distinction, {\it if the venue of application is
+shifted} from integer arithmetic to 
+simulated real numbers, then
+the Level-1 deductive method, used by the IS-1*(A) axiom system,
+allows 
+a cut rule to be applied
+to a set sentences which {\it can be interpreted by
+simulated arithmetic}
+as being at least a moderately broad type of set.
+\ennd
+
+This 
+%conference-style 
+extended abstract 
+was of course intended to be only an abbreviated
+sketch of the underlying properties
+of simulated real arithmetic. For instance, the 
+paradigm summarized by Example 5
+ can be transformed into
+a series of formal theorems describing  when a computerized
+algorithm in numerical analysis
+can have its operational characteristics captured
+by some $\Pi_1^*$ or $\Sigma_1^*$ sentence. 
+
+Our
+present discussion
+had only  explained the intuitive
+distinction between integer arithmetics and simulated real
+arithmetics. It demonstrated
+intuitively how 
+the bounded quantifiers of 
+ $\Pi_1^*$ and $\Sigma_1^*$ sentences
+will have very different implications 
+{\it when the venue of application
+is changed} from integer arithmetic to simulated real arithmetic.
+A more detailed discussion  will appear later in a longer
+journal-style version of this article.
+
+For
+both  integer  and simulated real
+arithmetic, G\"{o}del's Second Incompleteness Theorem
+is clearly
+a   powerful tool whose underlying implications are manifest and
+cannot be   underestimated. 
+%%% ????? Add word ``Possibly'' !!!! and change ``may be'' to ``are''
+Possibly, our partial
+exceptions to the Second Incompleteness Theorem
+for simulated real arithmetic
+are insightful and significant,
+%%
+%%)LD PASSAGE BELOW 
+%Our partial
+%exceptions to the Second Incompleteness Theorem
+%for simulated real arithmetic
+% may be significant, 
+%
+but they clearly do not lessen the
+importance
+of the  Second Incompleteness Theorem.
+
+
+
+Thus in summary,
+there are essentially
+three reasons why it is interesting to examine self-justifying
+axiom systems and simulated real numbers.
+The first is that
+every seminal theorem should have its boundary-case exceptions
+explored to the maximal extent possible
+because the scientific community's
+understanding of a historic result, such
+as the Incompleteness Theorem, can only be
+sharpened by understanding the precise threshold
+conditions where
+the force of this  theorems 
+takes  effect. 
+The second motive for this investigation is
+because the Second Incompleteness Theorem permits
+a broader class of boundary-case exceptions under
+simulated real arithmetic than it does
+under integer arithmetic 
+(as explained by Items (a) and (b)).
+ The third reason for
+this investigation
+is because our
+formal  definition for simulated
+real arithmetic approximates
+the floating point arithmetic operations 
+%commonly 
+implemented on  modern
+computers.
+
+
+\begin{thebibliography}{99}
+\parskip 0 pt
+
+
+\footnotesize
+%\baselineskip = 0.8 \normalbaselineskip 
+\baselineskip = 0.85 \normalbaselineskip 
+
+\bibitem{Ad2}
+Z. Adamowicz,
+``Herbrand Consistency and Bounded
+Arithmetic'', 
+{\it Fund Math}
+%{\it Fundamenta Mathematica}
+171 (2002) pp 279-292.
+
+
+%%% \bibitem{AB1}
+%%% Z. Adamowicz and T. Bigorakska,
+%%% ``Existentially Closed Structures and G\"{o}del's Second Incompleteness
+%%% Theorem'', {\it Journal of Symbolic Logic}
+%%% 66 (2001) 349-356.
+
+
+
+\bibitem{AZ96}
+Z. Adamowicz and P. Zbierski,
+{\it The Logic of Mathematics},
+%: A Modern Course in Classical Logic}, 
+John Wiley and Sons, 1997.
+
+
+\bibitem{AZ1}
+Z. Adamowicz and P. Zbierski,
+``On Herbrand consistency in weak theories'', 
+{\it Archive for Mathematical Logic}
+40 (2001) pp. 399-413.
+
+\bibitem{At93}
+K. Atkinson, {\it Elementary Numerical Analysis}, 
+Wiley Press, 1993.
+
+
+%%\bibitem{Ar98}
+%%T. Arai,
+%%``Some Results on Cut Elimination, Provable Well Orderings, Induction
+%%and Reflection Principles'',
+%%{\it Annals of Pure and Applied Logic} 95 (1998) pp. 93-184.
+%%
+%%
+%%\bibitem{Ar0}
+%%T. Arai,
+%%``Ordinal Diagrams for $\Pi_3$ Reflection'',
+%%{\it Journal of Symbolic Logic} 65 (2000) pp.1375-1394.
+
+
+%%% \bibitem{Ar3}
+%%% T. Arai,
+%%% ``Epsilon Substitution Method for ID$_1(\, \Pi_1^0 \, \vee \, \Sigma_1^0
+%%% \,)~$'',
+%%% {\it Annals of Pure and Applied Logic 121 (2003) pp. 163-208}.
+
+\bibitem{BS76}
+A. Bezboruah and J. C. Shepherdson,
+``G\"{o}del's Second Incompleteness Theorem for Q'',
+{\it Journal of Symb Logic} 41 (1976)  503-512.
+
+
+\bibitem{BC3}
+R. Burden and J. Faires,
+{\it Numerical Methods}, Brookes-Cole (2003).
+
+\bibitem{Bu86}
+S. R.  Buss, {\it Bounded Arithmetic,} Bibliopolic 
+Lect. Notes \#3,  
+1986.
+
+
+\bibitem{BI95}
+S. R.  Buss and A. Ignjatovic,
+``Unprovability of Consistency Statements in Fragments of
+Bounded Arithmetic'', 
+{\it Annals of Pure and Applied Logic} 74 (1995) pp. 221-244.
+
+\bibitem{CB80}
+S. B. Conte and C. de Boor,
+ {\it Elementary Numerical Analysis}, McGraw Hill, 1980.
+
+
+\bibitem{Da97}
+J. W. Dawson, {\it Logical Dilemas: The Life and Work
+of Kurt G\"{o}del}, A. K. Peter Press, 1997.
+
+
+%%% \bibitem{D89}
+%%% C. Dimitracopoulos,
+%%% ``Overspill and Fragments of Arithmetic'',
+%%% Archive Math Logic 28 (1989) pp. 173-179
+
+
+\bibitem{Fe60}
+S. Feferman, ``Arithmetization of Mathematics in a General Setting'',
+{\it Fund. Math.} 19 (1960) pp. 35-92.
+
+\bibitem{FG}
+S. Feferman (editor), {\it Collected Works of Kurt
+G\"{o}del,} Oxford Univsity Press (3 volumes), 1986 -- .
+
+
+
+%%% \bibitem{FKO60}
+%%% S. Feferman, G. Kriesel and S. Orey,
+%%% ``1-Consistency and Faithful Interpretations''
+%%% {\it Archive for Math Logic} 6 (1962) pp. 52-63.
+%%% 
+%%% 
+%%% 
+\bibitem{Fi90}
+M. Fitting, {\it  First Order Logic \& Automated Theorem Proving,}
+SpringerVerlag 1996.
+
+
+\bibitem{Fr79a}
+H. M.  Friedman, ``On 
+the 
+Consistency, Completeness and Correctness
+Problems'', Ohio State  TechRep, 1979.
+
+
+
+\bibitem{Fr79b}
+H. M.  Friedman, ``Translatability and Relative Consistency'',
+Ohio State  Tech Rep, 1979.
+% Ohio State Univ Tech Report.
+
+
+
+%% \bibitem{Go29}
+%% K. G\"{o}del,
+%% Uber die Vollst\'{a}andingkeit des Logikkalk\"{u}s,
+%% University of Vienna Ph.D Thesis 1929.
+%% See reference \cite{FG} for English translation.
+
+
+\bibitem{Go31}
+K. G\"{o}del,
+`` \"{U}ber formal unentscheidbare S\"{a}tse der Principia
+Mathematica und Verwandte Systeme I'',
+{\it Monatshefte f\"{u}r Math. Phys.} 37 (1931) pp. 349-360.
+See reference \cite{FG} for English translation.
+%%(English translation available in Collected Works of
+%%Kurt G\"{o}del).
+
+
+\bibitem{Ha71}
+P. H\'{a}jek,
+``On  Interpretability in Set Theory'' Part I in
+{\it Com. Math. Univ. Carol}  12 (1971) pp. 73--79
+and Part II in
+{\it Comm. Math. Univ. Carol}  13 (1972) pp 445-455.
+
+%%% 
+%%% \bibitem{Ha72}
+%%% P. H\'{a}jek,
+%%% ``On  Interpretability in Set Theory Part II'',
+%%% {\it Comm. Math. Univ. Carol}  13 (1972) pp 445-455.
+%%% 
+%%% \bibitem{Ha81}
+%%% P. H\'{a}jek,
+%%% ``Interpretability in Theories Containing Arith'',
+%%% {\it Comm Math Univ Carol }  22 (1981) pp 225-234
+%%% 
+
+
+\bibitem{HP91}
+P. H\'{a}jek and P. Pudl\'{a}k,
+{\it Metamathematics of First Order Arithmetic,}
+Springer Verlag 1991. 
+
+
+%\bibitem{HB39}
+%D. Hilbert and P. Bernays,
+%{\it Grundlagen der Mathematic}, Springer 1939.
+
+
+\bibitem{Je71}
+R. G. Jeroslow, ``Consistency Statements in Formal Mathematics'', 
+%{\it Fundamenta Mathemtaica}  72 (1971) pp. 17-40.
+{\it Fund. Math.}  72 (1971) pp. 17-40.
+
+%% \bibitem{JJ98}
+%% G. Japaridze and D. de Jong,
+%% ''The Logic of Probability'',
+%% {\it The Handbook on Proof Theory},
+%% North Holland, 
+%% pp. 475-546 (1998).
+
+
+%%
+%%% 
+%%% 
+%%% \bibitem{Ka91}
+%%% R. Kaye, 
+%%% {\it Models of Peano Arithmetic},
+%%% Oxford University Press 1991.
+%%% 
+
+\bibitem{Kl38}
+S. C. Kleene,
+``On the Notation of Ordinal Numbers'',
+{\it Journal of Symbolic Logic}
+3 (1938),  pp. 150-156.
+
+
+
+\bibitem{Kr87} J. Krajicek,
+% Kraj\'{i}cek,
+``A Note on Proofs of Falsehood'', 
+{\it Archives on Math Logic} 26 (1987) pp. 169-176.
+
+%%% \bibitem{Kr95} J. Kraj\'{i}cek,
+%%% {\it Bounded Propositional Logic and Complexity Theory,} Cambridge University
+%%% Press, 1995.
+%%% 
+
+%%
+%%\bibitem{Kr68}
+%%G. Kreisel,
+%%``A Survey of Proof Theory'', {\it Journal of Symboli Logic}
+%%33 (1968) pp. 321-388.
+
+\bibitem{KT74}
+G. Kreisel and G. Takeuti,
+``Formally Self-Referential Propositions  for Cut-Free Classical
+Analysis'',
+{\it Dissertationes Mathematicae}
+118
+(1974) pp. 1--55
+
+%%% 
+%%% \bibitem{Li84}
+%%% P. Lindstr\"{o}m,
+%%% ``On faithful Interpretability'',
+%%% {\it Computation and Provability},
+%%% Logic 1983 Conference Proceedings,
+%%% Springer Verlag Lecture Notes in Math 1104
+%%% (1984) pp. 279-288.
+%%% 
+
+\bibitem{Lo55} M. H. L\"{o}b, ``A Solution to a Problem by Leon Henkin'',
+{\it Journal of Symbolic Logic}
+20 (1955) pp. 115-118.
+
+%%% 
+%%% \bibitem{Me97}
+%%% E. Mendelson,
+%%% {\it Introduction to Mathematical Logic}, Chapman Hall (1997).
+
+
+%%% \bibitem{Mo58}
+%%% R. Montague, ``%The
+%%% Continuum of Relative Interpretability'',
+%%% {\it Journal of Symbolic Logic} 58 (1958)  494-511.
+%%% 
+%%% \bibitem{Mo62}
+%%% R. Montague, ``Theories Incomparable with Respect to 
+%%% Interpretability'',
+%%% {\it Journal of Symbolic Logic} 27 (1962) pp. 195-211.
+%%% 
+%%% 
+%%% \bibitem{My62}
+%%% J. Mycieslski, ``A Lattice Connected with 
+%%% Relative Interpretability'',
+%%% {\it Notices of AMS} 9 (1962) 
+%%% %pp. 
+%%% 407-408.
+%%% 
+
+
+\bibitem{Ne86}
+E. Nelson, {\it  Predicative Arithmetic,} Princeton Math Notes,
+ 1986.
+%%% 
+%%% 
+%%% \bibitem{Or61}
+%%% S. Orey, ``Relative Interpretations''
+%%% {\it Zeitscrfit fur Math Logic} 7 (1961) pp 146-153.
+%%% 
+%%% 
+\bibitem{Pa71}
+R. Parikh, ``Existence and Feasibility in Arithmetic'',
+{\it Journal of Symbolic Logic}
+36 (1971), pp.494-508.
+
+\bibitem{PD83}
+J. B. Paris and C. Dimitracopoulos,
+``A Note on the Undefinability of Cuts'', {\it Journal of Symbolic Logic}
+48 (1983) pp. 564-569.
+
+
+\bibitem{PW81}
+J. B. Paris and A. J. Wilkie,
+``$\Delta_0$ Sets and Induction'', 
+1981 Jadswin Logic Conference, 
+ Leeds Univ.
+Press 
+pp. 237-248.
+
+
+
+%\newpage
+
+%\bibitem{Pu83}
+%P. Pudl\'{a}k,
+%``Some Prime Elements in the Lattice of Interpretabilty'',
+%{\it Transact of  AMS}$\,$280(1983) 255-275
+
+%%% \bibitem{Pu84}
+%%% P. Pudl\'{a}k,
+%%% ``On Lengths of Proofs of Finisitic Consistency Statements in
+%%% First order Theories'',
+%%% {\it Logic Colloquium 84}, North Holland (1986)
+%%% pp. 165-196.
+%%% 
+%%% 
+%%% 
+\bibitem{Pu85}
+P. Pudl\'{a}k,
+``Cuts, Consistency Statements and Interpretations'',
+{\it Journal of Symbolic Logic}
+50 (1985) pp.423-442.
+
+%% \bibitem{Pu87}
+%% P. Pudl\'{a}k,
+%% ``Improved Bounds on the Lengths of Proofs of Finistic Consistency
+%% Statements'',
+%% {\it Logic and Contemporary Mathematics},
+%% %ed. by S. Simpson,
+%% {\it AMS Contemporary Mathematics Series}
+%% 65 (1987) pp. 309-331.
+
+\bibitem{Pu96}
+P. Pudl\'{a}k,
+``On the Lengths of Proofs of Consistency'',
+in {\it Collegium Logicum: 1996 Annals of the Kurt G\"{o}del
+Society} ( Volume 2),  Springer-Wien-NewYork,
+pp 65-86.
+
+%% 
+%% \bibitem{Pu98}
+%% P. Pudl\'{a}k,
+%% ``The Lengths of Proofs'',
+%% {\it The Handbook of Proof Theory},
+%% North Holland  (1998), pp. 
+%% 547-636.
+%% 
+%% 
+%% %%\baselineskip = 0.9 \normalbaselineskip 
+%% 
+%% \bibitem{Ra93}
+%% Z. Ratajczyk,
+%% ``Subsystems of True Arithmetic and Hierarchies of
+%% Functions'',
+%% {\it Annals or Pure and Applied Logic} 64 (1993)
+%% pp. 95--152.
+%% 
+%% 
+
+\bibitem{Ro67}
+H. Rogers Jr. , {\it 
+Recursive Functions and Effective 
+Compatibility,} McGrawHill 1967.
+
+
+
+\bibitem{Ro36}
+J. B. Rosser,
+``Extensions of Some Earlier Theorems by
+G\"{o}del
+and Church'',
+{\it Journal of  Symbolic Logic}
+1 (1936)  87-91.
+% (See also next reference.)
+
+%% 
+%% \bibitem{Ro39}
+%% J. B. Rosser,
+%% ``An Informal Exposition of the Proofs of
+%% G\"{o}del's and Church's Theorems'',
+%% {\it Journal of Symbolic Logic}
+%% 4 (1939) pp. 53-60. (This article has a simpler proof than 
+%% \cite{Ro36} of Rosser's main theorem.)
+
+
+
+
+%% \bibitem{Sa1}
+%% S. Salehi, ``Herbrand Consistency
+%% % in Arithmetics 
+%% with
+%% Bounded Induction'', Polish Academy 
+%% Ph D thesis, Oct. 2001.
+%% 
+
+\bibitem{Sm77}
+C. A. Smory\'{n}ski, ``The Incompleteness Theorem'', {\it Handbook on 
+Math Logic} (1977) pp. 821-865.
+
+%% 
+%% 
+%% \bibitem{Sm85}
+%% C. A. Smory\'{n}ski, ``Non-standard Models and Related Developments
+%% in the Work of Harvey Friedman'', in {\it Harvey Friedman's
+%% Research in the Foundations of Mathematics},
+%% North Holland 1985.
+%% 
+%% 
+ 
+\bibitem{Sm68} 
+R. M. Smullyan, {\it  First Order Logic,} Springer Verlag, 1968.
+ 
+
+
+%%%%\bibitem{So88}
+%%%%R. M Solovay,  ``Injecting Inconsistencies into Models of PA'',
+%%%%{\it Annals of Pure and Applied Logic''} 44 (1988) pp.102-132.
+%%%%
+%%%%
+%%%%
+%%%%%\baselineskip = 1.07 \normalbaselineskip 
+%%%%\baselineskip = 1.0 \normalbaselineskip 
+
+\baselineskip = 1.0 \normalbaselineskip 
+
+\bibitem{So94}
+R. M. Solovay,  Several private telephone  communications
+in 1994
+describing Solovay's generalization of one of  Pudl\'{a}k's  theorems 
+\cite{Pu85},
+using the additional formalisms of Nelson and Wilki-Paris \cite{Ne86,WP87}.
+Solovay 
+never published 
+this result (which we call \thsp $\,$in Section 2)
+or
+any 
+of his other
+observations about inductive segments
+that
+several logicians \cite{HP91,Ne86,PD83,Pu85,Pu96,WP87}
+have 
+attributed to his
+private communications.
+To help acquaint unfamiliar readers with this subject,
+the Appendix A of 
+\cite{ww1} provides a short
+4-page interpretation summarizing 
+approximately how the \thsp $\,$
+can be thought of as arriving from the
+joint research of  Nelson, Pudl\'{a}k, Solovay and
+Wilkie-Paris.
+
+\baselineskip = 0.95 \normalbaselineskip 
+
+%\bibitem{statman}
+%R. Statman, ``Lower Bounds on Herbrand's Theorem'',
+%{\it Proceedings of the AMS} 75(1979) pp. 104-107.
+
+
+\bibitem{St77}
+R. Statman, ``Herbrand's theorem and Gentzen's Notion of a 
+Direct Proof'', in {\it Handbook on Mathematical Logic,} North 
+Holland Publishing House (1977) pp. 897-913.
+
+%%%%
+%%%%\bibitem{Sv78}
+%%%%V. \v{S}vejdar,
+%%%%``Degrees of Interpretability'',
+%%%%{\it Com. Math. Univ. Carol}  19 (1978) pp. 783-813.
+
+\bibitem{Sv83}
+V. \v{S}vejdar, ''Modal Analysis of Generalized
+Rosser Sentences'',
+{\it Journal of Symbolic Logic} 48 (1983) pp. 986-999.
+
+\bibitem{Ta87}
+G. Takeuti, {\it Proof Theory,} Studies in Logic Volume 81, 
+North Holland, 1987.
+
+
+\bibitem{Ta0} 
+G. Takeuti,
+``G\"{o}del Sentences of Bounded Arithmetic'',
+{\it Journal of Symbolic Logic} 65 (2000) pp. 1338-1346
+%(A preliminary version of this result  in
+%the {\it Proceedings of the Logic 1996 Conference,} pp. 247--261.)
+
+
+\bibitem{Ta36}
+A. Tarski,
+``Der Wahrheitsbegriff in den Formalisierten Sprachen'',
+{\it Studia Philos.} 1 (1936) pp.261-405.
+
+%%%%
+
+\bibitem{TMR53}
+A. Tarski, A. Mostowski and R. M. Robinson,
+{\it Undecidable Theories}, North Holland Press, 1953.
+
+
+
+\bibitem{Vi90}
+A. Visser,
+``Interpretablity Logic'',
+{\it Mathematical Logic: Proceedings of the 1988
+Heyting Summer School},
+(editor: P. Petkov), Plenum Press,
+1990, pp. 175-208.
+%Also available in
+%Utrecht Univ Philosophy Department TR \#29, 1988.
+
+%%%%
+%%%%\bibitem{Vi92}
+%%%%A. Visser,
+%%%%``An Inside View of Exp'',
+%%%%{\it Journal of Symbolic Logic} 57 (1992)
+%%%%131--165
+%%%%
+
+\bibitem{Vi93}
+A. Visser,
+``The Unprovability of Small Inconsistency'',
+{\it Archive for Mathematical Logic}
+32 (1993) pp. 275-298.
+
+
+
+%%1 
+%%1 \bibitem{Vi2}
+%%1 A. Visser,
+%%1 ``Faith and Falsity'',
+%%1 Utrecht University Technical Report (October 2002).
+
+
+
+\bibitem{VH73}
+P. Vop\v{e}nka and P. H\'{a}jek,
+``Existence of  a Generalized Semantic Model of
+G\"{o}del-Bernays Set Theory'',
+{\it Bulletin de l'Academie Polonaise des
+Sciences,
+Mathmatiques, Astromiques et Physiques}
+12 (1973) pp.1079-1086.
+
+
+\bibitem{WP87}  
+%A. J. Wilkie and J. B. Paris,  
+A. Wilkie and J. Paris,  
+``On the Scheme of Induction for Bounded
+Arithmetic'', {\it
+Annals of Pure and Applied Logic} (35) 1987, 261-302
+
+
+\bibitem{ww93}
+D. Willard,
+``Self-Verifying Axiom Systems'', {\it   Third Kurt G\"{o}del
+Colloquium}
+(1993),
+(edited by G. Gottlob, A. Leitsch and D. Mundici)
+Springer-Verlag LNCS\#713,  pp. 325-336.
+
+
+%%% \bibitem{ww97}
+%%% D. Willard,  ``The Tangibility Reflection Principle'',
+%%% {\it Fifth
+%%% Kurt G\"{o}del Colloquium} (1997),
+%%% Springer-Verlag LNCS\#1289, pp. 319--334.
+
+
+
+%%% \bibitem{ww98}
+%%% D. Willard,  ``Self-Reflection Principles'',
+%%% and NP-Hardness'',
+%%% {\it Dimacs Series}  \# 39 (1998),  pp. 297--320 (AMS Press).
+
+
+%%% \baselineskip = 0.95 \normalbaselineskip 
+%%% 
+%%% 
+%%% \bibitem{ww0}
+%%% D. Willard, 
+%%% ``The Semantic Tableaux Version of the Second
+%%% Incompleteness Theorem Extends Almost to 
+%%% Robinson's 
+%%% Arithmetic 
+%%% Q'', 
+%%% {\it   Tableaux 2000 Conf. Proceedings},
+%%% SpringerVerlag LNAI\#1847, pp. 415-430. 
+
+\bibitem{ww1}
+D. Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and the
+Tangibility 
+%Reflection 
+Principle'', in
+{\it Journal of Symbolic Logic}
+$~66~ (2001)\,$ pp. 536-596.
+%See also \cite{ww93} for a
+%much shorter conference-stye paper
+%that summarizes the intuition behind the IS(A) axiom system.
+
+\bibitem{ww2}
+D. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem 
+%Almost 
+Almost 
+to 
+Robinson's Arithmetic Q'', in $~$
+{\it Journal of Symbolic Logic}
+$~\,67~ (2002)~$ pp. 465--496.
+
+\bibitem{wwis}
+D. Willard, 
+``Some Exceptions for
+the Semantic Tableaux Version of the
+Second Incompleteness Theorem'', 
+{\it Proceedings of   Tableaux 2002 Conference}
+(edited by U. Egly and C. Ferm\"{u}ller),
+SpringerVerlag LNAI\#2381, pp. 281--297.
+
+
+\bibitem{ww4}
+D. Willard, 
+``A Version of the
+Second Incompleteness Theorem For Axiom
+Systems that Recognize Addition 
+But Not Multiplication as a Total Function'',
+{\it First Order Logic Revisited},
+Logos Verlag (Berlin) 2004, pp. 337--368,
+(Proceedings  
+FOL-75 Conference edited by V. Hendricks,
+F. Neuhaus, S.  Pederson, U. Scheffler \& H. Wansing).
+%%% 
+%%% \bibitem{wwpete}
+%%% D. Willard,  
+%%% ``A New Variant of Hilbert Styled Generalization of the Second Incompleteness 
+%%% Theorem and Some Exceptions to It'',
+%%% an invited paper that is currently being reviewed by 
+%%% the 
+%%% {\it Annals of Pure and Applied Logic}. A 200-word abstract summarizing
+%%% the contents of this article can be found on the
+%%% web-site of {\it The 2nd St. Petersburg Conference on Logic and
+%%% Computability (2003)}, i.e. http://logic.pdmi.ras.ru/2ndDays
+%%% or in the Atlas Mathematical Conference Abstracts.
+%%% 
+%%% 
+%%% 
+%%% %%?????? SAVE THIS FOREVER. I changed title to Pete Paper so it does not look
+%%% %% like this paper's title. Later I need to change it back or fix other 
+%%% %% papers title.
+%%% 
+%%% 
+%%% 
+%%% \bibitem{Wr78}
+%%% C. Wrathall, ``Rudimentary Predicates and Relative Computation'',
+%%% Siam J. Comput 7 (1978), pp 194-209
+%%% 
+%%% 
+%%% 
+\end{thebibliography}
+
+%%% 444444444444444444
+
+\newpage
+\parskip 6 pt
+%\baselineskip =  1.03 \normalbaselineskip
+
+\baselineskip =  1.05 \normalbaselineskip
+
+%%%??? \baselineskip =  1.05 \normalbaselineskip
+
+\section*{Appendix A: $~$ Formal Definition
+of the IS$(A)$ Axiom System and Summary
+of its Properties}
+
+The two goals of this appendix will be to formally describe
+the axiom system IS$(A)$ and to provide an intuitive
+overview of its correctness and significance. 
+This           discussion is not intended to substitute for
+the formal proofs of  \cite{ww1,wwis}.
+However,
+it  should be adequate to explain the
+main underlying intuitions.
+
+
+
+Our discussion  will
+employ a definition of semantic tableaux deduction similar
+to that which appears in say Fitting's or Smullyan's textbooks
+\cite{Fi90,Sm68}. Let
+$~A~$ denote any axiom system which employs the
+U-Grounding language. Our axiom system
+ IS$(A)$ shall be structured so that it will have the following
+properties:
+\bee
+\item An ability to prove all $~A$'s $\Pi_1^*$ theorems
+and to recognize addition as a total function.
+\item An ability to recognize its own semantic tableaux consistency
+via the use of
+ a Kleene-like self-referencing
+axiom.
+\ene
+
+At a formal level,
+ IS$(A)$ will be defined to be an axiom system
+with the following four subgroups of axioms: 
+\begin{description}
+\item
+{\bf Group-Zero:} Two of the Group-zero axioms will define
+the two initial named constant symbols,
+$~\bar{c}_0~$
+and $~\bar{c}_1~$,
+ that designate the integers of 0 and 1.
+The third and fourth Group-zero axioms
+will define the
+growth functions of addition and 
+$~Double(x) \, = \, x+x~.~$
+In conjunction, the net effect of these four Group-zero
+axioms will be to set up the machinery to
+define unambiguously any natural number 
+$~n ~$ in
+%% $~n \geq 2~$ in
+a binary-like form using
+%% only the constant symbol 
+%%  $~\bar{c}_1~$ and employing $ O(~$Log$~n~)~$ appearances of
+the function symbols for the addition and doubling
+operations. 
+\medskip
+\item
+{\bf Group-1:} This axiom group  will consist of a
+finite set of $\Pi_1^*$ sentences, denoted as $~S~$, which
+assures that the six Grounding functions have their conventional
+properties with regards to the  
+``=" and ``$<$" predicates
+when they are given constants  as inputs. By this we mean that for
+each grounding function $~G~$, k-tuple $~(n_1,n_2,...n_k)~$
+and added constant $~m~$, the union of
+the subschema $~S~$ 
+with the Group-zero axioms
+will be
+sufficient to prove whichever one of the three conditions of 
+$~G({n}_1,{n}_2,...{n}_k)={m},~$ $~G({n}_1,{n}_2,...{n}_k)<{m}~$  or
+$~G({n}_1,{n}_2,...{n}_k)>{m}~$ is true.
+(The formal definition of the axiom set $~S~$ appears
+in the Table I of \cite{ww1}.)
+
+%%%% ??????USE JSL-4 version and which is saved below
+
+%%%% $~G(\bar{n}_1,\bar{n}_2,...\bar{n}_k)>\bar{m}~$ is true.
+%%%%(Any finite set of 
+%%%%$\Pi_1^*$ 
+%%%%sentences $~S~$ 
+%%%%with this property
+%%%%may be used to define Group-1.
+%%%%One suitable finite set of  axioms was
+%%%%defined by Table I of our article \cite{ww1}.
+%%%%However,
+%%%%any other alternate finite set of  $\Pi_1^*$
+%%%%axioms  is equally suitable.)
+
+\medskip
+\item
+{\bf Group-2:}
+Let
+$~\lceil \, \Phi \,\rceil~$  denote
+the G\"{o}del number of  $~\Phi~$.
+Also 
+Prf$_A(t,p)$ will denote a
+$\Sigma_0^*$ formula indicating that $~p~$ is a proof of 
+the theorem $~t~$ from
+the axiom system $~A~$.
+For each $\Pi_1^* $ sentence  $~\Phi~$, the 
+Group-2 schema will contain an axiom of the
+form \eq{group2}. The  Group-2 scheme 
+shall thus trivially endow  IS$_D(A)$  with
+a capacity to verify all $A$'s 
+$\Pi_1^* $ theorems.
+\begin{equation}
+\forall ~p~~~\{~ \mbox{Prf}~_A(~\lceil \, \Phi \,\rceil~,~p~)~~~
+\rightarrow ~~~ \Phi~~~\}
+\label{group2}
+\end{equation}
+
+\smallskip
+
+
+\item
+{\bf Group-3:} This axiom group will
+consist of one single $\Pi_1^*$ sentence  stating essentially
+that:
+\begin{quote}
+$*~~$
+There exists no semantic tableaux proof of $~0=1~$
+from  the union
+of the Group-zero, 1 and 2 axioms  with {\bf this sentence
+(looking at itself)}.
+\end{quote}
+\end{description}
+
+We will not explain here how to formally encode the sentence
+$~*~$ above. This was done in
+considerable detail by Appendixes
+B--D of \cite{ww1}.
+As was explained during Section 2's literature survey,
+an analog of the sentence $~* \,$'s
+``I am consistent'' axiom was
+discovered  by Kleene \cite{Kl38}
+in 1938.
+However, Kleene, Rogers and Jerosolow
+\cite{Je71,Kl38,Ro67} each warned their readers against
+the casual use of such axioms because their
+employment will typically
+cause the
+associated axiom system $~\alpha^*~$ to become inconsistent
+on account of the presence of the 
+axiom-sentence $~* ~.~~$
+More precisely using 
+section 2's  ``introspective unification'' notation,
+their point was that it
+is easy to construct a sentence $~*~$ and an associated
+axiom system  $~\alpha^*~$ that
+satisfy Part-A of the definition of introspective
+unification,
+% (i.e. well definedness), 
+but such constructions
+are usually useless because $~\alpha^*~$ is
+typically inconsistent 
+(thereby failing the Part-B condition).
+From the many generalizations of the Second Incompleteness
+Theorem that have been discussed in the prior
+literature
+\cite{Ad2,AZ96,AZ1,BS76,Bu86,BI95,Fe60,Fr79a,HP91,Lo55,PD83,PW81,Pu85,Pu96,Sm77,So94,Ta0,TMR53,Vi93,WP87,ww2,ww4}
+it is apparent that this dilemma has many manifestations.
+
+
+The theme of our research in \cite{ww93,ww1,wwis} has
+been that if the axiom system IS$(A)$ is carefully
+defined to recognize  {\bf integer-addition but not multiplication}
+as a total function, then its formalism will satisfy
+{\bf BOTH Parts A and B} of the 
+definition of introspective unification
+when the deduction method $~D~$ is a cut-free
+formalism, similar to semantic tableaux.
+ We are not
+suggesting necessarily  that IS$(A)$ is the ideal form
+of an introspectively unified logic. Alternate structures
+do not need to rely upon IS$(A)$'s 
+formal Group-2 
+schema, which has perhaps
+awkwardly
+ piggy-backed itself
+on top of a lower axiom system
+called $~A.~~$  
+Instead, they could possibly
+ use their own internally defined
+base set of $\Pi_1^*$ sentences. 
+However for our current purposes,
+IS(A)'s 
+abbreviated Group-2 schema is very helpful
+for simplifying  the discussion.
+%for reducing the complexity of our exploration.
+
+\bigskip
+
+{\bf Intuition Behind IS(A)'s Consistency:} $~$
+This appendix will not formally prove IS(A)'s consistency
+property. Instead, the next several paragraphs will
+sketch the intuition that had motivated the proof
+constructions
+in \cite{ww93,ww1,ww2,wwis}.
+
+In order to verify IS$(A)$'s consistency, one cannot use
+the mere fact that its Group-3 axiom declares ``I am consistent''.
+After all, this Group-3 axiom could be making a logically
+incorrect statement. Instead, one needs to use some
+well-established
+axiom system, such as say Peano Arithmetic (PA), 
+for proving  the following result:
+\begin{quote}
+$\diamondsuit ~~~$ If $~A~$ is consistent then IS$(A)$ is consistent.
+\end{quote}
+After proving $~\diamondsuit~~,~$ PA will certainly not know whether
+either PA or IS(PA) is consistent. However, 
+Peano Arithmetic will know
+that IS(PA) has the following two 
+important properties:
+\bee
+\item
+The consistency of IS(PA) is
+{\it fully equivalent} to the consistency of PA.
+\item
+IS(PA) {\it has a capacity}
+to prove {\bf BOTH} its own consistency and that of PA (although PA
+--- itself ---
+will not know whether
+or not 
+ IS(PA) has reached the correct conclusion
+ in this regard).
+\ene
+The above Items (1) and (2)  certainly do not resolve
+Tarski's paradox 
+ about the undefinability of
+arithmetic truth \cite{Ta36}.
+This paradox will likely bedevil logicians
+and philosophers eternally.
+However,  Items (1) and (2)  do
+seem to add new perspective to it.
+
+More particularly,
+let us now explain {\it roughly} (not formally) how PA can
+prove the statement $~\diamondsuit~.~~$ In our discussion,
+XIS$(A)$ 
+will denote an axiom system identical to
+IS$(A)$ except for the following changes:
+\bee
+\item
+The Group-zero axiom scheme of 
+XIS$(A)$ will recognize {\bf BOTH} multiplication and addition
+as total functions (instead of merely recognizing addition as total).
+\item
+The Group-3 ``I am consistent'' axiom of 
+XIS$(A)$ will have the 
+identical structure as before
+{\it except that its  ``I am consistent'' statement} now
+refers to an
+axiom system that formally recognizes multiplication as a total
+function.
+\ene
+
+It should be immediately noted that the axiom system 
+XIS(PA) is inconsistent.
+In other words using Section 2's nomenclature,
+XIS(PA) does not satisfy Part-B
+of the definition of introspective unification.
+Formally, this fact can be proven  using
+\cite{ww2}'s generalization of the Second Incompleteness
+Theorem --- which states  essentially that all 
+consistent
+Type-M 
+axiom systems are unable to
+formally verify 
+their own semantic tableaux
+consistency. 
+
+
+The reason that the axiom system 
+XIS(PA) is instructive to examine,
+nevertheless,
+ is that the contrast between it and IS(PA)
+will help illuminate the nature of self justification.
+Therefore,
+let $~x_1,~~x_2,~~x_3,~...~$ and  $~y_1,~~y_2,~~y_3,~...~$
+denote two sequences of NN-integers defined by the
+following identities:
+\beq
+x_1~~~=~~~2~~~=~~~  y_1
+\label{zs}
+\enq
+\beq
+x_{i+1}~~~=~~~x_{i}~+~x_i
+\label{as}
+\enq
+\beq
+y_{i+1}~~~=~~~y_{i}~*~y_i
+\label{bs}
+\enq
+Let $~\phi_{i+1}~$ denote \ep{as}'s sentence,
+$~\psi_{i+1}~$ denote \eq{bs}'s  sentence,
+and both  $~\phi_{1}~$ and
+$~\psi_{1}~$ denote \ep{zs}'s identity.
+Then the sequence of sentences
+ $~\phi_1,~\phi_2,~...~\phi_n~$
+implies $~x_n~=~2^n~$, and likewise
+ $~\psi_1,~\psi_2,~...~\psi_n~$
+implies $~y_n~=~2^{2^{n-1}}~$.
+
+It turns out that the above observation is crucial to understanding
+why IS(PA) can evade the power of the Second Incompleteness
+Theorem while XIS(PA) obeys its paradigm.
+The crux of the argument rests on the following four
+observations:
+\bee
+\item 
+Since  $~x_n~=~2^n~,~$ the quantity $~n+1~$ 
+designates the  length of $~x_n$'s binary
+encoding.
+\item 
+Since  $~y_n~=~2^{2^{n-1}}~,~$ the quantity $~ 2^{n-1}+1~$ 
+designates the  length of $~y_n$'s binary
+encoding.
+\item
+An $n-$step proof using 
+either the sequence of 
+sentences  $~\phi_1,~\phi_2,~...~\phi_n~$
+or the sequence
+ $~\psi_1,~\psi_2,~...~\psi_n~$ will have a
+length somewhere between Item (1) and (2)'s magnitudes.
+(In other words as $~n~$ goes to infinity,
+its length will be greater than
+$~n+1~$ but 
+less than   $~ 2^{n-1}+1~$.
+\item
+Items (1)--(3) establish a contrasting
+effect where the proof of the existence of $~y_n~$ 
+{\it is shorter than} $~y_n$'s length,
+but the opposite is true for $~x_n.$
+\ene
+There is obviously insufficient space in this appendix to duplicate either
+\cite{ww2}'s proof that the
+semantic tableaux version of the 
+Second Incompleteness Theorem applies to Type-M axiom systems,
+or
+\cite{ww1}'s proof that IS(A) evades the 
+semantic tableaux version of the 
+incompleteness effect.
+However, the intuition underlying this contrast 
+can now be briefly
+summarized. It is that Item 4's
+observation about the
+contrasting characteristics of the 
+lengths of the sequences
+ $~\phi_1,~\phi_2,~...~\phi_n~$
+and  $~\psi_1,~\psi_2,~...~\psi_n~$
+is crucial for understanding when a generalization of the
+Second Incompleteness Theorem does and does not apply.
+
+In particular, it 
+turns out that to prove G\"{o}del's Second Incompleteness
+Theorem, it
+is necessary for there to exist an
+object $~p~,~$ 
+which formally represents the G\"{o}del number of a proof and
+which has a
+capacity to reference an
+object at least as large as itself. Essentially, the example of
+the two sequences 
+ $~x_1,~~x_2,~~x_3,~...~$ and  $~y_1,~~y_2,~~y_3,~...~$
+in the previous paragraph can be generalized to show
+that such self-referencing capacity under semantic tableaux
+deduction depends on whether or not the relevant axiom
+system has access to a functional operator whose
+growth rate is similar to multiplication. 
+More precisely, Item (4) in the preceding paragraph
+showed that addition and multiplication have very different
+capacities in this regard.
+
+While
+the formal proofs of our
+exact generalizations and boundary-case
+exceptions for the Second Incompleteness
+in  \cite{ww1,ww2}  requires a very complicated mathematical
+machinery, 
+the example of the two  sequences 
+ $~x_1,~~x_2,~~x_3,~...~$ and  $~y_1,~~y_2,~~y_3,~...~$
+helps explain
+the  underlying
+intuition behind these two papers.
+
+%%%%%% has been approximately capsulized
+% summarized
+%%%%%%by the preceding description.
+
+
+%\newpage 
+
+\section*{Appendix B: Definition of Level-i Deduction}
+
+This appendix will provide a formal definition of the
+Level-i deduction method.
+It will also provide a brief summary of
+some of the theorems proven
+in \cite{wwis,ww4}.
+In our discussion, the symbol 
+$~U_i^*~$ will  denote the union of
+the sets of $\Pi_i^*$ and $\Sigma_i^*$ sentences.   
+
+
+The leveled deduction construct, discussed in this appendix,
+is intended to be a hybrid deduction method that lies
+midway in complexity between semantic tableaux 
+and Hilbert-style deduction. Let
+ $~H~$ denote a sequence of ordered pairs
+$~(t_1,p_1),~(t_2,p_2),~...~(t_n,p_n)~$,
+where $~p_i~$ is a Semantic Tableaux proof of the theorem $~t_i~$.
+Also,
+let  $~\Re~$ designate an arbitrary class of sentences,
+such as for example one of the
+ $\Pi_2^*$, $\Sigma_2^*$ or 
+$~U_1^*~$ classes.
+Define
+$~H~$ to be a 
+\txl{\Re} 
+proof
+of a theorem $~T~$ 
+from the axiom system $~\alpha~$
+  iff $~T=t_n~$
+and also:
+\begin{enumerate}
+\item
+Each axiom in  $ p_i$'s
+proof is
+either one of $ t_1,t_2,...t_{i-1} $ 
+or comes from $\alpha$.
+\item
+Each of the ``intermediately derived theorems'' $~t_1,t_2,...t_{n-1}~$
+must lie within the pre-specified class $~ \Re~$ of sentences.
+\end{enumerate}
+Thus, \txl{\Re} deduction is 
+a stronger deductive method than
+the semantic tableaux  by allowing for a
+limited type of modus ponens rule for sentences that belong
+to the intermediate class, that is formalized by $~\Re~$.
+If $~\Re~$ denotes the universal class of all possible sentences
+then \txl{\Re} deduction will be essentially  equivalent to
+the Hilbert-style deductive method in its proof-length
+efficiency.
+
+The three main versions of 
+\txl{\Re} 
+deduction
+explored
+in \cite{wwis,ww4}
+corresponded to
+ the cases where $~\Re~$ represented
+one of  the
+ $\Pi_2^*$, $\Sigma_2^*$ or 
+$~U_1^*~$ classes. For the first two classes,
+\cite{ww4} proved a generalization of the Second Incompleteness
+Theorem, which stated that no reasonable axiom system
+recognizing addition as a total function could prove
+its own consistency under either 
+\txl{\Pi_2^*} 
+or \txl{\Sigma_2^*} deduction.
+In the other direction, the combined formalism of   
+\cite{wwis,ww4} demonstrated that an introspectively unified logic
+could employ
+\txl{U_1^*} deduction.
+
+More precisely, the IS-1*(A) axiom system, referred to in
+these articles, is essentially analogous to Appendix A's
+IS(A) axiom system --- except that its Group-3 axiom replaces
+the semantic tableaux deductive method with 
+\txl{U_1^*} deduction.
+Thus,   IS-1*(A)'s 
+Group-3 axiom essentially 
+declares the non-existence of a contradictory proof
+from the combination of 
+IS-1*(A)'s axioms and the 
+\txl{U_1^*} deduction method.
+
+Since it is inconvenient to use the complicated
+phrase of ``\txl{U_i^*} deduction'' repeatedly,
+we refer to this deduction method 
+as simply ``Level-i'' deduction during Section 3's
+discourse.
+
+
+\end{document}
+
+\end{document}
+\section*{NOTES FOR FUTURE DRAFT
+
+
+
+NEW ABSTRACT
+
+{\bf Abstract.} $~$
+G\"{o}del's Second Incompleteness Theorem states that axiom systems of
+sufficient strength are not able to $\,$verify$\,$ their $\,$own
+$\,$internal$\,$ % self
+consistency. $~~$ We will $\,$display a type of 
+partial exception to the
+Second Incompleteness Theorem that is 
+%{\it  applicable} 
+$\, applicable \,$ to a computer's
+instruction set for $\,$floating$\,$ point $\,$arithmetic$\,$ and which
+has provably \cite{ww2}
+ {\it no formal  analog for integer arithmetic.}
+
+
+OLD ABSTRACT:
+
+G\'{o}del's Second Incompleteness Theorem states that axiom systems of
+sufficient strength are unable to verify their own self
+consistency. We will display a type of boundary-case exception to the
+Second Incompleteness Theorem that is
+%{\it  uniquely applicable to a computer's
+{  uniquely applicable to a computer's
+instruction set for floating point arithmetic.}
+%%% Our main formalism  has
+%%% {\bf provably \cite{ww2}  no analog} for integer arithmetic.
+
+
+\bigskip
+
+{\bf Generalization of this result for Real Valued
+Arithmetic and a Computer's Floating Point Instruction Set:} $~$
+Let 
+ $~\rrr_1,~~\rrr_2,~~\rrr_3,~...~$ 
+denote a sequence of simulated real numbers defined
+by the following identifies:
+\beq
+\rrr_1~~~=~~~11.1
+\label{rs1}
+\enq
+\beq
+\rrr_{i+1}~~~=~~~\rrr_{i}~*~\rrr_i
+\label{rs2}
+\enq
+Let us use the term {\bf Long Multiplication} to
+refer to a multiplication method among simulated real numbers
+that involves no truncation in the mantissa length. Thus,
+the product of two simulated reals whose mantissas have lengths of
+$~b~$ will produce an output real number with a $~2b~$
+% was  $~2b-1~$
+mantissa-length under ``Long'' multiplication.
+
+Under long multiplication, the bit lengths in the sequence
+ $~\rrr_1,~~\rrr_2,~~\rrr_3,~...~$ 
+will grow at an exponential rate analogous
+to \ep{bs}'s 
+sequence  $~y_1,~~y_2,~~y_3,~...~$.
+On the other hand, the opposite is true when we use either
+a computer's floating point instruction set or
+our generalization of it (using the added operation of Expand
+and allowing for different input mantissas to have
+different lengths). 
+In this case, the exponents in our sequence
+ $~\rrr_1,~~\rrr_2,~~\rrr_3,~...~$ 
+will grow by an increment of 1 per element, and
+the mantissas will remain fixed in size (unless we explicitly
+employ the ``Expand'' operator). 
+
+In other words, the analogy of the sequence  
+ $~y_1,~~y_2,~~y_3,~...~$ applies to the first definition
+of simulated arithmetic --- whereas the alternate
+ sequence  
+ $~x_1,~~x_2,~~x_3,~...~$ more closely models
+the second definition.
+As a result of this contrast, a generalization of
+\cite{ww2}'s version of the semantic tableaux generalization
+of the Second Incompleteness Theorem will apply when ``Long''
+multiplication is present.
+On the other hand, \cite{ww1}'s boundary-case
+exception will pertain when one employs either a computer's
+conventional instruction set for Floating Point arithmetic
+or our generalization of it.
+
+
+%\bigskip
+
+Moreover, the
+numerical error $~\epsilon~$
+caused by the truncating feature of our simulated
+multiplications
+can be made arbitrarily small 
+at little cost to the efficiency of the overall
+computation.
+For example, let
+$~11.1^{(j)}~$ denote the number $~11.100000...0~$ where there
+are $~j~$ zero bits on the right side of this number. 
+Let us set $~j \, = \, 200.~$ 
+Let us use a variation of the
+sequence
+ $~\rrr_1,~~\rrr_2,~~\rrr_3,~...~$  where 
+$~\rrr_1~=~11.1^{200}~$ and where our goal is to calculate 
+$~\rrr_{100}~$.
+
+Then standard textbook techniques \cite{At93,BC3,CB80}
+can establish that the
+first roughly 100 of the 200 bits of 
+$~\rrr_{100}~$ will be 
+fully accurate. Also, this
+formal computation will be very
+cost-effective because each computed number
+ $~\rrr_1,~~\rrr_2,~~...~\rrr_{100}~$  will have a
+bit length = 200 (rather possess the impractical bit length of
+$~2^{100}~$ quantity that occurs when 
+``Long'' multiplication  is employed)
+Hence,  a computer's standard instruction set
+for doing floating point arithmetic,
+aside from being known to be numerically quite
+ efficient, is
+also connected to significant
+evasions of the Second Incompleteness Theorem.
+
+
+\medskip
+
+{\bf One  Helpful Further Example:} $~$ 
+Before describing a strengthened version of our overall formalism,
+it would be helpful to address one minor structural problem in
+the presentation style of this paper. It is that the 
+formal proof of
+\thx{t2001} 
+appears in our year-2001 paper \cite{ww1}
+and that our Lemmas \ref{lem1}--\ref{lem4} and four examples 
+had presumed the correctness of this theorem's proof.
+
+
+To help address this point, Appendix A offers a 2-page summary
+of underlying techniques used to prove 
+\thx{t2001} ---
+with a very beautiful example at the end of this appendix 
+which conveys the underlying intuition without going into the
+formal details of \thx{t2001}'s  proof.
+Some readers, who have not read our previous papers 
+or who
+wish to see the
+nice example at the end of Appendix A,
+may wish to briefly skim this appendix before examining the
+remainder of this article.
+
+\bigskip
+
+New abstract below:
+
+{\bf Abstract.} $~$
+G\"{o}del's Second Incompleteness Theorem states that axiom systems of
+sufficient strength are not able to verify their own
+internal % self
+consistency. We will display a type of 
+partial exception to the
+Second Incompleteness Theorem that is 
+{\it uniquely applicable} to a computer's
+instruction set for floating point arithmetic and which
+has provably \cite{ww2} {\it no analog for integer arithmetic.}
+
+
+
+\bigskip
+
+{\bf BAD Abstract.} $~$
+G\"{o}del's Second Incompleteness Theorem states that axiom systems of
+sufficient strength are inherently unable to verify their own self
+consistency. We will display a type of new boundary-case exception to the
+Second Incompleteness Theorem that is uniquely applicable to a computer's
+instruction set for floating point arithmetic and which
+has provably \cite{ww2} no analog for integer arithmetic.
+
+\end{document}
+
+% 2005 january 11 11am
+
+% Jim Neely jn562@albany.edu 442-5013
+% In psychology, every fact that is universally true is of no interest
+% This is because such facts are straightforward tautologies.  Inter-deresting facts
+% in psychology always admit empirical exceptions.
+
+
+%reminders nuttal and air conditioner and make computer list
+
+%% 477-8180 10.36
+%% Lauren Carson invited to birthday
+
+
+%% Who would ever believe I changed spacing to slightly compress Salehi
+%% because i am terrified that he might be my referee.
+
+%% Craetener Test 24-204 normal, I was 326 
+%% HOPE 458-2614
+
+%% ;inux commands df du
+
+
+%% Loretta Gatswirth 516 747 0300 recommends Steve Taub after tuesday call 
+%%	mininimum 10 to 20k
+%%   john said something baout entirely separation
+
+
+
+
+
+
+%%%%%\sectmentstyle[12pt]{article}
+\documentstyle[11pt]{article}
+
+\addtolength{\oddsidemargin}{-1.0in}
+
+%\addtolength{\textwidth}{-0.55in}
+%\addtolength{\textwidth}{1.1in}
+%\addtolength{\textwidth}{0.9in}
+%\addtolength{\textwidth}{0.75in}
+\addtolength{\textwidth}{0.2in}
+%\addtolength{\textwidth}{1.4in}
+
+%\addtolength{\topmargin}{-1.25in}
+\addtolength{\topmargin}{-.25in}
+\addtolength{\textheight}{2.0in}
+
+%\usepackage{amssymb}
+%\usepackage{latexsym}
+
+\newcommand{\newthmwithin}[3]{\newtheorem{#1q}{#2}[#3]
+			  \newenvironment{#1}{\begin{#1q}\sf}{\end{#1q}}}
+
+\newcommand{\newthm}[3]{\newtheorem{#1q}[#2q]{#3}
+			 \newenvironment{#1}{\begin{#1q}\sf}{\end{#1q}}}
+\newcommand{\newthmm}[3]{\newtheorem{#1q}[#2q]{#3}
+			 \newenvironment{#1}{\begin{#1q}\rm}}
+
+%\newtheorem{theorem}{Theorem}[section]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+%\newtheorem{lemma}{Lemma}[section]
+%\newtheorem{corollary}{Corollary}[section]
+\newtheorem{corollary}{Corollary}
+\newtheorem{fact}{Fact}[section]
+\newcommand{\makenewheading}[1]{\begin{tabbing} {\bf #1:}
+\end{tabbing}}
+
+
+%% BELOW second best spacing with 11 point
+%\baselineskip = 1.3 \normalbaselineskip
+
+%%BELOW RECOMMENDED spacing with 11 point
+%\baselineskip = 1.36 \normalbaselineskip
+
+%\baselineskip = 1.27 \normalbaselineskip
+%\baselineskip = 1.25 \normalbaselineskip
+%\baselineskip = 2.0 \normalbaselineskip
+%\baselineskip = 1.8 \normalbaselineskip
+% \baselineskip = 1.345 \normalbaselineskip } 
+\def\foo{footnote \footnote}
+%\def\rrr{\cal{R}}
+\def\rrr{\mbox{\bf R}}
+\def\srrr{\mbox{\bf S}}
+\def\mxm{\mbox{\bf m}}
+
+
+%\def\f22{ \baselineskip = 3.0 \normalbaselineskip } 
+\def\f22{ \baselineskip = 1.1 \normalbaselineskip } 
+
+%\def\f22{ \baselineskip = 1.1 \normalbaselineskip } 
+
+
+\def\bbl{ \baselineskip = 1.5 \normalbaselineskip } 
+\def\bsl{ \baselineskip = 1.36 \normalbaselineskip } 
+\def\bsml{ \baselineskip = 1.34 \normalbaselineskip } 
+\def\bssml{ \baselineskip = 1.32 \normalbaselineskip } 
+
+
+
+\def\rp{ p^\theta } 
+%\def\thsp{Theorem $ \, * \,$ }
+\def\thsp{Theorem 1 $\,$ }
+\def\thasp{Theorem 1's}
+%% ???  more space ??? \def\thsp{Theorem $~*~$ }
+\def\thss{Theorem $ \, *\,$'s }
+\def\dexxt{\Delta}
+\newcommand{\co}[1]{Corollary \ref{#1}}
+\newcommand{\thx}[1]{Theorem \ref{#1}}
+\newcommand{\lem}[1]{Lemma \ref{#1}}
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+%%newcommand{\underx}[1]{\underbrace{~ {#1} ~}}
+\newcommand{\thetlam}{ \theta }
+\newcommand{\underx}[1]{\overline{~ {#1} ~}}
+\newcommand{\appaa}{$App \forall$}
+\newcommand{\appee}{$App \exists$}
+\newcommand{\tll}[1]{Tab$- {#1} -$List}
+\newcommand{\txl}[1]{Tab$- {#1}$}
+\newcommand{\tlxl}[1]{Tab$- {#1}$ }
+\newcommand{\sll}[1]{Short$- {#1} -$List}
+%\newcommand{\appaa}{App$\, \forall$}
+%\newcommand{\appee}{App$\, \exists$}
+\newcommand{\axx}[1]{NS$_D^{\,k,m}( ${#1}$)$}
+%\newcommand{\xxi}{$~\Upsilon( \, \bar{k} \, , \, \bar{m} \, )~$}
+\newcommand{\xxi}{$~\Upsilon( \, k \, , \, m \, )~$}
+\newcommand{\xixi}{$~\Upsilon(  k  ,  m  )\,$'s }
+
+\newenvironment{proof}{{\bf Proof:}}{$\Box$}
+\newenvironment{sketchproof}{{\bf Sketch of Proof:}}{$\Box$}
+
+\parskip 8 pt
+
+\begin{document}
+
+
+\title{On the Partial Respects in Which an Axiomization
+for Real Valued  Arithmetic Can Verify its own Consistency}
+
+
+
+
+
+
+%% \title{A Classification of Some Generalizations and
+%% Boundary-Case Exceptions for the Second Incompleteness
+%% Theorem}
+
+
+%\title{A Classification of the Types of Deduction Systems that 
+%Allow for Boundary-Case Exceptions to the Second Incompleteness
+%Theorem}
+
+
+%\title{Self Justifying Systems Employing  a Cut Rule} 
+
+\def\beq{\begin{equation}}
+\def\enq{\end{equation}}
+
+\def\bel{\begin{lemma}}
+\def\enl{\end{lemma}}
+
+
+\def\bec{\begin{corollary}}
+\def\enc{\end{corollary}}
+
+\def\bed{\begin{description}}
+\def\ennd{\end{description}}
+\def\bee{\begin{enumerate}}
+\def\ene{\end{enumerate}}
+
+
+\author{
+  Dan E. Willard
+ \thanks{ \f22 The research for this paper was partially supported
+   by the NSF Grant CCR 99-02726.
+%% A different type of proof of \co{t3t} had appeared in
+%% our year-2002 conference paper \cite{wwis},
+%% in the {\it Proceedings of Tableaux-2002 Symposium.}
+%%   The current journal-style
+%% article is a much more polished and detailed result.
+%% The earlier conference paper  \cite{wwis} actually did not
+%% contain either the machineries or the proofs of the
+%% Theorems \ref{thcomp} through \ref{t5t}.
+The author's email address is:   dew@cs.albany.edu.}}
+
+
+%%  a variant of Theorem ???,
+%% but not our more general Theorems
+%% 
+%% 
+%% This  abbreviated conference paper
+%%  included a variant of Theorem ???,
+%% but not our more general Theorems
+%% \ref{thcomp}, \ref{the22} and \ref{t4t} -- \ref{t6t}.
+%% %The majority of our results, including Theorems
+%% %\ref{thcomp}, \ref{the22} and \ref{t4t} -- \ref{t6t},
+%% %did not appear in the prior conference paper and are completely new.}}
+
+
+%\institute{State University of New York at Albany}}
+
+
+
+
+
+\date{State University of New York at Albany}
+\maketitle
+
+\setcounter{page}{0}
+\thispagestyle{empty}
+
+
+
+
+
+\large
+\baselineskip = 1.5\normalbaselineskip
+
+
+{\bf Abstract.} $~$
+G\"{o}del's Second Incompleteness Theorem states that axiom systems of
+sufficient strength are not able to verify their
+own 
+consistency. We will display a
+% type of 
+partial
+ exception to the
+Second Incompleteness Theorem
+%that is 
+$\, applicable \,$ to a computer's
+instruction set for $\,$floating$\,$ point $\,$arithmetic.
+Our formalism will possess a 
+{\it partial} (although not full) understanding of its own  consistency. 
+
+
+
+
+%%% 
+%%% {\bf Abstract.} $~$
+%%% G\"{o}del's Second Incompleteness Theorem states that axiom systems of
+%%% sufficient strength are not able to $\,$verify$\,$ their $\,$own
+%%% $\,$internal$\,$ % self
+%%% consistency. $~~$ We will $\,$display a type of 
+%%% partial exception to the
+%%% Second Incompleteness Theorem that is 
+%%% %{\it  applicable} 
+%%% $\, applicable \,$ to a computer's
+%%% instruction set for $\,$floating$\,$ point $\,$arithmetic$\,$ and which
+%%% has provably \cite{ww2}
+%%%  {\it no formal  analog for integer arithmetic.}
+
+
+
+
+
+\newpage
+
+%\setcounter{section}{1}
+%{\bf 1. INTRODUCTION} $~$
+\large
+
+\bbl
+
+ \baselineskip = 2.3 \normalbaselineskip 
+
+

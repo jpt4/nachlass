@@ -1,0 +1,560 @@
+%new ending
+ \Huge{\sffamily
+
+\clearpage
+
+ \baselineskip = 1.17\normalbaselineskip
+
+
+
+%\noindent
+\fbox{\fbox{Definition.}} $~$ Prf$(T,p)$ denotes $~p~$ is  
+a Semantic Tableaux proof of theorem $~T~$.
+
+\bigskip
+
+\fbox{\fbox{Definition}} $~$ 
+ShortPrf$^\lambda(T,p,e)$
+designates that   Prf$(T,p)$ and
+Log$^\lambda p > e~$ are both true.
+
+\bigskip
+
+\fbox{\fbox{Definition}} $~$ 
+$D^{\lambda}(\, \alpha \,)~=~ $
+ G\"{o}del Sentence declaring: $~~$
+ ``No $\lambda -$ Short Semantic Tableaux
+Proof from axiom system $~\alpha~$ of me''
+
+\bigskip
+
+{\bf Four Examples} of how the
+$D^{\lambda}(\, \alpha \,)~$ G\"{o}del Sentence is useful:
+\begin{itemize}
+\item Takeuti (1996,2000) applied it to study  Buss's Bounded Arithmetic.
+\item
+Adamowicz-Zbierski  (2001) used it to show  that
+I$\Sigma_0+ \Omega_1$ cannot prove its own Tier-0 Semantic Tableaux
+consistency.
+\item
+Willard (2002) generalization of above for
+I$\Sigma_0$.
+\item
+Our new 2004 paper has used 
+$D^{\lambda}(\, \alpha \,)~$ as one of the intermediate steps needed
+to establish its new results about
+ Tier-2 deduction.
+\end{itemize}
+
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+
+
+
+%\noindent
+\fbox{\fbox{Definition.}} $~$ Prf$(T,p)$ denotes $~p~$ is  
+a Semantic Tableaux proof of theorem $~T~$.
+
+\bigskip
+
+\fbox{\fbox{Definition}} $~$ 
+ShortPrf$^\lambda(T,p,e)$
+designates that   Prf$(T,p)$ and
+Log$^\lambda p > e~$ are both true.
+
+\bigskip
+
+\fbox{\fbox{Definition}} $~$ 
+$D^{\lambda}(\, \alpha \,)~=~ $ G\"{o}del Sentence declaring: $~~$
+ ``No $\lambda -$ Short Semantic Tableaux
+Proof from axiom system $~\alpha~$ of me''
+
+\bigskip
+
+\fbox{\fbox{Theorem 1.}} There exists a $\Pi_1^*$ Sentence
+$~V~$ such that no consistent 
+$~\alpha~ \supset ~V~$ recognizing Addition as a total
+function can  \fbox{\fbox{PROVE BOTH}}
+\begin{enumerate}
+\item $~\alpha$ is Tier 2 Tableaux consistent.
+\item $\forall p ~~\forall e~~$ If 
+ShortPrf$^\lambda(~D^\lambda(\alpha)~,~p~,~e~)$ Then
+$\exists r<e~~\exists s<e~~$ that are Sem Tab Proofs of
+a Tier-2 sentence and its negation.
+\end{enumerate}
+
+\bigskip
+\fbox{\fbox{Proof Sketch}}
+Diagonalization Argument
+implies if $~\alpha~$ proved 1+2 then it would
+also prove $~D^\lambda(\alpha),$ and
+thereby be inconsistent.
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+
+\fbox{\fbox{Theorem 1.}} There exists a $\Pi_1^*$ Sentence
+$~V~$ such that no consistent 
+$~\alpha~ \supset ~V~$ recognizing Addition as a total
+function can  \fbox{\fbox{PROVE BOTH}}
+\begin{enumerate}
+\item $~\alpha$ is Tier 2 Tableaux consistent.
+\item $\forall p ~~\forall e~~$ If 
+ShortPrf$^2(~D^2(\alpha)~,~p~,~e~)$ Then
+$\exists r<e~~\exists s<e~~$ that are Sem Tab Proofs of
+some Tier-2 sentence and its negation.
+\end{enumerate}
+
+\bigskip
+
+\fbox{\fbox{Theorem 2.}} There exists a $\Pi_1^*$ Sentence
+$~W~$ such that no consistent axiom system 
+$~\alpha~ \supset ~W~$ recognizing Addition as a total
+function can verify its own
+Tier 2 Tableaux consistency.
+
+
+
+\bigskip
+
+\fbox{\fbox{Structure of Theorem 2's Proof}} 
+Will Roughly follow from Theorem 1 by constructing a
+$\Pi_1^*$ Sentence $~W~\supset ~V~$ 
+{\it $~$Capable $~$of $~$Proving}
+\newline
+Sentence (2) from
+Theorem 1's Hypothesis. 
+
+Theorem 1 implies such a $~W~$
+automatically implies Theorem 2's Correctness. However,
+$~W$'s Construction and Analysis is
+complicated.
+
+\clearpage
+
+ \baselineskip = 1.4\normalbaselineskip
+
+REMAINDER of TALK WILL OFFER
+ 
+AN INTUITIVE JUSTIFICATION, 
+
+{\it BUT NOT FORMAL PROOF}
+
+FOR THEOREM 2.
+
+\bigskip
+\bigskip
+
+ \baselineskip = 1.3\normalbaselineskip
+
+More precisely, let $~\Theta_{p,\alpha}~$
+{\it HENCEFORTH} 
+\newline
+denote a Tier-2
+sentence satisfying the needs of Item 2 of
+Theorem 1 (below). Remainder of Talk will explore
+what types of Sentences   $~\Theta_{p,\alpha}~$
+will enable us to deduce the validity of Theorem 2 from Theorem 1.
+
+\bigskip
+
+ \baselineskip = 1.1\normalbaselineskip
+\fbox{\fbox{Theorem 1.}} There exists a $\Pi_1^*$ Sentence
+$~V~$ such that no consistent 
+$~\alpha~ \supset ~V~$ recognizing Addition as a total
+function can  \fbox{\fbox{PROVE BOTH}}
+\begin{enumerate}
+\item $~\alpha$ is Tier 2 Tableaux consistent.
+\item $\forall p ~~\forall e~~$ If 
+ShortPrf$^2(~D^2(\alpha)~,~p~,~e~)$ Then
+$\exists r<e~~\exists s<e~~$ that are Sem Tab Proofs of
+some Tier-2 sentence,
+called  $~\Theta_{p,\alpha}~$,
+ and its negation.
+\end{enumerate}
+
+
+\clearpage  
+ \baselineskip = 1.2\normalbaselineskip
+\noindent
+For fixed  $i$,
+let  $~G_i(x)~$ denote 
+scalar-multiplication
+operation  that maps
+integer $~x~$ onto
+$~ 2^{2^i}\cdot x~$. Let $~\Lambda(i,x,y)~$
+denote  $~\Sigma_0^*$ formula 
+indicating $~y=G_i(x)~$.
+Then Equation 1 is a $\Pi_2$ sentence,
+and Equations 2 \& 3 are Tier-2 Sentences.
+\begin{equation}
+\label{def0}
+\Upsilon_i~
+ ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+\forall x ~ \exists y~~~~\Lambda (~ \overline{\, i \,}~ , ~x~,~y~)~~~~]
+\end{equation}
+\begin{equation}
+\label{def1}
+\Psi_m ~~~~~~ =_{\mbox{def}}~~~~~~[~~ \Upsilon_{m-1} \,
+ \rightarrow \, \Upsilon_m ~~]
+\end{equation}
+\begin{equation}
+\label{def2}
+\Phi_n ~~ =_{\mbox{def}}~~ 
+%\Xi~~\wedge~~ 
+\Upsilon_0~~\wedge~~
+\Psi_1~\wedge~\Psi_2~\wedge~...~\wedge \Psi_n
+\end{equation}
+\fbox{ \fbox{ Structure of Theorem 2's Proof: }} Will
+Rest on Applying Theorem 1 where Item 2's
+\fbox{ \fbox{ Needed }}
+ Sentence
+ $~\Theta_{p,\alpha}~$
+corresponds to Equation 3's $~\Phi_n~$ sentence with
+$~n~=~$LogLog $e~).$
+
+\bigskip
+
+ \baselineskip = 1.0\normalbaselineskip
+\fbox{\fbox{Theorem 1.}} There exists a $\Pi_1^*$ Sentence
+$~V~$ such that no consistent 
+$~\alpha~ \supset ~V~$ recognizing Addition as a total
+function can  \fbox{\fbox{PROVE BOTH}}
+\begin{enumerate}
+\item $~\alpha$ is Tier 2 Tableaux consistent.
+\item $\forall p ~~\forall e~~$ If 
+ShortPrf$^2(~D^2(\alpha)~,~p~,~e~)$ Then
+$\exists r<e~~\exists s<e~~$ that are Sem Tab Proofs of a
+Tier-2 sentence,
+called  $\Theta_{p,\alpha}$,
+ and its negation.
+\end{enumerate}
+
+\clearpage  
+ \baselineskip = 1.2\normalbaselineskip
+\noindent
+For fixed  $i$,
+$~G_i(x)~$ is 
+scalar-multiplication
+operation  mapping
+integer $~x~$ onto
+$~ 2^{2^i}\cdot x~$. Again, $~\Lambda(i,x,y)~$
+is  $~\Sigma_0$ formula 
+indicating $~y=G_i(x)~$.
+\begin{equation}
+\label{def0}
+\Upsilon_i~
+ ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+\forall x ~ \exists y~~~~\Lambda (~ \overline{\, i \,}~ , ~x~,~y~)~~~~]
+\end{equation}
+\begin{equation}
+\label{def1}
+\Psi_m ~~~~~~ =_{\mbox{def}}~~~~~~[~~ \Upsilon_{m-1} \,
+ \rightarrow \, \Upsilon_m ~~]
+\end{equation}
+\begin{equation}
+\label{def2}
+\Phi_n ~~ =_{\mbox{def}}~~ 
+%\Xi~~\wedge~~ 
+\Upsilon_0~~\wedge~~
+\Psi_1~\wedge~\Psi_2~\wedge~...~\wedge \Psi_n
+\end{equation}
+
+\bigskip
+
+Prior Slide's Mechanical Proof Translation 
+\fbox{\fbox{ Needs }} that
+$~\Psi_n~$ and $~\Phi_n~$ Both Have Tableaux Proofs
+with Polynomial$(~n~)~$ Lengths. Two Observations
+are Sufficient to Verify this Property: 
+\begin{description}
+\item{ I.   }
+Since $~G_{i+1}(x)~=~G_i(~G_i~(x))~,~$ Needed Short Proof of
+$~\Psi_n~$ Obviously Exists.
+\item{ II.  } Since $~\Phi_n$'s Proof Approximately $~n~$ times
+longer than $~\Psi_n$'s Proof, Latter Proof Length Obviously
+Also Adequately Short.
+\end{description}
+Observation II \fbox{\fbox{ Crucial }} for Proving Theorem 2
+Because Prior Slide's Intermediate Step Required $~\Phi_n$
+To Have Short Proof.
+
+\clearpage  
+ \baselineskip = 1.1\normalbaselineskip
+\noindent
+For fixed  $i$,
+$~G_i(x)~$ is 
+scalar-multiplication
+operation  mapping
+integer $~x~$ onto
+$~ 2^{2^i}\cdot x~$. Again, $~\Lambda(i,x,y)~$
+is  $~\Sigma_0$ formula 
+indicating $~y=G_i(x)~$.
+\begin{equation}
+\label{def0}
+\Upsilon_i~
+ ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+\forall x ~ \exists y~~~~\Lambda (~ \overline{\, i \,}~ , ~x~,~y~)~~~~]
+\end{equation}
+\begin{equation}
+\label{def1}
+\Psi_m ~~~~~~ =_{\mbox{def}}~~~~~~[~~ \Upsilon_{m-1} \,
+ \rightarrow \, \Upsilon_m ~~]
+\end{equation}
+\begin{equation}
+\label{def2}
+\Phi_n ~~ =_{\mbox{def}}~~ 
+%\Xi~~\wedge~~ 
+\Upsilon_0~~\wedge~~
+\Psi_1~\wedge~\Psi_2~\wedge~...~\wedge \Psi_n
+\end{equation}
+
+\bigskip
+\fbox{\fbox{ Second Requirement }} for Proving Theorem 2
+is that $~ \neg~\Phi_n~$ 
+\fbox{\fbox{ ALSO HAVE }} 
+Polynomial$(~n~)~$ Length Proof.
+Since Semantic Tableaux Proof of $~ \neg~\Phi_n~$ 
+treats $~\Phi_n~$ as an axiom (to be contradicted),  
+ latter Proof has 3 parts
+\begin{description}
+\item{ A. } Short and Simple Proof of
+$~\Psi_n~$ from $~\Phi_n~$
+\item{ B. } Short proof $~e~=~2^{2^n}~$ Exists from $\Psi_n$
+\item{ C. } Combination of Fact B and Item 2 of Theorem 1's
+Assumption that G\"{o}del Sentence  $~D^2(~\alpha~)$
+Has Proof of    Length $<~$Log$~e~$ Will Be Sufficient
+for Tableaux Proof of  $~ \neg~\Phi_n~$ to exist and
+be adequately short to apply Theorem 1's machinery for proving
+Theorem 2.
+\end{description}
+\clearpage  
+ \baselineskip = 1.2\normalbaselineskip
+
+\noindent
+Diagonalization Proofs Using Sentences stating
+\begin{quote}
+``There is No Proof of Me''
+\end{quote}
+are {\bf DIFFICULT TO SUMMARIZE}
+in a talk. However, the intuition behind our Diagonalization Proof 
+can be Partially
+Summarized by the following observations:
+\begin{description}
+\item{ 1. } 
+Last Slide Showed that the sentence $~\Psi_n~$ provides an 
+obviously  {\bf SHORT PROOF} of the existence of an
+integer  $~e~=~2^{2^n}~.~$  
+\item{ 2. } 
+This fact enables us to
+show that a proof of the inherently contradictory
+G\"{o}del 
+Sentence   $~D^2(~\alpha~)$ will lead to
+a {\bf SHORT PROOF} of    $~\neg ~\Psi_n~~.~$
+Using Theorem 1 as an intermediate step,
+this {\bf SHORTNESS}  condition implies:
+\end{description}
+
+\bigskip
+
+\fbox{\fbox{Theorem 2.}} There exists a $\Pi_1^*$ Sentence
+$~W~$ such that no consistent axiom system 
+$~\alpha~ \supset ~W~$ recognizing Addition as a total
+function can verify its own
+Tier 2 Tableaux consistency.
+
+\clearpage
+
+\baselineskip = 1.0\normalbaselineskip
+
+\noindent
+\fbox{\fbox{Further Related Results}}
+
+{\bf Definition:} $~$ Let  $~(p_1,\phi_1)~(p_2,\phi_2)~...~(p_n,\phi_n)~$
+be a sequence of ordered pairs,  such that
+\begin{enumerate}
+\item $~p_i~$ is Semantic Tableaux Proof of $~\phi_i$ 
+\item Axioms used in proof $~p_i~$ either come from base axiom system
+$~\alpha~$ or one of  $~\phi_1, ~\phi_2,~...~\phi_n~$
+\end{enumerate}
+Above Sequence called  R$_M$Tab Proof of ``Final Result''   $~\phi_n$
+iff each
+ $~\phi_1, ~\phi_2,~...~\phi_{n-1}~$ is either $\Pi_M$ or
+$\Sigma_M$ sentence.  
+
+%\bigskip
+\bigskip
+
+{\bf Two More Definitions:} $~$ 
+Above Sequence called an R$_{\Pi_M}$Tab Proof iff 
+ ``Intermediate Lemmas'' are  $\Pi_M$
+sentences, and a    
+R$_{\Sigma_M}$Tab Proof iff 
+ ``Intermediate Lemmas'' are $\Sigma_M$ sentences.
+
+\bigskip
+\bigskip
+
+{\bf Generalization of Tableaux 2002 Theorem:} $~$
+Stronger Form of IS(A) can recognize Level-1
+consistency of  R$_1$Tab Proofs {\it from itself.}
+
+
+
+\bigskip
+
+{\bf Matching FOL75 Negative  Theorem:} 
+\newline
+ There
+Exists $\Pi_1^*$ Sentence $~W~$ such that no consistent
+$~\alpha \, \supset \, W~$ can recognize Addition as
+a total function and its
+Level-0 consistency under either of 
+ R$_{\Pi_2}$Tab or
+R$_{\Sigma_2}$Tab Deduction.
+
+
+\clearpage
+
+ \baselineskip = 1.4\normalbaselineskip
+
+SUMMARY OF OUR RESULTS --- TWO NEW VARIATIONS OF
+SECOND INCOMPLETENESS THEOREM : 
+
+\begin{enumerate}
+\item 
+A Variation that Indicates Axiom Systems Recognizing Addition as
+a Total Function Cannot Recognize Their
+Tier 2 Tableaux Consistency.
+\item 
+A Variation that Indicates Axiom Systems Recognizing Addition as
+a Total Function Cannot Recognize Their
+Level-0 consistency under either of 
+ R$_{\Pi_2}$Tab or
+R$_{\Sigma_2}$Tab Deduction.
+\end{enumerate}
+
+\bigskip
+
+Both Results 1 and 2 are Close to Maixmal Because
+Axiom Systems Recongizing Addition as a Total Function
+Are Indeed Capable of Recognizing their Level 1 Consistency
+Under {\it EITHER OF} $~$ Semantic Tableaux or
+R$_{1}$Tab Deduction. 
+
+\clearpage
+Final Slide
+
+\clearpage
+ \baselineskip = 1.0\normalbaselineskip
+\ducap{How Pudl\'{a}k and Solovay Proved Their}
+\ducap{Versions 
+Second Incompleteness Theorem}
+\begin{enumerate}
+\item
+Define $~\phi(x)~$ to be \fbox{{\bf Definable Cut}}  for an
+axiom system $~\alpha~$ iff $~\alpha~$ can prove:
+\begin{center}
+$\phi(0) ~$ AND $~\forall x~~\phi(x)~\supset \phi(x+1)~$
+\end{center}
+Many Authors
+(Adamowicz, Buss  Dimitracopoulos, Friedman,
+H\'{a}jek,   Kaye,
+ Kraj\'{i}cek,
+ Nelson,
+Paris,  Pudl\'{a}k, Solovay,  \v{S}vejdar, Visser,
+Vop\v{e}nka  and Wilkie)
+Investigated Definable Cuts.
+\item
+Pudl\'{a}k and Solovay Proved Their Incompleteness Results
+by constructing cuts $~\phi~$ where fast-growing functions
+had ranges locally closed within these cuts, so that a conventional
+G\"{o}del-like Diagonalization Argument would provide the
+usual contradictions when applied locally within these cuts.
+\item
+Such Proof Methods Only Applicable to Hilbert-like
+Definitions of Consistency Because they Require Use of
+a Gentzen-like Cut Rule.
+\end{enumerate}
+Different Style of Analysis Therefore Needed  to
+Analyze Semantic Tableaux Consistency.
+
+
+\clearpage
+ \baselineskip = 1.0\normalbaselineskip
+\ducap{How Pudl\'{a}k and Solovay Proved Their}
+\ducap{Versions 
+Second Incompleteness Theorem}
+\begin{enumerate}
+\item
+Define $~\phi(x)~$ to be \fbox{{\bf Definable Cut}}  for an
+axiom system $~\alpha~$ iff $~\alpha~$ can prove:
+\begin{center}
+$\phi(0) ~$ AND $~\forall x~~\phi(x)~\supset \phi(x+1)~$
+\end{center}
+Many Logicians
+(Adamowicz,  Dimitracopoulos, Friedman,
+H\'{a}jek,   Kaye,
+ Kraj\'{i}cek,
+ Nelson,
+Paris,  Pudl\'{a}k, Solovay,  \v{S}vejdar, Visser,
+Vop\v{e}nka  and Wilkie)
+Have Researched Definable Cuts.
+\item
+Pudl\'{a}k and Solovay Proved Their Incompleteness Results
+by constructing cuts $~\phi~$ where fast-growing functions
+had ranges locally closed within these cuts, so that a conventional
+G\"{o}del-like Diagonalization Argument would provide the
+usual contradictions when applied locally within these cuts.
+\item
+Such Proof Methods Only Applicable to Hilbert-like
+Definitions of Consistency Because they Require Use of
+a Gentzen-like Cut Rule.
+\end{enumerate}
+Different Style of Analysis Therefore Needed  to
+Analyze Semantic Tableaux Consistency.
+
+
+\clearpage
+
+
+\begin{center}
+\fbox{\fbox{{\bf Part 4 of Talk}}}
+\end{center}
+
+\bigskip
+\bigskip
+\bigskip
+SUMMARY OF RESULTS FROM OUR TABLEAUX 2002 CONFERENCE PAPER
+(in Copenhagen)
+and OUR FOL 75 PAPER (in Berlin).
+\bigskip
+ \begin{enumerate}
+ \item First paper in Springer Verlag LNCS 2381 pp.281-298
+ \item Second Part to appear in Logos Verlag (January 2004).
+\end{enumerate}
+\bigskip
+
+These two papers concern Semantic Tableaux Deduction rather than
+Hilbert Deduction. Therefore, Useful to Review definition of
+Latter.
+
+
+}
+
+
+\clearpage
+ \medskip
+ \ducap{Organization of This Talk}
+ \begin{itemize}
+ \item Topic 2 is our main new result.
+ Talk spends 35 minutes on this topic.
+ \item Topic 3 is Background Information from our
+ JSL 2001 \& Tableaux 2002 Papers. Talk  spends 10
+ minutes on Topic 3 because {\bf CONTRAST} between
+ Topics 2 and 3 is FASCINATING.
+ \end{itemize}
+ \ducap{Topic 3 discussed First} because It Motivates Topic 2

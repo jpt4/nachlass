@@ -1,0 +1,1077 @@
+% 21 March 2008 2 am
+
+
+%This talk has differed from Dartmouth talk mainly by
+%removing its slides 7,8,9 and 11. I also ended this talk
+%by stopping at slide 17 and then going to last slide.
+% Also important change in slide 12 should appear in all
+% future talks
+% Also add new slide 10 
+
+%%%%% title page in text n.tex
+
+%% stanford talk with one typo fixed afterwards on march 28,2005
+ \Huge{\sffamily
+ \baselineskip = 1.7\normalbaselineskip
+%On the Partial Respects in which a
+%Real Valued  Arithmetic System Can Verify its Tableaux Consistency}
+\begin{center}
+On the Mysterious Nature
+of G\"{o}del's
+Second Incompleteness Theorem
+and Its Permitted Boundary-Case Exceptions 
+\end{center}
+\begin{center}
+by
+\end{center}
+\begin{center}
+Dan E. Willard
+\end{center}
+\begin{center}
+University at Albany
+\end{center}
+
+ \baselineskip = 1.5\normalbaselineskip
+
+\bigskip
+
+This talk will discuss both generalizations and boundary-case
+exceptions permitted by 
+G\"{o}del's
+Second Incompleteness Theorem.
+
+\bigskip
+
+It summarizes results published in four recent
+articles in the JSL (2001,2002,2005,2006),
+two papers in APAL (2006,2007)
+and a talk I gave three days ago at the ASL-2008
+conference.
+
+\clearpage
+ \baselineskip = 1.2\normalbaselineskip
+%On the Partial Respects in which a
+%Real Valued  Arithmetic System Can Verify its Tableaux Consistency}
+\begin{center}
+On G\"{o}del's
+Second Incompleteness Theorem
+\end{center}
+\begin{center}
+by
+\end{center}
+\begin{center}
+Dan E. Willard
+\end{center}
+\begin{center}
+University at Albany
+\end{center}
+
+
+
+
+\bigskip
+
+
+\noindent
+\fbox{\fbox{{\bf 3  Themes of Ongoing  Research :$~$}}}
+\begin{enumerate}
+\item 
+G\"{o}del's  Incompleteness
+Theorem is an astonishingly powerful result.
+\item 
+Prior Research found
+\fbox{\fbox{$~$partial$~$}}
+ exceptions to 
+G\"{o}del's  Second Incompleteness
+Theorem.
+\begin{quote}
+i.e. $~$Special Types of Integer Arithmetics that can
+verify their self consistency.
+\end{quote}
+\item
+New Research has found Floating Point
+Arithmetics support  
+\fbox{\fbox{$~$Much More Robust $~$}} Exceptions to
+2nd Incompleteness Theorem than Integer Arithmetics
+Can Do !!
+\end{enumerate}
+Latter Issue Raises Fascinating Open Questions
+ \clearpage
+ \baselineskip = 0.9\normalbaselineskip
+
+
+\begin{center}
+\fbox{\fbox{{\bf G\"{o}del's  1931  Paper Had Two Results:$~$}}}
+\end{center}
+
+\smallskip
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+		No algorithm can list all True Statements of
+		Arithmetic
+
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+		No Axiom System of Conventional Strength
+		Can Prove a Theorem Formally Confirming
+		Its Own  Self-Consistency.
+\end{description}
+
+\bigskip
+
+ \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Our JSL 2001 \& 2005 Papers Explored:$~$}}}
+
+\medskip
+		Boundary-Case Exceptions to
+the Second Incompleteness Effect
+where an axiom system contains a formal axiom sentence stating:
+\begin{quote}
+		``I am consistent''  $~~$ i.e. the union of the
+other axioms with
+\fbox{\fbox{{\bf THIS STATEMENT$~$}}} $~$ (looking
+at itself) is consistent.
+\end{quote}
+\fbox{\fbox{{\bf MAIN RESULT$~$}}} $~$ OF $~$JSL $\,$2001 $~$AND  
+\newline JSL 2005
+was
+such Constructions are Reasonable Under Some Very Special and
+\fbox{\fbox{$~$
+Tightly Controlled$~$}} Circumstances.
+
+
+
+\clearpage
+ \baselineskip = 1.15\normalbaselineskip
+%%%new44
+
+\noindent
+\fbox{\fbox{$~$Definition of ``I am Consistent'' Axiom}}
+Let  $~A~$ denote initial axiom system. Then
+Diagonal$(A)~~=$
+\begin{quote}
+``The union of A with this sentence (looking at itself) is
+a consistent axiom system.''
+\end{quote}
+
+\bigskip
+
+\noindent
+\fbox{\fbox{$~$ Strange History Behind ``I am Consistent'' Axiom}}
+\begin{enumerate}
+\item
+Except for its $\Pi_1$ encoding (due to Willard 1993), its
+formal structure is implicit from the
+ G\"{o}del Fixed Point Theorem.
+\item But what Mendelson's textbook calls the 
+ ``G\"{o}del Fixed Point Theorem'' was never published by G\"{o}del ---
+who published less than 100 pages in his career.
+\item
+First ``Explicit'' remark that Diagonal(A) is encodable due
+to Kleene (1938).
+\item
+But Kleene throughout his career said ``Don't Use this idea''
+because it is useless.
+\item Willard (1993,2001) published first example of
+how  Diagonal(A) is useful.
+\end{enumerate}
+
+
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+\noindent
+Although  Diagonal(A) is well defined, Kleene 
+%repeatedly 
+told
+his students 
+\fbox{\fbox{$~$ 
+{\it Not To Use$~~$}}} 
+ $~$ Diagonal(A)'s
+ axiom. 
+{\it $~$
+He would ask his 
+students :$~$}
+\begin{center}
+``What is Troubling about Diagonal(A) ? ''
+\end{center}
+
+\bigskip
+\bigskip
+
+\noindent
+%\begin{center}
+\fbox{\fbox{$~$ Kleene's Answer : $~$}}$~$ 
+%\end{center}
+%\begin{quote}
+Let $A+$
+denote union of axiom system A with 
+Diagonal(A). Then A+ is 
+\fbox{\fbox{$~$ well defined $~$}}
+but typically
+inconsistent (on account of a G\"{o}del-like formal fixed point
+proof construction).
+%\end{quote}
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{$~$New Idea Used in Willard's JSL-2001 article $~$}}$~$ 
+\begin{quote}
+Let us say axiom system $~A~$ can verify addition is a 
+\fbox{\fbox{$~$ Total Function $~$}} iff it can prove
+$~~\forall ~x~\forall ~y~ \exists ~z~~~ x+y=z~~$.
+Willard observed systems recognizing addition as
+a total function {\it but treating  multiply as 
+3-way relation} avoid Kleene's difficulties.
+\end{quote} 
+
+
+\clearpage
+
+%%%% page 88
+ \baselineskip = 1.35\normalbaselineskip
+%\noindent
+
+$\fbox{\fbox{{\bf  Notation   }}}$ Two ``Equivalent'' Methods
+for Proving Theorems, called ``Deduction Methods'':
+\begin{enumerate}
+\item
+{\bf Hilbert Deduction: } Produces Shorter
+More Nicely Compressed.
+ Proofs.
+\item
+{\bf Semantic Tableaux; } Longer Proofs of Same Theorems,
+but errors don't blow up as quickly if base axiom system
+is inconsistent.
+\end{enumerate}
+Given infinite time both methods prove same theorems
+when starting with same axiom system.
+\begin{itemize}
+\item 
+Although theoretically less efficient in worst-case
+proof length, semantic tableaux actually 
+{\it more efficient heuristic} in
+automated theorem proving applications.
+\item
+Used in most Computerised Applications.  
+\end{itemize}
+Semantic Tableaux intuitively proves theorems
+without using ``lemmas'' as intermediate results.
+
+
+
+
+\clearpage
+
+%%%% page 88
+ \baselineskip = 1.35\normalbaselineskip
+%\noindent
+
+$\fbox{\fbox{{\bf  Definition 1.   }}}$
+In  a language that
+recognizes Addition as a total function {\it and
+Multiply as a 3-way relation,} a sentence is called 
+$~\Delta_0^*~$
+iff all its quantifiers
+are bounded .... i.e. they look like $~\forall ~x~\leq T~$
+or $~\exists ~x~\leq T~$
+
+
+$\fbox{\fbox{{\bf  Definition 2.   }}}$
+The sentence $~\forall v ~\Psi~$ is called
+$\Pi_{1}^*$ 
+when $ ~\Psi~$ is $\Delta_0^*$. Also
+ $~\exists v ~\Psi~$ is called
+$\Sigma_{1}^*$ 
+when $ ~\Psi~$ is $\Delta_0^*$. 
+
+$\fbox{\fbox{{\bf  JSL-2001 Article:$~$  }}}$ 
+For each consistent axiom system $\,A \, \supset \, $Peano,
+there exists a system IS$(A)$ that can prove
+all $A$'s $\Pi_1^*$ theorems,
+recognize addition a total function
+ and recognize its own semantic tableaux
+consistency.
+\begin{itemize}
+\item
+Intuition is that IS(A) treats multiplication
+as 3-way relation rather than as total function.
+\item
+Main idea is that use of a Kleene-like
+``I am consistent'' axiom feasible in above
+context.
+\end{itemize}
+
+
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Definition$\,$:$~$}}} 
+Let $A(x,y,z)$ and    $M(x,y,z)$ 
+denote 
+%%two 
+predicates
+ indicating that
+$~x+y=z~$ and
+$x*y=z$. An
+Axiom system is
+said to
+{\bf recognize} addition  and multiply
+as \fbox{\fbox{{\bf  Total Functions  }}} 
+%being 
+iff it can
+prove: 
+\begin{center}
+\LARGE
+$\forall x ~\forall y~ \exists z ~A(x,y,z)~$AND
+$~\forall x ~\forall y ~\exists z ~M(x,y,z)$
+\end{center}
+%%%%%
+%\noindent
+%\fbox{\fbox{{\bf Def: $~$}}} 
+Also, axiom system recognizes Successor as total function
+iff it can prove $~~\forall x ~ \exists z ~A(x,1,z)$.
+
+
+\bigskip
+\bigskip
+
+
+\noindent
+\fbox{\fbox{{\bf Pudl\'{a}k-Solovay Incompleteness Theorem}}}
+No natural axiom system can recognize successor as a total
+function and prove a theorem affirming its
+Hilbert  consistency.
+
+\bigskip
+\bigskip
+
+
+\noindent
+\fbox{\fbox{{\bf Facts about Pudl\'{a}k-Solovay  Theorem}}}
+\begin{enumerate}
+\item
+Never published by either 
+ Pudl\'{a}k or Solovay. 
+\item It is implicit     consequence of combined
+work of Nelson,  Pudl\'{a}k,
+ Solovay and Wilkie-Paris.
+%\item
+% Next transparency summarizes its main idea.
+\end{enumerate}
+
+
+\clearpage
+ \baselineskip = 1.4\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Definition$\,$:$~$}}} 
+Let $A(x,y,z)$ and    $M(x,y,z)$ 
+denote 
+%%two 
+predicates
+ indicating that
+$~x+y=z~$ and
+$x*y=z$. An
+Axiom system is
+said to
+{\bf recognize} addition  and multiply
+as \fbox{\fbox{{\bf  Total Functions  }}} 
+%being 
+iff it can
+prove: 
+\begin{center}
+\LARGE
+$\forall x ~\forall y~ \exists z ~A(x,y,z)~$AND
+$~\forall x ~\forall y ~\exists z ~M(x,y,z)$
+\end{center}
+%%%%%
+%\noindent
+%\fbox{\fbox{{\bf Def: $~$}}} 
+Also, axiom system recognizes Successor as total function
+iff it can prove $~~\forall x ~ \exists z ~A(x,1,z)$.
+
+
+\bigskip
+\bigskip
+
+
+\noindent
+\fbox{\fbox{{\bf Pudl\'{a}k-Solovay Incompleteness Theorem}}}
+No natural axiom system can recognize successor as a total
+function and prove a theorem affirming its
+Hilbert  consistency.
+
+\bigskip
+\bigskip
+
+
+
+$~~~~$\fbox{\fbox{{\bf Willard's JSL 2002 Article}}}
+\newline
+No 
+%natural 
+axiom system can recognize multiplication as a total
+function and prove a theorem affirming its consistency
+under  semantic tableaux deduction.
+% or the cut-free version of the predicate sequent calculus.
+
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+%\fbox{\fbox{{\bf Def.$\,$:$~$}}}  
+A {\bf ``Deduction Method''} is
+a formalism to infer theorems from a base axiom system
+$~\alpha~$. 
+\begin{itemize}
+\item
+All ``natural deduction methods'' prove the same set of theorems
+from a common base axiom system $~\alpha~$.
+\item
+However, the efficiency of these deduction methods can differ
+sharply.
+\end{itemize}
+Examples of deduction methods include Hilbert deduction,
+and Semantic Tableaux.
+\begin{itemize}
+\item
+Hilbert Deduction differs from Semantic Tableaux,
+by having a modus ponens rule for increasing  
+efficiency of proofs.
+\end{itemize}
+Our initial boundary-case exceptions to the Second Incompleteness
+Theorem required using deductive methods that excluded modus 
+ponens.
+\begin{itemize}
+\item
+More advanced method (JSL 2005) uses hybrid between
+semantic tableaux and Hilbert deduction with {\it limited} modus 
+ponens rule.
+\end{itemize} 
+
+\clearpage
+ \baselineskip = 1.05\normalbaselineskip
+
+$~~~~$\fbox{\fbox{{\bf  JSL 2002 Article}}}
+\newline
+No natural axiom system can recognize multiplication as a total
+function and prove a theorem affirming its Semantic Tableaux consistency.
+
+
+$~~~~$\fbox{\fbox{{\bf  JSL 2001 Article}}}
+\newline
+Let $~A~$ be an arbitrary extension of Peano Arithmetic. Then
+exists  system IS(A) such that:
+\begin{enumerate}
+\item
+IS(A) can recognize its semantic tableaux
+and Herbrand consistencies.
+\item
+IS(A) recognizes addition {\it but not multiplication} as a total
+function.
+\item
+IS(A) can prove all  $\Pi_1$ theorems of A (in a language
+treating Multiply as 3-way relation)
+\end{enumerate}
+\smallskip
+{\bf Intuition Behind This Result:}
+\begin{enumerate}
+\item
+IS(A) will use an axiom, encoded via the Fix-Point
+Theorem that states ``I am consistent''.
+\item
+Above construction lies below the threshold where Second Incomp
+Theorem is applicable because IS(A) {\it does not} recognize
+integer multiplication
+as total function.
+\end{enumerate}
+
+
+\clearpage
+
+\noindent
+Difference between Addition and Multiplication's Totality
+axioms appreciated by comparing sequences 
+$~x_1~,~x_2~,~x_3~,... $
+and
+$~y_1~,~y_2~,~y_3~,... $ 
+where:
+\begin{itemize}
+\item  $~~~~~x_1~~~=~~~2~~~=~~~y_1$
+\item  $~~~~~x_{i+1}~=~x_i~+~x_i$
+\item  $~~~~~y_{i+1}~=~y_i~*~y_i$
+\end{itemize}
+Then $~x_n~=~2^{n+1}~$ and $~y_n~=~2^{2^n}~$ implying :
+%%%%% that
+\begin{enumerate}
+\item $~x_n \,$'s bit length shorter than a
+proof showing its formal  existence.
+\item $~y_n \,$'s bit length {\it Sharply Larger} than proof of its existence.
+\begin{quote}
+Indeed $~y_{100}$'s bit length larger than number of Atoms in Universe.
+\end{quote}
+\end{enumerate}
+Items (1) and (2) intruitively explaining why the ``semantic
+tableaux'' version of Godel's Second Incompleteness Theorem
+is activated when an axiom system views Multiply as a
+total function
+\begin{quote}
+But {\it Evaded} when a Formal System views {\it only Addition}
+as total !!
+\end{quote}
+
+
+
+ 
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+\noindent
+$\fbox{\fbox{{\bf  JSL 2001 :      }}}$
+Let $~A~$ be  arbitrary extension of Peano Arith. Then
+exists  system IS(A) where:
+\begin{itemize}
+\item
+IS(A) can recognize its semantic tableaux
+and Herbrand consistencies.
+\item
+IS(A) recognizes addition {\it but not multiplication} as a total
+function.
+\item
+IS(A) can prove all  $\Pi_1$ theorems of A (in a language
+treating Multiply as 3-way relation)
+\end{itemize}
+
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Deficiencies with JSL 2001 Article}}}
+\begin{enumerate}
+\item
+Hilbert deduction is more efficient than
+semantic tableaux and Herbrand
+deduction,
+although they all prove same set of theorems.
+Thus, {\it it is troubling} that IS(A) can recognize its
+Sem Tableaux {\it but not} Hilbert consistency.
+\item
+{\it It is also troubling} that IS(A) does not recognize
+integer-multiplication as a total function.
+\end{enumerate}
+For Numerical Analysis, {\it but not Number Theory},
+we have found partial solution to (1) \& (2).
+
+\clearpage
+
+%%%% page 88
+ \baselineskip = 1.05\normalbaselineskip
+%\noindent
+
+$\fbox{\fbox{{\bf  Definition 1.   }}}$
+In  a language that
+recognizes Addition as a total function {\it and
+Multiply as a 3-way relation,} a sentence is called {\bf BOTH}
+$~\Pi_0^*~$ and $~ \Sigma_0^*~$ iff all its quantifiers
+are bounded .... i.e. they look like $~\forall ~x~\leq T~$
+or $~\exists ~x~\leq T~$
+
+
+$\fbox{\fbox{{\bf  Definition 2.   }}}$
+The sentence $~\forall v ~\Psi~$ is called
+$\Pi_{i+1}^*$ 
+when $ ~\Psi~$ is $\Sigma_{i}^*$. Also
+ $~\exists v ~\Psi~$ is called
+$\Sigma_{i+1}^*$ 
+when $ ~\Psi~$ is $\Pi_{i}^*$.
+
+$\fbox{\fbox{{\bf  Definition 3.   }}}$
+A sentence is called Tier-k iff it is either
+$\Pi_{k}^*$ or  $\Sigma_{k}^*$. Also a
+Level-k deduction method will be a modified form of
+semantic tableaux deduction  that allows a modus ponens rule
+for Tier-k (but not higher) sentences.
+
+$\fbox{\fbox{{\bf  FOL-2004 Article:$~$  }}}$ No natural
+axiom system can recognize its Level-2 consistency
+
+$\fbox{\fbox{{\bf  JSL-2005 Article:$~$  }}}$ 
+For each consistent axiom system $\,A \, \supset \, $Peano,
+there exists a system IS$^*(A)$ that can prove
+all $A$'s Tier-1 theorems and recognize its own Level-1
+consistency.
+\begin{itemize}
+\item
+JSL 2005 theorem {\it stronger than} JSL 2001.
+\end{itemize}
+
+\clearpage
+
+
+ \baselineskip = 1.2\normalbaselineskip
+%\noindent
+\begin{center}
+$\fbox{\fbox{{\bf Summary of Next 4 Slides   }}}$
+\end{center}
+
+Floating Point Arithmetic supports a much more robust
+class of exceptions to G\"{o}del's Second Incompleteness
+Theorem than does Integer Arithmetic.
+
+\bigskip
+
+Difference is First Subject allows axiom systems,
+{\it evading  G\"{o}del's Second 
+Theorem,}
+ to recognize
+their Level-1 Consistency {\it Simultaneous With} 
+Floating Point Multiplication
+as Total Function...
+
+\bigskip
+
+\begin{center}
+ {\it But Classic  Arithmetic cannot do this }
+when it replaces floating point multiplication with
+integer multiplication.
+\end{center}
+\begin{center}
+$\fbox{\fbox{{\bf Main Theme of Next 4 Slides$~$ :$~$}}}$
+\end{center}
+Numerical Analysis supports {\it more robust partial
+exceptions} to 
+ G\"{o}del's Second 
+Theorem than Number Theory can feasibly do !
+
+\clearpage
+
+
+%%%% page 1000
+ \baselineskip = 1.25\normalbaselineskip
+%\noindent
+
+
+\noindent
+\fbox{\fbox{{\bf Definition of Simulated Real Number: $~$}}}
+
+\noindent
+Let $~(M,E)~$ denote ordered pair of two integers,
+called the ``mantissa'' and ``exponent''.
+ Then
+the simulated real number {\bf R} is defined as:
+\begin{center}
+$~ M
+~ \cdot~2^{~ - \, \lfloor\, Log_2(~ | \,M \, |~) \, \rfloor}~ \cdot ~2^{~E }~.$
+\end{center}
+
+\noindent
+\fbox{\fbox{{\bf Definition of Simulated Arithmetic: $~$}}}
+ Let $~S~$ denote one of the four
+arithmetic symbols of  $~+~,~$  $~\times~,~$ $~-~$ or $~\div~$.
+ Let  {\bf $~$R$_1~$},  {\bf $~$R$_2~$} and  {\bf $~$R$_3~$}
+denote three simulated real-numbers. We will say  that
+ {\bf $~$R$_3~$} represents the combination of 
+ {\bf $~$R$_1~$}  and  {\bf $~$R$_2~$} under the operation
+of $~S~$ if it is the 
+{\it closest approximation of this combination}
+among real numbers whose mantissa-length is the maximum
+of the bit-lengths of 
+ {\bf $~$R$_1$}'s  and  {\bf $~$R$_2$}'s mantissas.
+
+{\it For added flexibility,
+Simulated Arith includes Expand({\bf R}) function 
+that increases R's mantissa length by one unit per invocation.}
+
+
+
+\clearpage
+
+ \baselineskip = 1.30\normalbaselineskip
+
+
+\noindent
+\fbox{\fbox{{\bf Definition of ``Long'' Multiplication: $~$}}}
+Given two  real numbers
+ {\bf $~$R$_1~$}
+  and  {\bf $~$R$_2~$} whose
+mantissas have Bit-Lengths of $~L_1~$ and  $~L_2~$,
+{\bf $~$R$~$}
+is defined as the {\bf \it ``Long Multiplicative Product''} of
+ {\bf $~$R$_1~$}
+  and  {\bf $~$R$_2~$} iff it is the real number with
+Mantissa-Length $~L_1+L_2~$ 
+that represents their multiplicative product.
+
+\noindent
+\fbox{\fbox{{\bf Three Results in JSL-2006 Paper: }}}
+\begin{enumerate}
+\item A Rich Class of Evasions for Level-1 Cut-Free
+Version of Second Incompleteness Theorem for Simulated
+Real Arithmetic.
+\item These evasions {\it collapse} if Long Multiplication
+replaces Simulated-Real Multiplication .... i.e. the
+resultant's mantissa has a 
+ $~L_1+L_2~$ length --- instead of Max$(L_1,L_2)$ length. 
+\item Also, these evasions  {\it collapse} if Level-2 Deduction
+replaces Level-1      deduction.
+\end{enumerate}
+\clearpage
+
+%% page 1122
+
+ \baselineskip = 1.2\normalbaselineskip
+
+\noindent
+{\it A Quiet Question that Needs to be Asked?}
+\begin{center}
+To what extent is the JSL-2006 paper {\it Over-Simplifying
+Reality} when it replaces Long-Multiplication with the
+Floating Point Truncated Real Multiplication?
+\end{center}
+\medskip
+
+
+\noindent
+\fbox{\fbox{{\bf Answer: $~$}}} Untruncated Long-Multiplication 
+{\it is never used} when solving computational problems in
+Numerical Analysis. For example, consider the sequence
+{\bf $~$R$_0,$ R$_1,$ R$_2$} ... defined by the following
+recurrence relation:
+\begin{center}
+{\bf R$_0~=2.0$} and {\bf R$_{i+1} \,= \,$R$_i *$R$_i$}
+\end{center}
+Then {\bf R$_{100}$} uses $~2^{100}~$ digits under untruncated
+Long-Multiplication while it uses approximately 100 digits 
+under Floating Point Multiplication.
+
+\medskip
+
+This example and many others illustrate why the computational needs
+of Numerical Analysis 
+{\it requires $\,$the $\,$use $\,$of$~$} the truncated rounding operations
+of Floating Point Multiplication. 
+
+\clearpage
+
+%% page 1133
+
+ \baselineskip = 1.13\normalbaselineskip
+
+\noindent
+{\it Another Quiet Question that Needs to be Asked and
+Answered?}
+\begin{quote}
+Although they prove the same set of theorems, cut-free deduction
+is  less efficient than Hilbert deduction in the
+worst case. How great is the actual loss of theorem-proving
+efficiency under the Level-1 Deductive Method (which the JSL-2005
+paper {\it needs to}) recognize its own self consistency?
+\end{quote}
+\medskip
+
+
+\noindent
+\fbox{\fbox{{\bf Answer: $~$}}}
+For Number Theory, the loss in theorem-proving
+efficiency {\it is devastating !} However, we {\it can prove}
+that Numerical Analysis is different because most of the theorems
+describing the computational efficiency of approximation algorithms
+in Numerical Analysis can be expressed as Tier-1 sentences.
+
+
+Thus IS$^*(A)$ can recognize its consistency
+in a ``Level-1'' sense, via a modus ponens rule for Tier-1
+sentences. This means that it possesses a 
+type of enticing temptation factor. 
+
+
+\clearpage
+
+%% page 1144
+
+ \baselineskip = 1.13\normalbaselineskip
+
+\noindent
+{\it Why the Use of Self Justifying Systems is
+Much More Enticing in Numerical Analysis Applications than
+in Number Theory ?}
+
+
+\fbox{\fbox{{\bf Answer: $~$}}} For a fixed constant $~k \geq 2,~$
+let us compare the following two sentences:
+\begin{enumerate}
+\item $~~~\forall ~x ~~~\exists ~y \leq x^K~~~\Psi(x,y)$
+\item {\bf $~~~\forall ~$R$_1 ~~~\exists ~$R$_2 \leq $(R$_1)^K~~~\Psi($R$_1,$R$_2)$}
+\end{enumerate}
+Sentence (1) is not a Tier-1 sentence because $\,y \,$'s size is 
+polynomially related to $~x.~$ However due to the manner in which we encode
+a real number as an ordered pair of integers, specifying
+{\bf R}'s mantissa and exponent, Sentence (2) can be translated into
+a Tier-1 sentence (by one of theorems in Willard's JSL-2006 paper).
+
+\medskip
+
+Hence, Level-1 deduction can apply a modus ponens rule to
+Sentence (2) and its many generalizations, {\it But Not Also to 
+Sentence (1) !} Moreover, 
+this phenomena 
+applies to most of the computational theorems 
+that can be derived by Numerical Analysis.
+
+\clearpage
+
+
+
+%%%% page 1155
+ \baselineskip = 1.25\normalbaselineskip
+\begin{center}
+{\it A further Research Topic:}
+\end{center}
+
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Pudl\'{a}k-Solovay Incompleteness Theorem}}}
+No natural axiom system can recognize successor as a total
+function and prove a theorem affirming its Hilbert consistency.
+
+
+\bigskip
+
+
+
+
+
+
+$~~~~$\fbox{\fbox{{\bf Willard's APAL 2006 Article}}}
+
+\noindent
+Demonstrates need to be
+cautious in interpreting meaning of 
+ Pudl\'{a}k-Solovay 
+Incompleteness Theorem
+{\it for Hilbert deduction}
+because  Pudl\'{a}k-Solovay 
+ formalism does not apply to axiom systems that 
+use an additive ``Naming Convention'' to define arithmetic growth
+of numbers (instead of ``addition'' as a ``total'' functions).
+\begin{quote}
+Next Slide describes evasions and generalizations 
+of 2nd Incompleteness Theorem involving
+{\it Hilbert consistency} and axiom systems that
+{\it technically} do not recognize successor as a ``total''
+function.
+\end{quote}
+
+
+\clearpage
+ \baselineskip = 1.1\normalbaselineskip
+%$~~~~$\fbox{\fbox{{\bf Details about  APAL 2006 Article}}}
+
+Let $~C_1~=2~$. Then ``named constants'' of 
+{\bf ADDITIVE 
+NAMING CONVENTION} satisfy Equation (1), and  
+ ``named constants'' of 
+{\bf MULTIPLICATIVE
+NAMING CONVENTION} satisfy Equation (2).
+\begin{enumerate}
+\item $~~C_{i+1}~~=~~C_i ~+~C_i$  
+\item $~~C_{i+1}~~=~~C_i ~*~C_i$  
+\end{enumerate}
+``Unnamed'' constants derived from ``named'' constants
+via subtraction and division,
+
+
+%% A key issue is axiom systems satisfying additive and mulitplicative
+%% naming conventions {\it do not automatically} recognize Successor
+%% as total funtion and therefore are not subject to the Pudl\'{a}k-Solovay
+%% version of Second Incompleteness Theorem.
+
+\bigskip
+
+\noindent
+{\it Main Results of APAL-2006 Paper:}
+\begin{itemize}
+\item Second Incompleteness Theorem for Hilbert Deduction
+holds for essentially all axiom systems satisfying the
+Multiplicative Naming Convention.
+\item
+In contrast, major evasions of this version of the Second Incompleteness
+Theorem possible when additive naming convention is present.
+\begin{quote}
+These systems {\it can actually prove} all Peano Arithmetic's
+$\Pi_1^-$ theorems. 
+\end{quote}
+\end{itemize}
+
+\clearpage
+ \baselineskip = 1.0\normalbaselineskip
+\noindent
+Technique used to generalize G\"{o}del's Second Incompleteness
+Theorem in  JSL-2002, FOL-2004, JSL-2006 and APAL-2006 papers:
+\begin{itemize}
+\item 
+Let $~\Theta(\alpha)~$ 
+denote classic G\"{o}del Sentence stating
+``There is no proof of me''
+\item
+ Let $\Theta^*(\alpha)$ denote variation of 
+$ \Theta(\alpha) $ stating that 
+``There is no proof  $~P~$ of me which is small enough so that 
+$~2^{2^P}~$ 
+is also an integer''.
+\end{itemize}
+Our proofs in  JSL-2002, FOL-204, JSL-2006 and APAL-2006 
+used  $~\Theta^*(\alpha)~$ instead of 
+$~\Theta(\alpha)~$
+to solve  1981 Paris-Wilkie open question
+about I$\Delta_0$.
+
+
+
+\bigskip
+
+
+\bigskip
+\noindent
+Prior authors using analogs of
+ $~\Theta^*(\alpha)~$ included:
+\begin{itemize}
+\item Adamowicz-Zbierski who  generalized
+Second Incompleteness Theorem for  
+ I$\Delta_0 \, + \, \Omega_1$
+\item
+Takeuti who used  $~\Theta^*(\alpha)~$
+ to study  NP-Heirarchy.
+\end{itemize}
+Our contribution was to extend Sem Tableaux version of
+2nd Incomp Theorem to  I$\Delta_0$ and then note it had
+applications to Level-2 deduction, multiplicative naming convention
+and the  {\it untruncated form} of Floating Point multiplication.  
+\clearpage
+
+ \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+Technique   used to evade G\"{o}del's 2nd
+Theorem in JSL-2001, JSL-2005, JSL-2006 \& Wollic-2006:
+\begin{itemize}
+\item Employ ``I am consistent'' axiom in the context of 
+a sufficiently weak axiom system that permits its use.
+\end{itemize}
+
+\bigskip
+
+\noindent
+These evasions interesting because they show how to
+construct axiom systems that can:
+\begin{enumerate}
+\item 
+Verify their own semantic tableaux and 
+Tab-1 consistencies while
+simultaneously  proving all Peano Arithmetics $\Pi_1^*$ theorems.
+\item 
+Verify their own Hilbert consistency
+consistencies while
+simultaneously  proving all Peano Arithmetics $\Pi_1^-$ theorems.
+\end{enumerate}
+
+\bigskip
+
+\noindent
+Why Item 1's Result is  Interesting:
+\begin{itemize}
+\item It implies Floating Point Arithmetic Operations can
+be formalized as total functions
+\item
+Thus while it {\it  cannot formalize} much of Number Theory,
+it can formalize a goodly part of Numerical Analysis
+{\it and also Robotics !}
+\end{itemize}
+
+
+
+ 
+\clearpage
+
+ \baselineskip = 1.3\normalbaselineskip
+
+\noindent
+Seven different Mathematics Conferences Met in K\"{o}ningsberg
+in September of 1930.
+\begin{itemize}
+\item Hilbert did not attend the {\it Conference on Epistemology and
+Exact Sciences} where G\"{o}del made his famous announcement.
+\item However ironically at a different  
+K\"{o}ningsberg conference meeting one day later
+Hilbert said:
+\begin{quote}
+``We must solve my Second Open Question in a positive direction,
+and we can solve it in a positive direction''.
+\end{quote}
+\end{itemize}
+The {\it IRONY} is Hilbert would have been correct if he would
+have said:
+\begin{quote}
+``We must solve my Second Open Question
+{\it at least a tiny bit}
+ in a positive direction,
+and we can solve it
+{\it a tiny bit}
+ in a positive direction under 
+{\it at least under tightly limited circumstances.}'' 
+\end{quote} 
+
+
+
+\clearpage
+%%%% page 1166
+
+
+ \baselineskip = 1.2\normalbaselineskip
+\begin{center}
+\fbox{\fbox{{\bf Concluding Remark : $~$}}}
+\end{center}
+
+The seven papers summarized in this talk have both generalized 
+G\"{o}del's 
+Second Incompleteness Theorem (JSL-2002, FOL-2004, APAL-2006)
+and explored its Boundary-Case Partial Exceptions (JSL-2001, JSL-2005,
+JSL-2006, and Wollic-2006).
+
+
+
+\begin{center}
+\fbox{\fbox{{\bf Concluding Joke : $~$}}}
+\end{center}
+
+My original 1993 paper on this topic represented a perhaps
+0.1 \% Re-Interpretation of 
+G\"{o}del's Centennial Incompleteness Theorem. The new work in the
+last 13 years is perhaps a Factor-40 Improvement over the prior
+work
+\begin{center}
+i.e.  $~$a$~$ perhaps$~$
+4$~$ \% $~$Re-Interpretation of 
+G\"{o}del's Centennial  Theorem. 
+\end{center}
+\noindent
+\fbox{\fbox{{\bf Serious Remark : $~$}}}
+If this work does represent a 
+``4 \% Re-Interpretation'' of the meaning 
+G\"{o}del's Centennial  Theorem, then this work
+represents a {\it serious, albeit  limited, result.}
+
+\clearpage
+
+This talk has differed from Dartmouth talk mainly by
+removing its slides 7,8,9 and 11. I also ended this talk
+by stopping at slide 17 and then going to last slide.
+
+Also important change in slide 12 should appear in all
+future talks
+Also added new slide 10
+
+\end{document}

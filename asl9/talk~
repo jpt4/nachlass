@@ -1,0 +1,157 @@
+%% 2009 Feb 9 suny 1pm
+
+% Dan Willard's proposed talk at the ASL-2009 Conference 
+
+\documentclass[bsl,meeting]{asl}
+
+\AbstractsOn
+
+\pagestyle{plain}
+
+\def\urladdr#1{\endgraf\noindent{\it URL Address}: {\tt #1}.}
+
+
+\newcommand{\NP}{}
+
+
+\begin{document}
+\thispagestyle{empty}
+
+
+\NP  
+\absauth{Dan E. Willard}
+\meettitle{On Self Justification and Axiomatic Stability}
+\affil{University at Albany Computer Science Department, Albany, New York 12222}
+\meetemail{dew@cs.albany.edu}
+
+%\Large
+%\baselineskip = 3.0 \normalbaselineskip 
+
+\medskip
+
+Let $  \alpha  $  denote an axiom system, and
+$  d  $ denote a deduction method. Our axiom systems
+will use \cite{ww1}'s
+ Grounding Language 
+ where addition and multiplication
+are treated as 3-way relations and where the counterparts
+of classic arithmetic's $\Pi_1$ and $\Sigma_1$
+sentences are denoted as $\Pi_1^-$ and $\Sigma_1^-$.
+Such a  $\Pi_1^-$ and $\Sigma_1^-$ sentence will
+be called Good$(N)$ 
+iff it remains valid when
+all its unbounded quantifiers are changed to have
+ranges bounded by   $2^N$. Also,
+if $\theta$ denotes
+a set of $\Pi_1^-$  sentences
+then $F(\theta)$ will denote the maximal
+integer such that each 
+$\Pi_1^-$  sentence in
+ $\theta$ satisfies the
+Good$( \, F(\theta)\,)$
+constraint.  
+In a context where $  L_p  $ denotes the length of a proof $  p  $,
+let us define $(\alpha,d)$ to be :
+\begin{description}
+\item[    i  ]
+{\bf A-Stable} iff every $\Pi_1^-$ theorem produced by a
+proof $p$ from any axiom system
+of the form $\alpha \cup \theta$ satisfies the
+Good$(~F(\theta) \, - \, \frac{1}{3} \, L_p~)$ constraint.
+\item[   ii  ]
+{\bf E-Stable} iff every $\Sigma_1^-$ theorem produced by a
+proof $p$ from any axiom system
+of the form $\alpha \cup \theta$ satisfies the
+Good$(~ \frac{1}{3} \, L_p~)$ constraint
+when $L_p \, < \, 2 \cdot F(\theta)$.
+\end{description}
+Also, let
+Mirror$^K(\alpha,d)$
+denote a  $\Pi_1^-$ 
+self-referencing
+sentence declaring
+ that :
+\begin{quote}
+``There exists  no two
+simultaneous
+ proofs 
+under $d-$deduction
+of any
+$\Pi_K^-$ sentence and
+of its negation
+from the  union of
+the axiom system $ \alpha  $
+with $ this $ added
+sentence  `Mirror$^K(\alpha,d) \,$'
+(looking at itself).''
+\end{quote}
+In this context, our five main theorems are that:
+\begin{enumerate}
+\item
+If $(\alpha,d)$ is E-stable {\bf or} A-stable then
+$\alpha+$Mirror$^0(\alpha,d)$ is consistent. 
+\item
+If $(\alpha,d)$ is E-stable {\bf and also} A-stable then
+$\alpha+$Mirror$^1(\alpha,d)$ is consistent. 
+\item
+If $(\alpha,d)$ is E-stable and 
+all $\theta$'s
+ $\Pi_1^-$ sentences
+are valid
+then $(\alpha\cup \theta,d)$ is  E-stable.
+\item
+If $(\alpha,d)$ is A-stable and 
+all $\theta$'s
+ $\Pi_1^-$ sentences
+are valid
+then $(\alpha\cup \theta,d)$ is  A-stable.
+\item
+If $(\alpha,d)$ is E-stable and 
+also A-stable
+and 
+all $\theta$'s
+ $\Pi_1^-$ sentences
+are valid
+ then
+$\alpha\cup \theta+$Mirror$^1( \alpha\cup \theta  , d )$ is consistent,
+E-stable and also A-stable.
+\end{enumerate}
+The first two theorems do  show
+how one can formalize
+boundary-case exceptions for G\"{o}del's
+Second Incompleteness Theorem, using the E and A-stability
+constructs. Most $(\alpha,d)$ are obviously neither
+E-stable nor A-stable.
+However, the theorems 3, 4 and 5
+outline a machinery for 
+selectively constructing
+some such
+configurations.
+
+\smallskip
+
+\noindent
+{\bf References}
+
+\begin{thebibliography}{10}
+
+\bibitem{ww1}
+D. Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and Related Reflection Principles'', {\it Journal of Symbolic Logic}
+$~66~ (2001)\,$ pp. 536-596.
+\end{thebibliography}
+\end{document}
+
+Dear Sirs:
+
+Attached to this email are the pdf and Latex files of a talk that I wish to
+give at the Annual 2009 ASL conference, entitled
+
+      On Self Justification and Axiomatic Stability
+
+May I thank you in advance for examining this abstract.
+
+     Sincerely Yours,
+
+     Dan Willard
+     Email = dew@cs.albany.edu

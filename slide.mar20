@@ -1,0 +1,709 @@
+%%% 2011 march  20 10.1 pm
+\documentclass{beamer}
+%\usepacend{package{fancybox}}
+\usetheme{Warsaw}
+%\usetheme{lankton-keynote}
+\usepackage{fancybox}
+\usepackage{beamerthemesplit} 
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\setbeamertemplate{footline}[page number]{}
+\setbeamertemplate{navigation symbols}{}
+%\usepackage[macce]{inputenc}
+\setbeamertemplate{footline}[text line]{}
+%\setbeamertemplate{footline}{Presentation at IBM}
+
+\title{A New Variant of a Self-Justifying Logic 
+Pertaining to I$\, \Sigma_0$}
+
+\author{\textbf{Dan E. Willard}}
+
+
+\institute{\normalsize{University at Albany -- SUNY} 
+}
+
+ \date{March 25, 2011}
+
+%\bigskip
+
+
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+
+\frame
+{  \baselineskip = 1.2 \normalbaselineskip 
+\frametitle{1. Overview}
+%11111
+{\Large
+G\"{o}del's  Incompleteness Theorem indicates
+strong formalisms cannot verify their own
+consistency}
+
+\bigskip
+
+{\Large {\color{blue!80} Topic:}
+What kinds of weak 
+systems
+formalize
+{\bf
+ some type (?) } of knowledge of their own consistency?}
+
+
+\begin{enumerate}
+\large
+\baselineskip = 1.3 \normalbaselineskip 
+\item
+Summary of four JSL papers and a 2009
+{\it Information \& Computation} article, with emphasis on
+latter.
+\item
+Formalization of how 
+{\bf Unusual}  axiom systems
+prove all  I$\, \Sigma_0$'s theorems and
+{\color{blue!80} Recognize Their Consistency} 
+relative
+to Skolemized Deduction Methods that 
+{\color{blue!80}do not}
+contain a modus ponens rule.
+\item
+Applications of Result to Automated Deduction.
+% and Its Limitations.
+\end{enumerate}}
+%%%%%
+
+\frame
+{
+\frametitle{2. Several Types of Deduction Methods}
+% 2222222222
+{{\color{purple!80} Conventional Deduction $=_{\rm df}$}
+Method using either Modus Ponens or Sequent Calculus Cut Rule}
+\begin{itemize}
+\item
+{\color{blue!80} 
+Second Inc Theorem 
+Usually Applies
+        to Conventional Deduct.}
+\end{itemize}
+\medskip
+{{\color{purple!80} Restricted  Deduction $=_{\rm df}$}
+Neither  MP nor  Cut used.
+Has
+% Essentially falls into 
+{\color{blue!80} two}
+sub-classes :}
+\begin{enumerate}
+\item
+{\color{purple!80} Skolemized Deduction} which proves $\phi$
+from axiom system $\alpha$ by skolemizing
+ $\neg \, \phi$ and
+$\alpha$'s axioms
+ and 
+%then 
+deriving
+contradiction.
+%% 
+%% 
+\item
+{\color{purple!80} E-Based Deduction $=$} 
+Other Non-Skolemized Restricted  methods
+(i.e. mostly use  $\exists$ Elimination or Introduction
+rules to process existential quantifiers)
+\end{enumerate}
+%\medskip
+{\color{purple!80} Examples:} 
+\begin{itemize}
+\item
+Herbrand Deduction and  automated deduction 
+ Resolution systems
+are examples  of {\color{blue!80} Item 1} 
+\item
+Cut-Free Sequent Calculus and many
+variants of Semantic Tableaux
+are examples  of {\color{blue!80} Item 2} 
+\end{itemize}
+
+\medskip
+% \bigskip
+{\color{purple!80} Main Result:} {\bf  More} evasions of
+Second Incompleteness Theorem 
+ {\bf  Feasible} under  {\color{blue!80} Item 1} 
+than under {\color{blue!80} Item 2} }
+
+\frame
+{
+\frametitle{3. Statement of Main Theorem}
+%  33333}
+
+%{\large
+{{\color{purple!80} Restricted  Deduction $=_{\rm df}$}
+Neither  MP nor  Cut used.
+Has
+% Essentially falls into 
+{\color{blue!80} two}
+sub-classes :}
+\begin{enumerate}
+\item
+{\color{purple!80} Skolemized Deduction} which proves $\phi$
+from axiom system $\alpha$ by skolemizing
+ $\neg \, \phi$ and
+$\alpha$'s axioms
+ and 
+%then 
+deriving
+contradiction.
+%% 
+%% 
+\item
+{\color{purple!80} E-Based Deduction $=$} 
+Other Non-Skolemized Restricted  methods
+(i.e. mostly use  $\exists$ Elimination or Introduction
+rules to process existential quantifiers)
+\end{enumerate}
+%\medskip
+{\color{purple!80} Examples:} 
+\begin{itemize}
+\item
+Herbrand Deduction and  automated deduction 
+ Resolution systems
+are examples  of {\color{blue!80} Item 1} 
+\item
+Cut-Free Sequent Calculus and many
+variants of Semantic Tableaux
+are examples  of {\color{blue!80} Item 2} 
+\end{itemize}
+
+{\color{purple!80} Goal:} An
+axiom system that proves all I$\Sigma_0$'s theorems
+and recognizes its  consistency under Skolemized deduction.
+\begin{itemize}
+\item
+%{\color{blue!80}
+ No analog of above under E-Based Deduction. 
+\item
+This
++ JSL2002 will
+ answer a
+%Answers a
+1981 Paris-Wilkie 
+open 
+question
+\end{itemize} 
+}
+
+\frame
+{
+\frametitle{4. Background Literature (summarized in 4 slides)}
+%444444
+
+{\color{purple!80} Definition:} 
+Axiom System 
+$~\beta~$ called 
+ {\bf Self Justifying}
+relative to Deduction Method $~d~$
+ when :
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ is 
+{\bf also actually} consistent.
+\end{enumerate}
+
+\bigskip
+
+$\forall ~\alpha ~~ \forall ~d ~~ $
+Kleene (1938), Rogers (1966) \& Jersolow (1971)
+noted 
+{\color{purple!80}
+Easy 
+To Construct}  
+axiom system
+$\alpha^d \, \supseteq  \,  \alpha $
+satisfying
+{\color{blue!80} Requirement 1}
+
+\vspace*{-0.8 em}
+\begin{center}
+i.e. set  $~\alpha^d~=~\alpha~ \cup ~$SelfCons$(\alpha,d)~$
+(defined below)
+\end{center}
+
+\vspace*{-0.8 em}
+$~~~~$``There is no proof 
+(using 
+$d$'s deduction method)
+of  $0=1$
+from   
+\newline
+ $~~~~~~~$the
+{\color{blue!80} Union} of
+system $\, \alpha \, $
+with {\color{green!80} this }
+sentence  
+{\color{green!80}  (looking at itself)}''
+
+\medskip
+{\color{purple!80}  Above Well Defined}
+But Catch is $\alpha^d$ 
+{\color{red!80}  Usually
+Fails} Item 2.
+\begin{itemize}
+\item
+{\color{blue!80}
+i.e.  $~\alpha^d~$
+is inconsistent via a G\"{o}del diagonalization paradigm.}
+\item
+Thus prior to Willard (1993), this topic mostly shunned.
+\end{itemize} }
+
+\frame
+{
+\frametitle{5. More Background Literature }
+%  55555}
+
+{\color{purple!80} Definition:} 
+Let 
+$\alpha$ 
+denote axiom system 
+{\color{blue!80}
+lacking Induction Principle}
+Then $~\Psi(x)~$ called
+{\color{purple!80} $\alpha$-Initial Segment}
+iff $\alpha$ can prove:
+
+%\vspace*{-0.8 em}
+\begin{equation}
+\label{eq1}
+\Psi(0)~~~~AND~~~~\forall ~x~~~\Psi [\alpha(x)]~\rightarrow~
+\Psi [\alpha(x+1)]
+\end{equation}
+
+%\vspace*{-0.8 em}
+{\color{purple!80} Pudl\'{a}k 1985: } 
+All axiom systems of
+finite cardinality have  Initial Segments $\Psi$
+where $\alpha$ can verify its Herbrand and Semantic Tableaux
+Consistency {\color{blue!80} for every  $x$
+satisfying $\Psi(x)$  } 
+\begin{itemize}
+\item
+{\color{purple!80} Nelson 1986: }
+$~$Similar Localized-Consistency Result for Q 
+\item
+{\color{blue!80}
+Intuition Behind 
+ Pudl\'{a}k and
+ Nelson : }
+All integers $~x~$ satisfy $\Psi(x)$ 
+{\color{red!80} BUT $~\alpha~$ DOES NOT KNOW THIS !}
+\end{itemize}
+{\color{purple!80} Kreisel-Takeuti (1974)} Earliest Local-Consistency
+Result:
+\begin{itemize}
+\item
+{\color{blue!80} Showed Second-Order Generalization
+of Cut-Free Deduction Can Verify Its
+Own Consistency.}
+\item
+Sets  $\Psi$ (in Equation \ref{eq1}) $\, = \,$ Dedekind's Definition
+of Integers
+\end{itemize}
+{\color{purple!80} 
+Pudl\'{a}k 1985: } proved $\Psi-$Local Evasions
+of 2nd Inc Theorem 
+{\color{blue!80} Infeasible}
+When Modus Ponens Present. 
+
+
+}
+\frame
+{
+\frametitle{6. Generalizations of Second Inc Theorem}
+% 666666}
+\begin{itemize}
+\item
+{\color{purple!80} Bezboruah-Shepherdson 1976:} Showed
+some G\"{o}del encodings of
+Robinson's Q       CANNOT VERIFY their Hilbert
+consistency.
+
+\smallskip
+
+\item
+{\color{purple!80} Pudl\'{a}k 1985: } Generalized Above for all
+G\"{o}del 
+encodings of proofs and for 
+{\color{blue!80} All 
+Initial Segments} (defined on
+prior slide)  
+when Hilbert Deduction Present.
+
+
+\smallskip
+
+\item
+{\color{purple!80} Wilkie-Paris 1987 : } 
+showed I$\Sigma_0+$Exp 
+{\color{purple!80} CANNOT PROVE}
+Hilbert Consistency of Q,
+
+
+
+\smallskip
+
+\item
+{\color{purple!80} Solovay (1994 Private Com.) : } 
+Showed 
+{\bf NO SYSTEM} 
+{\color{blue!80} (weaker than Q)} Recognizing
+{\bf MERELY SUCCESSOR} as total function can
+VERIFY its Hilbert Consistency.
+
+
+\smallskip
+
+\item
+{\color{purple!80}  W---    2002-2009 : } 
+generalized work of Adamowicz-Zbierski
+to show 
+{\color{blue!80} 
+THREE DIFFERENT ENCODINGS}
+of  I$\Sigma_0$ CANNOT PROVE
+their semantic tableaux consistency.
+\end{itemize}
+Hence Self-Justifying Formalisms
+{\bf Always Contain} weaknesses. 
+% ccccc
+
+
+}
+\frame{
+\frametitle{7. Summary of Willard's 2001-2009 Research}
+% 7777777}
+\small
+{\color{purple!80} Notation:}
+Add$(x,y,z)$ and Mult$(x,y,z)$ are 3-way atomic predicates
+employed by our axiom systems.
+%% 
+%% \begin{itemize}
+%% \item
+%% Thus  always can encode $\pi_1$ arithmetic sentences.
+%% \end{itemize}
+%% 
+\bigskip
+
+{\color{purple!80} Definitions:}
+ An axiom system $\alpha$ is
+{\small \begin{itemize}
+\item
+{\bf Type-A} iff it contains Equation 1 as axiom:
+\item
+{\bf Type-M} iff it contains 1 + 2 as axiom:
+\item
+{\bf Type-Almost-M} iff 1-3
+{\bf NOT} axioms {\bf  BUT 3   CAN} be proved.
+\end{itemize}
+\setcounter{equation}{0}
+\begin{equation} 
+\label{totdefxa}
+\forall x ~\forall y~ \exists z ~~~Add(x,y,z)~~
+\end{equation}
+%%lics \vspace*{- 2.2 em}
+\begin{equation} 
+\label{totdefxm}
+\forall x ~\forall y ~\exists z ~~~Mult(x,y,z)~
+\end{equation} 
+\begin{equation} 
+\label{totdefxm}
+\forall x ~\forall y ~\exists z ~~~x*y=z
+\end{equation}}
+
+\vspace*{-1.7 em}
+{\color{purple!80} Summary of Results:}
+\begin{itemize}
+\item
+Some
+Type-A  prove all PA's  $\pi_1$ theorems and their semantic tableaux consistency.
+\item
+Most Type-M and Almost-M 
+(including  extensions of I$\Sigma_0~)$
+{\bf UNABLE to PROVE} their  sem tabl consistency.
+\item
+{\bf Some Unusual} Type-Almost-M can prove their Herbrand consistency and
+I$\Sigma_0$'s theorems. 
+\end{itemize}
+
+} 
+
+\frame{
+\frametitle{8. Summary of 2009 Information \& Computation}
+% 88888
+\small
+\begin{center}
+$\beta~\supseteq~\alpha~~~~ =_{\rm df}~~~~\beta$ can prove all $\alpha$'s
+theorems
+\end{center}
+\begin{center}
+$\beta~\geq~\alpha~~~~ =_{\rm df}~~~~\beta$ does contain all $\alpha$'s
+axioms
+\end{center}
+{\color{purple!80} Theorem 1.} 
+An unusual Ax-3 axiomatization of I$\Sigma_0$ has  an
+extension $\beta \, \geq $Ax-3 that can recognize
+its Herbrand consistency.
+\begin{itemize}
+\item
+Proven by setting $\,~\beta\, =~$ Ax-3$~+~$SelfCons(Ax-3,Herbrand)
+and showing $\beta$ 
+{\color{red!80} escapes being
+inconsistent} (via  
+a G\"{o}del Diagonalization)
+\end{itemize}
+
+{\color{purple!80} Theorem 2.}
+Above {\bf fails} for semantic tableaux,
+i.e. every consistent 
+$\beta \, \geq $Ax-3 
+{\bf unable to prove}
+its own semantic tableaux consistency.
+\begin{itemize}
+\item
+Herbrand and Tableaux consistency different because
+{\bf only former} has skolemization {\bf required}
+in underlying structure of its proofs.
+\end{itemize}
+
+
+{\color{purple!80} New Observation (not in paper):}
+Resolution (in automated deduction)
+{\bf more analogous} to Herbrand Deduction
+because skolemization built into 
+%almost all 
+its implementations.
+\begin{itemize}
+\item
+Thus, Theorem 1 generalizes for resolution, i.e.
+ $\exists ~\beta^* \, \geq $Ax-3 that {\bf can recognize
+its own  consistency}
+under resolution.
+\end{itemize}
+
+
+
+}
+
+
+\frame{
+\frametitle{9. Sketch of How Theorem 1 Proven}
+% 99999
+
+
+{\color{purple!80} Definition 1.} 
+A 
+{\bf Bounded Quantifier} is expression  ``$~\forall~x \, \leq \, T~$'' or
+ ``$~\exists~x \, \leq \, T~$'' 
+where $~T~$ built out of add and multiply
+primitives.
+
+\bigskip
+
+
+{\color{purple!80} Definition 2.} 
+A formula is $\Delta_0$ iff all its quantifiers are so bounded.
+
+
+\bigskip
+
+
+{\color{purple!80} Definition 3.} 
+A formula is $\Delta_0^R$ 
+iff it is a {\bf restricted type of}
+$\Delta_0$ with no bounded quantifiers employing multiplication.
+\begin{itemize}
+\item
+{\color{blue!80} Example:}
+{\footnotesize 
+$\forall ~y \leq x+x~~~ \exists ~z \leq y+y+x~~~~ (z*z=x+y~\vee x*y=z)$ }
+\end{itemize}
+
+
+
+
+\medskip
+
+
+{\color{purple!80} Definition 4.} 
+A formula is $\pi_1$ 
+(respectively  $\pi_1^R~$) 
+iff it can be written in form
+$~\forall v~~\phi(v)~$ where $~\phi~$ is
+ $\Delta_0~$ 
+(resp.  $\Delta_0^R~)$ 
+
+
+\bigskip
+
+
+{\color{purple!80} Fact $*~~$} 
+$\exists$ {\bf unusual} ``Ax-3'' encoding of I$\Sigma_0$
+whose axioms are  $\pi_1^R$.
+\begin{itemize}
+\item
+``Unusual'' because typically 
+ $\pi_1$ sentences
+% used to 
+encode
+I$\Sigma_0$.
+\end{itemize}
+
+
+%% Thus, Ax-3 proves same theorems as conventional 
+%% I$\Sigma_0$ encodings despite fact all its axioms
+%% are  $\pi_1^R$.
+
+
+
+
+
+
+\bigskip
+
+{\color{purple!80} Theorem 1.} 
+Ax-3  has  an
+extension $\beta \, \geq $Ax-3 that can recognize
+its own Herbrand consistency.
+\begin{itemize}
+%\footnotesize
+\item
+Proven by setting $\,~\beta\, =~$ Ax-3$~+~$SelfCons(Ax-3,Herbrand)
+and 
+using Fact* to
+show $\beta$ 
+{\color{red!80} escapes being
+inconsistent}.
+\item
+JSL2002 + Above answers a
+%Answers a
+1981 Paris-Wilkie 
+%open 
+question.
+% 
+% Together with JSL 2002, this answers
+% a Paris-Wilkie 
+% %open 
+% question
+% 
+\end{itemize}
+
+}
+
+\frame{
+\frametitle{10. Revisiting Hilbert's Second Open Question}
+% 0000000000000
+\small
+
+{\bf Very Awkward Problem} is that:
+\begin{enumerate}
+%\footnotesize
+\item
+G\"{o}del's Incompleteness Theorem and its {\bf many}
+generalizations show mathematically
+strong forms of self-justification
+{\bf are  infeasible.} 
+\item
+{\bf
+ But yet
+%  awkward} 
+difficult}
+to explain how humans
+{\color{blue!80} 
+can motivate themselves}
+to cogitate without 
+{\color{blue!80} some (?) understanding} of their
+self-consistency.
+\item
+G\"{o}del's 1931 paper recognized this problem in
+one of its last paragraphs {\bf and  hedged.}
+\end{enumerate}
+{\bf Eighty years of experience} (summarized by Item 1)
+suggests this near-paradoxical
+dilemma
+{\bf  never to
+be fully resolved !}
+
+
+\bigskip
+
+{\bf Partial Progress with Self-Justifying Formalisms}
+(starting with Kreisel-Takeuti 1976) can be made.
+\begin{itemize}
+\item
+{\color{purple!80} Example:}
+Our research with ``I am consistent'' axiom sentences
+\end{itemize}
+% {\bf 
+But below are {\bf Two Fundamental Caveats:}
+\begin{itemize}
+\item
+1939 Generalization of Incompleteness Theorem using
+{\bf Hilbert-Bernays Derivation Conditions.}
+\item
+{\color{purple!80} Half-Published PSWPN Theorem:} 
+%$~$stating no
+{\bf No 
+Axiom System} viewing successor as a total
+function can justify its own Hilbert consistency.
+\end{itemize}
+
+% eeeeeeee e
+}
+\end{document}
+
+
+{\color{purple!80} Theorem 1.} 
+Ax-3  has  an
+extension $\beta \, \geq $Ax-3 that can recognize
+its own Herbrand consistency.
+
+%\footnotesize
+\item
+Proven by setting $\,~\beta\, =~$ Ax-3$~+~$SelfCons(Ax-3,Herbrand)
+and 
+using Fact* to
+show $\beta$ 
+{\color{red!80} escapes being
+inconsistent}.
+\item
+Together with JSL 2002, this answers
+a Paris-Wilkie 
+%open 
+question
+\end{itemize}
+
+
+
+{\color{purple!80} Definition 1.} 
+A 
+{\bf Bounded Quantifier} is expression  ``$~\forall~x \, \leq \, T~$'' or
+ ``$~\exists~x \, \leq \, T~$'' 
+where $~T~$ built out of add and multiply
+primitives.
+
+\bigskip
+
+
+% 
+
+
+
+eeeeeeeeeeeeeeeeeeee

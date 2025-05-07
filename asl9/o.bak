@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+%\documentstyle[11pt,epsf]{article}
+%\documentclass{slides}
+%\usepackage{helvet}
+%\usepackage{times}
+%\usepackage[T1]{fontenc}
+
+\setlength{\topmargin}{0.10in}
+%\setlength{\topmargin}{0.35in}
+\setlength{\textheight}{9.5in}
+\setlength{\textwidth}{6.5in}
+\setlength{\parskip}{1pt}
+\setlength{\oddsidemargin}{0.0in}
+\setlength{\evensidemargin}{0.0in}
+
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\flr}[1]{ \lfloor \, #1 \, \rfloor}
+\newcommand{\cei}[1]{ \lceil \, #1 \, \rceil}
+
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+
+ 
+
+\newcommand{\floorz}{$ (\lfloor|Z|/2  \rfloor -1) $}
+\newcommand{\mfloorz}{ (\lfloor|Z|/2  \rfloor -1)}
+
+
+
+
+
+%To get the page numbers by lecture numbers.
+
+\newcounter{lecctr}
+\setcounter{lecctr}{1}
+\renewcommand{\thepage}{\Large{\arabic{lecctr}--\arabic{page}}}
+
+%\pagestyle{empty}
+
+\begin{document}
+
+\date{}
+\newcommand{\dunder}[1]{\underline{\underline{#1}}}
+\newcommand{\ducap}[1]{\bigskip\noindent\dunder{\bf #1}}
+\newcommand{\bcap}[1]{\bigskip\noindent{\bf #1}}                                
+
+%%%%%%%%%%% Lecture 1 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{lecctr}{2}
+\setcounter{page}{1}
+\baselineskip = 1.5 \normalbaselineskip
+\input{ss}
+%%%%%%%%%%% End of Lecture 1 %%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}
+

@@ -1,0 +1,40 @@
+
+
+{\bf Definition 3. }
+Let $~i~$ denote an arbitrary indexing integer. Then
+the $~i-$th {\bf Simulated Real-Number}
+will be defined to be
+an ordered pair $~(M_i,E_i)~$ where $~M_i~$ is an IPN number
+storing the mantissa, and  $~E_i~$
+is a second IPN integer
+ storing the exponent.
+The 
+bold-face
+symbol $\rrr _i$
+will denote this
+simulated  real-number.
+It is defined as follows:
+\bee
+\item
+If $~E_i ~ \neq~ \infty~$ 
+and $~0~ \neq~M_i~\neq~ \infty ~$
+then $~\rrr _i ~~=~~ M_i
+~ \cdot~2^{~ - \, \lfloor\, Log_2(~ | \,M_i \, |~) \, \rfloor}~ \cdot ~2^{~E_i }~.$
+
+\smallskip
+\item 
+If $ \, E_i  \,  = \,  \infty \, $ 
+and $ \, M_i \, $ is a power of $ \, 2 \, $,
+then 
+ $\rrr _i$ 
+represents the real number $ \, 0 \, $ written in a binary
+notation with Log$( \, M_i \, )$ digits to the right of the decimal point.
+\smallskip
+\item
+Otherwise,  $\rrr _i$
+ will represent
+an ``overflow'' symbol (resulting
+perhaps from division by zero). 
+%% ?????? should i delete parenthesis ?? 
+\ene
+

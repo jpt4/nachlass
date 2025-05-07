@@ -1,0 +1,169 @@
+%%% Dan Willard's contributed talk for the ASL-2005 conference in Athens
+%%% This draft finished 8pm at suny 2005 april 12
+
+\documentstyle[11pt]{article}
+\addtolength{\oddsidemargin}{-1.1in}
+\addtolength{\textwidth}{2.1in}
+%\addtolength{\topmargin}{-1.6in}
+\addtolength{\topmargin}{-0.4in}
+
+\addtolength{\textheight}{2.35in}
+
+
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\underx}[1]{\underbrace{~ {#1} ~}}
+
+
+
+\title{On Two Partial (and not Full) Respects 
+Where an Axiom System Can Recognize Its Own Consistency
+and Multiplication as a Total Function}
+
+
+
+\author{ \small
+{\em Dan E. Willard, SUNY-Albany CS Department,
+Albany, New York 12222,    Email=dew@cs.albany.edu}}
+
+\begin{document} 
+\date{}
+\maketitle
+
+
+
+\thispagestyle{empty}
+
+
+
+Let $A(x,y,z)$ and    $M(x,y,z)$ 
+denote 3-way predicates
+ indicating
+$~x+y=z~$ and
+$x*y=z~$.
+An 
+axiom system
+	      $~\alpha~$ 
+will be said to
+{\bf recognize}  addition  and multiplication
+as {\bf Total Functions} iff it can
+prove: 
+\begin{equation} 
+\label{totdef}
+\forall x ~\forall y~ \exists z ~~A(x,y,z)~~
+ ~~~~\mbox{AND}~~~~
+\forall x ~\forall y ~\exists z ~~M(x,y,z)~
+\end{equation}
+Pudl\'{a}k \cite{Pu85} 
+has strengthened the earlier work of Bezbourah-Shepherdson \cite{BS76}
+to prove that there is no reasonable axiom system 
+$~\alpha~$ that can simultaneously
+prove \ep{totdef} and prove its own Hilbert consistency.
+The approximate generalization of this 
+incompleteness
+result for cut-free definitions of
+consistency, concerning semantic tableaux or Herbrand deduction,
+was derived by us in \cite{ww2}. At the same time we showed in
+\cite{ww1,wwis} 
+that there was a rich variety of axiom systems,
+called IS(A), IS-1(A) and IS-1*(A),
+that could verify their own cut-free consistency 
+--- where the said systems
+are able to recognize 
+integer
+addition {\bf BUT NOT} 
+``integer multiplication'' as a total function.
+
+{\it The chief question left unexplored by 
+\cite{ww1,wwis} was what pragmatic applications could the
+system IS(A) and its more general analogs plausibly possess?} 
+We have found a useful  application of
+these techniques in the context of a  
+ computer's floating point instruction set --- where 
+an ordered pair of integers $(M,E),$ called the ``mantissa'' and ``exponent'',
+formally represents the real number
+ $ \,  M \, \cdot \, 2^{E \, - \,log \, M} \, $, and where 
+ addition, subtraction, multiplication and division 
+among two real-numbers with mantissa-lengths 
+of $ \,b_1 \,$ and $ \,b_2 \,$
+will produce an output mantissa whose bit-length
+$ \,= \,$Max$(b_1,b_2) \,$
+(after the usual computerized rounding operations are
+performed). In a context where IS(A) and its cousins
+can prove conventional integer addition is a total function, they can
+each prove all these functions are total, as well as the operation
+Expand($M$) that 
+increases the mantissa's bit-length by one.
+
+There is also a second sense in which axiom systems recognizing their
+cut-free consistency can {\it partially (and not fully)} conceptualize
+multiplication.
+Let Arith$(s)$ indicate that $~s~$ is a string formally
+encoding a term with addition and multiplication symbols applied
+to digital-style numbers, as illustrated
+by say ``$15 \times( 9 + (2 \times 7))$'',   Numb$(t)$ specify
+$~t~$ represents a digital number without any function symbols,
+such as say ``345'', and NumbArith$(s,t)$ denote both these conditions
+hold and $~t~$ represents the numeric value for $~s~$.
+Then IS(A) can prove 
+$~\forall \, s ~ \exists  ~  t ~ \{ \, $Arith$(s) ~ \rightarrow~$NumbArith$(s,t) \, \} ~,~$ 
+{\it although it
+cannot prove}
+\ep{totdef}'s statement: 
+$~\forall x ~\forall y ~\exists z ~~M(x,y,z)~$. $~$This 
+counter-intuitive result holds because
+$t$'s string-length is bounded by
+the length of $~ s~$ {\it while $~z \,$'s length} can potentially equal {\it twice}
+Max$(x,y)$'s string-length. 
+
+\begin{thebibliography}{99}
+\parskip 0 pt
+
+\footnotesize
+
+
+\bibitem{BS76}
+A. Bezboruah \& J. Shepherdson,
+``G\"{o}del's Second Incompleteness Theorem for Q'',
+{\it Journal of Symb Logic} 41(1976)503-512.
+
+
+\bibitem{Pu85}
+P. Pudl\'{a}k,
+``Cuts, Consistency Statements and Interpretations'',
+{\it Journal of Symbolic Logic}
+ 50 (1985) pp.423-442.
+
+
+\bibitem{ww1}
+D. Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and the
+Tangibility Reflection Principle'',
+{\it Journal of Symbolic
+Logic} 66 (2001) pp. 536-596.
+
+
+\bibitem{ww2}
+D. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem Almost to 
+Robinson's Arithmetic Q'',
+{\it Journal of Symbolic Logic} 67 (2002) pp. 465-496.
+
+
+\bibitem{wwis}
+D. Willard, 
+``Some New Exceptions for
+the Semantic Tableaux Version of the
+Second Incompleteness Theorem'', 
+{\it Proceedings of the  Tableaux 2002 Conference},
+SpringerVerlag LNAI\#2381, pp. 281--297.
+
+
+\end{thebibliography}
+\end{document}
+
+
+
+

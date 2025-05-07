@@ -1,0 +1,1392 @@
+ \Huge{\sffamily
+
+
+ \baselineskip = 3.0\normalbaselineskip
+
+\bigskip
+
+First Few slides not in talk at Athens but I decided to save
+them from Stanford ASL talk.
+ \clearpage
+ \baselineskip = 0.9\normalbaselineskip
+
+
+\begin{center}
+\fbox{\fbox{{\bf G\"{o}del's  1931  Paper Had Two Results:$~$}}}
+\end{center}
+
+\smallskip
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+		No algorithm can list all True Statements of
+		Arithmetic
+
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+		No Axioms System of Conventional Strength
+		Can Prove a Theorem Formally Confirming
+		Its Own  Self-Consistency.
+\end{description}
+
+\bigskip
+
+ \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Our JSL 2001 Papers Explored:$~$}}}
+
+\medskip
+		Boundary-Case Exceptions to
+the Second Incompleteness Effect
+where an axiom system contains a formal axiom sentence stating:
+\begin{quote}
+		``I am consistent''  $~~$ i.e. the union of the
+other axioms with
+\fbox{\fbox{{\bf THIS STATEMENT$~$}}} $~$ (looking
+at itself) is consistent.
+\end{quote}
+\fbox{\fbox{{\bf MAIN RESULT$~$}}} $~$ OF JSL 2001 AND Tableaux 2002
+Papers was that such Constructions are Reasonable Under Properly and
+Tightly Controlled Circumstances.
+
+
+
+%%%%% title page in text n.tex
+
+%% stanford talk with one typo fixed afterwards on march 28,2005
+ \Huge{\sffamily
+ \baselineskip = 1.4\normalbaselineskip
+\begin{center}
+On  Partial Respects 
+Where an Axiom System
+\end{center}
+\begin{center}
+ Can Recognize Its Own Consistency
+and 
+\end{center}
+\begin{center}
+Multiplication as a Total Function
+\end{center}
+\begin{center}
+by
+\end{center}
+\begin{center}
+Dan E. Willard
+\end{center}
+
+\bigskip
+
+\bigskip
+
+
+\noindent
+\fbox{\fbox{{\bf Main Theme of this Talk: $~$}}}
+
+Floating Point Arithmetic supports a much more robust
+class of partial exceptions to G\"{o}del's Second Incompleteness
+Theorem than does Integer Arithmetic.
+
+\bigskip
+
+Difference is First Subject allows axiom system to recognize
+its Cut-Free Consistency {\it Simultaneous With} Multiplication
+as a Total Function
+
+\bigskip
+
+\begin{center}
+ {\it But Second Subject Does Not !!! }
+\end{center}
+
+
+
+\clearpage
+
+ \baselineskip = 1.34\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Definition of Simulated Real Number: $~$}}}
+
+Let $~(m,e)~$ denote ordered pair of two integers,
+called the ``mantissa'' and ``exponent''.
+ Then
+the simulated real number {\bf R} is defined to be
+the quantity:
+\begin{center}
+$~ M_i
+~ \cdot~2^{~ - \, \lfloor\, Log_2(~ | \,M_i \, |~) \, \rfloor}~ \cdot ~2^{~E_i }~.$
+\end{center}
+
+\noindent
+\fbox{\fbox{{\bf Definition of Simulated Arithmetic: $~$}}}
+ Let $~S~$ denote one of the four
+arithmetic symbols of  $~+~,~$  $~\times~,~$ $~-~$ or $~\div~$.
+ Let  {\bf $~$R$_1~$},  {\bf $~$R$_2~$} and  {\bf $~$R$_3~$}
+denote three simulated real-numbers. We will say  that
+ {\bf $~$R$_3~$} represents the combination of 
+ {\bf $~$R$_1~$}  and  {\bf $~$R$_2~$} under the operation
+of $~S~$ if it is the 
+{\it closest approximation of this combination}
+among real numbers whose mantissa-length is the maximum
+of the bit-lengths of 
+ {\bf $~$R$_1$}'s  and  {\bf $~$R$_2$}'s mantisssas.
+
+\noindent
+(This is how computers {\it simulate} real numbers.)
+
+
+\clearpage
+
+ \baselineskip = 1.30\normalbaselineskip
+
+
+\noindent
+\fbox{\fbox{{\bf Definition of ``Long'' Multiplication: $~$}}}
+Given two  real numbers
+ {\bf $~$R$_1~$}
+  and  {\bf $~$R$_2~$} whose
+mantissas have Bit-Lengths of $~L_1~$ and  $~L_2~$,
+we will say  {\bf $~$R$~$}
+represents the {\bf \it ``Long Multiplicative Product''} of
+ {\bf $~$R$_1~$}
+  and  {\bf $~$R$_2~$} iff it is the real number with
+Mantissa-Length $~L_1+L_2~$ 
+that represents their multiplicative product.
+
+\noindent
+\fbox{\fbox{{\bf Three Main Results of Research: $~$}}}
+\begin{enumerate}
+\item A Surprisingly Rich Class of Evasions of the Cut-Free
+Version of Second Incompleteness Theorem for Simulated Real
+Arithmetic.
+\item These evasions {\it collapse} if Long Multiplication
+replaces Simulated-Real Multiplication .... i.e. the
+resultant's mantissa has a 
+ $~L_1+L_2~$ length --- instead of Max$(L_1,L_2)$ length. 
+\item Also, these evasions  {\it collapse} if Hilbert Deduction
+replaces Cut-Free deduction.
+\end{enumerate}
+\clearpage
+
+
+\noindent
+\fbox{\fbox{{\bf Notation: $~$}}} 
+Let $A(x,y,z)$ and    $M(x,y,z)$ 
+denote 
+%%two 
+3-way predicates
+ indicating
+$~x+y=z~$ and
+$x*y=z$.
+An 
+axiom system
+	      $~\alpha~$ 
+will be said to
+{\bf recognize} successor, addition  and multiplication
+as \fbox{\fbox{{\bf  Total Functions  }}} 
+%being 
+iff it can
+prove 
+\eq{1}, 
+\eq{2} 
+and \eq{3}.
+\begin{equation} 
+\label{1}
+\forall x ~           \exists z ~~A(x,1,z)~~
+\end{equation}
+\begin{equation} 
+\label{2}
+\forall x ~\forall y~ \exists z ~~A(x,y,z)~~
+\end{equation}
+\begin{equation} 
+\label{3}
+\forall x ~\forall y ~\exists z ~~M(x,y,z)~
+\end{equation}
+%%%%%
+%\noindent
+%\fbox{\fbox{{\bf Def: $~$}}} 
+%
+Let $~\alpha~$ 
+denote an axiom
+system formalizing {\it Integer Arithmetic.} We will say 
+$~\alpha~$ is
+\begin{itemize}
+\item Type-M iff it can prove Equations \eq{1}--\eq{3}
+\item Type-A iff it can prove Equations \eq{1} \& \eq{2}
+\item Type-S iff it can prove only Equation \eq{1} 
+\end{itemize}
+Next slide will explain how these types related
+to G\"{o}del's Second Incompleteness Theorem.
+
+\clearpage
+ \baselineskip = 1.05\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Five Generalizations of $~$}}} 
+ G\"{o}del's Second Incompleteness Theorem:
+\begin{enumerate}
+\item Pudlak (1985) No Type-M axiom system can recognize
+its own Hilbert Consistency
+\item Solovay (1994) No Type-S axiom system can recognize
+its own Hilbert Consistency
+\item Adamowicz-Zbierski (1999) I$\Sigma_0+\Omega_1$ cannot
+verify its cut-free consistency.
+\item Willard (2000) proved stronger version of (3) establishing that
+\begin{enumerate}
+\item Exists $\Pi_1$ sentence $V$ 
+such that {\it No}  Type-M axiom system $~\alpha~$ satisfying
+$~\alpha \supset V~$ can
+feasibly verify its own cut-free consistency.
+\item  I$\Sigma_0$ cannot
+verify its cut-free consistency.
+\end{enumerate}
+\item Theorem 4b reconstructed by Salehi (2001).
+% using a different proof method. 
+\end{enumerate} 
+\smallskip
+
+\noindent
+\fbox{\fbox{{\bf Summary of  New Result:}}} Floating
+Point Arithmetic {\it Almost Evades}  Theorem 4a...i.e... 
+%\noindent
+Axiom system 
+%$~\alpha~$ 
+can 
+verify its 
+%own 
+cut-free consistency,
+prove {\it all Peano
+Arithmetics $\Pi_1^-$ theorems} and recognize
+totality of {\it Floating Point} Arithmetic.
+
+\clearpage
+ \baselineskip = 1.22\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Notation:$~$}}} A ``$~\Pi_1^-~$'' sentence
+will have an identical definition as a   $~\Pi_1~$ sentence
+{\it except that the former} is written in a language
+which replaces the Addition and Multiplication {\it function symbols}
+with the 3-way relations.
+%al predicates.
+%%% $A(x,y,z)$ and $M(x,y,z)$.
+
+\medskip
+
+\fbox{\fbox{{\bf Main Theorem:$~$}}} For each axiom system $~A,~$
+there exists an axiom system $~\alpha~$ which can: 
+\begin{enumerate}
+\item prove all $~A$'s $\Pi_1^-$ theorems.
+\item recognize integer addition as a total function.
+\item recognize the four operations of addition,
+multiplication, division and subtraction 
+as total functions
+{\it among simulated real numbers.}
+\item confirm its own consistency
+under any cut-free deductive method.
+\end{enumerate}
+\fbox{\fbox{{\bf Main Points:$~$}}} Feature 3 improves upon our JSL 2001
+paper. It also 
+{\it $~$almost$~$ contradicts} 
+\newline
+JSL 2002's Incomp
+Result (about  Type-M systems unable to
+verify their cut-free consistency).
+
+%%% 
+%%% \begin{itemize}
+%%% \item
+%%% Latter  states that Type-M axiom systems
+%%% are essentially always unable to verify their
+%%% cut-free consistencies.
+%%% \end{itemize}
+
+
+\clearpage
+ \baselineskip = 1.4\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Remainder of Talk:$~$}}} will review our
+underlying methodology, used since 1993, to sketch proof
+of our ``New'' Theorem
+
+\bigskip
+\bigskip
+\bigskip
+
+\fbox{\fbox{{\bf New Theorem:$~$}}} For each axiom system $~A,~$
+there exists an axiom system $~\alpha~$ which can: 
+\begin{enumerate}
+\item prove all $~A$'s $\Pi_1^-$ theorems.
+\item recognize integer addition as a total function.
+\item recognize the four operations of addition,
+multiplication, division and subtraction 
+as total functions
+{\it among simulated real numbers.}
+\item confirm its own consistency
+under any cut-free deductive method.
+\end{enumerate}
+
+\bigskip
+\bigskip
+\bigskip
+
+\noindent
+This axiom system henceforth called ``IS(A)''
+
+
+%%%\fbox{\fbox{{\bf Main Points:$~$}}} Feature 3 improves upon our JSL 2001
+%%%paper. It is also {\it surprising}
+%%%because of JSL 2002's incompleteness
+%%%results.
+
+
+
+
+ \clearpage
+ \baselineskip = 1.25\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Definition $~$}}}
+Semantic Tableaux Proof of $~\Psi~$ is a tree where:
+\begin{itemize}
+\item Root is $~\neg ~ \Psi~$
+\item All Branches Conclude with  Contradicting Nodes
+\item Every Non-Root Node is {\it  either} an axiom
+{\it or} an inference from its ancestor using one of the
+following deduction rules
+\begin{enumerate}
+\item
+$~~ \neg ~\neg ~\Phi ~~~~\Longrightarrow ~~~~ \Phi$
+\item
+$~~\Phi~\wedge~\Upsilon ~~~\Longrightarrow ~~~ \Phi~~~(~~$ or $~\Upsilon~~)$
+\item
+$~~\Phi~\vee  ~\Upsilon ~~~\Longrightarrow ~~~ \Phi~~$ Branch $~~\Upsilon~~$
+%\item
+%$~~\Phi~\supset  ~\Upsilon ~~~\Longrightarrow ~~~\neg~ \Phi~$ Branch $~~\Upsilon~~$
+\item
+$~~ \forall ~x ~\Phi(x) ~~~\Longrightarrow ~~~ \Phi(t)$ where $t$ is a term
+\item
+$~~ \exists ~x ~\Phi(x) ~~  \Longrightarrow ~~ \Phi(c)$ for new constant $c$
+\end{enumerate} 
+\end{itemize}
+\fbox{\fbox{{\bf Fact. $~$}}} Sem Tableaux and Hilbert proofs
+have {\it different lengths} but
+{\it  Both} produce the {\it SAME} set of theorems.
+
+\bigskip
+
+
+$~~$ Sem Tableaux $\cong$ Cut-Free Sequent Calculus 
+
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+		
+\begin{center}
+\fbox{\fbox{{\bf Definition$~$}}}
+\end{center}
+
+\noindent
+Axiom system $\alpha$ called
+\fbox{\fbox{{\bf Self-Justifying$~$}}}
+iff:
+\begin{enumerate}
+\item  System  $~\alpha~$  can prove the theorem of its
+	own self-consistency, under some reasonable
+	definition of ``consistency''.
+\item The System    $~\alpha~$  is actually consistent.
+\end{enumerate}
+
+\bigskip
+
+\bigskip
+
+		
+
+\fbox{\fbox{{\bf Kleene's 1938 Lemma$~$}}} For each base axiom
+system $~\alpha,~$ there exists $~\alpha^* \supset \alpha~$
+where $\alpha^*$ satisfies Part-1 of above definition.
+
+
+\bigskip
+
+\bigskip
+\fbox{\fbox{{\bf Proof:$~$}}} Simply set $\alpha^*~=~$Union of $\alpha$
+with {\it added} sentence saying ``This axiom system is consistent''.
+
+
+		
+\begin{center}
+\fbox{\fbox{{\bf But the ``Catch'' is:$~$}}}
+\end{center}
+
+$\alpha^*$ may fail ``Part-2'' condition ... i.e.
+G\"{o}del diagonalization effect causes $\alpha^*$ to be
+inconsistent (and thus useless !! )
+
+
+
+
+\clearpage
+
+ \baselineskip = 1.25\normalbaselineskip
+
+%\begin{center}
+%\fbox{\fbox{{\bf Definition$~$}}}
+%\end{center}
+
+\noindent
+Axiom system $\alpha$ called
+\fbox{\fbox{{\bf Self-Justifying$~$}}}
+iff:
+\begin{enumerate}
+\item  System  $~\alpha~$  can prove the theorem of its
+	own self-consistency, under some reasonable
+	definition of ``consistency''.
+\item The System    $~\alpha~$  is actually consistent.
+\end{enumerate}
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Second Incompleteness Theorem implies$~$}}}
+\begin{itemize}
+\item	Sufficiently Strong Axiom Systems  
+%  $~\alpha~$  
+CANNOT 	Satisfy (1) and (2) Simultaneously.
+\end{itemize}
+
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{Our  JSL-2001 Article}}
+Documents Examples of weak systems  $~\alpha~$  that 
+can satisfy Conditions (1) and (2) 
+and recognize validity of all 
+Peano Arithmetic's $~\Pi_1$          Theorems Simultaneously !
+\begin{center}
+\fbox{\fbox{\it Three Tricks Needed to Attain Result}}
+\end{center}
+1) Use Kleene's ``I am consistent'' axiom
+
+\noindent
+2)  Use Cut-Free Definition of
+Consistency 
+
+\noindent
+3) Treat Multiplication as Non-Total
+Function.
+%\end{quote}
+%{\it Stronger Result} in Tableaux-2002 paper.
+
+ \clearpage
+
+
+ \baselineskip = 1.2\normalbaselineskip
+
+\noindent
+Let $~A~$ denote an initial ``base'' axiom system.
+		
+\begin{center}
+\fbox{\fbox{{\bf IS(A) axiom system has 3 parts:$~$}}}
+\end{center}
+
+%\noindent
+1) Definition of initial functions and relations 
+where Addition treated as Total Function {\it but Multiplication
+is 3-way relation.} 
+
+2) Second Axiom Scheme states every $\Pi_1^-$ theorem proven
+by $~A~$ is valid sentence.
+
+3) Third Axiom Scheme is a Kleene-like ``I am consistent''
+axiom, declaring that entire system is consistent under
+{\it cut-free} deduction.
+
+\begin{center}
+\fbox{\fbox{{\bf JSL-2001 paper proves:$~$}}}
+\end{center}
+
+\noindent
+If A is consistent then IS(A) consistent.
+
+
+\begin{center}
+\fbox{\fbox{{\bf JSL-2002 paper proves:$~$}}}
+\end{center}
+
+\noindent
+Above Result {\it collapses} if IS(A) modified to recognize
+``Integer'' Multiplication as total.
+
+
+\begin{center}
+\fbox{\fbox{{\bf New Result is that:$~$}}}
+\end{center}
+IS(A) recognizes Floating Point Multiply is total
+
+
+ \clearpage
+
+
+ \baselineskip = 1.30\normalbaselineskip
+
+
+\noindent
+\fbox{\fbox{{\bf Definition of ``Long'' Multiplication: $~$}}}
+Given two  real numbers
+ {\bf $~$R$_1~$}
+  and  {\bf $~$R$_2~$} whose
+mantissas have Bit-Lengths of $~L_1~$ and  $~L_2~$,
+we will say  {\bf $~$R$~$}
+represents the {\bf \it ``Long Multiplicative Product''} of
+ {\bf $~$R$_1~$}
+  and  {\bf $~$R$_2~$} iff it is the real number with
+Mantissa-Length $~L_1+L_2~$ 
+that represents their multiplicative product.
+
+\noindent
+\fbox{\fbox{{\bf Three Main Results of Research: $~$}}}
+\begin{enumerate}
+\item A Surprisingly Rich Class of Evasions of the Cut-Free
+Version of Second Incompleteness Theorem for Simulated Real
+Arithmetic.
+\item These evasions {\it collapse} if Long Multiplication
+replaces Simulated-Real Multiplication .... i.e. the
+resultant's mantissa has a 
+ $~L_1+L_2~$ length --- instead of Max$(L_1,L_2)$ length. 
+\item Also, these evasions  {\it collapse} if Hilbert Deduction
+replaces Cut-Free deduction.
+\end{enumerate}
+\clearpage
+ \baselineskip = 1.20\normalbaselineskip
+\begin{center}
+\fbox{\fbox{{Functions Recognized as {\it Total} by IS(A):$~$}}}
+\end{center}
+
+%\noindent
+1) Integer Addition, Subtraction and Division.
+
+\medskip
+
+%\noindent
+2) Under ``Simulated Real Arithmetic'', {\it all  of} 
+Addition, Multiplication, Subtraction \& Division.
+
+
+%\noindent
+3) Expand-operator that 
+improves real number precision by 
+incrementing mantissa length
+by  one
+
+\medskip
+
+\begin{center}
+\fbox{\fbox{{\it Most Interesting Aspect of Results:$~$}}}
+\end{center}
+
+\noindent
+A) Most aspects of algorithms from Numerical Analysis can
+be simulated by Features 1--3.
+\begin{quote}
+%\item
+Thus, Integer Multiplication {\it Not Needed} after
+{\it Simulated Multiplication} replaces it.
+\end{quote}
+
+\noindent
+B) Virtue of the IS(A) formalism is that it can simulate
+numerical analysis's algorithms {\it while also}
+retaining knowledge of its cut-free consistency.
+
+\medskip
+
+\noindent
+C) While
+G\"{o}del's 2nd Inc Theorem {\it Applies to Both}
+Number Theory {\it and} Numerical Analysis,
+Latter admits {\it more robust} \fbox{\fbox{Partial}} Exceptions!
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+\begin{center}
+\fbox{\fbox{{Concluding Remark and  Concluding Joke}}}
+\end{center}
+
+\noindent
+{\it Serious Remark: $~$} 
+
+
+Since  impossible to evade
+2nd Incomp Theorem 
+under Hilbert deduction,
+our cut-free evasions 
+have limited meaning.
+They are \fbox{\fbox{partially}}
+significant because 
+Numerical Analysis houses a broader class of evasions than
+Number Theory.
+
+\bigskip
+
+\begin{center}
+{\it And Concluding Ironic Joke ....  $~$} 
+\end{center}
+
+%\noindent
+$~~$Willard's 1993 evasion of 2nd Inc Theorem  represented
+perhaps
+%probably
+only
+a  
+0.1\% re-interpretation. {\it After 12 years of
+``stronger'' evasions,} New Results are
+perhaps a {\it 10-fold} improvement $~....$
+\begin{center}
+i.e. 
+a 1.0\% re-interpretation  !!!
+\end{center}
+
+\bigskip
+\bigskip
+
+{\it $~~$Above Joke is serious} ...  because a 
+ 1.0\% $\,$re-interpretation $\,$of$\,$ G\"{o}del $\,$is$\,$
+no $\,$small$\,$ matter 
+\begin{center}
+{\it .... even if it can go no further ....} 
+\end{center}
+
+
+
+
+
+\clearpage
+
+xxxxxx
+
+END OF TALK IN ATHENS.
+
+REMAINDER FROM STANFORD TALK,etc.
+
+\clearpage
+
+ \baselineskip = 1.1\normalbaselineskip
+
+{\bf Notation:} $~$
+%\begin{enumerate}
+{\it U-Grounding Language} has a function symbol for Addition but
+treats Multiplication as a 3-way relation $M(x,y,z)$ instead of as
+a ``Total Function''.
+\begin{itemize}
+\item
+$\Pi_i^*$ and $\Sigma_i^*$  have {\it definitions} $\, \cong \,$
+$\Pi_i$ and $\Sigma_i$ sentences except  former uses the symbols of
+the U-Grounding Language.
+\begin{center}
+i.e. NO Mult Function Symbol
+\end{center}
+\item
+Tier-K sentence $\,=\,$ a Boolean Combination of 
+$\Pi_k^*$ and $\Sigma_k^*$  sentences.
+\item
+Axiom system $\, \alpha\,$ recognizes its ``Tier-K Consistency'' iff
+it knows
+$\, \alpha \,$ unable to have a semantic tableaux proof of both 
+$~\Psi~$ and $~\neg \Psi~$ for any
+Tier-K sentence $~\Psi~$.
+\end{itemize} 
+{\bf Main Results} of 2002 and 2004 papers:
+\begin{enumerate}
+\item Some U-grounding axiom systems 
+are able to recognize their Tier-1 consistency.
+\item Essentially no  
+ U-grounding axiom system can recognize its Tier-2 consistency.
+\end{enumerate}
+
+\clearpage
+Next 3 slides were once  from old talk with titles listed below.
+However, I do not need these slides in new talk because I remade them.
+Still I listed them.
+
+Definition of Semantic Tableaux
+
+Notation Let A(x,y.z) and M(x,y,z)
+
+Let A= an axiom system (which is definition of IS(A)
+
+}
+\clearpage
+ \LARGE{\sffamily
+ \baselineskip = 1.0\normalbaselineskip
+
+%\begin{center}
+%\fbox{\fbox{{\bf Definition$~$}}}
+%\end{center}
+
+\noindent
+Axiom system $\alpha$ called
+\fbox{\fbox{{\bf Self-Justifying$~$}}}
+iff:
+\begin{enumerate}
+\item  System  $~\alpha~$  can prove the theorem of its
+	own self-consistency, under some reasonable
+	definition of ``consistency''.
+\item The System    $~\alpha~$  is actually consistent.
+\end{enumerate}
+
+
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Second Incompleteness Theorem implies$~$}}}
+\begin{itemize}
+\item	Sufficiently Strong Axiom Systems    $~\alpha~$  
+\fbox{\fbox{CANNOT}}
+ Satisfy \fbox{\fbox{ BOTH}}  Conditions (1) and (2) 
+\end{itemize}
+
+
+
+\bigskip
+
+\noindent
+\fbox{\fbox{Five Examples of Second Incompleteness Effect:}}
+\begin{itemize}
+\item
+Pudl\'{a}k 1985 showed 
+showed $\alpha$ cannot recognize its Hilbert
+Consistency 
+and Multiply and Addition as total.
+\item
+Solovay 1994
+showed $\alpha$ cannot recognize its Hilbert
+Consistency and Successor as total.
+\item
+Takeuti (1996,2000) showed how a ``Tiny Proof Predicate'' could
+generalize Second Incompleteness Theorem for analyzing Buss's
+Bounded Arithmetic.
+\item
+Adamowicz-Zbierski 2001 showed that
+I$\Sigma_0+ \Omega_1$ cannot prove its own Tier-0 Semantic Tableaux
+consistency.
+\item
+Willard (JSL 2002)
+ constructed $\Pi_1$ sentence $~V~$
+such that no $~ \alpha ~ \supset ~~V~$ Can
+recognize its Tier-0 Tableaux
+Consistency 
+and Multiply and Addition as total.
+This also implies that
+I$\Sigma_0$ cannot prove its own Tier-0 
+consistency. 
+\end{itemize}
+{\fbox{Our  newer Tableaux 2002 and FOL 2004 papers differ from
+above by:}
+\begin{itemize}
+\item
+Exploring axiom systems that view Addition {\it BUT NOT} Multiplication
+as total.
+\item
+Showing there are then Tier-1 
+ {\it BUT NOT} Tier-2 exceptions to Second Incompleteness Theorem.
+\end{itemize}}
+%new ending
+ \Huge{\sffamily
+
+\clearpage
+
+ \baselineskip = 1.17\normalbaselineskip
+
+
+
+%\noindent
+\fbox{\fbox{Definition.}} $~$ Prf$(T,p)$ denotes $~p~$ is  
+a Semantic Tableaux proof of theorem $~T~$.
+
+\bigskip
+
+\fbox{\fbox{Definition}} $~$ 
+ShortPrf$^\lambda(T,p,e)$
+designates that   Prf$(T,p)$ and
+Log$^\lambda p < e~$ are both true.
+
+\bigskip
+
+\fbox{\fbox{Definition}} $~$ 
+$D^{\lambda}(\, \alpha \,)~=~ $
+ G\"{o}del Sentence declaring: $~~$
+ ``No $\lambda -$ Short Semantic Tableaux
+Proof from axiom system $~\alpha~$ of me''
+
+\bigskip
+
+{\bf Four Examples} of how the
+$D^{\lambda}(\, \alpha \,)~$ G\"{o}del Sentence is useful:
+\begin{itemize}
+\item Takeuti (1996,2000) applied it to study  Buss's Bounded Arithmetic.
+\item
+Adamowicz-Zbierski  (2001) used it to show  that
+I$\Sigma_0+ \Omega_1$ cannot prove its own Tier-0 Semantic Tableaux
+consistency.
+\item
+Willard  generalized above for
+I$\Sigma_0$ and $Q+V$
+\item
+Our new 2004 paper has used 
+$D^{\lambda}(\, \alpha \,)~$ as one of the intermediate steps needed
+to establish its new results about
+ Tier-2 deduction.
+\end{itemize}
+
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+
+
+
+%\noindent
+\fbox{\fbox{Definition.}} $~$ Prf$(T,p)$ denotes $~p~$ is  
+a Semantic Tableaux proof of theorem $~T~$.
+
+\bigskip
+
+\fbox{\fbox{Definition}} $~$ 
+ShortPrf$^\lambda(T,p,e)$
+designates that   Prf$(T,p)$ and
+Log$^\lambda p < e~$ are both true.
+
+\bigskip
+
+\fbox{\fbox{Definition}} $~$ 
+$D^{\lambda}(\, \alpha \,)~=~ $ G\"{o}del Sentence declaring: $~~$
+ ``No $\lambda -$ Short Semantic Tableaux
+Proof from axiom system $~\alpha~$ of me''
+
+\bigskip
+
+\fbox{\fbox{Theorem 1.}} There exists a $\Pi_1^*$ Sentence
+$~V~$ such that no consistent 
+$~\alpha~ \supset ~V~$ recognizing Addition as a total
+function can  \fbox{\fbox{PROVE BOTH}}
+\begin{enumerate}
+\item $~\alpha$ is Tier 2 Tableaux consistent.
+\item $\forall p ~~\forall e~~$ If 
+ShortPrf$^\lambda(~D^\lambda(\alpha)~,~p~,~e~)$ Then
+$\exists r<e~~\exists s<e~~$ that are Sem Tab Proofs of
+some Tier-2 sentence and its negation.
+\end{enumerate}
+
+\bigskip
+\fbox{\fbox{Proof Sketch}}
+Diagonalization Argument
+implies if $~\alpha~$ proved 1+2 then it would
+also prove $~D^\lambda(\alpha),$ and
+thereby be inconsistent.
+
+\clearpage
+
+ \baselineskip = 1.2\normalbaselineskip
+
+\fbox{\fbox{Theorem 1.}} There exists a $\Pi_1^*$ Sentence
+$~V~$ such that no consistent 
+$~\alpha~ \supset ~V~$ recognizing Addition as a total
+function can  \fbox{\fbox{PROVE BOTH}}
+\begin{enumerate}
+\item $~\alpha$ is Tier 2 Tableaux consistent.
+\item $\forall p ~~\forall e~~$ If 
+ShortPrf$^2(~D^2(\alpha)~,~p~,~e~)$ Then
+$\exists r<e~~\exists s<e~~$ that are Sem Tab Proofs of
+some Tier-2 sentence and its negation.
+\end{enumerate}
+
+\bigskip
+
+\fbox{\fbox{Theorem 2.}} There exists a $\Pi_1^*$ Sentence
+$~W~$ such that no consistent axiom system 
+$~\alpha~ \supset ~W~$ recognizing Addition as a total
+function can verify its own
+Tier 2 Tableaux consistency.
+
+
+
+\bigskip
+
+\fbox{\fbox{Structure of Theorem 2's Proof}} 
+Will Roughly follow from Theorem 1 by constructing a
+$\Pi_1^*$ Sentence $~W~\supset ~V~$ 
+{\it $~$Capable $~$of $~$Proving}
+\newline
+Sentence (2) from
+Theorem 1's Hypothesis. 
+
+Theorem 1 implies such a $~W~$
+automatically implies Theorem 2's Correctness. However,
+$~W$'s Construction and Analysis is
+complicated.
+
+\clearpage
+
+ \baselineskip = 1.4\normalbaselineskip
+
+REMAINDER of TALK WILL OFFER
+ 
+AN INTUITIVE JUSTIFICATION, 
+
+{\it BUT NOT FORMAL PROOF}
+
+FOR THEOREM 2.
+
+\bigskip
+\bigskip
+
+ \baselineskip = 1.3\normalbaselineskip
+
+More precisely, let $~\Theta_{p,\alpha}~$
+{\it HENCEFORTH} 
+\newline
+denote a Tier-2
+sentence satisfying the needs of Item 2 of
+Theorem 1 (below). Remainder of Talk will explore
+what types of Sentences   $~\Theta_{p,\alpha}~$
+will enable us to deduce the validity of Theorem 2 from Theorem 1.
+
+\bigskip
+
+ \baselineskip = 1.1\normalbaselineskip
+\fbox{\fbox{Theorem 1.}} There exists a $\Pi_1^*$ Sentence
+$~V~$ such that no consistent 
+$~\alpha~ \supset ~V~$ recognizing Addition as a total
+function can  \fbox{\fbox{PROVE BOTH}}
+\begin{enumerate}
+\item $~\alpha$ is Tier 2 Tableaux consistent.
+\item $\forall p ~~\forall e~~$ If 
+ShortPrf$^2(~D^2(\alpha)~,~p~,~e~)$ Then
+$\exists r<e~~\exists s<e~~$ that are Sem Tab Proofs of
+a Tier-2 sentence,
+called  $~\Theta_{p,\alpha}~$,
+ and its negation.
+\end{enumerate}
+
+
+\clearpage  
+ \baselineskip = 1.2\normalbaselineskip
+\noindent
+For fixed  $i$,
+let  $~G_i(x)~$ denote 
+scalar-multiplication
+operation  that maps
+integer $~x~$ onto
+$~ 2^{2^i}\cdot x~$. Let $~\Lambda(i,x,y)~$
+denote  $~\Sigma_0^*$ formula 
+indicating $~y=G_i(x)~$.
+Then Equation 1 is a $\Pi_2^*$ sentence,
+and Equations 2 \& 3 are Tier-2 Sentences.
+\begin{equation}
+\label{def0}
+\Upsilon_i~
+ ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+\forall x ~ \exists y~~~~\Lambda (~ \overline{\, i \,}~ , ~x~,~y~)~~~~]
+\end{equation}
+\begin{equation}
+\label{def1}
+\Psi_m ~~~~~~ =_{\mbox{def}}~~~~~~[~~ \Upsilon_{m-1} \,
+ \rightarrow \, \Upsilon_m ~~]
+\end{equation}
+\begin{equation}
+\label{def2}
+\Phi_n ~~ =_{\mbox{def}}~~ 
+%\Xi~~\wedge~~ 
+\Upsilon_0~~\wedge~~
+\Psi_1~\wedge~\Psi_2~\wedge~...~\wedge \Psi_n
+\end{equation}
+\fbox{ \fbox{ Structure of Theorem 2's Proof: }} Will
+Rest on Applying Theorem 1 where Item 2's
+\fbox{ \fbox{ Needed }}
+ Sentence
+ $~\Theta_{p,\alpha}~$
+corresponds to Equation 3's $~\Phi_n~$ sentence with
+$~n~=~$LogLog $e~).$
+
+\bigskip
+
+ \baselineskip = 1.0\normalbaselineskip
+\fbox{\fbox{Theorem 1.}} There exists a $\Pi_1^*$ Sentence
+$~V~$ such that no consistent 
+$~\alpha~ \supset ~V~$ recognizing Addition as a total
+function can  \fbox{\fbox{PROVE BOTH}}
+\begin{enumerate}
+\item $~\alpha$ is Tier 2 Tableaux consistent.
+\item $\forall p ~~\forall e~~$ If 
+ShortPrf$^2(~D^2(\alpha)~,~p~,~e~)$ Then
+$\exists r<e~~\exists s<e~~$ that are Sem Tab Proofs of a
+Tier-2 sentence,
+called  $\Theta_{p,\alpha}$,
+ and its negation.
+\end{enumerate}
+
+\clearpage  
+ \baselineskip = 1.2\normalbaselineskip
+\noindent
+For fixed  $i$,
+$~G_i(x)~$ is 
+scalar-multiplication
+operation  mapping
+integer $~x~$ onto
+$~ 2^{2^i}\cdot x~$. Again, $~\Lambda(i,x,y)~$
+is  $~\Sigma_0^*$ formula 
+indicating $~y=G_i(x)~$.
+\begin{equation}
+\label{def0}
+\Upsilon_i~
+ ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+\forall x ~ \exists y~~~~\Lambda (~ \overline{\, i \,}~ , ~x~,~y~)~~~~]
+\end{equation}
+\begin{equation}
+\label{def1}
+\Psi_m ~~~~~~ =_{\mbox{def}}~~~~~~[~~ \Upsilon_{m-1} \,
+ \rightarrow \, \Upsilon_m ~~]
+\end{equation}
+\begin{equation}
+\label{def2}
+\Phi_n ~~ =_{\mbox{def}}~~ 
+%\Xi~~\wedge~~ 
+\Upsilon_0~~\wedge~~
+\Psi_1~\wedge~\Psi_2~\wedge~...~\wedge \Psi_n
+\end{equation}
+
+\bigskip
+
+Prior Slide's Mechanical Proof Translation 
+\fbox{\fbox{ Needs }} that
+$~\Psi_n~$ and $~\Phi_n~$ Both Have Tableaux Proofs
+with Polynomial$(~n~)~$ Lengths. Two Observations
+are Sufficient to Verify this Property: 
+\begin{description}
+\item{ I.   }
+Since $~G_{i+1}(x)~=~G_i(~G_i~(x))~,~$ Needed Short Proof of
+$~\Psi_n~$ Obviously Exists.
+\item{ II.  } Since $~\Phi_n$'s Proof Approximately $~n~$ times
+longer than $~\Psi_n$'s Proof, Latter Proof Length Obviously
+Also Adequately Short.
+\end{description}
+Observation II \fbox{\fbox{ Crucial }} for Proving Theorem 2
+Because Prior Slide's Intermediate Step Required $~\Phi_n$
+To Have Short Proof.
+
+\clearpage  
+ \baselineskip = 1.1\normalbaselineskip
+\noindent
+For fixed  $i$,
+$~G_i(x)~$ is 
+scalar-multiplication
+operation  mapping
+integer $~x~$ onto
+$~ 2^{2^i}\cdot x~$. Again, $~\Lambda(i,x,y)~$
+is  $~\Sigma_0^*$ formula 
+indicating $~y=G_i(x)~$.
+\begin{equation}
+\label{def0}
+\Upsilon_i~
+ ~~~~~~ =_{\mbox{def}}~~~~~~[~~ 
+\forall x ~ \exists y~~~~\Lambda (~ \overline{\, i \,}~ , ~x~,~y~)~~~~]
+\end{equation}
+\begin{equation}
+\label{def1}
+\Psi_m ~~~~~~ =_{\mbox{def}}~~~~~~[~~ \Upsilon_{m-1} \,
+ \rightarrow \, \Upsilon_m ~~]
+\end{equation}
+\begin{equation}
+\label{def2}
+\Phi_n ~~ =_{\mbox{def}}~~ 
+%\Xi~~\wedge~~ 
+\Upsilon_0~~\wedge~~
+\Psi_1~\wedge~\Psi_2~\wedge~...~\wedge \Psi_n
+\end{equation}
+
+\bigskip
+\fbox{\fbox{ Second Requirement }} for Proving Theorem 2
+is that $~ \neg~\Phi_n~$ 
+\fbox{\fbox{ ALSO HAVE }} 
+Polynomial$(~n~)~$ Length Proof.
+Since Semantic Tableaux Proof of $~ \neg~\Phi_n~$ 
+treats $~\Phi_n~$ as an axiom (to be contradicted),  
+ latter Proof has 3 parts
+\begin{description}
+\item{ A. } Short and Simple Proof of
+$~\Psi_n~$ from $~\Phi_n~$
+\item{ B. } Short proof $~e~=~2^{2^n}~$ Exists from $\Psi_n$
+\item{ C. } Combination of Fact B and Item 2 of Theorem 1's
+Assumption that G\"{o}del Sentence  $~D^2(~\alpha~)$
+Has Proof of    Length $<~$Log$~e~$ Will Be Sufficient
+for Tableaux Proof of  $~ \neg~\Phi_n~$ to exist and
+be adequately short to apply Theorem 1's machinery for proving
+Theorem 2.
+\end{description}
+\clearpage  
+ \baselineskip = 1.2\normalbaselineskip
+
+\noindent
+Diagonalization Proofs Using Sentences stating
+\begin{quote}
+``There is No Proof of Me''
+\end{quote}
+are {\bf DIFFICULT TO SUMMARIZE}
+in a talk. However, the intuition behind our Diagonalization Proof 
+can be Partially
+Summarized by the following observations:
+\begin{description}
+\item{ 1. } 
+Last Slide Showed that the sentence $~\Psi_n~$ provides an 
+obviously  {\bf SHORT PROOF} of the existence of an
+integer  $~e~=~2^{2^n}~.~$  
+\item{ 2. } 
+This fact enables us to
+show that a proof of the inherently contradictory
+G\"{o}del 
+Sentence   $~D^2(~\alpha~)$ will lead to
+a {\bf SHORT PROOF} of    $~\neg ~\Psi_n~~.~$
+Using Theorem 1 as an intermediate step,
+this {\bf SHORTNESS}  condition implies:
+\end{description}
+
+\bigskip
+
+\fbox{\fbox{Theorem 2.}} There exists a $\Pi_1^*$ Sentence
+$~W~$ such that no consistent axiom system 
+$~\alpha~ \supset ~W~$ recognizing Addition as a total
+function can verify its own
+Tier 2 Tableaux consistency.
+
+\clearpage
+
+\baselineskip = 1.0\normalbaselineskip
+
+\noindent
+\fbox{\fbox{Further Related Results}}
+
+{\bf Definition:} $~$ Let  $~(p_1,\phi_1)~(p_2,\phi_2)~...~(p_n,\phi_n)~$
+be a sequence of ordered pairs,  such that
+\begin{enumerate}
+\item $~p_i~$ is Semantic Tableaux Proof of $~\phi_i$ 
+\item Axioms used in proof $~p_i~$ either come from base axiom system
+$~\alpha~$ or one of  $~\phi_1, ~\phi_2,~...~\phi_n~$
+\end{enumerate}
+Above Sequence called  R$_M$Tab Proof of ``Final Result''   $~\phi_n$
+iff each
+ $~\phi_1, ~\phi_2,~...~\phi_{n-1}~$ is either $\Pi_M$ or
+$\Sigma_M$ sentence.  
+
+%\bigskip
+\bigskip
+
+{\bf Two More Definitions:} $~$ 
+Above Sequence called an R$_{\Pi_M}$Tab Proof iff 
+ ``Intermediate Lemmas'' are  $\Pi_M$
+sentences, and a    
+R$_{\Sigma_M}$Tab Proof iff 
+ ``Intermediate Lemmas'' are $\Sigma_M$ sentences.
+
+\bigskip
+\bigskip
+
+{\bf Generalization of Tableaux 2002 Theorem:} $~$
+Stronger Form of IS(A) can recognize Tier-1
+consistency of  R$_1$Tab Proofs {\it from itself.}
+
+
+
+\bigskip
+
+{\bf Matching FOL75 Negative  Theorem:} 
+\newline
+ There
+Exists $\Pi_1^*$ Sentence $~W~$ such that no consistent
+$~\alpha \, \supset \, W~$ can recognize Addition as
+a total function and its
+Tier-0 consistency under either of 
+ R$_{\Pi_2}$Tab or
+R$_{\Sigma_2}$Tab Deduction.
+
+
+\clearpage
+
+ \baselineskip = 1.4\normalbaselineskip
+
+SUMMARY OF OUR RESULTS --- TWO NEW VARIATIONS OF
+SECOND INCOMPLETENESS THEOREM : 
+
+\begin{enumerate}
+\item 
+A Variation that Indicates Axiom Systems Recognizing Addition as
+a Total Function Cannot Recognize Their
+Tier 2 Tableaux Consistency.
+\item 
+A Variation that Indicates Axiom Systems Recognizing Addition as
+a Total Function Cannot Recognize Their
+Tier 0 consistency under either of 
+ R$_{\Pi_2}$Tab or
+R$_{\Sigma_2}$Tab Deduction.
+\end{enumerate}
+
+\bigskip
+
+Both Results 1 and 2 are Close to Maximal Because
+Axiom Systems Recognizing Addition as a Total Function
+Are Indeed Capable of Recognizing their Tier 1 Consistency
+Under {\it EITHER OF} $~$ Semantic Tableaux or
+R$_{1}$Tab Deduction. 
+
+\clearpage
+Final Slide
+
+\clearpage
+ \baselineskip = 1.0\normalbaselineskip
+\ducap{How Pudl\'{a}k and Solovay Proved Their}
+\ducap{Versions 
+Second Incompleteness Theorem}
+\begin{enumerate}
+\item
+Define $~\phi(x)~$ to be \fbox{{\bf Definable Cut}}  for an
+axiom system $~\alpha~$ iff $~\alpha~$ can prove:
+\begin{center}
+$\phi(0) ~$ AND $~\forall x~~\phi(x)~\supset \phi(x+1)~$
+\end{center}
+Many Authors
+(Adamowicz, Buss  Dimitracopoulos, Friedman,
+H\'{a}jek,   Kaye,
+ Kraj\'{i}cek,
+ Nelson,
+Paris,  Pudl\'{a}k, Solovay,  \v{S}vejdar, Visser,
+Vop\v{e}nka  and Wilkie)
+Investigated Definable Cuts.
+\item
+Pudl\'{a}k and Solovay Proved Their Incompleteness Results
+by constructing cuts $~\phi~$ where fast-growing functions
+had ranges locally closed within these cuts, so that a conventional
+G\"{o}del-like Diagonalization Argument would provide the
+usual contradictions when applied locally within these cuts.
+\item
+Such Proof Methods Only Applicable to Hilbert-like
+Definitions of Consistency Because they Require Use of
+a Gentzen-like Cut Rule.
+\end{enumerate}
+Different Style of Analysis Therefore Needed  to
+Analyze Semantic Tableaux Consistency.
+
+
+\clearpage
+ \baselineskip = 1.0\normalbaselineskip
+\ducap{How Pudl\'{a}k and Solovay Proved Their}
+\ducap{Versions 
+Second Incompleteness Theorem}
+\begin{enumerate}
+\item
+Define $~\phi(x)~$ to be \fbox{{\bf Definable Cut}}  for an
+axiom system $~\alpha~$ iff $~\alpha~$ can prove:
+\begin{center}
+$\phi(0) ~$ AND $~\forall x~~\phi(x)~\supset \phi(x+1)~$
+\end{center}
+Many Logicians
+(Adamowicz,  Dimitracopoulos, Friedman,
+H\'{a}jek,   Kaye,
+ Kraj\'{i}cek,
+ Nelson,
+Paris,  Pudl\'{a}k, Solovay,  \v{S}vejdar, Visser,
+Vop\v{e}nka  and Wilkie)
+Have Researched Definable Cuts.
+\item
+Pudl\'{a}k and Solovay Proved Their Incompleteness Results
+by constructing cuts $~\phi~$ where fast-growing functions
+had ranges locally closed within these cuts, so that a conventional
+G\"{o}del-like Diagonalization Argument would provide the
+usual contradictions when applied locally within these cuts.
+\item
+Such Proof Methods Only Applicable to Hilbert-like
+Definitions of Consistency Because they Require Use of
+a Gentzen-like Cut Rule.
+\end{enumerate}
+Different Style of Analysis Therefore Needed  to
+Analyze Semantic Tableaux Consistency.
+
+
+\clearpage
+
+
+\begin{center}
+\fbox{\fbox{{\bf Part 4 of Talk}}}
+\end{center}
+
+\bigskip
+\bigskip
+\bigskip
+SUMMARY OF RESULTS FROM OUR TABLEAUX 2002 CONFERENCE PAPER
+(in Copenhagen)
+and OUR FOL 75 PAPER (in Berlin).
+\bigskip
+ \begin{enumerate}
+ \item First paper in Springer Verlag LNCS 2381 pp.281-298
+ \item Second Part to appear in Logos Verlag (January 2004).
+\end{enumerate}
+\bigskip
+
+These two papers concern Semantic Tableaux Deduction rather than
+Hilbert Deduction. Therefore, Useful to Review definition of
+Latter.
+
+
+\clearpage
+ \baselineskip = 1.0\normalbaselineskip
+\ducap{How Pudl\'{a}k and Solovay Proved Their}
+\ducap{Versions 
+Second Incompleteness Theorem}
+\begin{enumerate}
+\item
+Define $~\phi(x)~$ to be \fbox{{\bf Definable Cut}}  for an
+axiom system $~\alpha~$ iff $~\alpha~$ can prove:
+\begin{center}
+$\phi(0) ~$ AND $~\forall x~~\phi(x)~\supset \phi(x+1)~$
+\end{center}
+Many Authors
+(Adamowicz, Buss  Dimitracopoulos, Friedman,
+H\'{a}jek,   Kaye,
+ Kraj\'{i}cek,
+ Nelson,
+Paris,  Pudl\'{a}k, Solovay,  \v{S}vejdar, Visser,
+Vop\v{e}nka  and Wilkie)
+Investigated Definable Cuts.
+\item
+Pudl\'{a}k and Solovay Proved Their Incompleteness Results
+by constructing cuts $~\phi~$ where fast-growing functions
+had ranges locally closed within these cuts, so that a conventional
+G\"{o}del-like Diagonalization Argument would provide the
+usual contradictions when applied locally within these cuts.
+\item
+Such Proof Methods Only Applicable to Hilbert-like
+Definitions of Consistency Because they Require Use of
+a Gentzen-like Cut Rule.
+\end{enumerate}
+Different Style of Analysis Therefore Needed  to
+Analyze Semantic Tableaux Consistency.
+
+
+
+}
+
+
+\clearpage
+ \medskip
+ \ducap{Organization of This Talk}
+ \begin{itemize}
+ \item Topic 2 is our main new result.
+ Talk spends 35 minutes on this topic.
+ \item Topic 3 is Background Information from our
+ JSL 2001 \& Tableaux 2002 Papers. Talk  spends 10
+ minutes on Topic 3 because {\bf CONTRAST} between
+ Topics 2 and 3 is FASCINATING.
+ \end{itemize}
+ \ducap{Topic 3 discussed First} because It Motivates Topic 2

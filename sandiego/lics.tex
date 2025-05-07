@@ -1,0 +1,5181 @@
+
+%% 2008 suny january 5 8.1 am home
+
+%% ALWAYS CHECK JSL and APAL HAND_CODED REFRENCES
+
+%% IN FOUR RECENT ARTICLES IN THE JOURNAL OF SYMBOLIC LOGIC,
+
+%% IN SIX RECENT ARTICLES PUBLISEHDED IN THE JSL AND APAL
+
+%% LOOK FOR DANGLING REFERENCES
+
+% I haven't yet gone to the philsophy department
+% but  I was wondering whether it would be easeir for you
+% and preahps the entire math department help accomlpishi
+% our chief goals if >>>>>
+
+%% nicolson 3.30
+  
+% Jim Neely jn562@albany.edu 442-5013
+% In psychology, every fact that is universally true is of no interest
+% This is because such facts are straightforward tautologies.  Interesting facts
+% in psychology always admit empirical exceptions.
+
+
+%reminders nuttal and air conditioner and make computer list
+
+%% 477-8180 10.36
+%% Lauren Carson invited to birthday
+
+
+%% Who would ever believe I changed spacing to slightly compress Salehi
+%% because i am terrified that he might be my referee.
+
+%% Craetener Test 24-204 normal, I was 326 
+%% HOPE 458-2614
+
+%% ;inux commands df du
+
+
+%% Loretta Gatswirth 516 747 0300 recommends Steve Taub after tuesday call 
+%%	mininimum 10 to 20k
+%%   john said something baout entirely separation
+
+
+
+
+
+
+\documentclass{ieee}
+
+
+%\documentclass[a4paper,10pt]{article}
+%\documentstyle[11pt]{article}
+%\documentstyle[12pt]{article}
+%\documentstyle{letter}
+
+
+\usepackage{amssymb}
+\usepackage{latexsym}
+
+\usepackage{times}
+
+\usepackage{amssymb}
+\usepackage{latexsym}
+
+%\documentstyle[11pt]{article}
+
+%\addtolength{\oddsidemargin}{-0.9in}
+
+%\addtolength{\textwidth}{1.2in}
+
+%\addtolength{\textwidth}{-0.7in}
+%\addtolength{\textwidth}{-0.3in}
+%\addtolength{\textwidth}{-1.0in}
+
+%%%% \addtolength{\textwidth}{-1.3in}
+
+
+%\addtolength{\topmargin}{-1.25in}
+%\addtolength{\topmargin}{-.25in}
+%\addtolength{\textheight}{2.0in}
+
+%\usepackage{amssymb}
+%\usepackage{latexsym}
+
+
+ \newcommand{\newthmwithin}[3]{\newtheorem{#1q}{#2}[#3]
+                          \newenvironment{#1}{\begin{#1q}\sf}{\end{#1q}}}
+ 
+ \newcommand{\newthm}[3]{\newtheorem{#1q}[#2q]{#3}
+                         \newenvironment{#1}{\begin{#1q}\sf}{\end{#1q}}}
+ \newcommand{\newthmm}[3]{\newtheorem{#1q}[#2q]{#3}
+                        \newenvironment{#1}{\begin{#1q}\rm}}
+
+ 
+ %\newtheorem{theorem}{Theorem}[section]
+ \newtheorem{theorem}{Theorem}
+ \newtheorem{lemma}{Lemma}
+ \newtheorem{definition}{Definition}
+ %\newtheorem{lemma}{Lemma}[section]
+ %\newtheorem{corollary}{Corollary}[section]
+ \newtheorem{corollary}{Corollary}
+ \newtheorem{fact}{Fact}[section]
+
+
+
+\newcommand{\makenewheading}[1]{\begin{tabbing} {\bf #1:}
+\end{tabbing}}
+
+
+
+%\baselineskip = 1.4 \normalbaselineskip
+
+%% BELOW second best spacing with 11 point
+%\baselineskip = 1.3 \normalbaselineskip
+
+%%BELOW RECOMMENDED spacing with 11 point
+%\baselineskip = 1.36 \normalbaselineskip
+
+%\baselineskip = 1.27 \normalbaselineskip
+%\baselineskip = 1.25 \normalbaselineskip
+%\baselineskip = 2.0 \normalbaselineskip
+%\baselineskip = 1.8 \normalbaselineskip
+% \baselineskip = 1.345 \normalbaselineskip } 
+\def\foo{footnote \footnote}
+
+%\def\f22{ \baselineskip = 3.0 \normalbaselineskip } 
+%\def\f22{ \baselineskip = 1.5 \normalbaselineskip } 
+\def\f22{ \baselineskip = 1.0 \normalbaselineskip } 
+
+%\def\f22{ \baselineskip = 1.1 \normalbaselineskip } 
+
+%\def\bbg{ \baselineskip = 1.0 \normalbaselineskip } 
+%\def\bbg{ }
+%\def\bbg{\large \baselineskip = 2.0 \normalbaselineskip } 
+\def\bbg{\normalsize \baselineskip = 0.985 \normalbaselineskip } 
+\def\bbg{\normalsize \baselineskip = 1.4 \normalbaselineskip } 
+\def\bbg{\large \baselineskip = 1.7 \normalbaselineskip } 
+\def\bbg{\normalsize \baselineskip = 1.5 \normalbaselineskip } 
+\def\bbg{\large \baselineskip = 2.2 \normalbaselineskip } 
+\def\bbg{\normalsize \baselineskip = 1.05 \normalbaselineskip } 
+\def\bbg{\normalsize \baselineskip = 1.6 \normalbaselineskip } 
+\def\bbg{\large \baselineskip = 1.8 \normalbaselineskip } 
+\def\bbg{\normalsize \baselineskip = 1.685 \normalbaselineskip } 
+
+
+
+\def\axst{\odot}
+\def\rp{ p^\theta } 
+\def\thsp{Theorem $ \, * \,$ }
+%% ???  more space ??? \def\thsp{Theorem $~*~$ }
+\def\thss{Theorem $ \, *\,$'s }
+\def\dexxt{\Delta}
+\newcommand{\co}[1]{Corollary \ref{#1}}
+\newcommand{\thx}[1]{Theorem \ref{#1}}
+\newcommand{\lem}[1]{Lemma \ref{#1}}
+\newcommand{\eq}[1]{(\ref{#1})}
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+%%newcommand{\underx}[1]{\underbrace{~ {#1} ~}}
+\newcommand{\thetlam}{ \theta }
+\newcommand{\underx}[1]{\overline{~ {#1} ~}}
+\newcommand{\appaa}{$App \forall$}
+\newcommand{\appee}{$App \exists$}
+\newcommand{\tll}[1]{Tab$- {#1} -$List}
+\newcommand{\txl}[1]{Tab$- {#1}$}
+\newcommand{\tlxl}[1]{Tab$- {#1}$ }
+\newcommand{\sll}[1]{Short$- {#1} -$List}
+%\newcommand{\appaa}{App$\, \forall$}
+%\newcommand{\appee}{App$\, \exists$}
+\newcommand{\axx}[1]{NS$_D^{\,k,m}( ${#1}$)$}
+%\newcommand{\xxi}{$~\Upsilon( \, \bar{k} \, , \, \bar{m} \, )~$}
+\newcommand{\xxi}{$~\Upsilon( \, k \, , \, m \, )~$}
+\newcommand{\xixi}{$~\Upsilon(  k  ,  m  )\,$'s }
+
+%%%sp \newenvironment{proof}{{\bf Proof:}}{$\Box$}
+
+
+%%%sp \newenvironment{sketchproof}{{\bf Sketch of Proof:}}{$\Box$}
+
+\parskip 1  pt
+
+\begin{document}
+
+
+%\title{Self Justifying Formalisms with a
+%Deductive Cut Rule} 
+
+%\title{A Further Study of Weak Axiom Systems that Can Verify Their Own
+%%%%%Consistency}
+
+
+%%lics  \title{On the 
+%%lics  Foundational 
+%%lics  Nature of Self Reflection and the
+%%lics  Second  Incompleteness Theorem }
+
+
+\title{On the 
+Computational and Procedural Aspects
+of Self Justifying Logics}
+
+
+
+
+%% \title{A Classification of Some Generalizations and
+%% Boundary-Case Exceptions for the Second Incompleteness
+%% Theorem}
+
+
+%\title{A Classification of the Types of Deduction Systems that 
+%Allow for Boundary-Case Exceptions to the Second Incompleteness
+%Theorem}
+
+
+%\title{Self Justifying Systems Employing  a Cut Rule} 
+
+\def\beq{\begin{equation}}
+\def\enq{\end{equation}}
+
+\def\bel{\begin{lemma}}
+\def\enl{\end{lemma}}
+
+
+\def\bec{\begin{corollary}}
+\def\enc{\end{corollary}}
+
+\def\bed{\begin{description}}
+\def\ennd{\end{description}}
+\def\bee{\begin{enumerate}}
+\def\ene{\end{enumerate}}
+
+
+\def\bbd{\begin{definition}}
+\def\bbdd{\begin{definition}}
+\def\eedd{\end{definition}}
+\def\bbdr{\begin{definition} \rm}
+\def\bel{\begin{lemma}}
+\def\enl{\end{lemma}}
+\def\ent{\end{theorem}}
+
+
+\author{Dan E. Willard\\Univeristy at Albany\\dew@cs.albany.edu}
+
+
+%\author{ 
+%{\em Dan E. Willard}
+%\thanks{Email=dew@cs.albany.edu;
+%State Univ at Albany, New York 12222}}
+
+
+
+
+%%  a variant of Theorem ???,
+%% but not our more general Theorems
+%% 
+%% 
+%% This  abbreviated conference paper
+%%  included a variant of Theorem ???,
+%% but not our more general Theorems
+%% \ref{thcomp}, \ref{the22} and \ref{t4t} -- \ref{t6t}.
+%% %The majority of our results, including Theorems
+%% %\ref{thcomp}, \ref{the22} and \ref{t4t} -- \ref{t6t},
+%% %did not appear in the prior conference paper and are completely new.}}
+
+
+%\institute{State University of New York at Albany}}
+
+
+
+
+
+\date{State University of New York at Albany}
+\maketitle
+%\makedate
+
+%\setcounter{page}{0}
+\pagestyle{plain}
+
+
+
+
+\normalsize
+
+
+
+
+\baselineskip = 1.5\normalbaselineskip
+
+
+
+\normalsize
+%\large
+ \baselineskip = 1.3 \normalbaselineskip 
+
+\baselineskip = 2.0 \normalbaselineskip 
+
+%\small
+
+\baselineskip = 1.07 \normalbaselineskip 
+
+\bbg
+
+\noindent
+
+{\bf Abstract:$~$} G\"{o}del's 
+Incompleteness Theorem 
+is 
+technically
+a 2-part result $~$---$~$ with the First
+Incompleteness Theorem discussing the undecidability of
+arithmetic and the Second
+Incompleteness Theorem 
+establishing that most
+conventional axiom systems are unable
+to recognize their own consistency.
+In six recent articles published in the JSL and APAL
+%In several articles
+[41,42,44--47],
+%%lics 
+%%lics JSL version of above citation is below:
+%%lics 
+%%lics \cite{ww1}--\cite{ww7},
+%%lics 
+we 
+have
+sought to both generalize the 
+Second
+Incompleteness Theorem 
+and to explore its 
+boundary-case like 
+exceptions $~$---$~$ so as 
+to pinpoint its exact  
+%%lics mathematical 
+meaning.
+Our prior research had shown how certain 
+ axiom systems
+can at least partially formalize a conception of their own
+consistency, by containing  axiomatic sentences 
+which essentially 
+explicitly assert their own self-consistency.
+
+
+%% 
+%% Our prior research was mostly  mathematical in its
+%% structure. The
+%% current article
+%% is intended for mathematicians, philosophers and computer
+%% scientists alike. It
+%%  will extend and greatly unify our prior
+%% results by approaching this
+%% subject from a more deeply 
+%% foundational
+%% %essentially philosphy-oriented
+%% perspective. 
+
+
+The 
+ExtendedArith$(\xi)$ system,
+proposed in the current paper,
+will 
+go beyond our earlier work by
+explaining how
+either a computer or
+ a human-like
+thinking being can use a collection of r.e.  axiom systems
+$ \, S_1, \, S_2, \, S_3 \,  ...  \, $ during its 
+{\it ``experimental meanderings''}, where each
+recursive $S_i$ will
+use a version of the preceding
+ {\it ``I am  consistent''} axiom sentence to
+ verify
+its own consistency.
+No one of these individual recursive states
+$S_i$ can 
+characterize 
+fully
+the 
+ capacities of a
+hypothetical
+thinking being $T$.
+However, their collective union,
+which is a non-r.e. system, can help explain
+how some logical systems
+can possess some 
+partial (albeit not full)
+knowledge about their own internal consistency.
+
+
+Section \ref{concrete} of this paper will 
+examine the concrete computational
+implications of our chief results.
+
+%%lics 
+%%lics The 
+%%lics philosophy-oriented
+%%lics subject matter of our discussion
+%%lics will be essentially self-contained
+%%lics and not require as a prerequisite a reading of any of our earlier
+%%lics papers. Our main results should interest logicians with any
+%%lics of a mathematical, philosophical or computer science
+%%lics background.
+
+
+
+%\newpage
+
+
+\Large
+
+\normalsize
+
+%\large
+
+
+\section{Introduction}
+\label{secc1}
+\baselineskip = 1.0 \normalbaselineskip 
+\bbg
+
+
+%%lics Change word ``Procedural'' to ``Epistemlogical'' in Title of JSL.
+
+The 
+preceding
+%%lics 3-paragraph 
+abstract had 
+summarized 
+our goals and objectives.
+As this
+abstract had indicated, our basic purpose  will be
+to introduce a 
+new mathematical
+machinery,
+called 
+ExtendedArith$(\xi)$, that will
+extend the earlier  formalisms of 
+\cite{ww1}--\cite{ww7} to explore 
+the 
+operational
+%%lics CHANGE operational TO ontological
+%% lics 
+implications of G\"{o}del's Second
+Incompleteness Theorem and of the types of partial
+boundary-case exceptions that it
+feasibly permits. Also
+as
+the preceding abstract had indicated, 
+ExtendedArith$(\xi)$ 
+ will be a
+{\bf non-recursive}
+machinery
+that illustrates how a thinking being $~T~$
+can actually 
+use a recursive
+and$~$ {\bf self-affirming sub-machinery} 
+$~$at each finistic 
+stage
+%within its never-ending series of 
+%sub-component
+%stages 
+that occurs
+ during the
+infinitely long
+march of time.
+
+In essence, our current goal will be similar to our prior
+research \cite{ww1}--\cite{ww7},
+in that it will enhance the Logic
+community's 
+formal
+understanding of G\"{o}del's
+Second  Incompleteness Theorem
+$~$---$~$
+{\it  by both} developing new
+types of generalizations of it and
+ also by studying
+the {\it very  extreme unusual} boundary-case like settings where its
+formalism
+does not apply.
+In our discussion,
+$~\alpha~$ will
+denote an axiom system, 
+and $~d~$ will denote
+a
+deduction method. The 
+%following definition will be very
+%useful.
+%
+%\baselineskip = 2.97  \normalbaselineskip 
+%\bbd
+%\begin{definition}
+%\label{def1}
+%The 
+pair $~(  \alpha  , d  )~$
+will be called  {\bf Self Justifying} iff
+\begin{description}
+%\baselineskip = 2.92 \normalbaselineskip 
+%\setlength{\topsep}{ -6 pt}
+\parskip 0 pt
+  \item[  i.   ] one of $~\alpha \,$'s formal theorems
+will state that the deduction method $~d,~$ applied to the
+axiom system $~\alpha,~$ will produce a consistent set of theorems,
+\item[  ii.   ] and the axiom system $~\alpha ~$ is in fact consistent.
+\end{description}
+
+
+%%%%%jsl 
+%%%%%jsl OLD STARTING PASSABE BELOW
+%%%%%jsl 
+%%%%%jsl The 
+%%%%%jsl preceding
+%%%%%jsl 6-paragraph abstract has summarized our primary  goals.
+%%%%%jsl In our discussion, 
+%%%%%jsl $~\alpha~$
+%%%%%jsl will  denote an axiom system, 
+%%%%%jsl $~d~$
+%%%%%jsl will denote a
+%%%%%jsl deduction method, and the 
+%%%%%jsl %following definition will be very
+%%%%%jsl %useful.
+%%%%%jsl %
+%%%%%jsl %\baselineskip = 2.97  \normalbaselineskip 
+%%%%%jsl %\bbd
+%%%%%jsl %\begin{definition}
+%%%%%jsl %\label{def1}
+%%%%%jsl %The 
+%%%%%jsl ordered pair $~(  \alpha  , d  )~$
+%%%%%jsl will be called  {\bf Self Justifying} iff
+
+%\end{definition}
+%%jsl Also,  $~\alpha~$ will be called a 
+%%jsl {\bf Self-Justifying} system iff there exists some 
+%%jsl frequently employed
+%%jsl deduction method $~d,~$
+%%jsl such as perhaps
+%%jsl the Semantic
+%%jsl Tableaux, Hilbert, Herbrand  or Sequent-Calculus formalisms,
+%%jsl  where  $~(  \alpha  , d  )~$
+%%jsl is an Introspectively Unified Logic.
+%%jsl \end{definition}
+%%jsl  
+%%jsl  \bbd
+%%jsl  %\begin{definition}
+%%jsl  \label{defnew}
+%%jsl  The preceding ordered pair $~(\alpha,d)~$
+%%jsl  will be called {\bf Self-Viewing} iff it satisfies
+%%jsl  Part-i {\it but not automatically}
+%%jsl  also Part-ii of the definition of Self-Justification.
+%%jsl  (Thus such an ordered pair can prove $~\alpha \,$'s consistency
+%%jsl  under deduction method $~d~$ while at the same time it can
+%%jsl  be permissibly             inconsistent.)
+%%jsl  \end{definition}
+
+
+%
+
+
+
+For any  $~(\alpha,d)~,~$ 
+it is relatively easy 
+to define a second
+axiom system $~\alpha^d~\supset ~ \alpha ~$
+ that
+at least satisfies Part-i of 
+the definition of Self Justification.
+In \cite{Kl38}, 
+Kleene's proposed for $~\alpha^d~$ to essentially
+consist of all of $~\alpha \,$'s axioms plus the following added
+sentence,  which we shall call 
+Faith$(\alpha,d)~~~$:
+\begin{quote}
+%%%%% $\bullet$] 
+There is no proof 
+(using $d$'s deduction method)
+of  $0=1$
+from the  union of
+the axiom system $\, \alpha \, $
+with {\it this}
+sentence  ``Faith$(\alpha,d) \,$'' (looking at itself).
+\end{quote}
+Kleene explained how
+to 
+%jsl  apply 
+%jsl his particular variant of the
+%jsl  Fixed Point Theorem to 
+encode
+Faith$(\alpha,d)$'s
+self-referencing statement.
+However,
+Kleene 
+ \cite{Kl38} 
+(and also Rogers and Jeroslow \cite{Ro67,Je71} )
+pointed out that
+the 
+catch is that
+$\alpha ^d$ 
+may be inconsistent
+(despite Faith$(\alpha,d)$'s assertion)
+thus causing $\alpha ^d$ 
+to violate Part-ii of the definition of self-justification. 
+
+
+%%jun12 
+%%jun12 For this reason,
+%%jun12  Kleene,
+%%jun12 Rogers  and 
+%%jun12 Jeroslow 
+%%jun12 \cite{Je71,Kl38,Ro67} 
+%%jun12 each warned 
+%%jun12 their readers
+%%jun12 that most axiom systems, similar to
+%%jun12 $\alpha ^d$,
+%%jun12 were  useless
+%%jun12 on account of their inconsistency,
+%%jun12 {\it although they were technically
+%%jun12 well-defined.} 
+%%jun12 In the nomenclature of 
+%%jun12 Definition \ref{def1}, the difficulty is that 
+%%jun12 $~(\alpha ^d,d)~$ may satisfy Part-i 
+%%jun12 {\it but not the
+%%jun12 equally important} Part-ii of 
+%%jun12 this definition's formalism.
+
+% the definition of introspective unification.
+ 
+
+This problem arises in
+settings considerably more general than 
+ G\"{o}del's
+ original paradigm,
+where $~\alpha~$  was an extension of Peano Arithmetic.
+Thus, there exists
+%
+% section 4's literature survey will discuss 
+%
+a large class of
+settings 
+\cite{Ad2,AB1,AZ1,BS76,Bu86,BI95,Fr79a,Fr79b,Go31,HP91,HB39,Je71,Ka91,Kl38,Ko6,Kr87,Kr95,KT74,PD83,Pu84,Pu85,Pu96,Ro67,Ro36,So94,Sv83,Ta87,Ta0,TMR53,Vi92,Vi93,Vi5,WP87,ww2,wwlogos,ww7},
+%\cite{Ad2,AB1,AZ1,BS76,Bu86,BI95,Fr79a,Fr79b,Go31,HP91,HB39,Je71,Ka91,Kl38,Ko6,Kr87,Kr95,KT74,Lo55,PD83,Pu84,Pu85,Pu96,Ro67,Ro36,Sm85,So94,Sv83,Ta87,Ta0,TMR53,Vi92,Vi93,Vi5,WP87,ww2,wwlogos,ww7},
+where 
+generalizations  of the Second Incompleteness Theorem
+are feasible. 
+Each of these results imply 
+there is some type of  paradigm where it is impossible
+to construct a 
+self-justifying formalism.
+
+%%% $(\alpha,d)$.
+
+
+Our research
+%% starting with two papers at  meetings of
+%% the Kurt G\"{o}del Society \cite{ww93,ww97}, 
+has fleshed out
+several circumstances
+\cite{ww1,ww5,ww6,wwapal}
+%%lics \cite{ww93,ww1,ww5,ww6,wwapal}
+%%lics
+where it is formally possible to
+construct a self-justifying axiom system.
+%%  
+%%that satisfies simultaneously Parts-i and ii of the Definition
+%%of Introspective Unification.
+%%
+More precisely, let
+ $A(x,y,z)$ and    $M(x,y,z)$ 
+denote 
+two 
+3-way predicates
+ indicating
+that the integers of
+$x$, $y$ and $z$ satisfy respectively  
+$~x+y=z~$ and
+$x*y=z$.
+A 
+%
+%
+%formal 
+%
+logical 
+system
+              $~\alpha~$ 
+will be said to
+{\bf recognize}
+successor, 
+ addition  and multiplication
+as {\bf Total Functions} iff it 
+contains respectively 
+% Equations
+ \eq{totdefxs}, 
+ \eq{totdefxa}
+or  \eq{totdefxm} among its
+%formal 
+axioms.
+
+
+%%lics 
+\vspace*{- 1.0 em}
+
+\beq 
+\label{totdefxs}
+\forall x ~ \exists z ~~A(x,1,z)~~
+\enq
+
+%%lics \vspace*{- 2.2 em}
+\vspace*{- 1.5 em}
+
+\beq 
+\label{totdefxa}
+\forall x ~\forall y~ \exists z ~~A(x,y,z)~~
+\enq
+
+%%lics \vspace*{- 2.2 em}
+\vspace*{- 1.5 em}
+
+
+\beq 
+\label{totdefxm}
+\forall x ~\forall y ~\exists z ~~M(x,y,z)~
+\enq
+
+\vspace*{- 0.5 em}
+
+%\normalsize \baselineskip = 0.99 \normalbaselineskip  
+
+%vvvv
+%\bbastiny
+%
+
+Using this notation, we will say
+a 
+computerized logic
+%%lics formal 
+system $~\alpha~$
+is of
+{\bf Type-M} iff it contains
+all of Equations \eq{totdefxs} -- \eq{totdefxm}
+as axioms,  
+{\bf Type-A} iff it contains
+Equations \eq{totdefxs} and \eq{totdefxa} as axioms,
+and {\bf Type-S} iff it contains
+only \ep{totdefxs} as an axiom. 
+A system is called 
+{\bf Type-NS} iff it {\it does not} contain
+any of these axioms.
+
+Our research 
+ \cite{ww1}--\cite{ww7}
+began with the observation
+ that one can
+%%% 
+%%% 
+%%% employ an analog
+%%% of Kleene's 
+%%% Faith$(\alpha,d)$ axiom sentence 
+%%% to construct a large number of Type-A  
+%%% 
+%%% 
+%%% 
+construct 
+Type-A axiom systems that can recognize their own
+consistency relative to semantic tableaux deduction, Herbrand
+deduction or a generalization of these methods which contains a
+modus ponens rule for what \cite{ww5} called $\Pi_1^*$ and
+$\Sigma_1^*$ sentences.
+(Such Type-A formalisms are different from Pressburger Arithmetic
+\cite{Pr29} because they
+ do treat multiplication
+as a 3-way relation.) Moreover, \cite{wwapal} showed 
+ several Type-NS systems 
+can recognize their Hilbert consistency.
+
+These results 
+are %very 
+close to maximal evasions of the Second Incompleteness
+Theorem. 
+Thus,  the 
+%next section's literature survey will explain how the
+combined work of Pudl\'{a}k, Solovay, Nelson and Wilkie-Paris
+\cite{Pu85,So94,Ne86,WP87}
+has established that essentially no
+Type-S axiom system can recognize its own Hilbert consistency,
+and Willard
+%%lics \cite{ww0,ww2}  
+ \cite{ww2}  
+strengthened some earlier results of 
+Adamowicz-Zbierski 
+\cite{Ad2,AZ1} 
+to establish that no 
+Type-M axiom system is able to recognize its own semantic
+tableaux consistency.
+
+
+Our main goal
+in this paper will be to explore more deeply the computational
+implications of 
+the prior results from 
+\cite{ww1}--\cite{ww7}.
+In particular, 
+Definition \ref{def10}'s
+new notion of 
+``ExtendedArith$(\xi)$'s
+bundled logic'' will help formalize
+the notion of a computational system ``evolving'' and ``changing''
+its self-justifying states over the course of time. 
+
+
+%%lics 
+%%lics OLD JSL* PARAGRAPH BELOW FOR THIS LICS PASSAGE
+%%lics 
+%%lics Our main goal
+%%lics in this paper will be to explore the 
+%%lics philosophical and epistemological implications of 
+%%lics the prior results from 
+%%lics \cite{ww93}--\cite{ww7}.
+%%lics %%% 
+%%lics %%% In addition to this objective, we will also
+%%lics %%% develop an unifying framework that 
+%%lics %%% combines several of the results from these
+%%lics %%% earlier papers using a notion that Definition \ref{xd+1x6}
+%%lics %%% will call ``empirical stability''. 
+%%lics %%% 
+%%lics %%% 
+%%lics The current article will make it much clearer what are the
+%%lics philosophical and epistemological implications of self-justifying
+%%lics axiom systems, than had become apparent from our earlier
+%%lics work.
+%%lics It will essentially bring the results of 
+%%lics %our earlier work 
+%%lics \cite{ww93}--\cite{ww7}
+%%lics to a culmination by using 
+%%lics Definition \ref{def10}'s
+%%lics new notion of 
+%%lics ``ExtendedArith$(\xi)$'s
+%%lics bundled logic'' to help formalize
+%%lics the notion of a logical system ``evolving'' and ``changing''
+%%lics its self-justifying states over the course of time. 
+
+
+
+\section{Review of Prior Literature}
+%% and Global Philosophical Remarks}
+%Comments}
+
+\label{survey}
+
+Two lengthy 6-page surveys of the prior literature about the
+Second Incompleteness
+Theorem were provided in our
+articles \cite{ww5,wwapal}. Also, Pudl\'{a}k (1996) 
+wrote a full-length article about this subject
+\cite{Pu96}.
+%%jsl  
+%%jsl  
+%%jsl  reviewing the main development in this
+%%jsl  subject prior to roughly 1995.
+%%jsl  
+%%jsl  
+Our goal in this chapter will be to present a
+more abbreviated summary of the prior literature, focusing on those
+developments that are especially
+germane to the research in the current article.
+
+
+
+%%%  central to understanding
+%%% of the new 
+%%% developments that shall be presented here
+
+
+The study of incompleteness
+began with
+G\"{o}del's and
+Rosser's seminal papers
+\cite{Go31,Ro36} and
+with the generalizations of their results using
+the Hilbert-Bernays
+Derivability conditions
+\cite{HP91,HB39,Ka91}.
+%%lics  
+%%lics  
+%%lics  REPLACE ABOVE WITH LONGER PHRASE BELOW
+%%lics   and
+%%lics  L\"{o}b's Theorem \cite{HP91,HB39,Ka91,Lo55}.
+%%lics  
+%%lics  
+%%lics  MAYBE ALSO AZ97 added to ref list if it contains HB
+%%lics  
+%%lics  
+%%lics  
+Generalizations of these results for weak
+axiom systems, such as Q,  began with 
+the work of Tarski-Mostowski-Robinson \cite{TMR53}
+and 
+Bezboruah-Shepherdson \cite{BS76}.
+
+
+%%jsl Generalizations of these results for weak
+%%jsl axiom systems began with 
+%%jsl Tarski-Mostowski-Robinson \cite{TMR53}'s
+%%jsl proof that the axiom system $~Q~$ was 
+%%jsl ``essentially undecidable'' and with
+%%jsl Bezboruah-Shepherdson \cite{BS76}'s
+%%jsl version of the Second Incompleteness Theorem
+%%jsl for Hilbert deduction under $~Q~$.
+
+
+
+
+Some notation is needed to describe the more
+recent literature.
+Let $S(x)$ denote 
+the ``successor'' operation that maps the
+integer $x$ onto $x+1$. 
+A formula
+ $ \varphi(x) $ is called \cite{HP91} a
+{\bf Definable Cut for}
+an axiom system $ \alpha $   iff
+$ \alpha $ can prove:
+%\vspace*{-0.2 em}
+\begin{equation}
+%%lics
+\label{initdefx}
+\varphi(0) \mbox{  AND  }
+\forall~x~ \{~\varphi(x)\rightarrow\varphi[S(x)]~ \}
+%%lics 
+%%lics  \mbox{  AND  }
+%%lics \forall~x ~\forall~y<x
+%%lics ~~ \{ ~\varphi(x)\rightarrow\varphi(y) ~ \}
+%%lics 
+\end{equation}
+Definable cuts 
+and their cousins 
+have been studied by
+a very extensive literature
+\cite{Ad2,AZ1,BI95,HP91,Ka91,Kr87,Kr95,Ne86,Pa71,PD83,Pa72,Pu84,Pu85,Pu96,Sv83,Vi92,Vi93,VH73,WP87}.
+%
+%%(AddRefs???).
+%
+All axioms systems,
+strictly weaker than Peano Arithmetic, contain some
+definable cut that fails to be
+provably
+ equivalent to the full set
+of integers. 
+( ``Definable cuts'' are
+%%conceptually
+ unrelated to Gentzen's notion
+of a sequent calculus
+deductive ``cut rule'').
+
+
+
+Let $ \, \Upsilon(x) \, $ and
+$ \, \varphi(x) \, $ denote two definable cuts. Then
+$ \, \varphi(x) \, $
+is called
+ a {\bf Thinning} of $ \, \Upsilon(x) \, $
+(relative to $ \, \alpha \, )$
+when
+$ \, \alpha \, $  can prove:
+%\begin{equation}
+$\forall  \, x \, [  \,  \,  
+\varphi(x) \,  \rightarrow  \,  \Upsilon(x) \,  \, ] \,  \, . \,  \, $
+%\label{thin}
+%\end{equation}
+Also, let
+$ \, \lceil  \,  \Psi  \,  \rceil  \, $
+denote $ \, \Psi\,$'s
+G\"{o}del number,
+and 
+Prf$_\alpha^d \, \,(t,p)$
+denote $ \, p \, $ is a proof
+of the theorem $ \, t \, $ from the axiom system $ \, \alpha \, $ using the
+deduction method $ \, d. \, $ Then
+$ \, \alpha \, $ will be said to recognize its 
+{\bf Cut-Localized  d-consistency 
+under}
+ $ \, \varphi(x) \, $
+iff $ \, \alpha \, $ can prove:
+%\vspace*{- 0.2 em}
+\begin{equation}
+\label{dcon}
+\forall~p~~~~~~ \{ ~~~\varphi(p)~~\rightarrow~~
+\neg~\mbox{Prf}_\alpha^d \, ~(~\lceil 0=1 \rceil~,~p~)~~~ \}
+\end{equation}
+
+The recent literature 
+has sought to identify exactly what
+triples $~(~\varphi~,~d~,~ \alpha~)~$ have the property
+that $~\alpha~$ can prove \eq{dcon}'s 
+self-reflecting 
+statement about itself.
+A crucial negative result concerning
+the nature of 
+Cut-Localized  d-consistency was developed by Pudl\'{a}k. The article \cite{Pu85}
+formalized a generalization of the Second Incompleteness Theorem that 
+ showed that if $~d~$ denotes Hilbert deduction and
+$~\alpha~$ represents any consistent extension of $~Q,~$ then
+$~\alpha~$ must be unable to prove
+\eq{dcon}'s statement about the ``cut''
+ $~\varphi.~$ 
+
+Solovay 
+\cite{So94}
+noted how one could hybridize 
+the methodologies of 
+ Pudl\'{a}k \cite{Pu85} with the techniques of
+Nelson and Wilkie-Paris \cite{Ne86,WP87} to establish that
+no consistent system satisfying
+\ep{totdefxs}'s ``Type-S'' property
+(and recognizing addition and multiplication as
+at least 3-way relations)
+can prove 
+a theorem affirming
+its own Hilbert consistency.  
+Other interesting observations
+%
+%along this line were
+%
+that 
+chronologically preceded our research were that
+Wilkie-Paris \cite{WP87} showed that
+I$\Sigma_0+Exp$ was unable to prove the
+Hilbert consistency of even the axiom system $~Q~$
+and that Adamowicz-Zbierski \cite{Ad2,AZ1} showed that
+I$\Sigma_0+\Omega_1$ 
+satisfied the Herbrandized version
+of the Second Incompleteness Theorem.
+One of our research projects
+\cite{ww2}
+has generalized the
+semantic tableaux version of the
+ Second Incompleteness 
+Theorem  for most natural 
+ encodings of  
+I$\Sigma_0$,
+as well as in several other quite different contexts
+\cite{wwlogos,wwapal,ww7}. 
+%%% 
+%%%  and we also formalized other types of
+%%% generalizations of the Second Incompleteness Theorem in
+%%% \cite{wwlogos,wwapal,ww7}. 
+%%% 
+%%% 
+%%% 
+The main thrust of our
+%recent 
+research 
+\cite{ww1,ww5,ww6,wwapal}
+has  explored how some axiomatic systems
+can acquire 
+a 
+% type of
+{\it 
+limited partial knowledge} about
+their own self-consistencies
+by using
+ a type of generalization of
+%%%kk Kleene's
+Faith$(\alpha,d)$'s
+{\it ``I am consistent''}
+ axiom sentence.
+
+
+
+
+%%% 
+%%% (a work that was later  revised by 
+%%%  Salehi \cite{Sa1}).
+%%% Also, we constructed several other forms of
+%%% the Second Incompleteness
+%%% Theorem in \cite{ww0,ww2,wwlogos,wwapal,ww7}, and 
+%%%  \cite{wwollic} actually  demonstrated 
+%%% that some {\it  unconventional} encodings for 
+%%% I$\Sigma_0$ do
+%%% evade I$\Sigma_0$'s 
+%%% Herbrandized version of the Second Incompleteness Theorem.
+
+
+
+%% 
+%% ABOVE 2 sentences replace below
+%% 
+%% Subsequently,
+%%  Salehi \cite{Sa1}
+%% reformulated some of the I$\Sigma_0$ results from
+%% \cite{Ad2,AZ1,ww0,ww2}.
+%% Surprisingly,
+%% we very recently demonstrated in \cite{wwollic}  
+%% that some {\it  unconventional} encodings for 
+%% I$\Sigma_0$ can
+%% evade I$\Sigma_0$'s 
+%% Herbrandized version of the Second Incompleteness Theorem.
+
+
+The literature on Definable Cuts has 
+centered its evasions of 
+the Second Incompleteness Theorem around 
+\ep{dcon}'s localization formalism
+(rather than  using a variant of the
+Faith$(\alpha,d)$ axiom).
+Thus,
+Pudl\'{a}k \cite{Pu85}
+proved that essentially
+every axiom system
+ of
+finite cardinality can be associated with
+a definable cut  $     \varphi     $ such that 
+$     \alpha     $ 
+can prove \eq{dcon}'s  validity for $     \varphi$
+when $     d     $ is
+any cut-free deduction method.  
+(Indeed for an  arbitrary definable cut $     \Upsilon,     $
+this cut  $     \varphi     $ can be chosen 
+to be a
+thinning of  $     \Upsilon.     )     $
+
+Pudl\`{a}k's 
+theorem is related to 
+Friedman's
+observation \cite{Fr79b}
+that 
+for many finite theories
+$S$ and $T$,
+the theory $ \, S \, $ has an interpretation in $ \, T \, $
+if and only if
+  I$\Sigma_0+Exp$ can prove
+$T$'s Herbrand consistency implies
+$S$'s Herbrand consistency.
+It is also connected to Friedman's and Pudl\'{a}k's
+observations \cite{Fr79a,Pu84}
+that the proof of the non-existence of an inconsistency
+proof of length $ \, n \, $ must have at least an
+$O( \, n^\epsilon \, )) \, $ length.
+Several generalizations of these results 
+by 
+ Kraj\'{i}cek, 
+Pudl\`{a}k  and Visser appear  in
+ \cite{Kr87,Pu85,Pu96,Vi93,Vi5}.
+
+
+%%lics  
+%%lics  ADD Smory\'{n}ski Sm85 in JSL draft.
+%%lics  
+
+
+
+H\'{a}jek,  
+\v{S}vejdar and
+Vop\v{e}nka \cite{Sv83,VH73}
+proved surprisingly the existence of
+a definable cut $~\varphi~$ where
+ GB Set Theory
+can prove  \ep{dcon}'s  validity when
+$~d~$ denotes Hilbert deduction and
+$~\alpha~$ 
+denotes ZF Set Theory.
+These results are
+ surprising because Pudl\'{a}k \cite{Pu85}
+proved 
+GB can never verify its own
+Hilbert consistency on any of  \ep{dcon}'s definable cuts.
+Thus, GB will  view its Hilbert consistency as
+equivalent to ZF's Hilbert consistency
+in a global sense ---
+ {\it but not in a  sense localized} inside
+each definable cut.
+
+%
+%\bbastiny
+
+
+In some sense, 
+ Kreisel-Takeuti
+  \cite{KT74}
+can be viewed as the first authors to develop a
+type of example of
+a formal system recognizing its own
+cut-free
+ consistency.
+% inside the range of a definable cut. 
+Their
+results
+for typed logics
+%
+% (first expounded in \cite{Ta53})
+% has formalized 
+formalized a second
+order generalization of 
+Gentzen's sequent calculus
+that can verify its own consistency for the 
+set of natural numbers.
+% denoted as ``$~N~$''.
+%The reason their 
+One of their results 
+can be viewed as using
+\ep{dcon} in an implicit (but not explicit) 
+manner in that
+it starts by using a set of objects, which we shall call $~I,~$
+that includes all the standard integers 
+plus plausibly {\it non-standard integers}
+that can represent a proof of a contradiction.
+They then use $~I~$ to
+construct a subset of it, called
+ ``$~N~$'' which includes all the standard integers.
+In this context, the 
+ Kreisel-Takeuti formalism can
+be viewed as producing the first historical example of a
+type of version of \ep{dcon}'s 
+ local consistency statement.
+
+
+
+It is very difficult to compare our   research
+(which has relied upon an analog of 
+Faith$(\alpha,d)$'s
+%%kkk Kleene-like
+{\it ``I am consistent''} axiom)
+with the
+preceding literature
+cited in the last several paragraphs $~$(that
+mostly used \ep{dcon}'s 
+Cut-Localized  d-consistency 
+formalism).
+Since our formalisms
+typically omit 
+recognizing multiplication as a total function,
+and  additionally rely upon
+Faith$(\alpha,d)$'s
+%%kkk Kleene-like
+{\it ``I am consistent''} axiom to construct essentially
+a 1-line proof of their own consistency,
+they clearly 
+provide
+less than a fully
+robust proof of their own self consistency.
+On the other hand, the virtue of our methodology
+from \cite{ww1,ww5,ww6,wwapal}, which will be 
+much 
+further
+extended by the six new theorems in the current article, 
+%%lics  
+%%lics  
+%%lics  ADD ww93 to jsl draft
+%%lics  
+%%lics  
+is that its employment
+of an {\it  ``I am consistent''} axiom
+very adroitly formalizes the notion of a futuristic computerized
+logical system actually
+possessing an {\it instinctive} essentially almost
+innate and human-like 
+{\bf at least partial } faith 
+in its own internal consistency.
+
+
+
+%%lics  ALTERNATE JSL ending for the above sentence..
+%%lics  
+%%lics  the notion of a futuristic logical system possessing an 
+%%lics  {\it instinctive} essentially innate {\it faith} in its 
+%%lics  own internal consistency.
+
+
+
+The scope of the challenge we face becomes apparent when one
+realizes that
+ $~\alpha~+~$Faith$(\alpha,d)$ 
+is an inconsistent system for
+ most base  systems $~(\alpha,d).~$
+%%jsl  
+%%jsl   In other words,
+%%jsl   $~\alpha~+~$Faith$(\alpha,d)$ satisfies Part-i
+%%jsl  {\it but not the equally important}
+%%jsl  Part-ii of Definition \ref{def1}'s formalization of
+%%jsl  the notion of a self-justifying logic.
+%%jsl  
+%%jsl  
+The purpose of our research has been
+largely
+ to determine under
+what 
+paradigms
+%{\it precise  paradigms}
+the preceding problem can be avoided $~$---$~$
+thus enabling an axiom system to
+%\newline
+{\it  partially albeit-not fully} formalize an
+{\it instinctive  faith} in its own
+consistency.
+
+
+
+It is clear the Second Incompleteness Theorem is a 
+%very
+robust result that shows the
+capacities of self-justifying 
+axiom systems
+are always subject to limitations.
+ On the other hand,
+our new  
+%%lics  ``bundled''
+ExtendedArith$(\xi)$ system
+will illustrate that there are 
+certain computationally interesting
+%%lics 
+%%lics some
+%%lics epistemological and philosophically interesting
+%%lics 
+%%lics 
+ {\it partial-albeit-certainly-not-trivial} respects in which
+an axiom system can recognize its own consistency.
+Thus,
+Definition \ref{def10}'s
+%``bundled''
+ExtendedArith$(\xi)$ system
+will formalize
+the notion of an
+actually {\it non-recursive}
+ logical system ``evolving'' and ``changing''
+its base atomic
+{\it recursive and
+ self-justifying sub-states,}
+as it modifies itself during 
+the course of
+an
+infinitely long amount
+of computation.
+
+
+
+%% 
+%% Thus,
+%% Definition \ref{def10}'s
+%% notion of 
+%% ``ExtendedArith$(\xi)$'s
+%% bundled logic'' will formalize
+%% the notion of an
+%% actually {\it non-recursive}
+%%  logical system ``evolving'' and ``changing''
+%% its base atomic
+%% {\it recursive and
+%%  self-justifying sub-states,}
+%% as it self-adjusts itself  over the course of 
+%% time. 
+ 
+
+
+
+
+%nnewpage
+
+
+
+\section{General Framework}
+\label{s3}
+
+%In a context where $~T~$ denotes a mathematical term,
+
+
+The phrase  {\bf Bounded Quantifier}
+will refer to an arithmetic
+expression of one 
+of the forms of
+$~$``$~\exists~v \, \leq \, T~$''$~$ and
+$~$``$~\forall~v \, \leq \, T~$''$~$.$~$
+%
+% ???? Maybe add to final draft ???? !!!!
+%%%% 
+%%%% 
+%%%% The underlying
+%%%% definition of these quantifiers is given below:
+%%%% \bee%%%% \item
+%%%% The formula
+%%%% $~\exists~v \, \leq \, T~~~ \Psi(v)~$  
+%%%% is an abbreviation for
+%%%% the logical expression of
+%%%% $~\exists~v~~~ v \, \leq \, T~\wedge~ \Psi(v)~$  
+%%%% \item
+%%%% The formula
+%%%% $~\forall~v \, \leq \, T~~~ \Psi(v)~$  
+%%%% is an abbreviation for
+%%%% the logical expression of
+%%%% $~\forall~v~~~ v \, \leq \, T~\Rightarrow~ \Psi(v)~$  
+%%%% \ene
+%%%% 
+%%%% 
+%%%% 
+Also, a logical formula is called
+{\bf Fully-Bounded} when all its quantifiers are
+   so bounded. 
+%%lics 
+%%lics 
+%%lics Our definition of 
+%%lics $ \, \Pi_n^\xi \, $ 
+%%lics and 
+%%lics $ \, \Sigma_n^\xi \,$ formulae is slightly unconventional,
+%%lics and it is given below:
+
+
+\bbdd
+\label{xd+1x1}
+Let $~\xi~$ denote some indexing superscript, and
+``$~\Delta_0^\xi~$'' 
+denote some special
+set of fully-bounded formulae for a particular 
+language (denoted as $~L^\xi~)$.
+In this context,
+the set of
+$~\Pi_n^\xi~$ 
+and 
+$~\Sigma_n^\xi$ formulae
+are defined below:
+\bee
+\rm
+\item
+Each $ \, \Delta_0^\xi \, $ formula is 
+considered to be also
+$ \, \Pi_0^\xi \, $ 
+and 
+$ \, \Sigma_0^\xi$.
+\item
+A formula 
+is called
+ $~\Pi_n^\xi~$
+iff it can be formally
+written 
+as an expression
+in the canonical form of
+$\forall v_1 ~ \forall v_2 ~...~ \forall v_k ~~~ \Phi(v_1,v_2,..v_k \,),~~~$  where
+$\Phi$ is  $~\Sigma_{n-1}^\xi.~$
+\item
+Likewise,
+a formula 
+will be  said to be
+ $~\Sigma_n^\xi~$
+iff it can be
+written in the canonical form of 
+$\exists v_1 ~ \exists v_2 ~...~ \exists v_k ~~~ \Phi(v_1,v_2,..v_k \,),~~~$  where
+$\Phi$ is  $~\Pi_{n-1}^\xi.~$
+\ene
+%%%%  
+%%%%  Also for any integer $~n~,~$ the symbol
+%%%%  {\bf $~$Level-n$^\xi~$} will denote the union of the
+%%%%  set of  $~\Pi_n^\xi~$ and  $~\Sigma_n^\xi~$ sentences. 
+%%%%  
+\eedd
+
+
+\smallskip
+
+{\bf Clarification about the Use of this Notation:}
+We will never have the superscript $\xi$ under Items 1--3 denote
+an integer quantity. This is because the 
+Kleene-Mostowski hierarchy 
+attaches a special 
+notational
+meaning to the symbols 
+$   \Pi_i^j   $ 
+and 
+$   \Sigma_i^j$ when $   j   $ is an integer value (that is different
+from our intended definition).
+Thus, our superscripts $   \xi   $ for
+$   \Pi_i^\xi   $ 
+and 
+$   \Sigma_i^\xi$ formulae will be typically  entities
+similar to $\,$``$~-~$''$\,$ or  
+%  $\,$``$~+~$''$\,$  
+ $\,$``$~*~$''$\,~$
+(in the context of  \cite{ww1}-\cite{ww7}'s notation).
+
+
+%%   $\,$``$~A-~$''$\,$, 
+
+
+
+
+%\begin{definition}
+\bbdd
+\label{xd+1x2}
+For a particular superscript $~\xi~$,
+the 5-tuple 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+will be called a {\bf Transitional Configuration}
+when
+\bee
+\rm
+\item
+$~ \Delta_0^\xi ~$  denotes
+some 
+set of ``fully-bounded'' formulae, 
+\item
+$~L^\xi~$  denotes a 
+language that includes the logical symbols
+for ``$\,$0$\,$''$~$  ``$\,$1$\,$'',$~$ 
+``$\,$=$\,$'' and ``$\,\leq\,$'',
+\item
+$~B^\xi~$  
+denotes a {\bf ``Base Axiom System''} that is
+valid in the standard
+arithmetic model 
+and which is
+``$\Sigma_1^\xi$ complete'' (i.e. 
+able to prove every valid $\Sigma_1^\xi$ sentence),
+\item
+$~d~$  denotes some method of deduction, and 
+\item
+$~G~$  denotes a method for encoding  G\"{o}del numbers.
+\ene
+%%% 
+%%% 
+%%% {\rm Moreover, we will say such a configuration 
+%%% $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+%%% is a  $~$``$\Pi_1^\xi$''$~$
+%%% {\bf Transitional Configuration}.
+%%% iff all the axioms of $~B^\xi~$ can be written as
+%%% $\Pi_1^\xi$ sentences.}
+%%% 
+%%% 
+\eedd
+
+
+%%jsl  
+%%jsl  \noindent
+%%jsl  {\bf Example 1A. $~$} 
+%%jsl  This example will illustrate how one needs the full
+%%jsl  breadth of Definition \ref{xd+1x2}'s formalism.
+%%jsl  %%oo 
+%%jsl  %%oo  to appreciate
+%%jsl  %%oo the precise meaning of G\"{o}del's Second Incompleteness Theorem
+%%jsl  %%oo and its permitted exceptions. 
+%%jsl  %%oo 
+%%jsl  Let
+%%jsl  $~L^A~$  denote the language of arithmetic (whose two
+%%jsl  function symbols represent the addition and multiplication
+%%jsl  operations). 
+%%jsl  There are two 
+%%jsl  classes of $\Delta_0-$like formulae that are of
+%%jsl  interest in
+%%jsl  this example. They are defined below:
+%%jsl  \bed
+%%jsl  \item{  a. } The symbol $~\Delta_0^A~$
+%%jsl   will denote any 
+%%jsl  %$\Delta_0-$like 
+%%jsl  fully bounded
+%%jsl  formula that employs the addition and multiplication
+%%jsl  function symbol in an arbitrary manner.
+%%jsl  (In other words,  $~\Delta_0^A~$ is 
+%%jsl  the frequently employed 
+%%jsl  `arithmetic-bounded'' 
+%%jsl  definition
+%%jsl  which  is 
+%%jsl  discussed in the
+%%jsl  textbooks
+%%jsl  \cite{HP91,Ka91,Kr95}
+%%jsl  and is often denoted as ``$~\Delta_0~$''.)
+%%jsl  \item{  b. } The symbol $~\Delta_0^{A-}~$ 
+%%jsl  will denote the subset
+%%jsl  of  $\Delta_0^A$ formulae whose bounded quantifiers are disallowed
+%%jsl  from using the multiplication function symbol.
+%%jsl  In other words, the 
+%%jsl  multiplication function symbol is allowed to appear in any
+%%jsl  part of a $\Delta_0^{A-}$
+%%jsl  formula --- 
+%%jsl   except for being forbidden from appearing
+%%jsl  in the terms $~T~$ that define the ranges of its bounded quantifiers.
+%%jsl  \ennd
+%%jsl  %%dd 
+%%jsl  %%dd The remainder of paragraph below could be deleted, including 2 equations 
+%%jsl  %%dd 
+%%jsl  %%dd 
+%%jsl  The Equations \eq{ex1} and \eq{ex2} illustrate the
+%%jsl  essential
+%%jsl   difference
+%%jsl  between the  $\Delta_0^A$ 
+%%jsl  and  $\Delta_0^{A-}$ constructs. Thus, \eq{ex1} satisfies the first
+%%jsl  but not second condition on account of the presence of a
+%%jsl  multiplication symbol used by $~y\,$'s bounded quantifier. In contrast,
+%%jsl  \eq{ex2} satisfies both the  
+%%jsl  $\Delta_0^A$ 
+%%jsl  and   $\Delta_0^{A-}$ conditions because its only use of a multiplication
+%%jsl  function symbol lies
+%%jsl  {\it physically outside} the terms defining 
+%%jsl  the scope of
+%%jsl  its bounded
+%%jsl  quantifiers.
+%%jsl  \beq
+%%jsl  \label{ex1}
+%%jsl  \forall ~y~\leq ~ x*x ~~~~
+%%jsl  \forall ~z~\leq ~ y+y+x ~~~~~~ 
+%%jsl  x \, * \, (y+z) ~~=~~ x*y~+~x*z
+%%jsl  \enq 
+%%jsl  \beq
+%%jsl  \label{ex2}
+%%jsl  \forall ~y~\leq ~ x+x ~~~~
+%%jsl  \forall ~z~\leq ~ y+y+x ~~~~~~ 
+%%jsl  x \, * \, (y+z) ~\, =~\, x*y~+~x*z
+%%jsl  \enq 
+%%jsl  Similarly if $~\phi(x)~$ denotes \eq{ex1}'s formula, $~$
+%%jsl  then the sentence $~\forall ~x~~\phi(x)~$ is
+%%jsl  $\Pi_1^A$ 
+%%jsl  {\it but not also}
+%%jsl  $\Pi_1^{A-}$  --- because
+%%jsl    $~\phi(x)~$ satisfies 
+%%jsl  $\Delta_0^A$ {\it but not also}
+%%jsl  $\Delta_0^{A-}$.
+%%jsl  
+%%jsl  The fascinating aspect about this notation 
+%%jsl  convention
+%%jsl   is that
+%%jsl  it can be employed to help
+%%jsl  characterize
+%%jsl   the maximal reach 
+%%jsl  of the Second Incompleteness Theorem, as well as
+%%jsl  to formalize
+%%jsl   its
+%%jsl  permitted partial exceptions. Thus, \cite{ww0,ww2} showed that in
+%%jsl  the two cases where $~d~$ denotes either Herbrand Deduction
+%%jsl  or semantic tableaux deduction, there existed a logically valid
+%%jsl  $\Pi_1^A$ sentence
+%%jsl   $~V_d~$ such that no
+%%jsl  consistent
+%%jsl   axiom system
+%%jsl  $~\alpha~$ containing the sentence $~V_d~$ can prove a theorem
+%%jsl  affirming its own semantic tableaux and/or Herbrand consistency.
+%%jsl  In contrast, our  very recent paper \cite{wwollic} showed
+%%jsl  that a type of exception to the Herbrandized
+%%jsl  version of the Second Incompleteness Theorem did exist
+%%jsl  when one changed the paradigm from the
+%%jsl  study of 
+%%jsl  $\Pi_1^A$ 
+%%jsl  to $\Pi_1^{A-}$ 
+%%jsl  sentences !
+%%jsl  
+%%jsl  This result leads to the startling conclusion in 
+%%jsl  \cite{wwollic} that there exists two
+%%jsl  logically equivalent
+%%jsl  definitions of the axiom system 
+%%jsl  \jjsj , where one form of this axiom system
+%%jsl  satisfies the Herbrandized version of the Second Incompleteness
+%%jsl  Theorem and the other is an anti-threshold to the same effect.
+%%jsl  The intuition behind this highly counter-intuitive effect is that
+%%jsl  these two formalisms are 
+%%jsl  {\it unable to prove} that they are
+%%jsl  logically equivalent to each other $~$---$~$ although
+%%jsl  this logical equivalence does in fact hold!
+%%jsl  
+%%jsl  
+%%jsl  
+%%jsl  
+  
+
+
+%%oo \noindent
+%%oo {\bf Example 2. $~$} 
+%%oo The term
+%%oo \jjsj has denoted an axiom system that is similar to
+%%oo Peano Arithmetic except its induction scheme is confined
+%%oo to $\Delta_0^A$ formula 
+%%oo (using Example 1's notation).
+%%oo Several logic
+%%oo textbooks  
+%%oo \cite{HP91,Ka91}
+%%oo have  defined \jjsj as the union of 
+%%oo Robinson's 
+%%oo axiom system $~Q~$ 
+%%oo \cite{TMR53}
+%%oo with
+%%oo an induction scheme for  
+%%oo $\Delta_0^A$ formulae.
+%%oo 
+%%oo A very important 
+%%oo generalization of the Second Incompleteness Theorem for
+%%oo  \jjsj was discovered
+%%oo by Wilkie-Paris \cite{PW81,WP87}. They showed that the
+%%oo union of the formal system \jjsj with the added axiom that the
+%%oo exponent operation is a total function is unable
+%%oo to prove the Hilbert consistency of  an axiom system
+%%oo {\it even as weak as $~Q~~.~$} 
+%%oo Yet at the same time, Paris and Wilkie indicated in 1981
+%%oo that the generalization of this incompleteness result for
+%%oo Herbrand and semantic tableaux deduction was unknown.
+%%oo 
+%%oo %The Paris-Wilkie article \cite{PW81} predicted
+%%oo %in 1981 that
+%%oo %this topic would be ultimately seen as a very subtle issue.
+%%oo 
+%%oo In response to the 1981 Paris-Wilkie open question,
+%%oo  Adamowicz-Zbierski \cite{Ad2,AZ1} showed that \jjj $+ \Omega_1$ was unable
+%%oo to verify its Herbrand  consistency,
+%%oo and
+%%oo Willard \cite{ww0,ww2} 
+%%oo subsequently
+%%oo  expanded this result to
+%%oo show that
+%%oo the
+%%oo Second Incompleteness Theorem
+%%oo applied also to
+%%oo the standard textbook versions
+%%oo \cite{HP91,Ka91,Kr95} of
+%%oo \jjj 's axiomatization
+%%oo under
+%%oo essentially
+%%oo  semantic tableaux 
+%%oo and  Herbrand
+%%oo deduction.
+%%oo However at the same time,
+%%oo \cite{wwollic} demonstrated that there existed an
+%%oo unconventional axiomatization for \jjj ,
+%%oo that formally proves the same theorems as its
+%%oo conventional axiomatizations, 
+%%oo {\it but which
+%%oo  is an
+%%oo anti-threshold for the Herbrandized version of the
+%%oo Second Incompleteness Theorem}.
+%%oo 
+%%oo This anti-threshold effect is obviously 
+%%oo quite counter-intuitive because one would anticipate
+%%oo that two versions of an axiom system that prove the
+%%oo same set of theorems should have similar incompleteness
+%%oo threshold properties relative to a fixed method of deduction.
+%%oo However, the intuition behind \cite{wwollic}'s results is
+%%oo that two equivalent systems, called say $~\alpha_1~$
+%%oo and $~\alpha_2~$, may not be able to formally
+%%oo prove that $~$``$~\alpha_1~\cong~\alpha_2~$''$~$ even when this
+%%oo identity is formally correct. 
+%%oo In such a context, the main theorem in \cite{wwollic}
+%%oo demonstrates how two logically equivalent formal 
+%%oo versions of \jjsj
+%%oo can surprisingly have incompleteness properties that are
+%%oo polar opposites of each other.
+%%oo 
+%%oo The intuition behind \cite{wwollic}'s surprising effect
+%%oo is intimately connected to Definition \ref{xd+1x2}'s
+%%oo ``transitional'' notation convention. Using Example 1's
+%%oo notation, 
+%%oo \cite{wwollic}'s main
+%%oo  formalism relied upon an induction
+%%oo scheme that was centered around $~\Delta_0^{A-}~$
+%%oo rather than $~\Delta_0^A~$ formulae.
+%%oo It observed that either version of
+%%oo the \jjsj induction scheme proved an identical
+%%oo set of theorems. However,
+%%oo such
+%%oo  proofs can have an exponential
+%%oo difference in length under the paradigm of Herbrand deduction.
+%%oo It is as a consequence of this increase in proof length
+%%oo that \cite{wwollic} was able to establish that formally
+%%oo equivalent axiomatizations for \jjsj could have polar
+%%oo opposite incompleteness properties.
+%%oo 
+%%oo Moreover, this  boundary-like exception to the Second
+%%oo Incompleteness Theorem is 
+%%oo of further interest because
+%%oo \cite{wwollic}'s 
+%%oo system
+%%oo {\it was formally able} to prove the  theorem
+%%oo that integer-multiplication is a total function --- in a context
+%%oo where  \ep{totdefxm}'s totality statement
+%%oo {\it was not also retained } as an ``axiom'' of \cite{wwollic}'s 
+%%oo formal system.
+%%oo 
+%%oo 
+%%oo \bigskip
+%%oo 
+
+
+ %%%jsl \cite{ww93,ww97,ww0,ww1,ww2,wwlogos,ww5,ww6,wwapal}'s
+ %%%jsl results explaining their ontological significance
+
+
+%%% This  discussion will
+%%% help clarify the distinction
+%%% between the Hilbert and
+%%% tableaux-like deduction.
+
+% methods and their relationship to 
+%Artificial Intelligence and future computers.
+
+%\smallskip
+
+
+%% 
+%% PUT BELOW ????  !!!!PARAGRAPH BACK INTO TEXT LATER
+%%  
+%% This paper will first develop
+%% an umbrella formalism that can unify 
+%% \cite{ww93,ww97,ww0,ww1,ww2,wwlogos,ww5,ww6,wwapal,ww7}'s
+%%  diverse
+%% results. It will then construct
+%% a new interpretation of  
+%% these results.
+
+
+
+
+\bbdr
+\label{xd+1x3}
+The symbol ``Exp$(x)$'' 
+is often  used 
+to denote the {\it exponent function}.
+In this paper, 
+``E$(n)$'' will denote any physical
+type of term that represents the
+value of  
+ $~2^n~.~$ 
+{\it It is not  a functional operation.}
+Thus, if an axiom system
+$~\alpha~$
+recognizes 
+addition (but not exponentiation) as a total function then 
+ ``E$(n)$'' could formally represent
+the term $~$``$~1+1+ \, ... \, +1~$''$~$ (with
+$~2^n~$ repetitions of ``1'' $~).~$
+\eedd
+
+
+%%oo 
+%%oo {\it We emphasize that ``E'', unlike ``Exp'', is not a
+%%oo {\rm ``formal'' } function symbol.} 
+%%oo \eedd
+
+
+
+
+\bbdr
+\label{xd+1x4}
+Using the notation from
+Definitions \ref{xd+1x1},
+ \ref{xd+1x2} and \ref{xd+1x3}, let $~\Theta~$ denote
+a $\Pi_1^\xi$ 
+sentence
+$~\forall \, v_1~\forall \, v_2~...~\forall \, v_k~~~\phi(v_1,v_2,...v_k)~$
+(in a context where $~\phi~$ is $~\Delta_0^\xi~~)$.
+Then {\bf $~$Scope($\Theta,$N)$~$} will denote the
+logical sentence in \ep{scopede} 
+%%oo
+%%oo
+%%oo (which utilizes Definition \ref{xd+1x3}'s
+%%oo ``E$(N)$'' notation):
+%%oo
+%%oo
+\beq
+\label{scopede}
+\footnotesize
+\forall ~ v_1~ < ~E(N)~~\forall ~ v_2~ < ~E(N)~~ ...
+\forall ~ v_k~ < ~E(N)~~ ~~~\phi(v_1,v_2,...v_k)~
+\enq
+\parskip 0pt
+{\bf Special Note: $~$} In the degenerate case where the
+ $\Pi_1^\xi$ 
+sentence $~\Theta~$
+has no unbounded universal quantifiers (and it
+is thus $\Delta_0^\xi~~)$, our notation convention
+will quite naturally  treat
+$~$Scope($\Theta,$N)$~$
+as being logically equivalent to  $~\Theta~$
+when $N \, \geq \, 0.~~$
+(On the other hand, if  $N \, \leq \, -1~$ then
+$~$Scope($\Theta,$N)$~$ is
+always explicitly
+{\it undefined.)} 
+
+
+\eedd
+
+
+
+\bbdr
+\label{xd+1x5}
+A $~\Pi_1^\xi~$ 
+sentence $~\Theta~$ will be called$~$
+{\bf Good(N)} 
+$~$when
+ $~$Scope($\Theta,N)~$ is logically valid in the
+standard arithmetic model.
+Likewise, an axiom system $~\alpha~$ (all of whose
+axiom sentences $~\Psi_1,~\Psi_2,~...~~$
+are $~\Pi_1^\xi~$ ) will be called
+ {\bf Good(N)} 
+iff each of  $~\Psi_1,~\Psi_2,~...~~$ are
+Good(N).
+\eedd
+
+We will now introduce our first  main  definition:
+
+
+%%lics REPLACEMENT OF ABOVE SENTENCE
+%%lics
+%%lics
+%%lics We will now introduce the first of our three main  definitions:
+
+
+
+\bbdr
+\label{xd+1x6}
+%%oo 
+%%oo 
+%%oo Using Definition \ref{xd+1x2}'s
+%%oo notation,
+%%oo let
+%%oo the 5-tuple 
+%%oo 
+%%oo 
+Let$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+represent a  Transitional Configuration.
+Let $~\alpha~$ denote
+ any 
+recursively enumerable
+(r.e.) set of $\Pi_1^\xi$ sentences
+(called a {\bf $~$``Fiber''$~$}), and    
+$~F(\alpha)~$ 
+denote the union of the 
+axiom system $~B^\xi~$ with $~\alpha~$
+(called  a {\bf $~$``Fiber-System''$~$}).
+Let {\bf Bundle$(\xi)$} denote the
+set of all fiber-systems
+$~F(\alpha)~$ associated with $~\xi~.~$
+Then $~\xi~$
+%%oo 
+%%oo 5-tuple 
+%%oo 
+%% $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+will be called {\bf Empirically Stable} iff 
+every one of 
+Bundle$(\xi)$'s
+fiber systems $~F(\alpha_i)~$  
+satisfy the 
+%following 
+invariant:
+\bed
+\item[ $ 
+%% mmxmm 
+*~~$]
+%\begin{quote}
+If $ \, \Theta \, $ is a
+$\Pi_1^\xi$ theorem 
+derived
+from the
+axiom system $ \, F(\alpha_i) \, $ 
+ whose proof $~p~$ has a
+bit-length equal to $~L_p~$  and if
+all the 
+$\Pi_1^\xi$ 
+axioms in  $\, \alpha_i\, $ 
+are Good$(N)$ 
+then
+$\, \Theta\, $ must be automatically Good$(N-L_p+2)$.
+\ennd
+%\end{quote}
+\eedd
+
+{\bf Remark 1.} 
+The intuitive meaning of $~ 
+%% mmxmm 
+*~$
+is that it states that short proofs  will never produce errors
+concerning numbers of assuredly small size
+$~$---$~$ provided that these short proofs 
+use axiom sentences
+that are almost correct (in that they satisfy the
+Good$(N)$ property).
+We will later see in Appendix B three examples of configurations $~\xi~$
+that satisfy this condition.
+
+
+
+%%lics 
+%%lics 
+%%lics {\bf Clarification on Definition  \ref{xd+1x6}'s significance :}
+%%lics The intuitive meaning of $~ 
+%%lics %% mmxmm 
+%%lics *~$
+%%lics is that it states that short proofs  will never produce errors
+%%lics concerning numbers of assuredly small size
+%%lics $~$---$~$ provided that these short proofs 
+%%lics use axiom sentences
+%%lics that are almost correct (in that they satisfy the
+%%lics Good$(N)$ property).
+%%lics In order to  motivate 
+%%lics the significance of
+%%lics Definition \ref{xd+1x6},
+%%lics Appendix B will provide 
+%%lics three examples of 
+%%lics  transitional configurations
+%%lics $~\xi~$ which satisfy
+%%lics the above ``empirical stability'' criteria.
+%%lics For the sake of clarity, most 
+%%lics  transitional configurations
+%%lics $~\xi~$ {\it actually fail} to satisfy the invariant specified by 
+%%lics Definition \ref{xd+1x6}. The
+%%lics main reason why this definition
+%%lics is interesting is because we will show 
+%%lics that whenever  a configuration $~\xi~$ satisfies
+%%lics Definition \ref{xd+1x6}, it is possible to construct a 
+%%lics type of partial-albeit-not-full boundary-case-like
+%%lics evasion of the Second Incompleteness Theorem.  
+%%lics 
+%%lics Thus, Definition  \ref{xd+1x6} should be viewed as a criteria
+%%lics that is certainly awkward for most $~\xi~$ to satisfy 
+%%lics $~$---$~$ because
+%%lics they would then evade the 
+%%lics Second Incompleteness Theorem. However, it should not be
+%%lics viewed as criteria that is entirely intangible 
+%%lics $~$---$~$ because
+%%lics Appendix B will list three examples of $~\xi~$ satisfying
+%%lics this criteria and  also
+%%lics because it is desirable for 
+%%lics $~
+%%lics %% mmxmm 
+%%lics *\,$'s property
+%%lics  to hold 
+%%lics $~$---$~$ where
+%%lics  short proofs
+%%lics produce assuredly
+%%lics no worse than limited errors when their base axiom systems
+%%lics are almost correct.
+
+
+\bbdr
+\label{xd+1x7}
+Given an
+axiom system $~\beta~$
+and a transitional configuration
+$(  \Delta_0^\xi   ,   L^\xi   ,   B^\xi   ,   d   ,   G   )$
+(that is able to represent addition and
+multiplication as 3-way relations),
+the symbol View$(\beta,d)$
+will denote a $\Pi_1^\xi$ sentence that declares:
+\bed
+\item[ $~~$]   
+%% mmxmm 
+There is no proof 
+(using deduction method $   d   $)
+of 
+%%%
+%%%the ``falsity sentence''
+%%%
+0=1
+from the  union of
+the axiom system $~\beta~ $
+with $~this~$ added
+sentence  ``View$(\beta,d) \,$''
+(looking at itself).
+\ennd
+$~~~~~$Except for the requirement that
+View$(\beta,d)$
+has a $~\Pi_1^\xi~$ encoding,
+%% partial 
+analogs of
+View$(\beta,d)$ were discussed by Kleene in
+\cite{Kl38}. 
+%%%jsl 
+%%%jsl (Kleene's analog of 
+%%%jsl View$(\beta,d)$ 
+%%%jsl was built out of recursive function
+%%%jsl theory and the associated Kleene Fixed Point Theorem.)
+%%%jsl 
+%%%jsl 
+A proof that 
+View$(\beta,d)$ 
+can be {\it endowed precisely} with a
+$\Pi_1^\xi$ encoding is analogous to our earlier constructions from
+\cite{ww1,ww5,wwapal} and shall
+not be repeated here. Such a strengthening of 
+the prior Kleene-like
+notion, which we have called Faith$(\beta,d)$, 
+is significant because 
+View$(\beta,d)$'s declaration that
+{\it ``I am consistent''}
+%%% , similar to  View$(\beta,d)$, 
+carries much greater
+%semantic
+ meaning when it has a
+$\Pi_1^\xi$ (rather than a $\Pi_2^\xi$) encoding.
+\eedd
+
+
+
+\begin{theorem}
+\label{th1}
+\label{t1}
+If $\xi$ is  empirically
+stable then the 
+axiom 
+system
+$B^\xi+$View$(B^\xi,d)$
+is ``self-justifying''
+(using the nomenclature from page 1).
+%
+%%DEF1 (i.e. see Definition \ref{def1} ).
+\end{theorem} 
+
+%\bbastiny
+
+%%oo 
+%%oo \begin{theorem}
+%%oo \label{th1}
+%%oo Suppose that the
+%%oo the 5-tuple 
+%%oo $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+%%oo represents a  transitional configuration 
+%%oo which satisfies  Definition \ref{xd+1x6}'s
+%%oo Empirical Stability requirement.
+%%oo Let $~B^\xi+$View$(B^\xi,d)~$ denote the
+%%oo axiom system that is the union of 
+%%oo $~B^\xi~$ with the added sentence of View$(B^\xi,d)$.
+%%oo This axiom  system 
+%%oo satisfies both Parts (i) and (ii) of
+%%oo Definition \ref{def1}'s requirements for ``self justification''.
+%%oo \end{theorem} 
+%%oo 
+%%oo 
+
+
+
+%%%% 
+%%%% The proof of \thx{th1} 
+%%%% is sketched in
+%%%% Appendix A
+%%%% (in case some referees wish to examine it).
+%%%% This proof is based on hybridizing the sundry techniques appearing 
+%%%% our article \cite{ww93,ww97,ww1,ww5,ww6,wwapal,wwollic}.
+%%%% 
+
+
+
+\thx{th1} 
+is significant because 
+%it is known that 
+most 
+%consistent
+axiom systems $~\alpha~$ 
+have the property
+that the union of   $~\alpha~$ 
+with the added axiom 
+ View$(\alpha,d)$ is inconsistent.
+The  reason that  
+$~\alpha \, + \,$ View$(\alpha,d)$ is inconsistent,
+{\it for most typical} $(\alpha,d)$, is that the
+resulting system will typically satisfy
+Part-i$~$ {\it but not the equally important
+Part-ii$\,$} of Page 1's definition of ``self-justification''.
+It was 
+for this reason that
+ Kleene,
+Rogers  and 
+Jeroslow 
+\cite{Je71,Kl38,Ro67} 
+each warned 
+that analogs of 
+$~\alpha \, + \,$ View$(\alpha,d)$ were typically
+well-defined but useless (on account of their
+inconsistency).
+In contrast,
+\thx{th1} 
+shows  that the axiom
+system
+$~B^\xi+$View$(B^\xi,d)~$ 
+is 
+consistent (and thus also
+potentially useful)
+whenever $~\xi~$ satisfies 
+Definition \ref{xd+1x6}'s
+ ``empirical stability'' criteria.
+
+
+{\bf Proof of \thx{th1} :}
+Our justification of \thx{th1} will
+focus
+exclusively
+ on showing that 
+  $~B^\xi+$View$(B^\xi,d)~$ 
+is consistent (since 
+Definition \ref{xd+1x7}'s 
+formalism
+makes it quite easy to show that
+ $~B^\xi+$View$(B^\xi,d)~$
+satisfies the other parts of the definition of 
+Self-Justification).
+%
+%Also, our proof of \thx{th1} will
+%
+Thus, our discussion
+will 
+ presuppose
+that one of
+\cite{ww1,ww5,wwapal}'s encoding methodologies makes 
+available
+a $\Pi_1^\xi$ sentence $~\Psi~$ that formalizes
+Definition \ref{xd+1x7}'s 
+ {\it ``I am  consistent''}
+statement, called View$(B^\xi,d)$.
+This means that  $~\Psi~$ will denote 
+a $\Pi_1^\xi$ sentence 
+of the form
+``$~\forall ~x~~~\hat{\psi}(x)~$'' where $~\hat{\psi}(x)~$ is
+the particular $~\Delta_0^\xi$ 
+formula given below:
+\begin{quote}
+{\it ``The bit-string
+$x~$ fails to be a proof (using deduction method $d~)~$
+of $~0=1~$ from the axiom system that consists
+of the union 
+of the axiom system $~B^\xi~$ with the added sentence
+of View$(B^\xi,d)$.''}
+\end{quote}
+
+
+\noindent
+Assuming such an encoding of 
+ $  \hat{\psi}(x)  $ is available, we will now 
+formally
+prove \thx{th1}.
+Its justification will be a proof-by-contraction
+that begins with the temporary hypothesis
+ that
+ $  B^\xi+$View$(B^\xi,d)  $ is inconsistent.
+This temporary hypothesis implies that there must 
+exist a minimum-sized proof of $0=1$
+from the system  $  B^\xi+$View$(B^\xi,d), ~ ~$
+called say  $~p$.
+
+%%% .which we shall denote as $~p$.
+
+
+Since $ \, p \, $ is the smallest integer
+violating 
+$ \, \hat{\psi}(p) \, $ (and because $ \, L_p \, $ denotes the bit-length
+of $ \, p \, $), the sentence $ \, \Psi \, $
+must satisfy Definition \ref{xd+1x5}'s criteria of being
+Good$(L_p-1$). 
+This fact 
+in turn implies that 
+$~B^\xi+$View$(B^\xi,d)~$
+is also  Good$(L_p-1$) 
+(because
+all the axioms of $~B^\xi~$ are valid wffs under the
+standard model for the natural numbers and
+because the definitions of
+View$(B^\xi,d)$
+and $ \, \Psi \, $ 
+imply these two sentences are identical).
+
+Let us next use the notations that $~N\, = \, L_p-1~$
+and that $~\bot~$ represents just another way of writing
+the ``falsity'' sentence of ``$~0=1~$''.
+Thus,
+Definition \ref{xd+1x6}'s
+notion of ``empirical stability''
+implies 
+$~$that 
+ any $\Pi_1^\xi$ theorem $~\Phi~$
+which has a 
+proof $~q~$ of
+length $~L_q~$  from the
+axiom system 
+ $~B^\xi+$View$(B^\xi,d)~$ 
+must have the property that   
+ $~\Phi~$ is Good$(N-L_q+2).$
+
+Hence since all
+$\Delta_0^\xi$ formulae are degenerate forms
+of $\Pi_1^\xi$ formulae, 
+this
+%
+% the preceding paragraphs
+%
+invariant applies to 
+$~\bot~.~$ Thus since  $~\bot~$ has
+a proof $~p~$ (whose length is denoted as $L_p~~),~$
+the two identities of
+$~N=L_p-1~$ and $~L_q=L_p~$ imply
+that
+$~\bot~$ will certainly have 
+a goodness number
+of at least  $~L_p-1-L_p+2~=~1~$.
+
+%\bbasem
+
+Hence from
+Definition \ref{xd+1x5},
+one concludes that 
+Scope$( ~ \bot ~,~1~)~$ must be a
+logically valid sentence. 
+Moreover, the ``special note''
+(attached to Definition \ref {xd+1x4})
+% at the end of 
+%Definition \ref{xd+1x4}
+indicates that all $\Delta_0^\xi$
+sentences $~\Theta~$ 
+satisfy the
+{\it condition}
+that  $~\Theta~$ is logically equivalent to
+Scope$( ~ \Theta ~,~N~)~$ (for any integer $~N \geq 1~~).~~$
+Thus since $~\bot~$ 
+is a $\Delta_0^\xi$ sentence,
+we obtain that $~\bot~$ is logically equivalent to
+Scope$( ~ \bot ~,~1~)~,~$
+which the first sentence of this paragraph had
+categorized as being 
+``True''.
+
+However, the statement  
+ $~\bot~$ 
+(which is an abbreviation for ``0=1'' )
+is obviously false. Hence, our proof-by-contradiction
+is completed because the preceding paragraph
+established that 
+ $~\bot~$ 
+ was also true. 
+Thus, the axiom system
+ $~B^\xi+$View$(B^\xi,d)~$ must be consistent 
+because our proof has shown that if it was inconsistent
+then a contradiction would arise.  $~~\Box$
+
+
+%in order to avoid this contradiction. $~~\Box$
+
+{\bf Clarifying Comment : }
+Lest the reader harbor any doubts whether there actually exists
+ transitional configurations $~\xi~$ that
+actually satisfy the
+hypothesis of \thx{t1}, it should be noted
+that the formalism of this theorem was motivated
+by our earlier papers \cite{ww1,ww5,ww6,wwapal}
+$~$---$~$ which essentially implicitly used an analog of
+empirical stability without formally identifying 
+Definition \ref{xd+1x6}'s important generalizing and
+unifying
+ concept.  
+%%lics 
+%%lics ONE MORE SENTENCE IN ABOVE PARAGRAPH 
+%%lics 
+%%lics 
+%%lics We will return to this point later in
+%%lics \thx{t7}, which will give four formal examples of
+%%lics empirical stability.
+
+\bbdd
+\label{def9}
+Let
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+again denote a  5-tuple 
+which
+represents a  transitional configuration.
+This tuple will be defined to be 
+{\bf Inherently Incomplete}
+iff there exists {\bf no axiom system} $~\beta~$
+which satisfies both Parts (i) and (ii) of Page 1's
+definition  for ``self justification''
+ (under the deduction method $d~~)~$
+and which also satisfies the constraint 
+$~\beta~\supset ~ B^\xi~$.
+\eedd
+
+%\baselineskip =  0.99\normalbaselineskip 
+%% ?!?!
+
+
+\begin{theorem}
+\label{th2}
+\label{t2}
+If the transitional configuration
+$~\xi~$ is
+inherently incomplete then it 
+must 
+fail to satisfy
+ Definition \ref{xd+1x6}'s
+criteria $  
+%% mmxmm 
+*~$ for empirical stability.
+\end{theorem} 
+
+The proofs of Theorems \ref{t1} and \ref{t2} are roughly
+similar to each other because these two propositions
+are 
+apporximately
+contrapositives of each other.
+We will therefore omit proving \thx{t2}
+in this abbreviated extended abstract.
+
+
+%\thx{t2} is essentially the contrapositive of \thx{t1}.
+% Its proof is therefore similar and has been omitted.
+
+%%lics 
+%%lics {\bf Proof Sketch :}
+%%lics \thx{th2} is a
+%%lics fairly straightforward
+%%lics consequence of \thx{th1}.
+%%lics Essentially, these two propositions are 
+%%lics almost
+%%lics logically
+%%lics equivalent 
+%%lics because Theorems \ref{t1} and \ref{t2}
+%%lics are essentially 
+%%lics contrapositives of each other.
+%%lics In particular,
+%%lics  if \thx{th2} was false then we could
+%%lics construct a 
+%%lics transitional configuration
+%%lics $  (  \Delta_0^\xi   ,   L^\xi   ,   B^\xi   ,   d   ,   G   )  $
+%%lics which would be both inherently incomplete and empirically stable.
+%%lics The existence of such a tuple was shown to be infeasible
+%%lics by \thx{th1} (because the latter showed that
+%%lics every computationally stable 5-tuple 
+%%lics $  (  \Delta_0^\xi   ,   L^\xi   ,   B^\xi   ,   d   ,   G   )  $
+%%lics was accompanied
+%%lics by the
+%%lics axiom system 
+%%lics $ \, \beta \, =  \,  B^\xi+$View$(\beta,d)\,$
+%%lics satisfying parts (i) and (ii)
+%%lics of the definition of self-justification).
+%%lics Thus from \thx{th1}, we can immediately deduce
+%%lics via a proof-by-contradiction that  
+%%lics \thx{th2} must be valid. $~\Box$
+
+\medskip
+
+%%oo \noindent {\it Proof:} $~$
+In order
+to motivate Theorems \ref{th1} and \ref{th2},
+it should be noted that
+references 
+\cite{ww1}-- \cite{ww7} had
+explored  a large number of   generalizations
+and boundary-case exceptions for the
+Second Incompleteness Theorem.
+%%%  
+%%%  
+%%%  
+%%%  BELOW IS TOO BOISTEROUS
+%%%  
+%%%  including four papers that had appeared in
+%%%  the {\it Journal of Symbolic Logic} during
+%%%  2001--2006 and two papers that had appeared in
+%%%  the {\it Annals of Pure and Applied Logic} during 2006 and 2007.
+%%%  
+%%%  
+%%%  
+These papers did not explicitly use
+Definitions \ref{xd+1x6} and \ref{def9}'s notions
+of ``empirically stable'' and ``inherently incomplete''
+%transitional 
+configurations. However, several of the results
+from these papers
+can be reformulated using these two concepts
+(a point 
+that
+will be 
+later elaborated upon by the formal  examples
+given in Appendix B).
+
+
+We will now turn our attention to some 
+very
+central 
+issues that were not broached in any of our earlier articles 
+\cite{ww1}--\cite{ww7}, but which 
+are essential for understanding their main
+implications. Our  new results
+will be largely
+ related to fully
+exploring 
+the implications of
+Definition \ref{def10}'s 
+ExtendedArith$(\xi)$ construct.
+
+
+%%lics  BELOW PARAGRAPH Probably should replace above in JSL
+%%lics  Difference is below uses words lie ``epistemological'' and ontologial
+%%lics  
+%%lics  We will now turn our attention to some central epistemological
+%%lics  issues that were not broached in any of our earlier articles 
+%%lics  \cite{ww1}--\cite{ww7}, but which 
+%%lics  are essential for understanding their deepest
+%%lics  ontological
+%%lics  implications. Our main new results
+%%lics  in this article
+%%lics  will be largely
+%%lics   related to fully
+%%lics  exploring 
+%%lics  the implications of
+%%lics  Definition \ref{def10}'s 
+%%lics  ExtendedArith$(\xi)$ construct.
+
+
+%% 
+%% (They are thus partially  related to
+%% the machineries of
+%% Theorems \ref{th1} and \ref{th2},
+%% and the Theorems \ref{t6} and \ref{t7} will later
+%% provide formal examples illustrating this connection.)
+
+
+
+%%ddd  
+%%ddd  In particular
+%%ddd  from an abstract perspective,
+%%ddd  our earlier papers
+%%ddd  about self-justifying formalisms
+%%ddd  \cite{ww93,ww97,ww1,ww5,ww6,wwapal,wwollic}
+%%ddd  can be viewed
+%%ddd  as approaching their subject matters 
+%%ddd  by using an essentially similar
+%%ddd   2-part methodology.
+%%ddd  The first half of their approaches 
+%%ddd  differed from paper-to-paper and  can be viewed
+%%ddd  as showing that a variety of different types
+%%ddd  of 
+%%ddd  transitional 
+%%ddd  configurations 
+%%ddd  $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+%%ddd  satisfy Definition \ref{xd+1x6}'s criteria of being
+%%ddd  empirically stable.
+%%ddd  The second phase of their proof constructions 
+%%ddd  can be viewed as essentially applying
+%%ddd  \thx{th1}'s formalism to then conclude that
+%%ddd  the resulting axiom system was self-justifying.
+%%ddd  Thus, \thx{th1} isolates a common step that was implicitly
+%%ddd  often used
+%%ddd  in the second part of the constructions in these articles
+%%ddd   (except for a minor
+%%ddd  caveat given in footnote \footnote{Some definitions of
+%%ddd  consistency are stronger than others because they
+%%ddd  may for example assert the non-existence of a proof
+%%ddd  of two contradictory sentences, instead of the non-existence
+%%ddd  of a proof of 0=1. A 
+%%ddd  significantly
+%%ddd   more elaborate construction will be
+%%ddd  needed in these latter cases.} ).
+%%ddd  
+%%ddd  In order to provide a better handle on this point,
+%%ddd  the Appendix B 
+%%ddd  provides a 2-page summary of
+%%ddd  \cite{ww93,ww97,ww0,ww1,ww2,wwlogos,ww5,ww6,wwapal,wwollic,ww7}'s
+%%ddd  work, illustrating
+%%ddd   four??? examples of 
+%%ddd  different
+%%ddd  self-justifying
+%%ddd  axiom systems
+%%ddd  and  three??? examples of 
+%%ddd  new generalizations of the Second Incompleteness
+%%ddd  Theorem 
+%%ddd  that enable one to measure the inherent limitations
+%%ddd  associated with self-justification.
+%%ddd  %Similar to Appendix A, the 1-page exposition in Appendix
+%%ddd  %B can be either read or omitted by the reviewers of this paper.
+%%ddd  {\it Irregardless of whether or not
+%%ddd  the reader chooses to examine or omit
+%%ddd  the 2-page???? discussion in 
+%%ddd   Appendix B,} we recommend that the reader
+%%ddd  first examine the
+%%ddd  remainder of this section
+%%ddd  before viewing Appendix B. 
+%%ddd  This is because the foundational significance of
+%%ddd  Definitions \ref{xd+1x6}'s notion
+%%ddd  of  empirically stability will become more apparent
+%%ddd  only after one examines the statements of Theorems
+%%ddd  \ref{t3}, \ref{th5} and \ref{newt6}. 
+
+
+\bbdr
+\label{def10}
+Let $~\xi~$ denote a
+transitional configuration.
+Also,
+let
+us recall that 
+Definition \ref{xd+1x6}
+ defined
+the set 
+Bundle$(\xi)$, its ``fibers''
+$~\alpha_1,~\alpha_2,~\alpha_3,~...~$ 
+and their ``fiber-systems'' 
+$~F(\alpha_i)~.~$
+In this context, the following 
+notation is used:
+\bee
+\rm
+\item
+{\bf ConsBundle$(\xi)$} will denote the set of those fibers
+$~\alpha_1,~\alpha_2,~\alpha_3,~...~,~$ belonging to
+Bundle$(\xi)$ such that
+$~F(\alpha_i)~$ is a consistent axiom system.
+
+\smallskip
+
+\item
+{\bf SimpleArith$(\xi)$} will denote the 
+union of all the axiom systems of the form 
+$~F(\alpha)~$ where
+$~\alpha \, \in \,$ConsBundle$(\xi)$.
+
+\smallskip
+
+\item
+{\bf SysView$(\beta,d)\,~$} will denote an axiom system
+that consists of the union of the  system $~\beta~$
+with 
+Definition \ref{xd+1x7}'s
+ added 
+$~\Pi_1^\xi~$ sentence of 
+$~$View$(\beta,d)$.
+
+\smallskip
+
+\item
+{\bf ExtendedArith$(\xi)$} will denote the 
+union of all the axiom systems using the
+canonical form of 
+$~$SysView$[ \, F(\alpha)\, ,d]~$ where
+$~\alpha \, \in \,$ConsBundle$(\xi)$.
+\ene 
+\eedd
+
+{\bf Remark 2. $~$} At an intuitive level,
+Definition \ref{def10}'s two axiom systems of
+ SimpleArith$(\xi)$ and  ExtendedArith$(\xi)$
+should be viewed as axiom systems 
+whose formal complexity lies only 
+{\it slightly above} the threshold of 
+recursively enumerable
+ (r.e.) axiom systems.
+This is because the individual fibers that are the subcomponents
+of these bundled systems are  r.e. 
+$~$However
+%t the set 
+ConsBundle$(\xi)$, {\it viewed as the set of
+G\"{o}del numbers} for the ``fibers'' of
+$~\alpha_1,~\alpha_2,~\alpha_3,~...~~,~$ 
+has the property that it
+{\it is not} r.e. 
+$~$---$~$ although
+it is the complement of an r.e. set.
+Thus, the two formal axiom systems 
+ SimpleArith$(\xi)$ and  ExtendedArith$(\xi)$ 
+fail to be r.e. 
+$~$---$~$ although they do provide a 
+%
+%%tantalizing 
+%
+technique for
+formalizing how a Thinking Being, using 
+recursive
+ axiom systems
+{\it at each finitized stage,} will have its behavior
+(in the limiting case where time approaches infinity)
+ transcend 
+a {\it purely} r.e. system
+on account of its 
+trial-and-error experimentations.
+
+
+\medskip
+
+
+{\bf Added Clarifying Comment: }
+The  behaviors of 
+ExtendedArith$(\xi)$ 
+and its more naive cousin  SimpleArith$(\xi)$ 
+are
+actually complicated to analyze. This is
+because \thx{t9} will show their formalisms
+can be ``quasi-simulated'' by a computer up to
+a tiny infinitesmal $ \, \epsilon \,$ factor, despite their non-r.e.
+nature. This result  suggests one
+needs to be cautious in dismissing these 
+two
+systems
+as being beyond formal realization. Also,
+Theorem 5b will show that if $\xi$ is
+empirically stable, then  
+ SimpleArith$(\xi)$ and  ExtendedArith$(\xi)$  contain
+%formally 
+the
+same set of axioms (when time runs to infinity) $~$---$~$
+although only the latter is
+comprised solely of self-justifying systems during the intermediate
+stages of its construction.
+
+
+\begin{theorem}
+\label{t3}
+If the  transitional configuration of 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+satisfies  Definition \ref{xd+1x6}'s
+Empirical Stability requirement
+then 
+\bee
+\parskip 1pt
+%\rm
+\item 
+ $~F(\alpha_i)~$ will be consistent if and only if
+$\,$SysView$(  F(\alpha_i)   ,   d  )~$ is consistent.
+\item 
+For an arbitrary integer $N$, the axiom system
+ $~F(\alpha_i)~$ will 
+satisfy the Good$(N)$ condition
+ if and only if
+$\,$SysView$(  F(\alpha_i)   ,   d  )~$ 
+satisfies  Good$(N)$.
+\item 
+All the axioms of 
+ $~F(\alpha_i)~$ will be valid in standard model of the natural numbers if
+ and only if the same is true for  
+$\,$SysView$(  F(\alpha_i)   ,   d  )$. 
+\ene
+\end{theorem} 
+
+
+{\bf Proof of Claim (1) of \thx{t3} :$~$}
+The justification of Claim 1's
+statement in the $~\Leftarrow~$ direction
+is trivial because  
+ $~F(\alpha_i)~$ 
+is a subset of the system
+SysView$(\, F(\alpha_i) \, , \, d \,).~$
+Therefore, our discussion will focus exclusively
+on verifying
+ Claim (1)'s 
+assertion in the $~\Rightarrow~$ direction.
+%is more subtle. 
+%% 
+%% It
+%% will  require 
+%% applying  \thx{th1}'s machinery.
+%% In particular,  
+%% 
+
+
+The hypothesis of 
+ Claim (1)'s statement 
+in the  $ \, \Rightarrow \, $ direction
+specifies that $ \, F(\alpha_i) \, $
+is consistent. Also,
+the base-axiom system
+$ \, B^\xi \, $ must
+be $\Sigma_1^\xi$ complete and 
+have 
+all its axiom-sentences being valid in
+the standard arithmetic model 
+(on account of Part 3 of
+Definition \ref{xd+1x2}'s requirements for
+transitional configurations).
+Since  $ \, F(\alpha_i) \, $ is defined to be the union of
+$ \, B^\xi \, $ with the added axioms of $ \, \alpha_i \, $ and since all
+the axiom sentences in the fiber $ \, \alpha_i \, $ are
+$ \, \Pi_1^\xi \, $ sentences, the combination of these
+facts implies
+(see footnote \footnote{\f22 The
+point is that if some $\Pi_1^\xi$ sentence $~\Phi~$
+failed to be valid under the
+standard model of the natural numbers then $~F(\alpha)~$
+would become inconsistent due to the fact that
+$B^\xi$ is $\Sigma_1^\xi$ complete. 
+In a context where $~\alpha \, \in \,$ConsBundle$(\xi)$,
+the latter can of course cannot occur. } )
+%%lics 
+%%lics 
+%%lics OLD THIRD SENTENCE IN FOOTNOTE
+%%lics 
+%%lics Hence to avoid this
+%%lics contradiction, every
+%%lics  $\Pi_1^\xi$ sentence $~\Phi~$
+%%lics must be valid under the
+%%lics standard model of the natural numbers. } )
+%%lics 
+%%lics 
+that all  $~\alpha_i$'s $\Pi_1^\xi$ 
+formulae
+are also valid
+under the standard model
+of the natural numbers. Hence, our proof of Claim (1)
+may begin with the presumption that all the axiom
+sentences in  $~F(\alpha_i)~=~B^\xi \, \cup\, \alpha_i~$
+are valid in the standard model.
+
+This fact implies
+that
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, F(\alpha_i) \, , \, d \, , \, G \, )~$
+must be  another transitional configuration
+(because 
+ $~F(\alpha_i)~=~B^\xi \, \cup\, \alpha_i~$
+is valid in the standard model and
+the tuple
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+was a transitional configuration).
+Moreover, the 
+footnote \footnote{\f22  Using 
+Definition \ref{xd+1x6}'s
+notation,
+this is because one can develop an
+injective mapping from the fibers of
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, F(\alpha_i) \, , \, d \, , \, G \, )~$
+into the fibers 
+of 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+so that the fact that the latter satisfies 
+Definition \ref{xd+1x6}'s invariant of $ 
+%% mmxmm 
+*~$ 
+trivially implies
+the former also satisfies this invariant.
+Hence from this simple mapping argument, one 
+%
+%% trivially
+%% 
+obtains that 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, F(\alpha_i) \, , \, d \, , \, G \, )~$
+must be empirically stable
+because $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$ was
+empirically stable.}   
+shows that
+the empirical stability
+of the latter configuration implies the former is
+also empirically stable. 
+%% 
+%% Hence from this simple mapping argument, one 
+%% %
+%% %% trivially
+%% %% 
+%% obtains that 
+%% $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, F(\alpha_i) \, , \, d \, , \, G \, )~$
+%% must also be empirically stable.}  ).
+%% 
+%%%% 
+%%%% 
+%%%% must satisfy the same empirical stability criteria
+%%%% as 
+%%%% $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$.} ).
+%%%% 
+%%%% 
+Thus by applying \thx{th1}'s machinery to 
+the configuration 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, F(\alpha_i) \, , \, d \, , \, G \, )~,~$
+it  immediately follows that 
+$~F(\alpha_i)+ $View$(F(\alpha_i),d)~$
+is consistent. The latter observation completes our
+proof of Claim (1) since
+ under
+our 
+employed
+nomenclature
+``$~F(\alpha_i)+ $View$(F(\alpha_i),d)~$''
+is the same system as
+``SysView$(F(\alpha_i),d)$''.
+ $~~~\Box$
+
+
+{\bf Proof of Claim (2) of \thx{t3}}:
+%
+%%%%% (whose statement 
+%%%%%appeared on Page ??) :$~$
+%
+Let $~N_1~$ and $~N_2~$ denote the respective goodness
+numbers of 
+ $~F(\alpha_i)~$ 
+and SysView$(F(\alpha_i),d)~$.
+If  SysView$(F(\alpha_i),d)$ is consistent, then it
+is obvious 
+(from Claim 1)
+that  $N_1  =  N_2  =  \infty$,
+and our proof that  $~N_1 \, = \, N_2 ~$ is trivially done.
+Therefore
+to finish our proof,
+we will focus on  the 
+alternate more complicated
+case where
+ SysView$(F(\alpha_i),d)~$ 
+is inconsistent. 
+
+
+In this
+event, let $~p~$ denote the minimal 
+sized
+proof of $~0=1~$
+from  SysView$(F(\alpha_i),d)~$. Let $~L_p~$
+denote the bit-length of this proof.
+Since View$(F(\alpha_i),d)~$ is the only
+axiom  that belongs to the system
+SysView$(F(\alpha_i),d)~$ but not also to
+ $~F(\alpha_i)~,~$ it  follows
+that $~N_2 \, = \,$Min$(N_1,L_p-1)~.~$
+Hence to show that   $~N_1 \, = \, N_2 ~,~$
+we need to merely establish that 
+$~~L_p ~ \geq ~ N_1 \, + \, 1.~~~~~~~~~~\,\axst $
+  
+
+
+
+The proof of 
+$ \, \axst \,$'s inequality
+ will be
+similar to \thx{th1}'s proof.
+We will thus only sketch it. Let
+$ \, \bot \, $ again denote the 
+falsity sentence ``$ \, 0=1 \, $''.
+Then since the hypothesis of \thx{t3}
+indicated that 
+ $ \, (\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, ) \, $
+is empirically stable, it again follows that
+$   \bot   $ 
+is a Good$(N_2-L_p+2)$ sentence. 
+Since  $   N_2   =  $Min$(N_1,L_p-1)   ,   $
+it follows that if $ \,  \axst \, $
+ was false
+then $\, \bot \,$ would have a goodness number $\, \geq \, 1$.
+We already saw during the proof of
+\thx{th1} that this is impossible
+(because it would imply $\, \bot \,$ would be
+simultaneously true and false).
+Thus,
+$ \,  \axst \, $
+must be valid, 
+in order to avoid this contradiction.
+Hence, the validity of $ \,  \axst \, $
+combined with the observations 
+from the prior
+paragraph completes our proof of Claim (2). 
+  $\Box$
+
+
+
+{\bf Proof of Claim (3) of \thx{t3}}:
+Since all the axioms of
+ $~\,$SysView$(F(\alpha_i),d)  -  B^\xi~ \,$ are $~\Pi_1^\xi~$ sentences, 
+we may apply the degenerate version of 
+ Claim (2) of \thx{t3}  where $N  =  \infty$
+to verify  Claim (3).   $~\Box$
+
+
+%%% \baselineskip =  1.02\normalbaselineskip 
+%%%  !?!?
+
+
+\begin{theorem}
+\label{t4}
+In contrast, if 
+$~\xi~$ 
+satisfies Definition \ref{def9}'s inherent incompleteness criteria
+then none of \thx{t3}'s three claims
+do
+hold.
+\end{theorem} 
+
+{\bf Proof:} $~$ To appear in a longer version of this paper
+
+\medskip
+
+%%lics 
+%%lics {\bf Proof Sketch} $~$
+%%lics Let
+%%lics $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~$
+%%lics denote the 
+%%lics  5-tuple associated with $~\xi ~.~~$
+%%lics Also, let
+%%lics $~\Psi~$ denote any $~\Pi_1^\xi~$
+%%lics  sentence that is valid under
+%%lics the standard model of the natural numbers,
+%%lics and $~\alpha_\psi~$ denote the  fiber that contains
+%%lics only this single sentence of  $~\Psi~$. In this case,
+%%lics we can show that the   inherent incompleteness
+%%lics of  $~\xi~$ will imply that each 
+%%lics the three invariants (1)--(3) 
+%%lics of \thx{t3} fail to be valid for the case of
+%%lics $~F(~\alpha_\psi \,) \,$'s instance.
+%%lics 
+%%lics 
+%%lics In particular,  
+%%lics the inherent
+%%lics incompleteness of $~\xi~$ implies that every extension of
+%%lics $~ B^\xi ~$ that contains
+%%lics an ``I am consistent'' axiom
+%%lics must be inconsistent.
+%%lics Thus,
+%%lics $~$SysView$(  F(\alpha_\psi)   ,   d  )~$ must 
+%%lics be inconsistent
+%%lics because it contains 
+%%lics such
+%%lics an ``I am consistent'' axiom.
+%%lics This shows that Invariant (1) is broken, since 
+%%lics $~F(~\alpha_\psi ~) ~$ 
+%%lics was consistent (due to $~\Psi\,$'s validity).
+%%lics Likewise,  Invariant (2) is broken because the
+%%lics preceding observations imply that 
+%%lics $~F(~\alpha_\psi ~) ~$ has 
+%%lics a
+%%lics goodness number of $~\infty~$ (on account
+%%lics of its consistency) {\it $~$whereas$~$} 
+%%lics $\,$SysView$(  F(\alpha_\psi)   ,   d  )~$ must have
+%%lics a finite goodness number on account of its inconsistency.
+%%lics Finally,  Invariant (3)'s if-and-only-if
+%%lics statement is broken because the preceding discussion
+%%lics implies that $~F(~\alpha_\psi ~)$ 
+%%lics $~$---$~$
+%%lics but not also $~$SysView$(  F(\alpha_\psi)   ,   d  )~$ 
+%%lics $~$---$~$
+%%lics has all its axiom sentences being valid under
+%%lics the standard model of the natural numbers. $~~~\Box$
+%%lics 
+%%lics \bigskip
+
+
+Some notation is 
+needed to help begin 
+deciphering  the more subtle
+%%lics   
+%%lics I decided to leave``epistemological'' in draft
+%%lics
+epistemological 
+implications
+of Theorems
+\ref{t3} and \ref{t4}.
+For any 
+given r.e. axiom system $\alpha$,
+let $~\mho(\alpha,d)~$  denote
+the following classic
+$~\Pi_1~$
+G\"{o}del sentence:
+\begin{quote}
+{\bf ``There is no proof of {\it `this sentence'} from the
+axiom system $~\alpha~$ using $~$d's deduction method.''}
+\end{quote}
+G\"{o}del's 
+seminal 1931 paper \cite{Go31} showed
+how if $  \alpha  $ is consistent and
+if $  d  $ is any conventional
+deduction method, then  
+$  \mho(\alpha,d)  $ 
+must be both true and improvable from $  \alpha  $.
+Thus even if one begins with the assumption
+that the cogitations
+of a computer (and  also possibly of a human) obey
+the general framework of Church's Thesis, the example of
+ $~\mho(\alpha,d)~$  illustrates that it is
+difficult to isolate a single r.e. axiom system that is responsible
+for such cogitations. This is because if one begins with the initial
+assumption that an axiom system $~\alpha~$ represents 
+maximum capacity of
+a thinking being $~T~$ then 
+$~\alpha \, + \, \mho(\alpha,d)~$
+would represent a properly stronger axiom system 
+that the same thinking being could 
+also
+use (assuming that $~T~$
+has access to an infinite sized memory space and has an infinite
+amount of time available to cogitate). We will call this 
+near-paradoxical problem the {\bf Identity Dilemma}.
+
+There are many 
+straightforward possible solutions to this 
+dilemma. One resolution would question whether the 
+preceding paragraph could properly hypothesize
+that a
+thinking
+being
+ $~T~$  {\it can  theoretically} have access to an infinite
+amount of
+memory space and  time. Another
+line of inquiry would question whether a thinking being $~T~$
+is capable of formally identifying the precise axiom system
+$~\alpha~$ it is using (i.e. if $~T~$ can not identify $~\alpha~$
+then it certainly is awkward for it to {\it formally identify} the 
+alternate system $~\alpha \, + \, \mho(\alpha,d)~$ that is
+stronger
+than $~\alpha~~).$
+
+A third avenue for resolving the 
+Identity Dilemma rests on  presuming
+that a  thinking being $~T~$
+ can be {\it abstractly viewed}
+as using a countably infinite ``bundle'' of different
+r.e. axiom systems
+$~\alpha_1 \, , \,\alpha_2 \, , \,\alpha_3 \, , \,... ~$
+where some of the $~\alpha_i~$ are consistent and others are inconsistent.
+Over the course of an infinite number of steps of time, the
+inconsistent $~\alpha_i~$ will be eventually weeded out
+by a trial-and-error process. Thus,
+the subset of the axiom systems that survives this infinite
+weeding out process 
+ can be {\it abstractly viewed} as formally representing the
+  cogitation-capacities of the 
+ thinking being $~T~$.
+
+We will use the term {\bf ``Backtrack Solution''} to refer to
+this third type of method for resolving the Identity Dilemma.
+This method is analogous to  ``Backtracking''
+in Artificial Intelligence, where a false temporary hypothesis
+is allowed to be
+{\it provisionally}
+ entertained 
+$~$---$~$ {\it provided there exists a computational machinery available
+to discover such inconsistencies and withdraw them.}
+
+
+
+
+
+
+
+%%lics  REMOVED NEXT SENTENCE FROM PARAGRAPH ABOVE
+%%lics  
+%%lics  
+%%lics  
+%%lics  The concept of ``Backtrack'' is obviously analogous to similar
+%%lics  methods for withdrawing false assumptions
+%%lics  in experimental
+%%lics  trial-and-error logics.
+%%lics  According to Putnam \cite{Pu65}, logicians as early as Mostowski
+%%lics  were interested in studying trial-and-error experimentation.
+
+
+%%% Our interest in trial-and-error experimentation was initially
+%%% stimulated by Putnam's paper \cite{Pu65}, which approached
+%%% this subject in a slightly different manner
+%%% 
+%%% 
+%%% One well-known early paper concerning this subject was
+%%% written by Putnam \cite{Pu65}.
+
+
+
+Part of the reason  some
+type of trial-and-error 
+or backtracking
+ logic is tempting
+is that they closely parallel the perspective of
+psychologists and biologists about the
+ontological origins of human thought. 
+Thus,
+psychologists have viewed
+learning  as
+an analogous  trial-and-error experimentation
+process (that allows for the correcting of
+{\it deliberately-allowed}
+ temporary errors).
+Similarly, biologists have viewed
+the physiological structure of the human brain
+as a descendant of a
+4-billion year Darwinian evolutionary process
+that
+constituted 
+ a type of
+elaborate
+  trial-and-error  process $~$---$~$
+which favored adaptive mutations to prevail.
+
+\baselineskip = 0.99 \normalbaselineskip 
+\bbg
+\parskip 0  pt
+
+Within this context,
+SimpleArith$(\xi)$  and
+ExtendedArith$(\xi)$ can be viewed as being 
+{\bf rough-and-crude} approximations of how the mechanics of
+either an evolving
+ Darwinian system or a psychological Learning formalism
+can gradually expand
+its knowledge-base through experimentation.
+Also in this context, 
+ \thx{t3} illustrates three respects where the more elaborate
+ExtendedArith$(\xi)$  system is preferable over
+SimpleArith$(\xi)$. This is 
+essentially
+because one can develop a one-to-one
+correspondence between the latter's 
+ $~F(\alpha_i)~$ fibers and the former's 
+$\,$SysView$(  F(\alpha_i)   ,   d  )~$ 
+fibers 
+$~$---$~$
+such that the $\,$SysView$(  F(\alpha_i)   ,   d  )~$ 
+systems are stronger than the 
+ $~F(\alpha_i)~$ systems as well as being additionally
+self justifying.
+
+
+For the sake of clarity, 
+\thx{t3}'s boundary-case exception
+to the Second Incompleteness Theorem applies 
+{\it only to} the
+case where $~\xi~$ is an empirically stable configuration.
+Thus,
+\thx{t4} indicated that its
+formalism
+does not 
+apply to inherently incomplete $~\xi~$.
+Nevertheless within a setting where 
+ExtendedArith$(\xi)$ 
+and its more naive counterpart, $~$called
+SimpleArith$(\xi)$,
+$~$roughly approximate how
+a formal system  learns via experimentation, our new results
+lead to a new interpretation of the meaning of the
+Second Incompleteness Theorem.
+$~$Especially
+in a context where Section \ref{concrete}
+shall formalize
+{ how a computer
+can  quasi-simulate}
+up to tiny  ``$~\epsilon~$ size''
+infinitesmal error factors
+the non-recursive functionalities of 
+ExtendedArith$(\xi)$'s logic, $~$\thx{t3}'s 
+partial evasion of the
+Second Incompleteness 
+using $\,$SysView$(  F(\alpha_i)   ,   d  )\,$
+is quite pleasing.
+
+%%%%%enticing. 
+
+\newpage
+
+\begin{theorem}
+\label{t5}
+Three properties of every transitional configurations $~\xi~$ are that:
+%%%  
+%%%  
+%%%  SimpleArith$(\xi)$ and  ExtendedArith$(\xi)$ 
+%%%  satisfy the following 
+%%%  four ???? 
+%%%  invariants:
+%%%  
+%%%  
+\bed
+\parskip 0pt
+%\rm
+\item[  a.  ]
+Let Target$(\xi)$
+ denote the union of $~\xi\,$'s base-axiom system
+$~B^\xi~$ 
+together
+with  of all the logically valid
+$\Pi_1^\xi$ sentences. In this notation, the set of formal
+axiom sentences belonging to
+ SimpleArith$(\xi)$ is 
+ Target$(\xi)$.
+\item[  b.  ]
+If $~\xi~$ is empirically stable then 
+ Target$(\xi)$  also represents
+ ExtendedArith$(\xi)$'s set of formal
+axiom sentences (although  SimpleArith$(\xi)$ 
+and   ExtendedArith$(\xi)$ do use 
+quite
+different types of intermediate
+stages to construct  Target$(\xi)~~)$. 
+\item[  c.  ]
+On the other hand,
+if $~\xi~$ is inherently incomplete then  
+%% the system
+ ExtendedArith$(\xi)$ is forced to be inconsistent.
+\ennd
+\end{theorem}
+
+\thx{t5} is a consequence of Theorems \ref{t1} -- \ref{t4}, whose
+formal proof appears in Appendix A. The claim (b) of \thx{t5}
+is a bit complicated to interpret because it indicated that
+the final set of axioms belonging to the two axiom systems
+SimpleArith$(\xi)$ 
+and   ExtendedArith$(\xi)$ 
+are identical after the march of an infinite
+number of steps
+(when $~\xi~$ is empirically stable).
+ This does not mean these two systems have similar
+properties at finite states of time, since only the latter
+system is built 
+exclusively
+out of sub-component parts that are self-justifying.
+  
+\smallskip
+
+%%lics CHANGE smallskip to bigskip to HIGHLIGHT below statement's importance
+
+{\bf Remark 3 (on the nature of ``instinctive faith''):} $~$
+Let        the term {\bf ``I-Faith''} to refer to the
+following invariant:
+\begin{quote}
+$**~~$
+When a human uses an axiom system
+$ \, \beta \, $ to cogitate,
+{\it he presumes 
+%%lics that 
+$ \, \beta \, $ is consistent
+during the period 
+when  $ \, \beta \, $ is used to cogitate
+$ \, $---  $ \, $even if the 
+human  allows for the
+provisional
+contingency that   $ \, \beta \, $ may be inconsistent
+at the same time.}
+\end{quote}
+The fascinating aspect about ExtendedArith$(\xi)$
+is that it
+can explain how 
+axiom systems can support certain  partial
+{\it albeit-not-full} understandings
+of their own internal consistency
+by formalizing $~** \,$'s notion of ``I-Faith''.
+Thus, Items (1) -- (4)  illustrate
+ExtendedArith$(\xi)$'s ability 
+to 
+{\bf formally simulate} I-faith {\it in a very detailed
+and exact manner:}
+\bee
+\item 
+The perhaps key point is that  ExtendedArith$(\xi)$ 
+can  formalize
+{\it in a very precise 
+%%lics and exacting 
+manner} $\, ** \,$'s {\bf dualistic} 
+characterization of
+the nature of  ``I-faith''.
+Thus, the {\it instinctive faith} in one's own consistency
+is formalized by 
+$~$View$(\alpha,d)$'s 
+ {\it ``I am  consistent''} axiom and the allowed {\it ``contingency''}
+in $~**~$ that the fiber
+$\,$SysView$(  F(\alpha_i)   ,   d  )~$ may turn out to be inconsistent
+is formalized by the manner in which the 
+ExtendedArith$(\xi)$ 
+constitutes an experimental logic that {\it meanders}
+between the sundry fiber-elements that belong to its ``bundle''
+of fibers.
+\item 
+{\bf A related point} is that 
+\thx{t9} in
+the next section 
+%%lics of this article 
+will
+show how a  computer can ``near-simulate'' the
+properties of the axiom system 
+ExtendedArith$(\xi)$ $~$---$~$
+{\it despite the fact that the set of proper axioms belonging
+to ExtendedArith$(\xi)$ is not  r.e. .}
+This fact will
+lend a very precise
+ meaning to 
+Item (1)'s
+phrase about 
+{\it ``meandering
+between''}
+         fibers $~$(by using a type of
+analog of Artificial Intelligence's notion
+of ``Backtracking'').
+%%lics  
+%%lics A possible altenate JSL ending that probably should not be used. 
+%%lics  
+%%lics $~$---$~$ as Section \ref{new4} will explain.
+\item 
+A further point is that the 
+ {\it ``I am  consistent''} axioms of 
+ExtendedArith$(\xi)$,
+called $~$View$(\alpha,d)$,
+ were shown by \thx{t3} to be 
+{\it never problematic} because
+\thx{t3}
+ demonstrated that  
+ $~F(\alpha_i)~$ and
+$\,$SysView$(  F(\alpha_i)   ,   d  )~$ are equi-consistent
+and also have identical goodness numbers. (Thus,
+%
+% unlike
+%\thx{t4}'s paradigm where $~\xi~$ is allowed to be empirically
+%unstable,
+%
+%
+\thx{t3} demonstrated that 
+ExtendedArith$(\xi)$'s  {\it ``I am  consistent''} axioms are
+{ never troublesome} when $\xi$ is empirically stable---due 
+%%lics REPLACE --- WITH BIGGER SPACED $~$---$~$ IN JSL DRAFF
+to these dual effects).
+\item
+Moreover, Theorem 5c's
+negative
+result shows that
+%%lics  that  
+ExtendedArith$(\xi)$'s support for $\, ** \,$
+is {\it close} to being 
+  a maximal result, since 
+it
+{\it collapses} when $\xi$ 
+is allowed to be inherently incomplete. 
+\ene
+{\bf Viewing I-Faith from G\"{o}del's 
+ Perspective :}
+It is well-known 
+that prior to discovering
+the Second Incompleteness Theorem,  
+G\"{o}del's intention
+\cite{Da97}
+ was to complete Hilbert's consistency
+program $~$---$~$ thus to devise a means whereby an
+axiom system can internally recognize its own consistency.
+Moreover, although 
+G\"{o}del discovered this task would be impossible to
+achieve for Peano Arithmetic, he was very careful to insert
+the following disclaimer about the generalization 
+of his theorem,
+in one of the closing paragraphs of his
+seminal 1931 paper \cite{Go31}:
+\begin{quote}
+%
+%% 
+%
+``It must be expressly noted that
+(the Second Incompleteness Theorem)
+%%lics  
+%%lics  
+%%lics  REPLACE parenthsis IN JSL DRAFT BY
+%%lics  
+%%lics  Proposition XI 
+%%lics  (i.e. the Second Incompleteness Theorem)
+%%lics  
+%%lics  
+represents no contradiction of the formalistic
+standpoint of Hilbert. For this standpoint
+presupposes only the existence of a consistency
+proof by finite means, and {\it there might
+conceivably be finite proofs} which cannot
+be stated
+in P or in M or in  A.''
+\end{quote}
+In this context, we would like to think
+that 
+ExtendedArith$(\xi)$'s boundary-case style evasion of the
+Second Incompleteness Theorem
+%%lics  
+%%lics  
+%%lics  
+%%lics  NOT SURE IF BELOW SHOULD REPLACE ABOVE IN JSL.
+%%lics  MY GUESS IS ABOVE IS BETTER, but ot sure ????
+%%lics  
+%%lics  In this context, we would like to think
+%%lics  that 
+%%lics  ExtendedArith$(\xi)$,
+%%lics  which amounts to no more than an evasion of
+%%lics  G\"{o}del's 
+%%lics  Second Incompleteness Theorem
+%%lics  under very severe
+%%lics  boundary-case circumstances, 
+%%lics  
+%%lics  
+fits into roughly the spirit of what 
+G\"{o}del was seeking.  It
+thus encompasses the common sense notion
+that some type of formalism should
+be able to verify its own consistency,
+as was formalized by I-Faith's statement of $ ~ ** ~$.
+{\it $~\,$Yet, it manages to be
+sufficiently different from conventional
+ logics to somehow
+%technically 
+escape  the 
+main force of G\"{o}del's  
+Second Incompleteness Theorem.}
+%% 
+%% In the next section,
+%% we will see ExtendedArith$(\xi)$ 
+%% also
+%% has
+%% some interesting computational implications.   
+ 
+
+
+
+\section{Concrete Computer Science Applications}
+\label{concrete}
+
+
+\baselineskip = 1.0 \normalbaselineskip 
+\bbg
+\parskip 1  pt
+
+
+The Appendix B  illustrates seven examples of transitional
+configurations $~\xi~$ $~$---$~$ three of which are empirically
+stable and four of which are inherently incomplete. These
+examples set the stage for the potential applications of
+Theorems \ref{t1} -- \ref{t5}.
+However, they perhaps do not
+answer the single most prominent question that is likely to be
+asked.
+
+%will have in mind.
+
+This latter question concerns whether or not computer science
+should explore in depth
+non-r.e. axiom systems, whose structure is analogous to  
+SimpleArith$(\xi)$ 
+and the more sophisticated   ExtendedArith$(\xi)$
+system ?
+$~$After all, their associated
+ functionalities certainly
+cannot be easily simulated by a computer?
+
+
+A longer version of this article will show that there is
+indeed
+ a very
+pleasing answer to this question, where an analog of Artificial
+Intelligence's Backtracking engines can be used to assure that
+there exist computerized simulations of
+SimpleArith$(\xi)$ 
+and   ExtendedArith$(\xi)$ that permit only
+tiny infinitesmal
+$\, \epsilon \,- $ sized errors to occur.
+%%lics  as time runs to infinity. 
+
+More formally, 
+ let $~E_0~,~E_1~,~E_2~,~...~$ denote a sequence of non-negative
+integers, called {\bf Epoch Lengths,} such that :
+\begin{equation}
+\label{ex2-1b}
+E_{j+1}~~ \geq~~ 2 \cdot E_j
+\end{equation}
+We will presume that our thinking machine expends approximately
+$~E_j~$ units of time proving theorems during its ``j-th Epoch''.
+Then, it is possible to construct
+``Virtual-Essential'' simulations
+of either the 
+SimpleArith$(\xi)$ 
+or  ExtendedArith$(\xi)$ axiom systems $~$---$~$ 
+that are correct
+except for a tiny infinitesmal 
+$\, \epsilon \, $ sized quantity of needed backtracks
+$~$---$~$ as is formalized by \thx{t9}:
+
+
+\begin{theorem}
+\label{t9}
+%%lics {\bf ``The Time-Adjusting Convergence Theorem'' :}
+The SimpleArith$(\xi)$ and ExtendedArith$(\xi)$
+axiom systems can be simulated by ``virtual procedures''
+where 
+$~~\forall~\epsilon \, > \, 0~~ \exists~m~~\forall ~n~>~m~~,~~$
+the
+number of time steps that these simulations
+expend on trying to
+prove theorems utilizing inconsistent fibers (of the
+respective
+forms of $~F(\alpha_i)~$ or
+$~$SysView$[ \, F(\alpha_i)\, ,d]~$ ) 
+are each less than
+$~\epsilon~\cdot~E_n~~.~$ (In
+other words, this expenditure of time
+amounts to no more than
+a tiny fraction $~\epsilon~$ of the total
+% allowed
+work effort spent
+during $~E_n$'s epoch.)
+\end{theorem}
+
+The 
+proof of \thx{t9} will appear in a
+longer version of this paper.
+Its result
+contains some  practical
+computational content $~$---$~$ if one takes seriously the
+ partial
+analogies between \thx{t9}'s time-convergence property
+and the trial-and-error learning of Darwinian Evolution
+(which has given rise to the human brain) --- along
+with the similar trial-and-error Backtracking
+that is associated 
+with the human's innate method of
+Learning-via-Experimentation. 
+These analogies suggest that 
+the topics of 
+Theorems \ref{th1} -- \ref{t9}
+are at least partially
+related to
+real-world paradigms, involving
+experimental-oriented computerized logic formalisms.
+
+Moreover, Godel's Second Incompleteness Theorem has  for
+the last 77+ years 
+raised
+a bedeviling question, that has not yet
+been resolved. It concerns the fact that humans seem to
+instinctively appreciate their own consistency, but the
+Incompleteness Theorem precludes conventional formalisms
+from recognizing their own consistency.
+Within this context, Remark 3's notion of I-faith seems
+to formalize how both human and
+future computerized thinking beings
+$~T~$ can formalize 
+{\it at least a partial instinctive faith}
+in their own consistency via Remark 3's
+paradigm, stated in  $~ ** ~$.
+%$\, ** \,$.
+
+Moreover although \thx{t5} indicates
+that  ExtendedArith$(\xi)$'s ``I am consistent''
+axiom sentences are only viable when $~\xi~$
+is empirically stable, its formalism 
+ should not be interpreted as suggesting that
+ExtendedArith$(\xi)$ is
+discarding (or 
+in any way
+ignoring) conventional logics.
+This is because Theorem 5b indicates that  
+ExtendedArith$(\xi)$ will ultimately (as time runs to
+infinity) gain an ability to have access to all
+logically valid $\Pi_1^\xi$ sentences.
+Such sentences include a pleasing ability to simulate conventional
+logics.
+
+In order to now illustrate
+ExtendedArith$(\xi)$'s simulation abilities, we shall
+employ the following notation:
+\bee
+\item
+For an arbitrary r.e. axiom system $~\cal{B}~$
+and deduction method $~D~~$ the symbol
+$~\mbox{Prf}_{\cal{B}}^D \,(   t   ,   q   )~$
+will denote a $\Delta_0^\xi$ formula indicating that
+$~q~$ is a proof of the theorem $~t~$ from 
+$~\cal{B}\,$'s axiom system using
+$~D\,$'s deduction method. 
+\item
+The symbol Check$^\xi(t)$ will denote a $~\Delta_0^\xi$ formula
+that checks to see whether $~t~$ represents the G\"{o}del
+number of a $~\Pi_1^\xi~$ sentence. 
+\item
+The symbol Test$^\xi(t,x)$ will denote a $~\Delta_0^\xi$ formula
+that has the property that if $  \Psi  $ is an arbitrary
+$  \Pi_1^\xi  $ sentence then 
+its G\"{o}del number $~\lceil \, \Psi \, \rceil ~$
+will satisfy
+the  invariant:
+%be  true:
+\beq
+\label{testsim}
+%\small
+\Psi ~~~ \Longleftrightarrow~~~ \forall ~x~~
+\mbox{Test}^\xi(~\lceil~\Psi~\rceil~,~x~)
+\enq
+\ene
+Within this notation,  \ep{globsim} 
+is called $~\xi \,$'s
+{\bf Global Simulation Sentence} for 
+%the ordered pair 
+$(\cal{B},D)$.
+\smallskip
+\beq
+\small
+\label{globsim}
+\forall ~t~~
+\forall ~q~~
+\forall ~x~~\{~~
+[~~\mbox{Prf}_{\cal{B}}^D \,(   t   ,   q   )~~ \wedge ~~
+\mbox{Check}^\xi(t)~~]~~~
+\Longrightarrow ~~~ 
+\mbox{Test}^\xi(t,x)~~~ \}
+\enq
+
+The $\,$pleasing$\,$ aspect of  
+ \ep{globsim}  is that it is formally  a $~\Pi_1^\xi~$ sentence. 
+$~$From Theorem 5b,
+this implies that$~$
+{\it  for every logically valid formalism $(\cal{B},D)$,}
+$~$ExtendedArith$(\xi)$ will 
+ultimately
+gain access to 
+\eq{globsim}'s simulation of  $(\cal{B},D)$
+during the course of its
+infinite amount of computerized
+backtracking and
+ trial-and-error
+experimentations. 
+
+Thus in
+a context where Darwinian
+evolution
+ has consumed an epochal
+%length of 
+4 billion years 
+and mathematical literacy has prevailed for
+2,500 years,
+it is perhaps {\it not so far-fetched} to view 
+ExtendedArith$(\xi)$
+%bundle-generated  
+%formalism
+as  {\it at least a crude
+computerized  approximation} of these two 
+learning processes.
+This is because the 
+large amount of parallel processing and the 
+2,500 and 4 billion year durations of these two learning
+procedures enables their trial-and-error experimentations 
+to be analogous to 
+ExtendedArith$(\xi)$'s  formalism
+in at least a  {\it rough-and-crude}
+approximate sense.
+Moreover what makes this prospect especially alluring is
+that
+ExtendedArith$(\xi)$'s  ``I am consistent'' axioms
+formalizes a sense whereby 
+%
+%
+an
+evolving  computerized simulation system
+can possess {\bf at least a limited 
+(although certainly not a full)
+understanding of
+its own self-consistency}$~$---$~$ as was formalized
+in detail
+by Remark 3's statement of $~ ** ~$.
+
+
+More abbreviated version of above if line break is problem
+
+{\bf
+(albeit not full)
+understanding of
+its own consistency}$~$---$~$ as was formalized
+by Remark 3's statement of $~ ** ~$.
+
+
+%%lics  
+%%lics  BELOW IS JSL REPLACEMENT FOR ABOVE
+%%lics  
+%%lics  such an evolving axiom system
+%%lics  can possess {\bf at least a limited understanding of
+%%lics  its owns consistency} $~$---$~$ as was formalized
+%%lics  by Remark 3's statement of $**$. 
+%%lics  
+
+\newpage
+
+\begin{thebibliography}{99}
+
+\footnotesize
+\scriptsize
+\small
+
+\itemsep -1pt
+
+
+\baselineskip =  0.95\normalbaselineskip
+%\baselineskip =  1.97\normalbaselineskip
+
+
+\bibitem{Ad2}
+Z. Adamowicz,
+``Herbrand Consistency and Bounded
+Arithmetic'', 
+%{\it Fundamenta Mathematica}
+{\it Fund. Math.}
+171 (2002) pp. 279-292.
+
+
+
+\bibitem{AB1}
+Z. Adamowicz and T. Bigorajska,
+``Existentially Closed Structures and G\"{o}del's Second Incompleteness
+Theorem'', {\it Journal of Symbolic Logic}
+66 (2001), pp. 349-356.
+
+
+%% 
+%% \bibitem{AZ97}
+%% Z. Adamowicz and P. Zbierski,
+%% {\it The Logic of Mathematics},
+%%  John Wiley and Sons, 1997.
+
+
+
+\bibitem{AZ1}
+Z. Adamowicz and P. Zbierski,
+``On Herbrand consistency in weak theories'', 
+{\it Archive  Math Logic}
+%%lics {\it Archive for Mathematical Logic}
+40 (2001) pp. 399-413.
+
+
+%% \bibitem{Ar90}
+%% T. Arai, ``Derivability Conditions on Rosser's Proof Predicates'',
+%% {\it Notre Dame Journal on Formal Logic} 30 (1990) pp, 487-490.
+%% 
+%% 
+%% 
+%% \bibitem{Be62}
+%% J. Benett, Ph. D. Dissertation, Princeton University, 1962.
+%% 
+
+\bibitem{BS76}
+A. Bezboruah and J. 
+ Shepherdson,
+``G\"{o}del's Second Incomp Theorem for Q'',
+{\it Journal of  Symb Logic} 41 (1976)  503-512
+
+
+%%% 
+%%% \bibitem{BBJ}
+%%% G. S. Boolos, J. P. Burgess and R. C. Jeffrey,
+%%% {\it Computability and Logic}, 2002 Cambridge Univ
+%%% Press.
+
+
+%% \bibitem{Bu86}
+%% S. Buss, Bounded Arithmetic,  in
+%% Proof Theory Lecture Notes, Vol. 3, published
+%% by Bibliopolis, Naples, 1986.
+%% 
+
+
+\bibitem{Bu86}
+S. R.  Buss, {\it Bounded Arithmetic,} (Ph D Thesis revised)
+Proof Theory 
+%Lecture 
+Notes \#3,  Bibliopolis 1986.
+
+
+
+\bibitem{BI95}
+S. R.  Buss and A. Ignjatovic,
+``Unprovability of Consistency Statements in Fragments of
+Bounded Arithmetic'', 
+{\it Annals of Pure and Applied Logic} 74 (1995) pp. 221-244.
+
+%% 
+%% %%%!! 
+%% %%%!! \bibitem{Da83}
+%% %%%!! M. Davis, 
+%% %%%!! {\it Computability and Unsolvability}
+%% %%%!! McGraw Hill 1983.
+%% %%%!! 
+%% %%%!! 
+%% %%%!! \bibitem{DPR61}
+%% %%%!! M. Davis, H. Putnam and J. Robinson,
+%% %%%!! ``The Decision Problem for Exponential Diophantine Equations'',
+%% %%%!! {\it Annals of Mathematic} 74 (1961) pp. 425-436.
+%% %%%!! 
+
+
+\bibitem{Da97}J. W. Dawson, 
+{\it Logical Dilemmas: The Life and Work of Kurt
+G\"{o}del}, A. K. Peters (1997).
+
+
+%%% 
+%%% \bibitem{Fe60}
+%%% S. Feferman, ``Arithmetization of Mathematics in a General Setting'',
+%%% %% %{\it Fundamenta Mathematica}
+%%% {\it Fund Math}
+%%% 49  (1960) pp. 35-92.
+
+%% 
+%% \bibitem{Fi90}
+%% M. Fitting, First Order Logic and Automated Theorem Proving,
+%% Springer-Verlag, 1996.
+%% 
+
+
+
+
+\bibitem{Fr79a}
+H. M.  Friedman, ``On 
+%the 
+Consistency, Completeness and Correctness
+Problems '', Ohio State Univ  Tech Report, 1979.
+
+\bibitem{Fr79b}
+H. M.  Friedman, ``Translatability and Relative Consistency II'',
+ Ohio State Univ  Tech Report, 1979.
+
+
+%%% \bibitem{Fr7}
+%%% H. M.  Friedman, ``Formal Statements of Goedel's Second Incompleteness
+%%% Theorem'',  Ohio State Univ  Tech Report, January 14, 2007.
+%%% 
+%%% % Ohio State  Tech Rep, 1979.
+%%% % Ohio State Univ Tech Report.
+%%% 
+%%% 
+%%% \bibitem{FP7}
+%%% H. M.  Friedman,
+%%% D. E. Marker and M. Rathjen (panel discussion with moderator A. Kanamori),
+%%% ``Contemporary Perspectives on Hilbert's Second Problem
+%%% and G\"{o}del Incompleteness Theorems'',
+%%% January 6 2007 AMS/ASL
+%%% New Orleans conference,
+%%% summarized on Friedman's
+%%% home page.
+
+
+\bibitem{Go31}
+K. G\"{o}del,
+`` \"{U}ber formal unentscheidbare S\"{a}tse der Principia
+Mathematica und Verwandte Systeme I'',
+{\it Monatshefte f\"{u}r Math. Phys.} 37 (1931) pp. 349-360.
+(Translated by Meltzer for Dover Press 1962.) 
+%%jsl 
+%%jsl (Our quotations from 
+%%jsl G\"{o}del's paper have come from B. Meltzer's 
+%%jsl English translation; Dover 1992).
+
+
+%%%!! 
+%%%!! (Our quotations from 
+%%%!! G\"{o}del's paper have relied upon on B. Meltzer's 
+%%%!! English translation of it,
+%%%!! first published in 1962 by Basic Books and reprinted in 1992 by
+%%%!! Dover using the English language title of
+%%%!! {\it ``On Formally Undecidable Propositions of the
+%%%!! Principia Mathematica and Related Systems''.)}
+
+\bibitem{HP91}
+P. H\'{a}jek and P. Pudl\'{a}k,
+{\it Metamathematics of First Order Arithmetic,}
+Springer Verlag 1991. 
+
+
+%%%!! 
+%%%!! \bibitem{He30}
+%%%!! J. Herbrand, Recherches sur la theorie de la demonstration, 
+%%%!! {\it Travaux de la Soceite et des Lettres de Varsvoie}
+%%%!! III 33 pp. 33-160 (1930).
+%%%!! 
+
+\bibitem{HB39}
+D. Hilbert and P. Bernays,
+{\it Grundlagen der Mathematic}, Springer 1939.
+
+\bibitem{Je71}
+R. 
+ Jeroslow, ``Consistency Statements in 
+%Formal 
+Mathematics '', 
+{\it Fundamenta Math}
+ 72 (1971)     17-40.
+ 
+%{\it Fundamenta Mathemtaica} 
+%72 (1971) pp. 17-40.
+
+
+
+\bibitem{Ka91}
+R. Kaye,
+{\it Models of Peano Arithmetic}, Oxford 
+U
+Press, 1991. 
+
+
+
+%%%!! 
+%%%!! \bibitem{Kl38}
+%%%!! S.
+%%%!! Kleene,
+%%%!! ``On the Notation of Ordinal Numbers'',
+%%%!! {\it Journal of  Symbolic Logic}
+%%%!! 3 (1938), pp.
+%%%!! 150-156.
+
+%\baselineskip =  0.96\normalbaselineskip
+
+\bibitem{Kl38}
+S. C.
+Kleene,
+``On the Notation of Ordinal Numbers'',
+{\it Journal of  Symbolic Logic}
+3 (1938), 
+150-156.
+
+
+
+%%%!! 
+%%%!! \bibitem{HA50}
+%%%!! D. Hilbert and W. Ackerman,
+%%%!! {\it Grundzuge der Theoretischen Logik}, Springer-Verlag (1928).
+%%%!! English translation is:
+%%%!! {\it Principles of Mathematical Logic}, Chelsea (1950).
+
+
+
+%\baselineskip =  1.0\normalbaselineskip
+%\baselineskip =  1.95\normalbaselineskip
+
+\bibitem{Ko6}
+ L.A. Ko{\l}odziejczyk,
+On the Herbrand Notion of Consistency for Finitely
+Axiomitizable Fragments of Bounded Arithmetic,
+{\it Journal of Symbolic Logic} 71( 2006) pp. 624-638.
+
+%% 
+%% \bibitem{Kr87} J. Kraj\'{i}cek,
+%% ``A Note on Proofs of Falsehood'', 
+%% {\it Archives on Math Logic} 26 (1987) pp. 169-176.
+%% 
+
+
+\bibitem{Kr87} J. Kraj\'{i}cek,
+``A Note on Proofs of Falsehood'', 
+{\it Archives on Math Logic} 26 (1987) pp. 169-176.
+
+
+
+\bibitem{Kr95} J. Kraj\'{i}cek,
+{\it Bounded Propositional Logic and Complexity Theory,} Cambridge 
+%University
+Press, 1995.
+
+
+\bibitem{KT74}
+G. Kreisel and G. Takeuti,
+``Formally Self-Referential Propositions  for Cut-Free Classical
+Analysis'',
+{\it Dissertationes Mathematicae}
+118
+(1974) pp. 1--55
+
+%%lics ADD REF BELOW
+
+
+%%lics\bibitem{Lo55} M. H. L\"{o}b, A Solution to a Problem by Leon Henkin,
+%%lics{\it Journal  Sym Logic}
+%%lics20 (1955)  115-118.
+%%%!! 
+%%%!! \bibitem{Ma93}
+%%%!! Y. Matiyasevich, {\it Hilbert's Tenth Problem},
+%%%!! MIT Press (1993).
+
+
+% \bibitem{Me97}
+% E. Mendelson, {\it Introduction to Mathematical Logic}.
+
+
+%%%!! See page 204 for the statement of the ``G\"{o}del Fixed Point Theorem''.
+%%%!! According to Mendelson, 
+%%%!! Carnap (1934) had stated that this theorem
+%%%!! should be thought of as an
+%%%!! ``implicit'' construct used in G\"{o}del's 1931 paper \cite{Go31}.
+%%%!! 
+%%%!! 
+%%%!! 
+%%%!! 
+
+\bibitem{Ne86}
+E. Nelson, {\it  Predicative Arithmetic,}
+Mathematics Notes
+ Princeton University Press,
+  1986.
+
+
+
+
+
+\bibitem{Pa71}
+R. Parikh, ``Existence and Feasibility in Arithmetic'',
+{\it Journal of Symbolic Logic}
+ 36 (1971), pp.494-508.
+
+
+
+
+\bibitem{PD83}
+J. B.  Paris and C. Dimitracopoulos,
+``A Note on the Undefinability of Cuts'', {\it Journal Symb Logic}
+48 (1983) pp. 564-569.
+
+
+
+%% 
+%% \bibitem{PW81}
+%% J.  Paris and A.  Wilkie,
+%% ``$\Delta_0$ Sets and Induction'', 
+%% {\it 1981 Jadswin  Conf Proc,} 
+%% pp. 237-248.
+%% 
+
+
+\bibitem{Pa72}
+C. Parsons, 
+On $n-$Quantifier Elimination,
+{\it Journal of Sym}
+Logic 37 (1972), pp. 466-482.
+
+
+
+
+\bibitem{Pr29}
+M. Presburger,
+``\"{U}ber die Vollst\"{a}andigkeit eines gewissen
+Systems der Arithmetik als Einziger Operation
+hervortritt'',
+{\it Compes Rendus I Congres des 
+Math} (1929) pp. 192-201.
+
+%% lics Math. Pays Slavs} (1929) pp. 192-201 (395).
+
+
+
+\bibitem{Pu84}
+P. Pudl\'{a}k,
+``On Lengths of Proofs of Finistic Consistency Statements in
+First order Theories'',
+{\it Logic Colloquium 84}, North Holland (1986)
+pp. 165-196.
+
+
+
+\bibitem{Pu85}
+P. Pudl\'{a}k,
+``Cuts, Consistency Statements and Interpretations'',
+%{\it JSL}
+{\it Journal of Symbolic Logic}
+50 (1985)  423-442
+
+\baselineskip =  0.97\normalbaselineskip
+
+%{\it Journal of Symbolic Logic}
+%50 (1985) pp. 423-442
+
+
+\bibitem{Pu96}
+P. Pudl\'{a}k,
+``On the Lengths of Proofs of Consistency'',
+in {\it Collegium Logicum: 1996 Annals of the Kurt G\"{o}del
+Society} ( Volume 2),  Springer-Wien-NewYork,
+pp 65-86.
+
+
+%%% \bibitem{Pu65}
+%%% H. Putnam,
+%%% ``Trial and Error Predicates and the Solution to a problem
+%%% of Mostowski'', 
+%%% {\it Journal of Symbolic Logic} 30 (1965) pp. 49-57.
+
+
+%%%!! \bibitem{Ro50}
+%%%!! R. Robinson, An Essentially Undecidable Axiom System,
+%%%!! {\it Proceedings of the International Mathematics Congress}
+%%%!! (Cambridge) 1 (1950) pp. 729-730.
+
+
+\bibitem{Ro67}
+H. Rogers Jr. , {\it 
+Recursive Functions and Effective 
+Compatibility,} McGrawHill 1967.
+
+
+
+\bibitem{Ro36}
+J. B. Rosser,
+``Extensions of Some 
+%%
+%%Earlier 
+%%
+Theorems by
+G\"{o}del
+and Church'',
+{\it Journ   Symb Logic}
+1 (1936)  87-91
+
+
+
+%%%!! 
+%%%!! 
+%%%!!
+
+
+%%% \bibitem{Sa1}
+%%%  S. Salehi, Herbrand Consistency in Arithmetic,
+%%% Polish Academy of Sciences, PhD Thesis October 2001
+%%% %%%%% Herbrand Consistency in Arithmetics with Bounded Induction, 
+
+ 
+%%% \bibitem{Sm83}
+%%% C. A.  Smory\'{n}ski, 
+%%% The Incompleteness Theorem, 
+%%% {\it Handbook on Mathematical Logic,}
+%%% pp. 821--866, 1977.
+%%% 
+
+
+%%lics ADD REF BELOW
+
+
+%%  \bibitem{Sm85}
+%%  C. A. Smory\'{n}ski, ``Non-standard Models and Related Developments
+%%  in the Work of Harvey Friedman'', in {\it Harvey Friedman's
+%%  Research in  Foundations of Math.},
+%%  North Holland 1985, pp. 179-229.
+
+
+%%% \bibitem{Sm68} 
+%%% R. Smullyan, First Order Logic, Springer-Verlag, 1968.
+
+
+%%% %% 
+\bibitem{So88}
+R. M Solovay,  ``Injecting Inconsistencies into Models of PA'',
+{\it Annals of Pure and Applied Logic''} 44 (1988) pp.102-132.
+
+
+\bibitem{So94}
+R. M.  Solovay,  Private telephone  communications
+during 1994
+describing Solovay's generalization of one of  Pudl\'{a}k's  theorems 
+\cite{Pu85},
+using the formalisms of Nelson and Wilkie-Paris \cite{Ne86,WP87}.
+%% Solovay 
+%% never published 
+%% this result
+%% or any of
+%% his other
+%% observations
+%% about Definable Cuts 
+%% that
+%% several logicians \cite{BI95,HP91,Kr95,Ne86,PD83,PW81,Pu85,Pu96,WP87}
+%% have 
+%% attributed to his
+%% private communications.
+The Appendix A of 
+\cite{ww1} offers a 
+4-page summary of Solovay's privately communicated theorem.
+
+
+%specifying that no reasonable axiom system recognizing Successor as
+%a total function can prove a theorem affirming its
+%own Hilbert consistency.
+
+
+\bibitem{Sv83}
+V. \v{S}vejdar, ''Modal Analysis of 
+%Generalized
+Rosser Sentences'',
+{\it Journal of Symbolic Logic} 48 (1983) pp. 986-999.
+
+
+
+\bibitem{Ta87}
+G. Takeuti, {\it Proof Theory,} Studies in Logic Volume 81, 
+North Holland, 1987.
+
+
+
+
+\bibitem{Ta0} 
+G. Takeuti,
+``G\"{o}del Sentences of Bounded Arithm'',
+{\it Journ of Sym Logic} 65 (2000)  1338-1346
+
+
+%% 
+%% \bibitem{Ta36}
+%% A. Tarski,
+%% ``Der Wahrheitsbegriff in den 
+%% %%% formalisisierten 
+%% Sprachen'',
+%% {\it Studia Phil.} 1 (1936) pp.261-405.
+
+
+
+
+\bibitem{TMR53}
+A. Tarski, A. Mostowski and R. M. Robinson,
+{\it Undecidable Theories}, North Holland, 1953.
+
+
+
+\bibitem{Vi92}
+A. Visser,
+``An Inside View of Exp'',
+{\it Journal of Symbolic Logic} 57 (1992)
+131--165
+
+
+
+\bibitem{Vi93}
+A. Visser,
+``The Unprovability of Small Inconsistency'',
+{\it Archive for Math Logic} 32 (1993) pp. 275-298.
+
+\bibitem{Vi5}
+A. Visser,
+ ``Faith and Falsity'',
+ {\it Annals of Pure and Applied Logic}
+131 (2005) pp. 103-131.
+
+
+\bibitem{VH73}
+P. Vop\v{e}nka and P. H\'{a}jek,
+``Existence of  a Generalized Semantic Model of
+G\"{o}del-Bernays Set Theory'',
+{\it Bulletin de l'Academie Polonaise des
+Sciences,
+Math, 
+%Mathmatmatiques, 
+Astromiques et Physiques}
+12 (1973) 
+%pp.
+1079-1086
+
+
+
+
+\bibitem{WP87}  
+A. J. Wilkie and J. B. Paris,  
+``On the Scheme of Induction for Bounded
+Arithmetic'', {\it
+Annals of Pure and Applied Logic} (35) 1987, 261-302
+
+
+%%lics ADD REF BELOW
+
+%%  
+%% \bibitem{ww93}
+%% D. Willard,
+%% ``Self-Verifying Axiom Systems'', {\it
+%% Computatoinal Logic and Proof Theory:$~$
+%% The   Third Kurt G\"{o}del
+%% Colloquium}
+%% (1993),
+%% Springer-Verlag LNCS\#713,  325-336.
+
+%%% 
+%%% 
+%%% 
+%%% \bibitem{ww97}
+%%% D. Willard,  ``The Tangibility Reflection Principle'',
+%%%  {\it
+%%% Computational Logic and Proof Theory:$~$
+%%% The   Fifth Kurt G\"{o}del
+%%% Symposium} (1997),
+%%% SpringerVerlag LNCS\#1289, pp. 319--334.
+%%% 
+%%% 
+%%% 
+%%% 
+%%%  \bibitem{ww0}
+%%%  D. Willard, 
+%%%  ``The Semantic Tableaux Version of the Second
+%%%  Incompleteness Theorem Extends Almost to 
+%%%  Robinson's 
+%%%  Arithmetic 
+%%%  Q'',
+%%%  {\it Automated Reasoning with Analytic Tableaux and Related
+%%%  Methods}, 
+%%%  Springer Verlag LNCS\#1847, 
+%%% %July 
+%%% 2000,
+%%%   pp. 415-430. 
+
+\baselineskip =  0.98\normalbaselineskip
+
+\bibitem{ww1}
+D. Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and the
+Tangibility 
+Principle'', in
+{\it Journal of Symbolic Logic}
+$~66~ (2001)\,$ pp. 536-596.
+
+
+\bibitem{ww2}
+D. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem 
+Almost 
+to 
+Robinson's Arithmetic Q'', in $~$
+{\it Journal of Symbolic Logic}
+$~\,67~ (2002)~$ pp. 465--496.
+%%lics 
+%%lics (An informal 
+%%lics 16-page
+%%lics summary of this result also appeared 
+%%lics in
+%%lics \cite{ww0}.)
+
+% ?!?!?!? which was the precursor to this longer journal length article.)
+
+
+\bibitem{wwlogos}
+D. Willard, 
+``A Version of the
+Second Incompleteness Theorem For Axiom
+Systems that Recognize Addition 
+But Not Multiplication as a Total Function'',
+{\it First Order Logic Revisited,}
+%(Year 2003 Proceedings 
+%FOL-75 Conference),}
+Logos Verlag (Berlin) 2004, pp. 337--368.
+
+
+\bibitem{ww5}
+D. Willard, 
+``An Exploration of the Partial Respects in which an Axiom
+System Recognizing Solely Addition as a Total Function Can
+Verify Its Own Consistency'', 
+{\it Journal of Symbolic Logic} 70 \#4 (2005) pp. 1171-1209. 
+
+\bibitem{ww6}
+D. Willard, 
+``On the Available Partial Respects in which
+ an Axiomatization
+for Real Valued  Arithmetic Can  Recognize its 
+Consistency'', 
+{\it Journal of Symbolic Logic} 71 (2006)
+pp. 1189-1199.
+
+\bibitem{wwapal}
+D. Willard,  
+``A Generalization of the Second Incompleteness 
+Theorem and Some Exceptions to It''.
+{\it Annals of Pure and Applied Logic}
+141 (2006)
+pp. 472-496.
+
+
+%% 
+%% \bibitem{wwollic}
+%% D. Willard,  
+%% ``The Axiom System  I$\Sigma_0$ 
+%% Manages to 
+%% Simultaneously Obey and Evade
+%% the Herbrandized Version of the Second Incompleteness Theorem'',
+%% in {\it Electronic Notes in Theoretical Computer Science} 165 (2006)
+%% pp. 213--226.
+
+% (A longer version of this paper has been invited to
+%appear in {\it Information and Computation}.)
+
+
+\bibitem{ww7}
+D. Willard,  
+``Passive induction and a solution to a Paris-Wilkie open question'',
+{\it Annals of Pure and Applied Logic}
+146 (2007) pp. 124-149.
+
+
+
+%%lics 
+%%lics \bibitem{Yo5}
+%%lics P. Yourgrau, {\it A World Without Time: The 
+%%lics %Forgotten 
+%%lics Legacy of
+%%lics G\"{o}del and Einstein}, Basic Books (2005).
+
+
+%
+%%% \bibitem{yyI}
+%%% --- , Some Exceptions for
+%%% the 
+%%% Semantic 
+%%% Tableaux Version of the
+%%% Second Incompleteness Theorem, 
+%%% {\it   Tableaux 2002 Conference Proceedings},
+%%% SpringerVerlag LNCS\#2381, 
+%%% pp. 281--297.
+%%% 
+%%% \bibitem{yyJ}
+%%% --- , On the Partial Respects in which a
+%%% Real Valued  Arithmetic System Can Verify its Tableaux Consistency,
+%%% {\it   Tableaux 2005 Conference Proceedings},
+%%% SpringerVerlag LNCS\#3702, 
+%%% pp. 292-306.
+\end{thebibliography}
+
+
+\section*{Appendix A: The Proof of \thx{t5}}
+
+
+\baselineskip = 1.01 \normalbaselineskip 
+\parskip 1  pt
+
+\bbg
+
+
+This appendix will prove the validity of \thx{t5}, whose formal
+statement had appeared on page 8. Our proof will be divided
+into three parts, where we separately verify its
+Claims (a), (b) and (c).
+
+\bigskip
+
+{\bf Proof of Part (a) of \thx{t5} :}$~$
+Definition \ref{xd+1x2} had required
+that $\xi$'s  base axiom system
+$~B^\xi~$ 
+%of the transitional configuration $~\xi~$
+be both $~\Sigma_1^\xi~$ complete
+and   valid under the standard model.
+%%  
+%%  
+%%   (implying it can prove
+%%  all valid $~\Sigma_1^\xi~$ sentences).
+%%  
+%%  
+Also,
+Definition \ref{xd+1x6} required that the ``fiber-systems''
+belonging to 
+Bundle$(\xi)$
+be r.e. extensions of 
+$~B^\xi~$ whose additional axiom sentences are
+all 
+formally
+$~\Pi_1^\xi~$ statements.
+These facts imply
+(see footnote \footnote{\f22 The point is
+that if $~\Psi~$ 
+was a logically invalid
+$~\Pi_1^\xi~$ sentence then every fiber $~\alpha~$
+containing it would cause $~F(\alpha)~$ 
+to be 
+inconsistent (because the $~B^\xi~$ subset of 
+$~F(\alpha)~$ is $~\Sigma_1^\xi~$ complete and
+its theorems would therefore contradict
+$~\Psi~~).~~$  Thus, no such 
+$~F(\alpha)~$ could belong to
+ SimpleArith$(\xi)$'s ConsBundle$(\xi)$ set 
+on account of $~F(\alpha)\,$'s inconsistency. 
+Hence no logically invalid 
+$~\Pi_1^\xi~$ sentence 
+$~\Psi~$ can belong to
+ SimpleArith$(\xi)$'s set of axioms because their
+accompanying 
+$~F(\alpha)~$
+fibers 
+ are not a member of
+ SimpleArith$(\xi)$'s 
+ConsBundle$(\xi)$set of 
+fibers.} ) that each consistent fiber-system $~F(\alpha_i)~$
+belonging to Bundle$(\xi)$ 
+must have all its axioms being valid under
+the standard model of the natural numbers.
+The latter fact  confirms that all
+ SimpleArith$(\xi)$'s axiom sentences are also elements of 
+ Target$(\xi)$.
+It also
+implies the validity of Claim (a) because the
+converse of the preceding statement is an immediate
+consequence of the definitions of 
+ SimpleArith$(\xi)$ and
+ Target$(\xi)$. $~~~\Box$
+
+\bigskip
+
+
+{\bf Proof of Part (b) of \thx{t5} :}$~$
+This part of
+\thx{t5} 
+is essentially a consequence of
+the combination of the Part (a) 
+together with Claim 3 of \thx{t3}.
+In particular, 
+Claim 3 of \thx{t3}
+indicated that 
+the axioms of
+$\,$SysView$(  F(\alpha_i)   ,   d  )$
+are valid under the 
+ standard model of the natural numbers if
+ and only if the same is true for  
+ $~F(\alpha_i)~$. 
+Moreover, 
+Part (a) of \thx{t5} certainly implies
+that if $~\alpha_i~$ 
+does
+belong to
+ConsBundle$(\xi)$ 
+then all 
+$~F(\alpha_i)\,$'s axiom sentences are  
+indeed valid under the 
+ standard model of the natural numbers.
+Hence, the combination of these
+ facts implies that
+all the axiom sentences belonging to 
+$\,$SysView$(  F(\alpha_i)   ,   d  )$
+are also 
+certainly
+valid under the 
+ standard model of the natural numbers $~$---$~$
+whenever the fiber $~\alpha_i~$ belongs to
+ConsBundle$(\xi)$. This latter assertion 
+corroborates 
+that all
+ExtendedArith$(\xi)$'s axiom sentences are elements of 
+ Target$(\xi)$.
+
+Moreover, it follows from the definitions of 
+ExtendedArith$(\xi)$ and
+ Target$(\xi)$ that the converse of the preceding statement
+is also true, i.e. that all
+ Target$(\xi)$'s axiom sentences are 
+elements of 
+ExtendedArith$(\xi)$.
+In combination, these two facts imply the validity of
+Claim (b).
+$\Box$
+
+\bigskip
+
+{\bf Proof of Part (c) of \thx{t5} :}$~$
+In order to 
+verify  Part (c),
+let $~\alpha_0~$ denote the empty fiber (that
+contains no $\Pi_1^\xi$ sentences). 
+Also, we will use
+Definition \ref{xd+1x2}'s notation where
+the 5-tuple associated with $~\xi~$ is
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, , \, G \, )~.~$
+Then our nomenclature implies that
+ $~F(\alpha_0)~$ and 
+$~  B^\xi ~$ denote the same set of axioms, Thus
+since the hypothesis of Part (c) indicates that
+$~\xi~$ is ``inherently incomplete'', it follows that there 
+must exist
+{\it no consistent}
+axiom system $~\beta~\supset~F(\alpha_0)~$ 
+that is able to verify its
+own consistency. 
+
+Since 
+$\,$SysView$(  F(\alpha_0)   ,   d  )$
+satisfies Part-i of the definition of self-justification (appearing
+in the second paragraph of
+Section \ref{secc1}), the preceding
+observation implies that 
+$\,$SysView$(  F(\alpha_0)   ,   d  )$ must
+ violate Part-ii
+of the 
+definition of Self-Justification
+ ({\it and thus it  must be inconsistent}).
+Also, since  $~  B^\xi ~$ is a consistent axiom system,
+it follows  that $~\alpha_0~\in~$ConsBundle$(\xi)$.
+These two observations imply that
+ ExtendedArith$(\xi)$ must be  inconsistent because 
+$\,$SysView$(  F(\alpha_0)   ,   d  )$
+is an inconsistent fiber that is a subset of it.
+$~~~\Box$
+
+
+\section*{Appendix B: Examples of Main Paradigms}
+
+This appendix will briefly visit seven examples of 
+transitional configurations $~$---$~$ three of which will
+be empirically stable and four of which will be inherently
+incomplete. 
+Our recommendation is that the reader
+examine 
+the six main theorems of
+Sections \ref{secc1} -- \ref{concrete} of
+before visiting these examples because the
+six main theorems are more important.
+
+
+%%% concrete illustions of the computational capacities
+%%% of the  
+%%%  SimpleArith$(\xi)$ and
+%%%  ExtendedArith$(\xi)$
+%%% logical formalisms is perhaps more important than
+%%% the particular examples of configurations $~\xi~$ to
+%%% which will be visited in this appendix. 
+
+%the six main theorems from 
+%Sections \ref{secc1} -- \ref{concrete} will apply.
+
+In our discussion,
+% in this appendix
+$~\cal{A}~$ will 
+denote a ``Type-NS'' axiom system that
+does not recognize
+Successor, Addition or Multiplication as total functions
+(as had been
+defined in Section \ref{secc1}). 
+Thus, our formalisms
+ $~\cal{A}~$ will 
+recognize the existence of an infinite
+number of distinct 
+``named''
+integers by using an infinite
+sequence of constant symbols $~K_0~,~K_1~,~K_2~,~K_3~,~...~$
+where $~K_i \, = \, i~$ when $~i \leq 2~~$
+and always $~K_{i+1}>K_i~~.~$
+Using \cite{wwapal}'s notation 
+where Add$(x,y,z)$ is a 3-way relation formalizing
+$~x+y=z~,~$ the 
+ sequence  $~K_3~,~K_4,~K_5~,~...~$
+will be said to satisfy
+the {\bf Additive Naming Convention} iff
+ $~\cal{A}~$  contains
+one copy of
+\ep{addc}'s axiom sentence for each $~i \geq 3~$.
+Likewise
+using \cite{wwapal}'s 
+Mult$(x,y,z)$ 
+symbol
+for formalizing
+multiplication as a 3-way relation, 
+the axiom system $~\cal{A}~$ 
+will be said to support the
+ {\bf Multiplicative Naming Convention} iff
+it  contains
+one copy of
+\ep{multc}'s axiom sentence for each $~i \geq 3~$. 
+(Unnamed integers, such as for example ``3'', mays
+ be constructed from
+named integers by using the functional operations
+of integer subtraction and division, as was explained in
+\cite{wwapal}.)
+\beq
+\label{addc}
+\mbox{Add}(~K_{i-1}~,~K_{i-1}~,~K_i~)
+\enq
+\beq
+\label{multc}
+\mbox{Mult}(~K_{i-1}~,~K_{i-1}~,~K_i~)
+\enq
+
+
+Three examples of 
+transitional 
+configurations $~\xi~$
+whose 4-tuples 
+$(    \Delta_0^\xi     ,     L^\xi     ,     B^\xi     ,     d )$
+satisfy Definition \ref{xd+1x6}'s empirical stability
+criteria are provided below.
+(Note that Item III's example
+utilizes \ep{addc}'s additive naming convention,
+and that Items I and II replace this additive
+naming convention with \ep{totdefxa}'s Type-A totality
+axiom for addition in a context where the deduction method
+$~d~$ is required to be
+subsequently weakened.)
+%\baselineskip = 0.95 \normalbaselineskip 
+\bed
+\item[  I.  ]
+$~d~$ represents 
+semantic tableaux deduction,
+$~B^\xi~$  recognizes addition
+(but not multiplication) as a total function \cite{ww5},
+and 
+ $ \Delta_0^\xi \,$ and  $  \, L^\xi \,$
+are constructed using \cite{ww5}'s U-Grounding language
+(which includes a function symbol for addition but not multiplication).
+%%nnewpage
+\item[  II.  ] 
+$~d~$ now represents 
+\cite{ww5}'s \txl{1} deduction method (which is a revised version
+of semantic tableaux that includes a modus ponens
+rule for what \cite{ww5} called $\Pi_1^*$ and
+$\Sigma_1^*$ sentences), and 
+$~B^\xi~,~$ 
+ $ \Delta_0^\xi \,$ and  $  \, L^\xi \,$
+are defined analogously to Case (I)'s paradigm.
+\item[ III.  ]  $~d~$
+may represent
+the 
+{\it very strong}
+ Hilbert method of deduction
+semantic tableaux in a context where
+ $ \Delta_0^\xi \,$ and  $  \, L^\xi \,$
+are built 
+using the ``$~\Pi_1^-~$'' sentences 
+ of \cite{wwapal}'s Grounding language,
+$~$ {\it provided that} $~B^\xi~$  will 
+differ from cases I and II 
+mostly
+by
+replacing 
+\ep{totdefxa}'s 
+totality addition
+axiom with
+\ep{addc}'s weaker
+Additive Naming Convention.
+\ennd
+In contrast to the preceding examples,
+Items IV V, VI and VII  illustrate four
+paradigms where a transitional configuration
+$~\xi~$ 
+satisfies Definition \ref{def9}'s 
+inherent incompleteness criteria. 
+(These four items essentially formalize a tradeoff
+where the base axiom system 
+$~B^\xi~$ is gradually strengthened while the deduction method $~d~$ 
+is  weakened.)
+\bed
+\item[  IV.  ]
+$~d~$ is any one of
+one of  Hilbert deduction, semantic tableaux,
+Herbrand deduction
+ or the cut-free sequent calculus,
+and
+$~B^\xi~$ includes 
+\ep{multc}'s
+ ``multiplicative naming
+convention'' together with the article 
+\cite{wwapal}'s initial
+``Grounding function'' language and a special
+base ``$~\Pi_1^-~$'' sentence 
+(which \cite{wwapal}
+called  $W$).
+\item[  V.  ] 
+$~d~$  represents Hilbert deduction, 
+and the axiom system $~B^\xi~$ recognizes
+successor  as a total function and treats
+addition and multiplication  as 
+3-way relations.
+%(using essentially
+%Solovay's idea   \cite{So94} that we had mentioned
+%in Section 2's Literature survey).
+\item[ VI.  ]
+$~B^\xi~$  includes \cite{wwlogos}'s 
+``U-Grounding function''
+language (which recognizes addition as a total function)
+ and 
+one of \cite{wwlogos}'s 
+``$~\Pi_1^*~$'' $~$base axioms,
+and $~d~$ corresponds to 
+\cite{wwlogos}'s \txl{2} 
+deduction method.
+(In the context of 
+the ``$~\Pi_2^*~$''  and ``$~\Sigma_2^*~$''
+sentences of 
+\cite{wwlogos}'s 
+``U-Grounding language'',
+\txl{2} 
+deduction can be roughly defined as a modification of
+semantic tableaux that includes a modus ponens rule
+for \cite{wwlogos}'s 
+$~\Pi_2^*~$
+and $~\Sigma_2^*~$ sentences.)
+\item[VII.  ]
+$ \, d \, $ may be any 
+one of  Hilbert deduction, semantic tableaux,
+Herbrand deduction
+ or the cut-free version of the sequent calculus,
+and $B^\xi$ represents an extension of Robinson's system $Q$
+%%\cite{TMR53} 
+that includes 
+an analog of
+\cite{ww2}'s special $\Pi_1$ axiom
+called ``$ \, V \, $''.
+\ennd
+
+\bigskip
+\medskip
+
+\parskip 2pt
+
+\baselineskip = 1.03 \normalbaselineskip 
+
+\bbg
+
+{\bf INTUITION BEHIND THE PARADIGMS I - VII :} There
+is 
+%of course 
+insufficient space within this extended
+abstract to discuss all the details relevant to  
+paradigms I--VII. However, we can explain the core
+intuition that separates 
+Items I--III's
+ empirically stable
+configurations
+from
+Items IV--VII's
+inherently incomplete
+configurations
+
+Let us say that the transitional configuration $~\xi~$
+is {\bf Conservative} iff a proof of a
+$\Sigma_1^\xi$ sentence corroborating the existence of
+an integer $~N~$ requires at least $O(~$Log$~ N ~)~$
+lines$~$ (i.e. this proof requires more lines
+that there are bits
+associated with $~N \,$'s binary encoding). On the
+other hand, a transitional configuration $~\xi~$
+will be called {\bf Expansive} iff a proof establishing
+$~N\,$'s existence can instead be carried out in a number
+of lines proportional to $~O[~(~$LogLog$ ~N~)^k~]~$ for some
+fixed constant $~k \, \geq \,1~.~$ 
+In this notation, it turns out
+that each of 
+Items I--III's
+ empirically stable
+configurations are conservative
+$~$---$~$ whereas
+each of
+Items IV--VII's
+inherently incomplete
+configurations are expansive.
+
+Moreover for a large enough integer $~j~,~$
+expansive configurations have the property that huge
+numbers, such as $~N~=~2^{2^j}~$ with binary encoding
+of lengths $~2^j~~,~$ can be constructed by relatively small
+proofs of length $O(~j^k~)~$ for some 
+fixed constant $~k \, \geq \, 1~.~$ 
+Thus while the inherently incomplete transfigurations
+$~\xi~$ are in some sense mathematically stronger than
+empirically stable configurations, {\it there is an advantage
+to using the weaker empirically stable configurations}
+$~$---$~$ if one wishes to preclude the unwieldy growth
+that results from the non-constructive nature of
+expansive configurations.
+
+Thus from this perspective, the paradigms I--III, {\it while
+technically mathematically weaker than IV--VII,} still
+have desirable properties
+restricting unwieldy growth
+$~$---$~$ on account of their 
+very
+constructive nature.
+
+A longer version of this paper will prove that 
+paradigms I--III are empirically stable and 
+IV--VII are inherently complete.
+In essence, the formal notions of a
+``transitional configuration'' $~\xi~$ and of
+``empirical stability'' had not appeared in
+our prior articles \cite{ww1}--\cite{ww7}.
+However,
+one can approximately adjust their formalisms
+to prove the preceding results about the paradigms
+I--IV and VI and VII. 
+One can likewise apply the combined
+formalisms of Pudl\'{a}k, Solovay, Nelson and Wilkie-Paris
+\cite{Pu85,So94,Ne86,WP87}, mentioned earlier
+during Section \ref{survey}'s literature survey,
+to verify Item V's paradigm for inherent incompleteness.
+
+In essence, the purpose of Definition \ref{xd+1x6}
+and \ref{def9}'s notions of empirical stability and
+inherent incompleteness is to help unify the diverse
+results of paradigms I--VII ... and thus set the
+stage for the further extended results of
+Theorem \ref{t1}-\ref{t9}.
+
+\newpage
+
+\section*{Appendix C: The Proof of \thx{t9}} 
+
+%\large
+\baselineskip = 1.7 \normalbaselineskip 
+\bbg
+
+
+In order to 
+prove \thx{t9}, we need to first
+formally define the mechanics of the 
+     ``Virtual-Essential Simulation''
+methodologies of 
+SimpleArith$(\xi)$ 
+and ExtendedArith$(\xi)$, that were 
+mere mentioned in \thx{t9}'s
+statement. Let
+$~\delta_1~,~\delta_2~,~\delta_3~,~...~$ denote a sequence of
+positive real numbers, {\bf called weighting factors,} such that
+for some finite number $~W~$, this sequence of positive numbers
+satisfies the following invariant :
+\begin{equation}
+\label{ex2-1}
+\sum_{i=1}^{\infty}~\delta_i~~=~~W~~<~~ \infty~~.
+\end{equation}
+In a context where $~E_0~,~E_1~,~E_2~,~...~$ denote a sequence of non-negative
+integers, called {\bf Epoch Lengths,} satisfying,
+%%%\label{ex2-1b}
+$~E_{j+1}~~ \geq~~ 2 \cdot E_j~~,~$
+we will presume that our thinking machine expends approximately
+$~E_j~$ units of time
+formally proving theorems during its j-th Epoch.
+Also,
+the symbol {\bf Incon(j)} will denote the set of indices
+$~i_{j_1}~, ~i_{j_2}~, ~i_{j_3}~, ... ~i_{j_L}~$ such that
+the corresponding axiom systems 
+$~F(\alpha_i)~$ were found to be inconsistent during 
+one of the Epochs of 
+$~E_0~,~E_1~,~E_2~,~...~~E_{j-1}~$. In
+this context,
+$~W_j~$ will denote the following quantity:
+\begin{equation}
+\label{ex2-3}
+W_j~~~=~~~
+\sum_{i~\in ~\mbox{Incon}(j)} \delta_i
+\end{equation}
+Thus, the integer quantity (rounded down to the next
+lowest integer) 
+given
+in \ep{ex2-4} will be defined 
+to be
+the
+amount of time that our Thinking Being $~T~$ is allowed
+to expend on deducing theorems from the axiom system
+$~F(\alpha_i)~$
+under the defined
+$i-$th epoch of the
+{\bf ``Virtual-Essential'' simulation} 
+for SimpleArith$(\xi)$.
+\begin{equation}
+\label{ex2-4}
+\lfloor~~\frac{\delta_i~\cdot~E_i}{W-W_i}~~ \rfloor
+\end{equation}
+Also, the 
+{\bf Virtual-Essential} simulation of ExtendedArith$(\xi)$
+will 
+be defined to
+use a procedure analogous  to the mechanics
+defined above, 
+$~$except
+that it will have
+$~$SysView$[ \, F(\alpha_i)\, ,d]~$ replace
+$~F(\alpha_i)~$ under the
+preceding definition.
+Utilizing this notation, we will now sketch a proof
+for \thx{t9}.
+
+\bigskip
+
+{\bf Proof Sketch.}
+Our proof of \thx{t9} will presume
+that the 
+deployed algorithms 
+for formulating the Virtual-Essential simulation
+protocols  will  eventually discover an inconsistency in
+each $~F(\alpha_i)~$ and 
+$~$SysView$[ \, F(\alpha_i)\, ,d]~$ fiber that is
+actually inconsistent.
+We will call this assumption
+the {\bf Ubiquitous Testing Property.}
+It is 
+plainly
+easy to devise implementations of the
+Virtual-Essential simulations
+that satisfy this property.
+We may
+thus assume the presence of the
+Ubiquitous Testing Property.
+
+Let $~W_{\infty}~$ 
+denote the limit of 
+\ep{ex2-3}'s term
+$~W_j~$ as $~j~$
+approaches infinity. Since
+each $~\delta_i \, > \, 0~,~$
+it follows from \ep{ex2-1}
+that $~W_{\infty}~<~W~<~ \infty~$
+and that $~W_1~ \leq ~W_2~ \leq ~W_3~ \leq ~...~$
+Hence, 
+for arbitrary $~\epsilon \, > \, 0~,$
+there must exist some constant $~m~$ such that
+all $~n \, \geq \, m~$ satisfy the inequality of:
+\begin{equation}
+\label{ex2-5}
+\frac{W_\infty-W_n}{W-W_n}~~ <~~ \epsilon
+\end{equation}
+Let $~R(n)~$ denote the above ratio of
+$~\frac{W_\infty-W_n}{W-W_n}~.~$
+Our nomenclature implies that
+the quantity
+$~W_\infty-W_n~$ bounds the sum of the
+weights of all the inconsistent fiber systems
+that were not discovered to be inconsistent
+prior to the $~n-$th epoch. Also,
+$~W \, - \,W_n~$ represents the sum of
+the weights of
+all the fibers
+that were not formally eliminated during the first
+$~n-1~$ epochs (including the weights of those fibers
+that will never be eliminated because their axiom systems
+are consistent).
+These two facts, together 
+with \ep{ex2-5}'s $~R(n)~<~\epsilon~$ inequality,
+imply that the fraction of time that the 
+$~n-$th epoch expends proving theorems from inconsistent
+fiber systems is no greater than an $~\epsilon~$
+ fraction of its total 
+allowed
+work effort. $~~\Box~$.
+
+\bigskip
+
+
+\thx{t9}'s proof was inserted into this appendix because
+many readers may first be tempted
+to misconstrue the axiom systems
+SimpleArith$(\xi)$ and ExtendedArith$(\xi)$ as being formalisms that
+are infeasible to
+construct because they contain all valid $~\Pi_1^\xi~$
+sentences. (After all, 
+G\"{o}del's First Incompleteness Theorem
+certainly indicates that
+no r.e. axiom system can
+enumerate the list of all the valid $\Pi_1^\xi~$ sentences,
+for any natural $~\xi~~.~)~$
+
+
+
+However, the point is that this consequence
+of G\"{o}del's First Incompleteness Theorem does not preclude
+a computer from
+{\it near-constructing} 
+the set of axioms belonging to  
+SimpleArith$(\xi)$ and ExtendedArith$(\xi)$
+$~$---$~$
+in the sense formalized by \thx{t9}
+$~$---$~$
+which essentially uses an analog of
+Artificial Intelligence's ``Backtracking'' rules. 
+Moreover, this result is rather interesting when one realizes
+that the intermediate states of 
+ExtendedArith$(\xi)$'s axiomatic construction, involve deploying
+fiber sub-components, called 
+$~$SysView$(  F(\alpha_i)   ,   d  )~)~,~~$
+which partially evade  
+G\"{o}del's Second Incompleteness Theorem 
+by being self-justifying.
+
+In summary, it should be emphasized
+that ExtendedArith$(\xi)$'s   
+core results
+involving 
+the
+inter-mixing of
+Theorems \ref{t1} and \ref{t3}'s
+self-justification engines with 
+\thx{t9}'s 
+variant of Artificial Intelligence's
+Backtracking mechanisms, are
+very close to 
+being
+theoretical
+maximal feasible  effects $~$---$~$
+since there is a tight match between 
+Theorems \ref{t3} and 5b's 
+positive results for empirically stable configurations 
+with Theorem 5c's negativistic
+assertion that these effects 
+{\it do fully collapse} 
+when empirical
+stability vanishes.
+
+\end{document}
+
+OLD ENDING
+
+In particular, \thx{t9}'s Backtracking mechanism
+becomes especially interesting in a context where
+\thx{t3}'s 3-part statement established
+that ExtendedArith$(\xi)$  is uniformly
+preferable over SimpleArith$(\xi)$'s 
+more naive
+formalism
+---
+in that there exists a 
+a  one-to-one
+correspondence between the latter's fibers
+ of $~F(\alpha_i)~$  and   the former's
+fibers
+of SysView$(  F(\alpha_i)   ,   d  )~$ 
+$~$where  $\,$SysView$(  F(\alpha_i)   ,   d  )~$ 
+is stronger than 
+ $~F(\alpha_i)~$  as well as being additionally
+formally self justifying.
+
+
+\end{document}
+
+
+Once again, we wish to emphasize
+that the significance of 
+ExtendedArith$(\xi)$  
+can be appreciated when one realizes that there is
+a  one-to-one
+correspondence between SimpleArith$(\xi)$'s fibers
+ of $~F(\alpha_i)~$        and ExtendedArith$(\xi)$
+corresponding fibers
+of SysView$(  F(\alpha_i)   ,   d  )~$ 
+$~$such that  $\,$SysView$(  F(\alpha_i)   ,   d  )~$ 
+is stronger than the 
+ $~F(\alpha_i)~$ systems as well as being additionally
+self justifying.
+
+system is preferable over
+SimpleArith$(\xi)$. This is 
+essentially
+because one can develop a one-to-one

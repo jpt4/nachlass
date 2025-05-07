@@ -1,0 +1,172 @@
+%% Dan Willard's contributed talk for the ASL-2008 
+%%% conference in  San Diego
+
+
+\documentclass{article}
+\addtolength{\oddsidemargin}{-1.0in}
+\addtolength{\textwidth}{1.8in}
+\addtolength{\topmargin}{-0.4in}
+
+\addtolength{\textheight}{2.0in}
+
+
+\title{On the Second
+Incompleteness Theorem and Empirical Stability}
+
+
+
+\author{ \small
+{\em Dan E. Willard, University at Albany,
+  Email=dew@cs.albany.edu}}
+
+\begin{document} 
+\date{}
+\maketitle
+
+
+
+\thispagestyle{empty}
+
+
+We have published a series of papers
+about generalizations and boundary-case exceptions for
+Godel's Second Incompleteness Theorem 
+\cite{ww1,ww2,ww5,ww6,wwapal,wwe,ww7}. The goal of this
+research was to identify when an axiom system is suitably weak
+so that it can verify its own consistency.
+The present talk will identify a
+common denominator that has characterized all our boundary-case
+exceptions to the Second Incompleteness Theorem.
+Thus
+for a fixed superscript $~\xi~$,
+the tuple 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \,  )~$
+will be called a {\bf ``Transitional''}
+when:
+\begin{enumerate}
+\topsep -3pt
+\itemsep -3pt
+\item
+$~ \Delta_0^\xi ~$  denotes
+some well-defined
+set of fully-bounded formulae, 
+\item
+$~L^\xi~$  denotes an arithmetic 
+language containing the constant symbols
+of ``$\,$0$\,$'' and ``$\,$1$\,$''.
+\item
+$~B^\xi~$  
+denotes a {\bf ``Base Axiom System''} that is
+valid in the standard
+arithmetic model 
+and which is
+able to prove every valid $\Sigma_1$ like sentence in the language of
+$~L^\xi~$, and
+\item
+$~d~$  denotes some method of deduction.
+\end{enumerate}
+
+The analogs of $\Pi_1$
+sentences in the language $~L^\xi~$
+will be called
+$\Pi_1^\xi$ sentences.
+Also, the
+$\Pi_1^\xi$ sentence 
+$~\forall ~v~\psi(v)~$
+is called {\bf Good(N)} whenever
+$~\psi(a)~$ is valid for every integer $~a~$ bounded by $~2^N~$.
+In this context, the tuple 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )~$
+will be called {\bf Empirically Stable} whenever the following invariant
+holds:
+\topsep -6pt
+\begin{quote}
+If $~\alpha~$ is a set of Good(N) $\Pi_1^\xi$ sentences and $~\Phi~$ is
+a $\Pi_1^\xi$ theorem of $~B^\xi~+~\alpha~$ whose proof under deduction 
+method d has a length of L then $~\Phi~$ is Good$(N-L)$.
+\end{quote} 
+Our unification of the diverse results of 
+$  [  1-7   ]   $
+will state that
+whenever 
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+is empirically stable, one can construct an axiom system
+$~\beta ~\supset ~B^\xi~$ where $~\beta~$ is able to prove a
+theorem affirming the non-existence of a proof of 0=1 from itself
+under the deduction method $d$. (This result is only
+a  {\it boundary-case exception} to the Second Incompleteness
+Theorem because  {\bf MOST BUT NOT ALL} $~\xi~$ fail to be empirically stable.)
+
+
+
+\begin{thebibliography}{99}
+\parskip 0 pt
+
+
+\footnotesize
+
+
+
+\bibitem{ww1}
+D. Willard, ``Self-Verifying  Systems, the Incompleteness
+Theorem and Tangibility'', {\it JSL}
+$~66~ (2001)\,$ pp. 536-596.
+
+\bibitem{ww2}
+D. Willard, 
+``How to Extend The Semantic Tableaux And
+Cut-Free Versions of the Second
+Incompleteness Theorem Almost to 
+Robinson's Arithmetic Q'',
+{\it JSL} 67 (2002) pp. 465-496.
+
+
+
+
+\bibitem{ww5}
+D. Willard, 
+``An Exploration of the Partial Respects in which an Axiom
+System Recognizing Solely Addition as a Total Function Can
+Verify Its Own Consistency'', 
+{\it JSL} 70  (2005) pp. 1171-1209. 
+
+
+\bibitem{ww6}
+D. Willard, 
+``On the Available Partial Respects in which
+ an Axiomatization
+for Real Valued  Arithmetic Can  Recognize its 
+Consistency'', 
+{\it JSL}
+ 71 (2006)
+pp. 1189-1199.
+
+\bibitem{wwapal}
+D. Willard,  
+``A Generalization of the Second Incompleteness 
+Theorem and Exceptions to It''.
+{\it APAL}
+141 (2006)
+pp. 472-496.
+
+
+\bibitem{wwe}
+D. Willard,  
+``The Axiom System  I$\Sigma_0$ 
+Manages to 
+Simultaneously Obey and Evade
+the Herbrandized Version of the Second Incompleteness Theorem'',
+in {\it Electronic Notes in Theoretical Computer Science} 165 (2006)
+pp. 213--226.
+
+
+\bibitem{ww7}
+D. Willard,  
+``Passive induction and a solution to a Paris-Wilkie open question'',
+{\it APAL}
+146 (2007) pp. 124-149.
+
+
+
+\end{thebibliography}
+\end{document}

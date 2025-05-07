@@ -1,0 +1,709 @@
+% 200 jan 5 1.30pm
+
+
+
+
+ \Huge{\sffamily
+ \baselineskip = 1.7\normalbaselineskip
+%On the Partial Respects in which a
+%Real Valued  Arithmetic System Can Verify its Tableaux Consistency}
+\begin{center}
+On the 
+Second Incompleteness Theorem
+and Empirical Stability
+\end{center}
+\begin{center}
+by
+\end{center}
+\begin{center}
+Dan E. Willard
+\end{center}
+\begin{center}
+University at Albany
+\end{center}
+
+ \baselineskip = 1.5\normalbaselineskip
+
+\bigskip
+% \noindent
+
+{\bf First Goal of Talk:} $~$Use the formal notion of
+``Empirical Stability'' to unify the generalizations
+and boundary-case exceptions to the Second Incompleteness
+Theorem appearing in four recent JSL 
+%\newline
+articles (2001,2002,2005,2006)
+and two APAL articles (2006,2007).
+
+{\bf Second Goal:} $~$Explain how Empirical Stability
+formalizes notion of Logic System changing its
+base axiomatic states over time.
+
+
+
+ \clearpage
+ \baselineskip = 0.9\normalbaselineskip
+
+
+\begin{center}
+\fbox{\fbox{{\bf G\"{o}del's  1931  Paper Had Two Results:$~$}}}
+\end{center}
+
+\smallskip
+\begin{description}
+\item
+{\bf FIRST  INCOMPLETENESS THEOREM:$~$}
+		No algorithm can list all True Statements of
+		Arithmetic
+
+\item
+{\bf SECOND  INCOMPLETENESS THEOREM:}
+		No Axiom System of Conventional Strength
+		Can Prove a Theorem Formally Confirming
+		Its Own  Self-Consistency.
+\end{description}
+
+\bigskip
+
+ \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Our Recent Research Explored:$~$}}}
+
+\medskip
+		Boundary-Case Exceptions to
+the Second Incompleteness Effect
+where an axiom system $~\alpha~$ 
+contains a formal axiom sentence stating:
+\begin{quote}
+		``I am consistent''  $~~$ i.e. the union of $~\alpha \,$'s
+other axioms with
+\fbox{\fbox{{\bf THIS STATEMENT$~$}}} $~$ (looking
+at itself) is consistent.
+\end{quote}
+\fbox{\fbox{{\bf MAIN RESULT$~$}}} $~$ OF $~$JSL-2001  
+\newline JSL-2005 $~$\&$~$ APAL-2006
+was
+such Constructions are Reasonable Under Some Very Special and
+\fbox{\fbox{$~$
+Tightly Controlled$~$}} Circumstances.
+
+
+
+\clearpage
+ \baselineskip = 1.15\normalbaselineskip
+%%%new44
+
+\noindent
+\fbox{\fbox{$~$Definition of ``I am Consistent'' Axiom}}
+Let  $~A~$ denote initial axiom system. Then
+Diagonal$(A)~~=$
+\begin{quote}
+``The union of A with this sentence (looking at itself) is
+a consistent axiom system.''
+\end{quote}
+
+\bigskip
+
+\noindent
+\fbox{\fbox{$~$ Strange History Behind ``I am Consistent'' Axiom}}
+\begin{enumerate}
+\item
+Except for its $\Pi_1$ encoding (due to Willard 1993), its
+formal structure is implicit from the
+ G\"{o}del Fixed Point Theorem.
+\item But what Mendelson's textbook calls the 
+ ``G\"{o}del Fixed Point Theorem'' was never published by G\"{o}del ---
+who published less than 100 pages in his career.
+\item
+First ``Explicit'' remark that Diagonal(A) is encodable due
+to Kleene (1938).
+\item
+But Kleene throughout his career said ``Don't Use this idea''
+because it is useless.
+\item Willard (1993,2001) published first example of
+how  Diagonal(A) is useful.
+\end{enumerate}
+
+
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+\noindent
+Although  Diagonal(A) is well defined, Kleene 
+%repeatedly 
+told
+his students 
+\fbox{\fbox{$~$ 
+{\it Not To Use$~~$}}} 
+ $~$ Diagonal(A)'s
+ axiom. 
+{\it $~$
+He would ask his 
+students :$~$}
+\begin{center}
+``What is Troubling about Diagonal(A) ? ''
+\end{center}
+
+\bigskip
+\bigskip
+
+\noindent
+%\begin{center}
+\fbox{\fbox{$~$ Kleene's Answer : $~$}}$~$ 
+%\end{center}
+%\begin{quote}
+Let $A^+$
+denote union of axiom system A with 
+Diagonal(A). Then $A^+$ is 
+\fbox{\fbox{$~$ well defined $~$}}
+but typically
+inconsistent (on account of a G\"{o}del-like formal fixed point
+proof construction).
+%\end{quote}
+
+\bigskip
+\bigskip
+
+\noindent
+\fbox{\fbox{$~$New Idea Used in  JSL-2001 article $~$}}$~$ 
+\begin{quote}
+Let us say axiom system $~A~$ can verify addition is a 
+\fbox{\fbox{$~$ Total Function $~$}} iff it can prove
+$~~\forall ~x~\forall ~y~ \exists ~z~~~ x+y=z~~$.
+ JSL-2001 observed systems recognizing addition as
+a total function {\it but treating  multiply as 
+3-way relation} avoid Kleene's difficulties.
+\end{quote} 
+
+
+\clearpage
+
+%%%% page 88
+ \baselineskip = 1.15\normalbaselineskip
+
+\noindent
+{\bf Generalizations of Inc Theorem that limit uses
+of ``I am Consistent'' axioms:}
+
+1) Pudl\'{a}k 
+1985 showed no extension of Q can
+verify its Hilbert consistency.
+
+2) Wilkie-Paris (1987) showed I$\Sigma_0+Exp$ cannot
+prove Q's Hilbert consistency.
+
+3) Solovay (1994) combined (1) + (2) + Nelson's
+methods to show 
+essentially no formalism
+recognizing Successor as total function  
+can confirm its own Hilbert consistency.
+
+4) Adamowicz-Zbierski (2001) showed 
+I$\Sigma_0+\Omega_1$ cannot verify its own Herbrand consistency.
+
+5) JSL-2002 showed I$\Sigma_0$ cannot verify its own 
+Semantic Tableaux and/or
+Herbrand consistency (unless it is encoded strangely).
+
+6) APAL-2006 showed systems failing to recognize
+Successor as total cannot verify their Hilbert consistency
+when they contain ``named'' constants $~K_1,~K_2,~K_3,~...$
+satisfying 
+$~K_{i+1}~~=~~K_i~*~K_i~$
+
+
+
+\clearpage
+
+%%%% page 88
+ \baselineskip = 1.0\normalbaselineskip
+
+\noindent
+{\bf Prior Research about Axioms Systems
+Verifying Their Own Consistency}
+\begin{enumerate}
+\item Kriesel-Takeuti (1974) showed that their
+CFA axioms systems could prove their own
+consistency relative to some cut-free versions of
+Sequent Calculus.
+\item
+Let us call $\Phi(x)$ a {\bf Definable Cut}
+for an axiom system $~\alpha~$ iff $~\alpha~$
+can  prove
+\begin{center}
+$\Phi(0)~~$AND$~~\forall x~~\Phi(x)~\rightarrow \Phi(x+1)$
+\end{center}
+Pudl\'{a}k 1985 proved most finite-sized axiom systems $~\alpha~$
+can prove the non-existence of a Herbrand-style proof of 0=1
+for integers lying inside some {\bf FIXED} 
+Definable Cut $~\Phi$.
+\item 
+Pudl\'{a}k 1985 also proved no analog of (2) feasible for
+Hilbert deduction.
+\item
+Special Version of (2) appeared in Nelson's book for 
+system Q.
+\item
+Some of the Kriesel-Takeuti results can be interpreted as
+being a special-case predecessor of the Pudl\'{a}k's
+notion of a cut-localized consistency statement. 
+\end{enumerate}
+
+\clearpage
+
+%%%% page 88
+ \baselineskip = 1.1\normalbaselineskip
+
+\noindent
+{\bf Some of Willard's Prior Results --- which
+this talk seeks to
+unify:}
+\begin{enumerate}
+\item
+Formalisms
+in JSL-2001 and JSL-2005
+ recognizing addition as a total function
+but treating multiplication as a 3-way relation
+can recognize their semantic tableaux consistency
+\begin{itemize}
+\item Such formalisms can prove all the $\Pi_1$
+theorems of arithmetic.
+\item Above result proven to collapse when multiplication
+recognized as total.
+\end{itemize}
+\item
+Analog of above in APAL-2006 for systems recognizing their own
+Hilbert consistency where 
+\begin{itemize}
+\item Formalisms 
+(not recognizing Successor as a total function)
+can recognize their Hilbert consistency
+by containing sequence of ``named'' constant symbols $~K_1,~K_2,~K_3,~...$
+satisfying 
+$~K_{i+1}~~=~~K_i~+~K_i~$
+\item 
+But above result collapses if 
+``named'' constant symbols $~K_1,~K_2,~K_3,~...$
+instead satisfy
+$~K_{i+1}~~=~~K_i~*~K_i~$
+\end{itemize}
+\end{enumerate}
+
+\clearpage
+ \baselineskip = 1.2\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Definition$\,$:$~$}}} 
+For a fixed superscript $~\xi~$,
+the tuple 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \,  )~$
+will be called a
+\newline {\bf ``Transitional Configuration''}
+when:
+\begin{enumerate}
+\item
+$~ \Delta_0^\xi ~$  denotes
+some well-defined
+set of sentences all of whose quantifiers are bounded
+which generates $~\Pi_1^\xi~$ and $~\Sigma_1^\xi~$ sentences
+in usual manner.
+\begin{itemize}
+\item i.e. sentences of  $~\forall ~v~\phi(v)~$ 
+and  $~\exists ~v~\phi(v)~$
+\end{itemize} 
+\item
+$~L^\xi~$  denotes an arithmetic 
+language containing the constant symbols
+of ``$\,$0$\,$'' and ``$\,$1$\,$''.
+\item
+$~B^\xi~$  
+denotes a {\bf ``Base Axiom System''} that is
+valid in the standard
+arithmetic model 
+and which is
+able to prove every valid $\Sigma_1$ like sentence in the language of
+$~L^\xi~$, and
+\item
+$~d~$  denotes some method of deduction.
+\end{enumerate}
+\fbox{\fbox{{\bf Goal$\,$:$~$}}} Determine
+which $~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \,  )~$
+permit systems to verify their own consistency. 
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+%\noindent
+\fbox{\fbox{{\bf Definition 2$\,$:$~$}}} 
+The
+$\Pi_1^\xi$ sentence 
+$~\forall ~v~\psi(v)~$
+is called {\bf Good(N)} whenever
+$~\psi(a)~$ is valid for every integer $~a~$ bounded by $~2^N~$.
+
+\fbox{\fbox{{\bf Definition 3$\,$:$~$}}} 
+The tuple 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )~$
+will be called {\bf Empirically Stable} whenever the following invariant
+holds:
+\begin{quote}
+If $~\alpha~$ is a set of Good(N) $\Pi_1^\xi$ sentences and $~\Phi~$ is
+a $\Pi_1^\xi$ theorem of $~B^\xi~+~\alpha~$ whose proof under deduction 
+method d has a length of L then $~\Phi~$ is Good$(N-L)$.
+\end{quote} 
+i.e. ``short proofs'' never produce errors for small numbers.
+
+\fbox{\fbox{{\bf Theorem 1$\,$:$~$}}} 
+If 
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+is empirically stable, then one can construct an axiom system
+$~\beta ~\supset ~B^\xi~$ where $~\beta~$ is able to prove a
+theorem affirming the non-existence of a proof of 0=1 from itself
+under deduction method $d$. 
+
+
+
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+\fbox{\fbox{{\bf Theorem 1$\,$:$~$}}} 
+If 
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+is empirically stable, then one can construct an axiom system
+$~\beta ~\supset ~B^\xi~$ where $~\beta~$ is able to prove a
+theorem affirming the non-existence of a proof of 0=1 from itself
+under deduction method $d$. 
+
+\fbox{\fbox{{\bf Proof Sketch$\,$:$~$}}} 
+Let Diagonal$(B^\xi)~$ denote sentence asserting:
+\begin{quote}
+``The union of $B^\xi$ with this sentence (looking at itself) is
+consistent under $d-$deduction.''
+\end{quote}
+Let $~\beta^+~$ denote union of $B^\xi$ with above
+sentence.
+For most traditional $\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$, a G\"{o}del-like diagonalization proof will imply
+that $~\beta^+~$ is inconsistent. However, 
+this is not true for
+``empirical stable'' $~\xi~$
+because latter condition causes errors to grow very slowly.
+\begin{itemize}
+\item e.g. a minimal sized proof of 0=1 cannot be 
+constructed because of empirical stability.
+\end{itemize}
+
+
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+\fbox{\fbox{{\bf Theorem 2$\,$:$~$}}} 
+Let
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+be 
+\newline
+empirically stable
+and $~A~$ denote an arbitrary collection of $~\Pi_1^\xi~$
+sentences that are valid under the standard model.
+Then one can construct an axiom system
+$~\beta_A ~\supset ~B^\xi~\cup ~A ~$ where $~\beta_A~$ is able to prove a
+theorem affirming the non-existence of a proof of 0=1 from itself
+under deduction method $d$. 
+
+\fbox{\fbox{{\bf Proof $\,$:$~$}}} Analogous to Theorem 1.
+
+\fbox{\fbox{{\bf Significance of Theorem 2$\,$:$~$}}} 
+Formalizes notion of an evolutionary logic starting with
+a base system 
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+and changing an evolving over time. Shows that  such evolved
+systems $~\beta_A~$ can possess:
+\begin{itemize}
+\item Arbitrarily complex $\Pi_1^\xi$ knowledge
+\item Knowledge of their own self consistency.
+\end{itemize}
+Trick is that base must be ``empirically stable''.
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Drawbacks
+of ``Empirical Stability''$\,$:$~$}}}
+\begin{enumerate}
+\item
+Proofs from  empirically stable
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+can be super-exponentially longer than needed.
+\item
+This growth in proof length is reason such configurations
+can evade force of Second Incompleteness Theorem.
+\end{enumerate} 
+
+\noindent
+\fbox{\fbox{{\bf Virtues
+of ``Empirical Stability''$\,$:$~$}}}
+\newline
+Formalizes notion of an evolutionary logic starting with
+a base system 
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+and changing  its states over time. Shows that  such evolved
+states $~\beta_A~$ can possess:
+\begin{itemize}
+\item Arbitrarily complex $\Pi_1^\xi$ knowledge
+\item Knowledge of their own self consistency.
+\end{itemize}
+
+\bigskip
+
+\noindent
+\fbox{\fbox{{\bf Concluding
+Perspective$\,$:$~$}}}
+Drawbacks
+of ``Empirical Stability cannot be ignored, but
+neither should their virtues be dismissed...
+
+\clearpage
+ \baselineskip = 1.4\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf More Sophisticated Example}}}
+of 
+\newline
+``Empirical Stability''
+
+1) $L^\xi$ language treating addition as a function and multiplication
+as 3-way relation.
+
+2) $\Delta_0^\xi$ and $B^\xi$ natural constructs for $L^\xi$
+
+3) $~d~$ is a modification of semantic tableaux 
+with modus ponens rule for $\Pi_1^\xi$ and
+$\Sigma_1^\xi$ sentences.
+
+\bigskip
+
+\fbox{\fbox{{\bf Theorem 3$\,$:$~$}}} 
+Such a
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+is
+\newline
+empirically stable,
+and its extensions will thus satisfy the self-justification
+and good evolutionary development properties ...  
+demonstrated by Theorems 1 and 2.
+
+\fbox{\fbox{{\bf Theorem 4$\,$:$~$}}} Let $~d^*~$ differ from
+$~d~$ by possessing a modus ponens principle for also
+$~\Pi_2^\xi~$ sentences. Then
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d^* \, )\,$
+is \fbox{\fbox{{\bf NOT}}} 
+\newline
+Empirical Stable,...i.e. Theorem 3 then FAILS !
+
+
+\clearpage
+ \baselineskip = 1.3\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf More About  Example Where}}}
+
+1) $L^\xi$ language treating addition as a function and multiplication
+as 3-way relation.
+
+2) $\Delta_0^\xi$ and $B^\xi$ natural constructs for $L^\xi$
+
+3) $~d~$ is a modification of semantic tableaux 
+with modus ponens rule for $\Pi_1^\xi$ and
+$\Sigma_1^\xi$ sentences.
+
+\bigskip
+
+
+\fbox{\fbox{{\bf Theorem 4$\,$:$~$}}} Let $~d^*~$ differ from
+$~d~$ by possessing a modus ponens principle for also
+$~\Pi_2^\xi~$ sentences. Then
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d^* \, )\,$
+is \fbox{\fbox{{\bf NOT}}} 
+\newline
+Empirical Stable,...i.e. 
+Theorem 3 then FAILS !
+
+
+
+\bigskip
+
+
+\fbox{\fbox{{\bf Theorem 5$\,$:$~$}}} Let $~B^*~$ differ from
+$~B^\xi~$ by recognizing multiplication as a total function
+Then
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^* \, , \, d \, )\,$
+is \fbox{\fbox{{\bf NOT}}} 
+Empirical Stable,...i.e. Theorem 3 FAILS !
+\begin{itemize}
+\item Thus borderline between Emp Stability and
+Its Exceptions is Quite Delicate.
+\end{itemize}
+
+
+
+\clearpage
+ \baselineskip = 1.25\normalbaselineskip
+
+\noindent
+\fbox{\fbox{{\bf Another  Example Where}}}
+
+1) $L^\xi$ language treating addition as a function and multiplication
+as 3-way relation.
+
+2) $\Delta_0^\xi$ is natural construct for $L^\xi$
+
+3) $B^\xi$ is axiom system of I$\Sigma_0^\xi$
+
+4) $~d~$ is Hilbert deduction
+
+\bigskip
+
+
+\fbox{\fbox{{\bf Theorem 6$\,$:$~$}}} 
+Such a
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+is
+\newline
+empirically stable,
+and its extensions will thus satisfy the self-justification
+and good evolutionary development properties ...
+demonstrated by Theorems 1 and 2.
+
+\fbox{\fbox{{\bf Theorem 7$\,$:$~$}}} {\it Despite} the fact that
+I$\Sigma_0^\xi$ and I$\Sigma_0$ {\it prove the same
+theorems}, Empirical Stability collapses if $B^\xi$
+is changed to I$\Sigma_0$.
+
+
+\fbox{\fbox{{\bf Theorem 8$\,$:$~$}}} 
+Also, Empirical Stability Collapses if $~d~$ is changed
+from Herbrand Deduction to Semantic Tableaux deduction
+(independent of whether $B^\xi$ is either
+I$\Sigma_0^\xi$ or I$\Sigma_0$ )
+
+
+\clearpage
+
+ \baselineskip = 1.3\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Virtues
+of ``Empirical Stability''$\,$:$~$}}}
+\newline
+Formalizes notion of an evolutionary logic starting with
+a base system 
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+and changing  its states over time. Shows that  such evolved
+states $~\beta_A~$ can possess:
+\begin{itemize}
+\item Arbitrarily complex $\Pi_1^\xi$ knowledge
+\item Knowledge of their own self consistency.
+\end{itemize}
+Also, ``slow'' growth of potential errors in Emp Stable systems
+makes them nicely robust.
+
+\fbox{\fbox{{\bf Drawbacks
+of ``Empirical Stability''$\,$:$~$}}}
+\begin{enumerate}
+\item
+Proofs from  empirically stable
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+can be super-exponentially longer than needed.
+\item
+This large proof length is reason such systems
+evade  Second Incompleteness Theorem.
+\end{enumerate} 
+
+\noindent
+
+\noindent
+\fbox{\fbox{{\bf Concluding
+Perspective$\,$:$~$}}}
+Drawbacks
+of ``Empirical Stability cannot be ignored, but
+neither should their virtues be dismissed...
+
+\clearpage
+ \baselineskip = 1.4\normalbaselineskip
+
+{\bf Notation: }
+Let $~\xi~$ denote 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \,  )~$
+and Bundle$(\xi)$ enumerate all finite sets of $\Pi_1^\xi$ sentences
+$~\alpha_1,~\alpha_2,~\alpha_3,~...~$ 
+Then
+\begin{itemize}
+\item
+{\bf Cons$(\xi)$}  denotes set of
+$~\alpha_i~\in~$Bundle($\xi)$ where
+$~\alpha_i \, \cup \, B^\xi~$ is consistent.
+\item
+{\bf Easy$(\xi)$} denotes  
+union $B^\xi$
+with 
+$~\alpha \, \in \,$Cons$(\xi)$
+\item
+{\bf Diag$(\beta,d)\,~$}  denotes 
+union of axiom system $~\beta~$
+with 
+$(\beta,d)$'s
+``I am consistent'' Axiom.
+\item
+{\bf Extend$(\xi)$} denotes 
+union of $B^\xi$
+with
+$~$Diag$(\alpha, d)~$ where
+$~\alpha \, \in \,$Cons$(\xi)$.
+\end{itemize}
+\fbox{\fbox{{\bf Theorem 9$\,$:$~$}}} If $\xi$ 
+Empirical Stable then
+Easy$(\xi)$ 
+and Extend$(\xi)$ {\bf BOTH}
+valid in standard model. 
+\begin{quote}
+But above {\bf FAILS} when $\xi$ Emp Unstable.
+\end{quote}
+Both 
+Easy$(\xi) $\& Extend$(\xi)$ above r.e.$\,$level---BUT
+can be simulated via computerized 
+Backtracking.
+
+
+\clearpage
+
+ \baselineskip = 1.3\normalbaselineskip
+\noindent
+\fbox{\fbox{{\bf Virtues
+of ``Empirical Stability''$\,$:$~$}}}
+\newline
+Formalizes notion of an evolutionary logic starting with
+a base system 
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+and changing  its states over time. Shows that  such evolved
+states $~\beta_A~$ can possess:
+\begin{itemize}
+\item Arbitrarily complex $\Pi_1^\xi$ knowledge
+\item Knowledge of their own self consistency.
+\end{itemize}
+Also, ``slow'' growth of potential errors in Emp Stable systems
+makes them nicely robust.
+
+\fbox{\fbox{{\bf Drawbacks
+of ``Empirical Stability''$\,$:$~$}}}
+\begin{enumerate}
+\item
+Proofs from  empirically stable
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+can be super-exponentially longer than needed.
+\item
+This large proof length is reason such systems
+evade  Second Incompleteness Theorem.
+\end{enumerate} 
+
+\noindent
+
+\noindent
+\fbox{\fbox{{\bf Concluding
+Perspective$\,$:$~$}}}
+Drawbacks
+of ``Empirical Stability cannot be ignored, but
+neither should their virtues be dismissed...
+
+\end{document}

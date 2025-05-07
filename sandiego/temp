@@ -1,0 +1,29 @@
+
+The analogs of $\Pi_1$
+sentences in the language $~L^\xi~$
+will be called
+$\Pi_1^\xi$ sentences.
+Also, the
+$\Pi_1^\xi$ sentence 
+$~\forall ~v~\psi(v)~$
+is called {\bf Good(N)} whenever
+$~\psi(a)~$ is valid for every integer $~a~$ bounded by $~2^N~$.
+In this context, the tuple 
+$~(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )~$
+will be called {\bf Empirically Stable} whenever the following invariant
+holds:
+\topsep -6pt
+\begin{quote}
+If $~\alpha~$ is a set of Good(N) $\Pi_1^\xi$ sentences and $~\Phi~$ is
+a $\Pi_1^\xi$ theorem of $~B^\xi~+~\alpha~$ whose proof under deduction 
+method d has a length of L then $~\Phi~$ is Good$(N-L)$.
+\end{quote} 
+Our unification of the diverse results of 
+$  [  1-7   ]   $
+will state that
+whenever 
+$\,(\, \Delta_0^\xi \, , \, L^\xi \, , \, B^\xi \, , \, d \, )\,$
+is empirically stable, one can construct an axiom system
+$~\beta ~\supset ~B^\xi~$ where $~\beta~$ is able to prove a
+theorem affirming the non-existence of a proof of 0=1 from itself
+under the deduction method $d$. 

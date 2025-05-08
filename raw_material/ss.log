@@ -1,0 +1,32 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024/GNU Guix) (preloaded format=pdftex 2024.10.19)  7 MAY 2025 04:05
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**asl9/ss.tex
+(./asl9/ss.tex
+! Undefined control sequence.
+l.6  \Huge
+          {\sffamily
+? 
+! Undefined control sequence.
+l.6  \Huge{\sffamily
+                    
+? 
+! Undefined control sequence.
+l.10 \begin
+           {center}
+? 
+[1{/gnu/store/r4m9897ia8wrv9xswxlzmyf3d80vydb8-texlivetexmf-20240312/share/texm
+f-dist/fonts/map/pdftex/updmap/pdftex.map}] )
+(\end occurred inside a group at level 1)
+
+### simple group (level 1) entered at line 6 ({)
+### bottom level</gnu/store/r4m9897ia8wrv9xswxlzmyf3d80vydb8-texlivetexmf-20240
+312/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
+Output written on ss.pdf (1 page, 15021 bytes).
+PDF statistics:
+ 12 PDF objects out of 1000 (max. 8388607)
+ 7 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 500000)
+ 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,0 +1,168 @@
+% 2019 december 4 2019 Dan Willard's talk with SUCH added
+
+
+\documentclass[bsl,meeting]{asl}
+
+\AbstractsOn
+
+\pagestyle{plain}
+
+\def\urladdr#1{\endgraf\noindent{\it URL Address}: {\tt #1}.}
+
+\newcommand{\ep}[1]{Equation (\ref{#1})}
+\newcommand{\NP}
+
+\begin{document}
+\thispagestyle{empty}
+ 
+
+\NP  
+\absauth{Dan E. Willard}
+\meettitle{How the Law of Excluded Middle
+Pertains to
+the Second Incompleteness Theorem
+and its Boundary-Case Exceptions}
+\affil{University at Albany, NY 12222}
+\meetemail{dwillard@albany.edu}
+
+
+
+% \thispagestyle{empty}
+
+
+\Large
+
+%\normalsize
+
+  \baselineskip = 2.0 \normalbaselineskip 
+  \baselineskip = 1.0 \normalbaselineskip 
+
+
+This abstract will summarize 
+and serve as a pointer to
+a  19-page paper that
+ we are scheduled to  publish
+in  January-2020 at the LFCS conference.
+Our article \cite{wwlfcs}
+discusses how the Law of Excluded Middle (LXM) is 
+germane to a quite
+ tender border that separates
+the Second Incompleteness
+Effect
+ from its 
+permitted partial
+ exceptions.
+
+In many of our papers,
+we have   used a language $L^*$ 
+where
+ Add(x,y,z) and Mult(x,y,z)
+do denote
+two 3-way relations
+for
+ formalizing addition and multiplication.
+Our
+employed analogs of arithmetic's conventional 
+$\Pi_1$
+ sentences 
+have been called $\Pi_1^*$ sentences.
+In a context where $\alpha$ is a base system of
+proper axioms, such as Peano Arithmetic,
+ a general
+goal of our research has been to determine when it is possible
+to develop an alternate axiom system
+ I$_D(\alpha$)
+that can
+recognize its own consistency under a 
+deductive apparatus D and simultaneously
+ prove all of $\alpha$'s 
+$\Pi_1$ 
+theorems (when they are rewritten 
+as
+ counterpart 
+$\Pi_1^*$ forms in
+the language
+ $L^*$
+). 
+
+
+Our main 
+older
+result in \cite{ww5}  was that for any
+consistent
+axiom system $~\alpha~,~$ there existed
+%%% SUCH
+such
+ an axiom system
+IS$(\alpha)$
+ that could
+simultaneously 
+ recognize
+addition as a total function and 
+corroborate
+its
+own consistency under Smullyan's  "semantic tableaux" deductive
+apparatus
+(denoted as "Tab").
+Part of the intuition behind this evasion
+of the Second Inc Theorem is that 
+IS$(\alpha)$
+ treats multiplication as a 3-way relation.
+
+% (rather than as a total function).
+
+It is known that Tab deduction treats each instance of
+LXM as a  proven theorem. Let "Xtab" denote a revision of
+Tab deduction that treats LXM as a schema of logical axioms
+(instead of as derived theorems). 
+Also, let IS$^* (\alpha)$
+denote a formalism identical to
+IS$(\alpha)$ except that the latter will attempt
+to recognize its self-consistency under Xtab rather than Tab
+deduction. 
+Our new  announced
+ result  in
+ \cite{wwlfcs} is that Xtab deduction, which
+superficially
+resembles
+ "Tab", is actually
+different and
+ strong enough  for the 2nd Inc
+Theorem to apply to Xtab 
+(thus rendering
+ IS$^*(\alpha)$
+to be
+ inconsistent).
+
+  In other words, the machinery of the LXM, {\it when 
+promoted to becoming
+  a set of logical
+  axioms,} is sufficient for activating the 2nd Incompleteness
+  Effect.
+
+
+
+
+\begin{thebibliography}{99}
+\bibitem{ww5}
+Dan E. Willard, 
+``An exploration of the partial respects in which an axiom
+system recognizing solely addition as a total function can
+verify its own consistency'', 
+{\it Journal of Symbolic Logic} 70  (2005) pp. 1171-1209. 
+
+\bibitem{wwlfcs}
+Dan E. Willard,
+``On the Tender Line
+Separating Generalizations and Boundary-Case Exceptions for the
+Second Incompleteness Theorem under Semantic Tableaux
+Deduction'',
+{\it International Symposium on Logical Foundations of Computer Science}
+(LFCS 2020),
+pp.  268-286 (disseminated in Springer's LNCS series).
+
+\end{thebibliography}
+
+
+\end{document}
+

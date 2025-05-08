@@ -1,0 +1,1130 @@
+%%  willard asl2020 slides april 9 2020 1pm    
+
+
+\documentclass{beamer}
+%\usepacend{package{fancybox}}
+\usetheme{Warsaw}
+%\usetheme{lankton-keynote}
+\usepackage{fancybox}
+\usepackage{beamerthemesplit} 
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\setbeamertemplate{footline}[page number]{}
+\setbeamertemplate{navigation symbols}{}
+%\usepackage[macce]{inputenc}
+\setbeamertemplate{footline}[text line]{}
+%\setbeamertemplate{footline}{Presentation at IBM}
+
+
+% \title{On the Tender Line
+
+\title{How the Law of Excluded Middle
+Pertains to
+the Second Incompleteness Theorem
+and its Boundary-Case Exceptions}
+
+
+% {Summary of Boundary-Case Exceptions and  Generalizations
+% for the Second Incompleteness Theorem}
+
+
+%A New Novel Type of
+%of Self Justifying Axiom System}
+
+
+
+%On the Significance of Axiom Systems that can recognize
+%their own consistency}
+
+
+\author{\textbf{Dan E. Willard}}
+
+
+\institute{\normalsize{State  University of New York } 
+
+%%%%%% \date{January  2020}
+
+% }
+
+
+%        ....
+  
+%         ....
+  
+%  {\Large \color{ blue!80} Main Results appear in JSL 2005
+% pp. 1171-1209 }
+
+  
+         ....
+
+ Summary of article in Springer's LNCS  11972, pp. 268-286
+  
+in Proc. of Logical Foundations of Computer Science - 2020
+
+
+  }
+
+\date{Talk was also scheduled to appear in ASL 2020 Conference, 
+before Covid-19 forced conference cancellation}
+  %% %% %% 
+
+
+%\bigskip
+
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%11111
+
+
+
+%%%%%%% eeeeeee
+\frame{
+\frametitle{\normalsize S-0 : $~$   Comments about formats for these SLIDES}
+
+%sssss
+
+
+\large
+
+  \baselineskip = 1.08 \normalbaselineskip 
+
+\begin{enumerate}
+\item Slides 1-15 were presented at LFCS 2020 conference,
+meeting
+ during
+Janaury 4-7, 2020, in Deerfield Florida
+(under a technically different title)
+
+\item Published as refereed 19-page paper in  Springer's LNCS  11972,
+ pp. 268-286
+   in
+Springer's
+ ``Proceedings  of Logical Foundations of Computer Science 2020''
+
+\item Second presentaion of this talk was intended for ASL-2020
+conference, before Covid-19 cancelled conference.
+
+\end{enumerate}
+ {\color{blue!80} 
+Willard  recommends you read Item 2's 19-page
+paper
+after skimming these slides.}
+\begin{itemize}
+\item
+ They nicely summarize my 
+six JSL and APAL papers.
+\item
+Manuscript is also  more informative than the 
+sketch outlined here.
+\end{itemize}
+ {\color{blue!80} 
+Manuscript  helps one understand  all of  Willard's papers}
+}
+
+
+\frame
+{  \baselineskip = 1.17 \normalbaselineskip 
+\frametitle{1. Main Question left UNANSWERED by G\"{o}del:}
+{\Large
+  2nd Incomplet. Theorem indicates
+strong formalisms cannot verify their own
+consistency.}
+
+
+\begin{quote}
+\large
+  \baselineskip = 1.9 \normalbaselineskip 
+\medskip
+ .....  {\color{green!80} But Humans Presume Their Own Consistency,}
+\newline
+ at least PARTIALLY,
+ {\color{green!80}
+ as a prerequisite
+for Thinking ?} 
+\end{quote}
+%Motivating Their
+%own Cogitations ???}
+%
+
+
+% {\large {\color{blue!80} General Topic: }
+
+
+{\normalsize {\color{purple!80} A Central Question:}
+{\it What
+% kinds of 
+systems}
+are 
+{\color{red!80} 
+ ADEQUATELY WEAK} to
+hold 
+{\bf  some
+ type (?) }  {\it knowledge  their own consistency?}}
+\medskip
+\begin{itemize}
+\it
+  \baselineskip = 1.7 \normalbaselineskip 
+\item
+{\large \color{blue!80}
+ ONLY PARTIAL ANSWERS } {\rm to this Question are Feasible
+{\large because 2nd Inc Theorem is}
+{\color{blue!80} QUITE
+ STRONG ! }}
+\end{itemize}
+
+{\Large Let   { \color{blue!80} LXM} = Law of Excluded Middle}
+\begin{itemize}
+\item
+\Large
+{ \color{purple!80} OurTheme:}  Different USES of LXM do
+change Breadth and LIMITATIONS
+of 2nd Inc Theorem
+\end{itemize}
+
+
+
+
+
+%% {\large      \color{black!80}
+%% %This Question
+%% Our Answer 
+%% will  be }
+%% { \color{purple!80}
+%% MODIFIED because of   
+%% { \color{blue!80} Artemov's} Work.}
+
+}
+
+% 
+% \begin{enumerate} 
+% \item Why this project is essential
+% \item 
+% Why it is
+% { \color{green!80} TIMELY} for other reaearchers to join this project.
+% \end{enumerate}
+
+% extends them
+% in a further direction.
+% \begin{quote}
+% \color{blue!80}
+% Also has an interesting new philosophical perspective.
+% \end{quote}
+
+
+%222222aaaaaa
+
+\frame
+{  \baselineskip = 1.1 \normalbaselineskip 
+\frametitle{  \small
+2a. Facts  About  G\"{o}del's  Impact
+%Incompleteness
+%Theorem
+ on  Hilbert's 
+Consistency Program and Our Goals} 
+% 2. G\"{o}del showed   Hilbert's 
+%Consistency ProgramNeeded $~$SERIOUS$~$ Revisions :}
+\baselineskip = 1.2 \normalbaselineskip 
+\begin{enumerate} 
+\item  Hilbert
+ {\color{purple!80}
+ NEVER WITHDREW}
+ plan to
+{\color{purple!80} \it   repair} his program.
+% {\color{purple!80}
+% \bf Revisions} 
+% of his goal (after  G\"{o}del).
+% this {\color{purple!80} Revision} of his Goals. 
+%\medskip
+\item  G\"{o}del's seminal 1931  paper 
+states
+2nd
+ Inc Theorem 
+  {\color{blue!80} ``represents no contradiction of (main)}
+  {\color{blue!80} standpoint of Hilbert.''}
+%\medskip
+\item
+Gerald Sacks ( YouTube Talk at UPenn) reports
+G\"{o}del  saying 
+ Hilbert's Consistency Program was
+ {\color{purple!80}
+ ``VERY MUCH ALIVE''}
+and  {\color{purple!80} ``INTERESTING''}.
+\end{enumerate}
+
+
+{\Large Let   { \color{blue!80} LXM} = Law of Excluded Middle}
+\begin{itemize}
+\item
+\Large
+{ \color{purple!80} OurTheme:} 
+ {\it Delicate} USES of LXM can
+change Breadth and LIMITATIONS
+of 2nd Inc Theorem
+
+\end{itemize}
+\Large  {\bf E.G. $~$ Treating LXM Schema as Set of Theorems}
+{ \color{purple!80} (instead of as class of axioms)}
+CAN EXPLAIN Hilbert's + G\"{o}del's 
+Ambivalence in 1-3.
+
+}
+
+%%%coy
+
+
+
+
+%222222bbbbbbb
+
+\frame
+{  \baselineskip = 1.1 \normalbaselineskip 
+\frametitle{  \large
+2b. More Precise Summary of 
+ Our Goals:} 
+% 2. G\"{o}del showed   Hilbert's 
+%Consistency ProgramNeeded $~$SERIOUS$~$ Revisions :}
+
+\large
+\baselineskip = 1.6 \normalbaselineskip 
+
+{\large Again, let   { \color{blue!80} LXM} = Law of Excluded Middle
+\begin{enumerate} 
+\baselineskip = 1.6 \normalbaselineskip 
+\item
+ { \color{blue!80} TAB} = Semantic Tableaux Deduction
+\item
+ { \color{blue!80} XTAB}
+ = Expanded Version of TAB where LXM
+treated as Logical Axioms
+ { \color{purple!80} (instead of as theorems) } 
+\end{enumerate} 
+
+
+{\color{blue!80}
+Our  MAIN THEME:}
+{\color{black!80}
+Systems Owning Some Appreciation of their Self-Consistency are}
+{\color{blue!80}
+ Feasible Under}
+TAB 
+{\color{red!80} BUT NOT}
+XTAB deduction.}
+\begin{itemize}
+\item Because of XTAB's
+{\color{red!80} \bf EXCESSIVE USE}
+ of LXM.
+\end{itemize}
+\bigskip
+{\color{purple!80} CENTRAL POINT;}
+{\color{blue!80}
+An {\bf Unusual {\color{black!80}\it  (weaker) }
+ Use of LXM}
+ {\color{black!80} (under ``TAB'')} 
+ helps acheive goals of Hilbert + G\"{o}del. } 
+%%%  initially sought.}
+
+}
+
+%%%coy
+
+
+%%%%%33333 old 4 
+
+\frame{
+% \baselineskip = 0.75 \normalbaselineskip 
+\large
+\baselineskip = 1.05 \normalbaselineskip 
+\frametitle{\large 3.  $~~$
+ 3-PART Notation Germane 
+ to
+Central Formalism :}
+%  Our  Methodology :}
+{\color{green!80} Def:} Let
+Add$(x,y,z)$ and Mult$(x,y,z)$ 
+ be
+{\color{purple!80} 
+two atomic 
+predicates.}
+Then 
+  axiom system $\alpha$  called:
+% {\small \begin{itemize}
+{ \begin{itemize}
+\item
+{\bf Type-A} iff it contains Equation 1 as axiom:
+\item
+{\bf Type-M} iff contains
+% BOTH 
+Equations 1 + 2 as axioms
+{ 
+ %%%\footnotesize
+ \baselineskip = 1.0 \normalbaselineskip 
+\setcounter{equation}{0}
+\begin{equation} 
+\label{totdefxa}
+\forall x ~\forall y~ \exists z 
+ ~~~Add(x,y,z)~~
+\end{equation}
+\begin{equation} 
+\label{totdefxm}
+\forall x ~\forall y~ \exists z 
+  ~~~Mult(x,y,z)~
+\end{equation}} 
+%\vspace*{-0.2 em}
+%\vspace*{- 0.7 em}
+\item
+{\bf Type-S} iff it 
+views
+%recognizes 
+ {\color{red!80} only}
+%  {\color{red!80} FAILS}
+%to corroborate  1 + 2 BUT CAN recognize
+Successor as 
+ {\color{red!80} ``Total'}' Function. 
+%% 
+%% \item
+%% {\bf Type-NS} iff it  {\color{red!80} FAILS}
+%% to view
+%% % recognize 
+%%  {\color{red!80} EVEN}
+%% Successor as  Total.
+%% 
+\end{itemize}}
+
+%%%%% \vspace*{-1.7 em}
+
+\bigskip
+\baselineskip = 1.1 \normalbaselineskip 
+{\color{black!80} Above Notation  Germane to
+ Many {\color{purple!80} Generalizations and Evasions}
+ of 2nd Inc
+  Theorem, including:} 
+\begin{enumerate}
+\item
+Many Type-A evade 2nd Inc under TAB deduction
+\item
+Most Type-M obey 2nd Inc under TAB.
+\item
+Most Type-S ALSO OBEY 2nd Inc under XTAB 
+\end{enumerate}
+}
+
+%%%  1.1 1.1
+
+
+%%%%%%% 4444nnn
+\frame{
+\frametitle{4. Summary of Prior Litrature}
+\large
+ \baselineskip = 1.7 \normalbaselineskip 
+\begin{enumerate}
+\item
+Kreisel-Takeuti (1974) explored
+Set-Theoretic
+ Exceptions to 2nd Inc Theorem
+under Gentzen-like cut-free deduction.
+\item
+Pudl\'{a}k-1985 + Solovay-1994  (using  Nelson+Wilkie-Paris)
+showed  2nd Inc Theorem holds when Succesor is total function
+under Frege-Hilbert deduction.
+\item Willard 1993-2020:  Several generalizations and
+exceptions to 2nd Inc Theoem for {\it Weak Axiomatic} systems.
+\item Artemov-2019: Some pragmatic exceptions to 2nd Inc Theorem
+where Peano Arithmic can verify its self consistency
+in a {\it Fragmentary Sense}.
+\end{enumerate}
+}
+
+
+
+%% 555555nnnn
+
+\frame{
+% \baselineskip = 0.75 \normalbaselineskip 
+\frametitle{\small 5. Summary of Our Evasions
+and Generalizations of 2nd
+ Incomp. Theorem} 
+
+\baselineskip = 1.5 \normalbaselineskip 
+\begin{enumerate}
+\item
+{\color{purple!80} \bf PRAGMATIC}
+{\color{black!80}
+ Evasions of
+2nd Inc Theorem 
+ under 
+{\color{blue!80} Types A}
+  recognizing their
+ consistency under TAB deduction.}
+
+\item
+
+{\color{blue!80}
+ Similar
+ Evasion}
+{\color{black!80} of
+G\"{o}del Theorem
+{\color{purple!80} \bf INFEASIBLE}
+ for
+{\color{blue!80} Types M}
+  recognizing their
+ consistency under TAB deduction.}
+\item
+{\color{blue!80} BOTH Types S and A}
+are 
+{\color{purple!80} \bf UNABLE to}
+  recognize their
+ consistency under XTAB deduction.
+\end{enumerate}
+
+
+
+\bigskip
+\bigskip
+
+{\color{purple!80} $~~~$ REMINDER:}
+\small
+ All Our TYPES treat 
+Add(x,y,z) and Mult(x,y,z) as 3-way relations, 
+where
+earlier slide noted .... 
+
+
+\begin{itemize}
+\small
+\item Type-A treats 
+{\color{purple!80} only}
+additon as
+{\color{purple!80}
+ ``total''}
+function,
+\item Type-M treats add + multiply as
+{\color{purple!80}
+ ``total''}
+ functions.
+\item Type-S treats {\color{purple!80} only Successor}
+as  {\color{purple!80}
+ ``total''}
+% \item Type-NS treats treats 
+% {\color{purple!80} NONE} of above as ``total``.
+\end{itemize}
+
+}
+
+
+
+%%%%%  6666666
+%%%%%  555555aaaaaa
+
+\frame
+{
+\frametitle{\LARGE 6. $~~$Definition of "Self-Justification" :}
+% \frametitle{5. Main Formalism in Willard
+%55555
+\baselineskip = 2.3 \normalbaselineskip 
+% {\color{purple!80} Definition:} 
+{\Large Axiom System 
+$~\beta~$ called 
+ {\bf SELF JUSTIFYING
+RELATIVE} to Deduction Method $~d~$
+ when :}
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+{\color{purple!80} (or axioms)}
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ is 
+{\bf also actually} consistent.
+\end{enumerate}
+\bigskip
+{\color{purple!80} 
+Next Two slides Illustrates Example.}
+
+
+}
+
+%%%% 77777777
+%%%5555bbbbb
+
+\frame
+{
+\frametitle{\Large  7. Comparing Kleene-1938 and Willard's Results}
+% \frametitle{5. Main Formalism in Willard
+%55555
+\baselineskip = 1.38 \normalbaselineskip 
+\begin{center}
+{\color{black!80} $~~~$ where}
+%Axiom 
+$~\beta~$ called 
+ {\bf ``SELF JUSTIFYING''} System 
+% relative to Deduction Method $~d~$
+ when :
+\end{center}
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+{\color{purple!80} (or axiom)}
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ 
+{\bf  actually is} consistent.
+\end{enumerate}
+
+\bigskip
+\bigskip
+
+{\color{purple!80}
+ Theorem (Kleene 1938):} 
+$\forall ~\alpha ~~ \forall ~d ~~ $
+Any axiom system $\alpha$ can be extended into
+broader system
+$\alpha^d \, \supseteq  \,  \alpha $
+satisfying
+{\color{black!80} \bf `` PART 1 ''}.
+
+\medskip
+\begin{center}
+\small
+i.e. Let  $~\alpha^d~=~\alpha~ \cup ~$SelfCons$(\alpha,d)~$
+{\color{purple!80} (where Blue Line  defines latter)}
+\end{center}
+\medskip
+{\color{blue!80}  
+\it ``Exists NO PROOF of $0=1$ from $\alpha^d$ via $d$'s  deduction method''}
+
+
+
+% \vspace*{-0.8 em}
+% $~~~~$``There is no proof 
+% (using 
+% $d$'s deduction method)
+% of  $0=1$
+% from   
+% \newline
+%  $~~~~~~~$the
+% {\color{blue!80} Union} of
+% system $\, \alpha \, $
+% with {\color{green!80} this }
+% sentence  
+% {\color{green!80}  (looking at itself)}''.
+
+\bigskip
+{\color{purple!80}  Above Well Defined}
+But Catch is $\alpha^d$
+{\color{red!80}  Usually
+Fails} {\bf ``  PART 2 '' }.
+
+%\medskip
+
+{\footnotesize {\color{blue!80}$~~~~~~~$W-'s  Main Goal:$~~$} 
+{\color{black!80}
+Show Judiciously  Chosen
+ $~\alpha^d~$
+{\bf 
+solves this 
+problem.}  }}
+
+% precludes  difficulties.}}
+
+
+}
+
+
+
+
+%%%%%% 888888
+
+\frame{
+\frametitle{8. 1993  Example of ``IS($\alpha$)'' Self Justifying Arithmetic.}
+\small
+ \baselineskip = 1.6 \normalbaselineskip 
+{\color{blue!80} Notation:} $\alpha$
+ is a Base Axiom System (such as Peano Arithmetic)
+
+\smallskip
+{\color{blue!80}  IS($\alpha$) $~=_{def}~$ Axiom System}
+{\color{purple!80} \bf  
+with following 3 parts:}
+\begin{enumerate}
+\item
+Initially defined functions and relations where Addition is Total
+Function and Multiplication is
+{\color{purple!80} \bf ONLY} 
+ 3-way relation.
+\item 
+Some r.e. 
+encoded 
+set of $\Pi_1$ axioms, called 
+``Group-2''  schema,
+capable of proving all $\alpha$'s 
+ $\Pi_1$ theorems.
+$~~~~${\color{blue!80}  
+Example:}
+For each $\Pi_1$ sentence $~\Phi~,~$ this schema may include
+axiom:
+\begin{center}
+\color{purple!80} 
+$\forall~p~~~\{~~ \mbox{Prf}_{\alpha}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi~~\}$
+\end{center}
+\item Declaration of IS($\alpha$)'s consistency under Sem Tableaux deduction,
+\newline
+$~~~~$
+ such as: {\color{blue!80}
+``No semantic tableaux proof of 0=1 from union of
+\newline
+$~~~~$
+ Group 1 + 2
+axioms 
+with this sentence (looking at itself)''.}
+\end{enumerate}
+
+}
+
+
+
+
+% 99999999
+
+\frame{
+\frametitle{9. Main Theorem about 
+ IS($\alpha$)'s 3-Part Axiom System}
+
+\Large
+ \baselineskip = 1.9 \normalbaselineskip 
+
+Main Theorem  (W-- 1993,2001,2005,2006,2020) 
+
+% \newline
+
+{\bf
+ $~~~~$
+If $\alpha$ 
+is consistent then IS($\alpha$) is consistent}
+
+\bigskip
+\begin{enumerate}
+\large
+ \baselineskip = 1.5 \normalbaselineskip 
+% { \color{black!80} 
+\item  This theorem  {\color{red!80} is  Subtle} because 
+its Analog   
+{\color{red!80} \bf 
+FAILS} when either 
+IS($\alpha$)'s first axiom
+ includes multiplication as total function
+{\color{red!80} 
+OR}
+IS($\alpha$)'s third axiom
+uses Hilbert deduction.
+\medskip
+\item
+Next Slide explains intuition why above theorem
+allows IS($\alpha$)  to
+view Addition 
+ { \color{blue!80} BUT NOT MULTIPLICATION}
+\newline
+as total function.
+\end{enumerate}
+}
+
+%%%%
+%%%%%%% 10000000.
+\frame{ 
+\frametitle{
+\small
+10. Intuitive  Distinction Between Addition and Multiplication.}
+
+\large
+ \baselineskip = 1.5 \normalbaselineskip 
+
+Compare Sequenes $a_1,~a_2,~a_3,... ~$
+and  $b_1,~b_2,~b_3,... ~$ where:
+\begin{itemize}
+\item  $~a_1~~=~2~=~~b_1$
+\item  $~a_{j+1} ~~=~~ a_j ~+~a_j$
+\item  $~b_{j+1} ~~=~~ b_j ~*~b_j$
+\end{itemize}
+{\normalsize 
+Then  existence-proofs  for $a_N$ and $ b_N$ 
+{\color{blue!80} \bf 
+BOTH HAVE} 
+ O(N)  Lengths}
+\begin {center}
+{\color{red!80} BUT} 
+$a_N=2^N$ while $b_N=2^{2^{N-1}}$
+\end{center}
+This  distinction explains why IS($\alpha$)  treats
+Addition {\color{red!80} BUT NOT} Multiply as a total
+function when it evades G\"{o}del's Theorem.
+\begin{itemize}
+\item E.G.$~$
+ Object $b_N$ has O$(2^N)$
+    length, that is
+{\color{red!80} 
+\bf TOO LARGE } to reasonably appear in proof of length $\cong$ N  
+\end{itemize}
+
+}
+
+
+
+%%%%%%% 11=11=1111111
+\frame{
+\frametitle{11. Why XTAB satisfies 2nd Inc Theorem 
+{\color{green!80} \bf 
+MORE FULLY} than TAB does.}
+
+\normalsize
+ \baselineskip = 1.8 \normalbaselineskip 
+\begin{enumerate}
+\item
+Pudl\'{a}k-Solovay show
+Type-S arithmetics 
+{\color{purple!80} \bf UNABLE}
+ to recognize their Frege-Hilbert Consistency  
+\item
+Above because of Hilbert Deduction's ``Linear Rule'' below:
+\newline
+$~~~~~~$PrfLength$(\Psi) ~ ~\leq~~
+$PrfLength$(\Phi)~+~$PrfLength$(\Phi\Rightarrow\Psi)~$
+\item
+But XTAB {\color{purple!80}
+ \bf unlike TAB} also satisfies this Linear Rule
+\newline
+(because XTAB treats  {\color{purple!80} \bf LXM} phrases as logical axioms).
+\end{enumerate} 
+ {\large \color{blue!80}
+Thus 1+2+3
+ {\large \color{purple!80} \bf  ROUGHLY}
+ Explain How
+Pudl\'{a}k-Solovay Tech
+{ \color{purple!80} \bf GENERALIZES} for XTAB deduction
+under Type-S Arithm.} 
+\begin{itemize}
+\item $~$MORE  $~$on   $~$NEXT  $~$TWO  $~$Slides.
+%mmm
+\end{itemize}
+
+
+
+
+
+
+}
+
+
+
+
+
+%%%%%%% 122222222222222222222222
+\frame{
+\frametitle{12. {\color{green!80} Def.}
+ of  XTAB proof of theorem $\Psi$ from
+ax system $\beta$ }
+
+ \baselineskip = 1.5 \normalbaselineskip 
+A Smullyan-style tree structure with root$~=~\neg \Psi$ and where: 
+\begin{itemize}
+\normalsize
+\item
+All paths
+ {\color{blue!80} \bf 
+ conclude} with a pair of
+{\color{blue!80} \bf 
+ contradictory} sentences.
+ \baselineskip = 1.5 \normalbaselineskip 
+\item
+Internal
+% tree 
+Nodes are
+{\color{blue!80}  Either
+ $\beta-$axioms,}
+{\color{purple!80} $~$instances of LXM,} 
+$~~${\color{blue!80} \bf  OR}
+ deductions via Elimination
+Rules applied to ancestor nodes,  
+\end{itemize}
+
+\medskip
+
+\large
+ {\color{purple!80} \bf 
+Three Examples of Elimination Rules:}
+\begin{enumerate}
+ \baselineskip = 1.5 \normalbaselineskip 
+\item $ \,  \neg  \,\neg \, \Upsilon  \,  \Longrightarrow  \,  \Upsilon. \, $  
+
+\item $~ \Upsilon \wedge \Gamma \, ~ \Longrightarrow ~ \, \Upsilon
+~$ 
+and 
+$~ \Upsilon \wedge \Gamma \, ~ \Longrightarrow ~ \, \Gamma ~$ .
+
+
+\item A pair of sibling nodes $ \,  \Upsilon  \, $ and $ \,  \Gamma  \, $ is
+allowed
+when their ancestor is
+$ \, \Upsilon \, \vee \, \Gamma$.
+\end{enumerate}
+
+
+{\color{purple!80} Lemma} $\forall ~\phi~$ Any node V in XTAB proof
+may contain $~\phi~$ and $~\neg~\phi~$ as its
+ {\color{blue!80} \bf 
+ {\it $~$only$~$} grandchildren}.
+
+
+}
+
+
+%%%%%%% 1333333333333
+\frame{
+\frametitle{13. {\color{green!80} \bf  More About }
+ Why XTAB satisfies 2nd Inc Theorem,  
+{\color{green!80} \bf 
+MORE FULLY} than TAB does.}
+
+\large
+ \baselineskip = 1.5 \normalbaselineskip 
+
+
+{\color{purple!80} Lemma $**$ }
+ $\forall ~\phi~$ Any node V in XTAB proof
+may contain $~\phi~$ and $~\neg~\phi~$ as  its
+ {\color{blue!80} \bf 
+ {\it $~$only$~$} grandchildren}.
+
+
+\begin{itemize}
+\item
+ This  lemma  {\color{purple!80} does NOT HOLD also} for Tab proofs !
+\end{itemize}
+
+ {\color{blue!80} Lemma
+$**$ is crucial to  {\color{purple!80}
+ UNDERSTANDING} XTAB because:}
+
+\begin{enumerate}
+\item
+Subtree below $\phi$ can store proof of $\phi ~\Rightarrow ~\psi$
+\item
+Subtree below $\neg ~ \phi$ can store proof of $\phi$
+\end{enumerate}
+ 
+\medskip
+{\color{purple!80} \bf
+Hence 1 + 2 imply  $\Psi$'s  proof can satisfy:}
+\newline
+$~~~~~~$PrfLength$(\psi) ~ ~\leq~~
+$PrfLength$(\phi)~+~$PrfLength$(\phi\Rightarrow\psi)~$
+
+\medskip
+Thus, we can use analog of Pudl\'{a}k-Solovay Method
+to show XTAB  {\color{purple!80} STRONGLY SUPPORTS}
+2nd Inc Theorem.
+
+}
+
+
+
+%1111144444
+% ppppsssss
+
+
+\frame{
+\frametitle{\small   14. Proof Summary of  IS($\alpha$)'s Self-Justification Theorem}
+
+
+\normalsize
+ \baselineskip = 1.7 \normalbaselineskip 
+
+ Self-Justification Theorem  (W-- 1993,2001,2005,2006,2020) 
+
+% \newline
+
+{\bf
+ $~~~~$
+If $\alpha$ 
+is consistent then IS($\alpha$) is consistent}
+
+\smallskip
+{ \color{purple!80} Proof by Contradiction:}
+ 
+\begin{enumerate} 
+\large
+ \baselineskip = 1.2 \normalbaselineskip 
+% { \color{black!80} 
+\item  If IS($\alpha$) is inconsistent then
+{ \color{purple!80} 
+MINIMAL-SIZED proof of $0=1$ from 
+IS($\alpha$)} must exist.
+\item
+Such a proof $P$
+{ \color{purple!80} 
+ CANNOT REFERENCE ITSELF} or any other proof
+of $0=1$ from 
+IS($\alpha$) because of  Addition's Slow Growth property.
+\item
+Therefore, P { \color{purple!80} MUST ALSO} be Proof of $0=1$
+{ \color{purple!80}  FROM $\alpha$}
+\end{enumerate}
+Latter Observation {\bf FINISHES PROOF}
+ because it contradicts 
+
+\medskip
+ {\bf Initial Assumption} that $\alpha$ is consistent.
+}
+
+
+%%%%%% 1111115555
+
+\frame{ 
+\frametitle{\normalsize  {15. $~$Why  \color{red!80} 
+Revisiting}
+%%``Fragmented Forms''}
+ Hilbert's Consistency Program is Desirable :}
+ \large
+ \baselineskip = 1.35 \normalbaselineskip
+\begin{enumerate}
+  \item 
+G\"{o}del 
+ {\color{red!80} \bf NEVER ADVOCATED} killing H-Program in 
+his seminal 
+1931 paper.
+\begin{center}
+ {\color{blue!80}
+He 
+{\color{purple!80} 
+``EXPRESSLY''} encouraged}
+{\color{purple!80} H's
+Continuation.}
+% Investigation.}
+
+\end{center}
+\item
+  Gerald Sacks 
+ (YouTube from UPenn) 
+{\color{blue!80} \bf 
+ RECALLS} G\"{o}del making 
+{\color{blue!80} 
+\bf
+ADDITIONAL}
+ comments
+that Hilbert's Goals
+{\color{purple!80} \bf  `'SHOULD NOT BE ERASED''}.
+% in 1962.
+
+\item
+Willard in seven $~$JSL+APAL+LFCS articles showed {\color{purple!80}
+ DILUTED} form
+of H-Program was
+{\color{purple!80}
+ FEASIBLE}
+ when using
+``I am Consistent'' axiom-sentences.
+\end{enumerate}
+
+{\color{blue!80}
+Puzzling Facet of Current Paper:$~$}
+%\begin{itemize}
+%\item
+ {\color{black!80} \bf LXM
+ permissibly treated} as class of ``theorems''
+ {\color{purple!80} \bf BUT NOT} as 
+{\color{blue!80} \bf
+``Logical Axioms".}
+
+}
+
+
+%%%%%%% eeeeeee
+\frame{
+\frametitle{ \normalsize  16. Slightly  AMUSING Comment and VERY SERIOUS  Conclusion :}
+
+\small
+ \baselineskip = 1.03 \normalbaselineskip 
+
+\begin{enumerate}
+\item  Remember  the proverb: 
+{\color{blue!80}
+``The book is    BETTER than the movie''.}
+\smallskip
+\item
+Thus analogously,
+ you will find quite interesting my paper
+ in Springer's LNCS \#  11972, pp. 268-286.
+\item
+Or alternatively save money by downloading a
+CRUDER and earlier version of these results
+from Cornell archives at arXiv 1807.04717 
+\end{enumerate}
+{\color{blue!80} A Very  Surprising  Fact  about the Cornell Report :}
+\begin{itemize}
+\item
+Although mostly cruder and less polished than my Springer
+article, Section 6 of the arXiv report
+ACTUALLY goes 
+MUCH
+FURTHER into its special topic.... Thus, it
+ almost (but not quite) 
+anticipates the Epidemic, when it dicusses the Fermi Paradox
+in some unusual
+extemperaneous comments
+that anticipate and speculate about a
+potentially plausible
+ application
+of Self-Justifying Logics,
+that could potentially
+(?) 
+ arise in the very  distant future ....
+\end{itemize}
+%{\color{purple!80}
+{\color{blue!80}
+NO similar ANALOGS}
+{\color{blue!80}
+of Section 6 from  arXiv (issued in 2018)
+appear in  LNCS paper about
+our new interpretation
+%  futuristic
+% significance 
+of the
+ Fermi Paradox.}
+
+}
+
+
+\end{document}
+
+
+%%%%%%% eeeeeee
+\frame{
+\frametitle{ee. SILLY FILL IN for future}
+ IS($\alpha$)'s 3-Part Axiom System}
+
+\large
+ \baselineskip = 2.2 \normalbaselineskip 
+
+Main Theorem  (W-- 1993,2001,2005,2018) 
+
+{\color{red!80} \bf 
+FAILS} when either 
+
+
+}
+
+
+
+\end{document}
+

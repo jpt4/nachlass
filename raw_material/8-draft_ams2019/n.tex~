@@ -1,0 +1,887 @@
+%jan11 10am
+%2018 december 17    8.1 am   after fredman 
+ 
+
+\documentclass{beamer}
+%\usepacend{package{fancybox}}
+\usetheme{Warsaw}
+%\usetheme{lankton-keynote}
+\usepackage{fancybox}
+\usepackage{beamerthemesplit} 
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\setbeamertemplate{footline}[page number]{}
+\setbeamertemplate{navigation symbols}{}
+%\usepackage[macce]{inputenc}
+\setbeamertemplate{footline}[text line]{}
+%\setbeamertemplate{footline}{Presentation at IBM}
+
+
+\title{On 
+the Utility of 
+Partial Evasions
+of the Second Incompleteness Theorem in the Modern
+Digital Era}
+
+
+
+
+%A New Novel Type of
+%of Self Justifying Axiom System}
+
+
+
+%On the Significance of Axiom Systems that can recognize
+%their own consistency}
+
+
+\author{\textbf{Dan E. Willard}}
+
+
+\institute{\normalsize{University at Albany -- SUNY} 
+}
+
+ \date{January 19, 2019 - ASL section of Baltimore's  AMS Conference
+
+ ( see   Cornell Archives: at$~$  arXiv.org/abs/1612.08071
+       and arXiv.org/abs/1807.04717 )
+
+       ....
+
+       ....
+
+{\color{purple!80}   NEW RESEARCHERS REQUESTED TO JOIN THIS FIELD}
+}
+
+
+
+%\bigskip
+
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+
+\frame
+{  \baselineskip = 2.0 \normalbaselineskip 
+\frametitle{1. Summary of W's Six Prior JSL +  APAL papers :}%11111
+{\Large
+G\"{o}del's  2nd Incomplet. Theorem indicates
+strong formalisms cannot verify their own
+consistency.}
+
+
+\begin{quote}
+\large
+  \baselineskip = 1.7 \normalbaselineskip 
+\medskip
+ .....  {\color{green!80} But Humans Presume Their Own Consistency,}
+\newline
+ at least PARTIALLY,
+ {\color{green!80}
+ as a prerequisite
+for Thinking ?} 
+\end{quote}
+%Motivating Their
+%own Cogitations ???}
+%
+
+
+{\large {\color{blue!80} Research Topic: }
+{\it What kinds of 
+systems}
+{\color{red!80} are ADEQUATELY WEAK} to
+hold
+{\bf
+ some (?) }  {\it knowledge  their own consistency?}}
+\medskip
+\begin{itemize}
+\it
+  \baselineskip = 1.7 \normalbaselineskip 
+\item
+{\large \color{blue!80}
+ ONLY PARTIAL ANSWERS } {\rm to this Question are Feasible
+ because 2nd Inc Theorem is}
+{\color{purple!80} QUITE
+ STRONG !}
+\end{itemize}
+
+
+
+}
+
+% 
+% \begin{enumerate} 
+% \item Why this project is essential
+% \item 
+% Why it is
+% { \color{green!80} TIMELY} for other reaearchers to join this project.
+% \end{enumerate}
+
+% extends them
+% in a further direction.
+% \begin{quote}
+% \color{blue!80}
+% Also has an interesting new philosophical perspective.
+% \end{quote}
+
+
+
+
+\frame
+{  \baselineskip = 1.1 \normalbaselineskip 
+\frametitle{2.  Hilbert's 
+ {\color{red!80}
+LATER REVISED 
+GOAL:}  $~$To
+  Develop some
+%%%%%% {\color{purple!80
+% {\color{red!80} (?)}  
+ axiom
+system  ABLE to CONFIRM its own Consistency :} 
+%2222222222
+\baselineskip = 2.0 \normalbaselineskip 
+\begin{enumerate} 
+% \baselineskip = 2.2 \normalbaselineskip 
+\item  Hilbert never withdrew this
+ {\color{purple!80} \bf Revision} 
+ of his goal (after  G\"{o}del).
+% this {\color{purple!80} Revision} of his Goals. 
+%\medskip
+\item  G\"{o}del's seminal 1931  paper 
+states
+2nd
+ Inc Theorem 
+  {\color{blue!80} ``represents no contradiction of}
+  {\color{blue!80} standpoint of Hilbert.''}
+%\medskip
+\item
+Gerald Sacks (June 2014 YouTube at UPenn) reports
+G\"{o}del (during 1960s) saying 
+ Hilbert's Consistency Program was
+ {\color{purple!80}
+ ``VERY MUCH ALIVE''}
+and  {\color{purple!80} ``INTERESTING''}.
+% contiuned to raise
+% puzzling questions. 
+% above
+% % his 1930 
+% statement
+% { \color{purple!80} until 
+% at least} 1933  (according to  Dawson and Yourgrau)
+\end{enumerate}
+
+\baselineskip = 1.9 \normalbaselineskip 
+
+
+Our new Systems can
+{\color{blue!80}
+ Appreciate+Confirm}
+their Self Consistency.
+
+% \bigskip
+
+
+%% 
+%% \begin{itemize}
+%% \item 
+%% Above Blue Phrase
+%% { \color{purple!80} 
+%%  MORE IMPORTANT} than Isolated Proof.
+%% \end{itemize}
+
+}
+
+%%%coy
+
+
+
+\frame{ 
+%\small
+\large
+\baselineskip = 1.7 \normalbaselineskip
+\frametitle{3. A Surprising Application of Self-Justifying Logics :}
+%3333
+
+%\baselineskip = 1.1 \normalbaselineskip 
+
+Stephen Hawking (2017)   has {\color{blue!80} predicted} 
+Global Warming Could Kill all Mammals within
+{\color{blue!80} 100-150 years.}
+
+
+
+\smallskip
+
+
+
+$~~~$
+{\color{purple!80} Possible Solution: $~$} 
+Artificial Intelligence Could Survive and Possibly
+Revive Life on Earth 
+ when it :
+\begin{enumerate}
+  \item 
+%Temporarily 
+Employs Robotics to Maintain Industrial Structures,
+  \item 
+Then Revives
+Primate
+ Species after
+Earth
+cools down  ...
+\end{enumerate}
+
+But robots  {\color{purple!80} CANNOT}
+ replicate Human Intuition {\color{purple!80} WITHOUT}
+imitating a
+%formalizing
+human's'  {\color{purple!80}
+instinctive faith}
+ in  his  self consistency.
+% {\color{purple!80}
+% ``SELF JUSTIFICATION''.}  
+\smallskip
+\begin{itemize}
+\large 
+\baselineskip = 1.7 \normalbaselineskip
+\item
+Self-Justifying Logics might be
+{\color{red!80} \bf
+ One Part} of a Solution ? 
+
+%% \item This talk will {\color{black!80} encourage} 
+%% audience to 
+%% examine both
+%% 
+%% \medskip
+%% 
+%%  arXiv.org/abs/1807.04717 
+%% {\color{blue!80}  and} 1612.08071
+
+\end{itemize}
+
+}
+
+
+\frame{
+% \baselineskip = 0.75 \normalbaselineskip 
+\frametitle{\small 4. Examples of Evasions
+and Generalizations of 2nd
+ Incompleteness Theorem} 
+% 4444
+\large
+%\normalsize
+\baselineskip = 1.5 \normalbaselineskip 
+%{\color{green!80} Notation:}
+{\color{green!80} Def:} Let
+Add$(x,y,z)$ and Mult$(x,y,z)$ 
+ be
+{\color{purple!80} 
+3-way atomic 
+
+\smallskip
+
+predicates.}
+Then 
+ an axiom system $\alpha$ is called:
+% {\small \begin{itemize}
+{\normalsize \begin{itemize}
+\item
+{\bf Type-A} iff it contains Equation 1 as axiom:
+\item
+{\bf Type-M} iff contains BOTH Equations 1 + 2 as axioms
+\vspace*{- 0.2 em}
+{\footnotesize
+% \baselineskip = 1.1 \normalbaselineskip 
+\setcounter{equation}{0}
+\begin{equation} 
+\label{totdefxa}
+\forall x ~\forall y~ \exists z 
+ ~~~Add(x,y,z)~~
+\end{equation}
+\begin{equation} 
+\label{totdefxm}
+\forall x ~\forall y~ \exists z 
+  ~~~Mult(x,y,z)~
+\end{equation}} 
+%\vspace*{-0.2 em}
+%\vspace*{- 0.7 em}
+\item
+{\bf Type-S} iff it 
+recognizes 
+ {\color{red!80} ONLY}
+%  {\color{red!80} FAILS}
+%to corroborate  1 + 2 BUT CAN recognize
+Successor as a Total Function. 
+\item
+{\bf Type-NS} iff it  {\color{red!80} FAILS}
+to recognize  {\color{red!80} EVEN}
+Successor as  Total.
+\end{itemize}}
+
+%%%%% \vspace*{-1.7 em}
+
+\baselineskip = 1.5 \normalbaselineskip 
+{\color{black!80}
+ W- 's {\color{red!80} Partial}
+ Evasions
+ of G\"{o}del
+  Theorem 
+ Concern:}
+\begin{enumerate}
+\small
+\baselineskip = 1.4 \normalbaselineskip 
+\item
+{\color{blue!80} Types A}
+  recognizing their
+ consistency under tableaux deduction.
+\item
+{\color{blue!80} Types NS}  recognizing their
+ consistency under Hilbert deduction.
+\end{enumerate}
+
+
+
+{\color{black!80} Above
+Both
+Optimal
+(due to
+  Incompleteness
+% Theorems 
+Effects
+by 
+
+\smallskip
+ 
+Pudl\'{a}k-Solovay for
+{\color{blue!80}\bf
+ Type-S}
+ and Willard for
+{\color{blue!80}\bf
+ Type-M}
+systems). }
+}
+
+
+
+
+%%%%%
+
+\frame
+{
+\frametitle{5. Main Formalisms (summarized in 2 slides)  }
+% \frametitle{5. Main Formalism in Willard
+%55555
+\baselineskip = 1.3 \normalbaselineskip 
+{\color{purple!80} Definition:} 
+Axiom System 
+$~\beta~$ called 
+ {\bf SELF JUSTIFYING}
+relative to Deduction Method $~d~$
+ when :
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+{\color{green!80} (or axioms)}
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ is 
+{\bf also actually} consistent.
+\end{enumerate}
+
+\bigskip
+
+{\color{purple!80}
+ Theorem (Kleene 1938):} 
+$\forall ~\alpha ~~ \forall ~d ~~ $
+Any axiom system $\alpha$ can be extended into
+broader system
+$\alpha^d \, \supseteq  \,  \alpha $
+satisfying
+{\color{black!80} \bf `` ITEM 1 ''}.
+
+\vspace*{-0.8 em}
+\begin{center}
+i.e. Let  $~\alpha^d~=~\alpha~ \cup ~$SelfCons$(\alpha,d)~$
+{\color{purple!80} (as defined below)}
+\end{center}
+
+\vspace*{-0.8 em}
+$~~~~$``There is no proof 
+(using 
+$d$'s deduction method)
+of  $0=1$
+from   
+\newline
+ $~~~~~~~$the
+{\color{blue!80} Union} of
+system $\, \alpha \, $
+with {\color{green!80} this }
+sentence  
+{\color{green!80}  (looking at itself)}''.
+
+\bigskip
+{\color{purple!80}  Above Well Defined}
+But Catch is $\alpha^d$
+{\color{red!80}  Usually
+Fails} {\bf ``  ITEM 2 '' }.
+
+%\medskip
+
+{\color{green!80}$~~~~$Our Goal::$~~$} 
+{\color{blue!80}
+Show Judicious choice
+of   $~\alpha^d~$
+ preclude
+% usual
+ difficulties.}
+
+
+}
+
+
+
+
+\frame{
+\frametitle{6. 1993  Example of ``IS($\beta$)'' Self Justifying Arithmetic.}
+% 6666666aaaa
+\small
+ \baselineskip = 1.6 \normalbaselineskip 
+{\color{blue!80} Notation:} $\beta$
+ is a Base Axiom System (such as Peano Arithmetic)
+
+\smallskip
+{\color{blue!80}  IS($\beta$) $~=_{def}~$ Axiom System}
+{\color{purple!80} \bf  
+with following 3 parts:}
+\begin{enumerate}
+\item
+Initially defined functions and relations where Addition is Total
+Function and Multiplication is
+{\color{purple!80} \bf ONLY} 
+ 3-way relation.
+\item 
+Some r.e. 
+encoded 
+set of $\Pi_1$ axioms, called 
+``Group-2''  schema,
+capable of proving all $\beta$'s 
+ $\Pi_1$ theorems.
+$~~~~${\color{blue!80}  
+Example:}
+For each $\Pi_1$ sentence $~\Phi~,~$ this schema may include
+axiom:
+\begin{center}
+\color{purple!80} 
+$\forall~p~~~\{~~ \mbox{Prf}_{\beta}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi~~\}$
+\end{center}
+\item Declaration of IS($\beta$)'s consistency under Sem Tableaux deduction,
+\newline
+$~~~~$
+ such as: {\color{blue!80}
+``No semantic tableaux proof of 0=1 from union of
+\newline
+$~~~~$
+ Group 1 + 2
+axioms 
+with this sentence (looking at itself)''.}
+\end{enumerate}
+
+}
+
+
+
+
+
+\frame{
+\frametitle{7. Main Theorem about 
+ IS($\beta$)'s 3-Part Axiom System}
+% 777777777777777
+
+
+\Large
+ \baselineskip = 1.8 \normalbaselineskip 
+
+Main Theorem  (W-- 1993,2001,2005,2018) 
+
+% \newline
+
+{\bf
+ $~~~~$
+If $\beta$ 
+is consistent then IS($\beta$) is consistent}
+
+\bigskip
+\begin{enumerate}
+\large
+ \baselineskip = 1.5 \normalbaselineskip 
+% { \color{black!80} 
+\item  This theorem  {\color{red!80} is  Subtle} because 
+its Analog   
+{\color{red!80} \bf 
+FAILS} when either 
+IS($\beta$)'s first axiom
+ includes multiplication as total function
+{\color{red!80} 
+OR}
+IS($\beta$)'s third axiom
+uses Hilbert deduction.
+\medskip
+\item
+Theorem W is
+ { \color{green!80} 
+ more about} 
+IS($\beta$)
+\newline 
+{ \color{purple!80} $~~~~$ 
+ \bf ``APPRECIATING'' its self-consistency}
+\newline 
+than actually
+{\color{green!80}  ``PROVING'' }it !
+\end{enumerate}
+}
+
+
+
+\frame{ 
+\frametitle{8. Two Further Results in Cornell Archive Reports :}
+% 88888 
+ \large \baselineskip = 1.8 \normalbaselineskip
+\begin{enumerate}
+\normalsize
+\baselineskip = 1.8 \normalbaselineskip 
+\item
+ {\color{purple!80}
+  Type-NS} logics in
+  arXiv.org/abs/1612.08071, 
+that replace Successor and Addition function symbols
+with a {\color{purple!80} NEW} $\Theta$ operator,$~$
+  {\color{purple!80} {\bf CAN VERIFY} $~$their  
+own Hilbert consistency.} 
+\item
+ {\color{purple!80}  Type-A alternative} in
+  arXiv.org/abs/1807.04717 
+that recognizes its Tableaux consistency
+under a  {\color{purple!80} broader formalism
+that includes a $\Delta_0$ version} of the
+Law of Excluded Middle.
+\end{enumerate}
+{\bf BOTH of above logics can NICELY :}
+\begin{itemize}
+\normalsize
+\baselineskip = 1.8 \normalbaselineskip 
+\item Prove 
+{\color{purple!80}More} $\Pi_1$ theorems than Peano Arithmetic.
+\item
+Enhance  AI abilities of computers
+%seeking
+via
+  {\color{purple!80} Self-Justification.}
+\end{itemize}
+
+%% \medskip
+%%   { \color{purple!80}   \bf 
+%% POWERFUL COMBINATION:}
+%% Above Two Features.
+
+}
+
+
+
+
+    \frame{ 
+    \frametitle{\small  9.  Difference Between Traditional and W's
+Approach to Hilbert's 2nd Question :}   
+ %999999
+\normalsize
+%\large
+ \baselineskip = 1.3 \normalbaselineskip
+%\begin{itemize}
+%\item
+ {\footnotesize Traditionally,   {\color{purple!80}
+ \bf COMPLICATED}
+proofs 
+%%%  were {\color{purple!80} sought} for Self-Consistency} 
+%seeked
+sought
+% meant
+for showing  Self-Consistency,} 
+\begin{center}
+%\Large
+%{ {\color{blue!80}
+But W- 
+ INSTEAD seeks to:
+\end{center}
+  \begin{enumerate}
+    \large
+  \baselineskip = 2,0 \normalbaselineskip
+  \item Treat  ``Self-Consistency'' as a
+{\color{blue!80} Built-in Axiom.}
+  % { \baselineskip = 1.3 \normalbaselineskip
+  \item Study how to make 
+ {\color{purple!80}
+ Surrounding Axiom System}
+\newline
+Sufficiently Weak
+ to 
+ {\color{purple!80} Avoid}
+G\"{o}del-like Contradictions.
+  \end{enumerate}
+ \baselineskip = 1.3 \normalbaselineskip
+\begin{center}
+{\color{green!80}
+Our hopes are
+{ \bf TENTATIVE,}  but}
+\end{center}
+ {\color{blue!80}
+Resulting
+ Logics   make NEW TYPES of deductions
+for a Broad 
+
+\medskip
+
+Spectrum 
+of
+% NEW 
+ Research Fields Possible :}
+
+\smallskip
+
+\begin{itemize}
+\normalsize
+\baselineskip = 1.3 \normalbaselineskip 
+\item  They do Prove 
+{\color{purple!80}More} $\Pi_1$ theorems than Peano Arithmetic !
+\end{itemize}
+
+}
+
+
+\frame{ 
+\frametitle{\normalsize 10. { \color{red!80} \Large Speculations} 
+about Hawking's
+{\color{red!80} 150 Year Clock} for 
+Global Warming}
+% 1000000000000
+ \large
+ \baselineskip = 1.7 \normalbaselineskip
+
+It is 
+{\color{purple!80}
+  UNCERTAIN}, but
+ AI Systems, using 
+{\color{purple!80} \bf 
+Self-Justification,} Could
+Address Global Warming by:
+\begin{enumerate}
+  \item 
+%Temporarily 
+First Employing Robots to Maintain Industrial Structures,
+  \item 
+Next
+%Next
+ {\color{purple!80} REVIVING}
+%subsequently 
+ Mammal Species 
+with DNA-Frozen Embryos
+after planet Earth cools again  ...
+\end{enumerate}
+
+{\color{blue!80}
+ Self-Justification helps computers  
+{\color{purple!80} Avoid  Running 
+Amok with Confusion} when they Presume
+Their Own Self-Consistency.}
+
+
+\begin{itemize}
+\item
+Our  Speculations are 
+{\color{purple}  TENTATIVE}, but 
+  Hawking's {\color{purple}
+ 150-Year Clock }
+for Global Warming is
+{\color{purple} \bf SCARY ... }
+\end{itemize}
+
+
+}
+
+
+
+
+
+    \frame{ 
+    \frametitle{\LARGE 11.  Main Goal of this Talk was to:}
+    %eeeee
+    \Large
+  \baselineskip = 2.2 \normalbaselineskip
+  {\color{blue!80} 
+  Persuade Others to Join  This Research :}
+  \begin{enumerate}
+    \large
+  \baselineskip = 2,0 \normalbaselineskip
+  \item
+  Has already generated Six JSL + APAL papers. 
+  % { \baselineskip = 1.3 \normalbaselineskip
+ \item
+   Has Deep Philosophical Implications.
+  \item
+  Combination of Self-Justification 
+  {\color{blue!80} with} 
+ $\Pi_1$ power
+of  Peano Arithmetic
+should have
+{\color{blue!80} \bf
+ Engineering 
+ Significance.}
+   \end{enumerate}
+
+If curious (?), please
+{\color{purple!80}  Join me for dinner} ... or Read
+
+\bigskip
+\large
+%\normalsize
+Cornell Archives$~$   arXiv.org/abs/1612.08071
+{\color{blue!80}  and}  1807.04717
+
+
+
+}
+
+\end{document}
+
+
+
+
+\frame{ 
+\large
+\baselineskip = 1.7 \normalbaselineskip
+\frametitle{7xxxxa  Two Puzzling Facts about
+ {\color{red!80} Unusually Short} Proofs: }
+%aaaa
+
+\begin{enumerate}
+\item
+They typically contain quite {\bf  limited information},
+beyond their explicit statements.
+\item Short
+{\color{purple!80} ``I am consistent'' } axioms usually produce
+G\"{o}del-like contradictions ....
+\end{enumerate}
+But IS($\beta$) 
+{\color{purple!80}
+ Avoids} 
+Problem 2 by Using Only {\color{blue!80} Slow Growth} Functions.
+It thus enables deployed computers to:
+\begin{itemize}
+\item 
+Avoid Running 
+{\color{purple!80} 
+Amok with Confusion} when they Presume
+{\color{purple!80} Both} 
+Their Self-Consistency and Peano Arith $\Pi_1$ theorems
+\item 
+% {\color{black!80}  and} thus
+ Better Simulate Human Self-Confidence, as it combines
+with Mathematical Reasoning.
+\end{itemize}
+
+%% Above should be useful in many  applications, including: 
+%% \begin{itemize}
+%% \item {\color{blue!80} 
+%% The Development of Computers that can
+%% {\color{black!80} \bf RESTORE MAMMAL LIFE}
+%% on Earth {\color{purple!80}  IF (?) } 
+%% Global Warming
+%% makes the planet temporarily Inhabitable}.   
+%% \end{itemize}
+%% 
+%% { {\color{purple!80} 
+%%  We hope this is}
+%%  {\color{purple!80} \bf unnecessary},}
+%% {\color{purple!80} 
+%%  but it is UNCLEAR ...} 
+
+
+}
+
+
+
+
+\frame{ 
+\Large
+\baselineskip = 1.3 \normalbaselineskip
+\frametitle{?? Why Willard's Suggestions are 
+ {\color{red!80}NOT} Fully Haphazard:}
+% nn??????
+
+\begin{enumerate}
+\item
+W- has published SIX papers in JSL and APAL
+plus 30+ Computer Science articles.
+\item
+Trivers-Willard Hypothesis has 3600+ citations
+in Google Scholar plus 
+{\color{blue!80} Two New York Times articles
+(1981,2017)
+ devoted to it.} 
+\item
+Fredman-Willard paper was 
+{\color{blue!80} Chronologically First of Six Items}
+appearing in Mathematics Section of
+{\color{blue!80} NSF's 1991 Annual Report.}
+\end{enumerate}
+If curious (?), please
+{\color{purple!80}  Join me for dinner} ... or Read
+
+\bigskip
+\large
+%\normalsize
+Cornell Archives$~$   arXiv.org/abs/1807.04717
+{\color{blue!80}  and} 1612.08071
+
+}
+
+
+\end{document}
+
+%eeeeeeeeeeee
+
+\frame{ 
+\Large
+\baselineskip = 1.3 \normalbaselineskip
+\frametitle{xxxxx. xxxxxTopic of Our APAL 2006 Paper}
+% NNNjjjjj
+
+$~~~$
+{\color{purple!80} Def.} 
+An arithmetic is 
+{\color{green!80} TYPE-S} iff 
+it
+recognizes Successor as total function,
+e.g. 
+{\color{green!80} 
+$~\forall x ~ \exists y
+ ~~~~~Add(\, x \, , \, 1 \, . \, ,y \,)   $  }
+
+
+jjjjjjj
+
+}
+
+
+
+
+\end{document}
+

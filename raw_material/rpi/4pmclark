@@ -1,0 +1,651 @@
+  %% 2019 june 30, 2019 4.1 pm dick-clark
+
+%% Last Train 1045pm 
+
+\documentclass{beamer}
+%\usepacend{package{fancybox}}
+\usetheme{Warsaw}
+%\usetheme{lankton-keynote}
+\usepackage{fancybox}
+\usepackage{beamerthemesplit} 
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\setbeamertemplate{footline}[page number]{}
+\setbeamertemplate{navigation symbols}{}
+%\usepackage[macce]{inputenc}
+\setbeamertemplate{footline}[text line]{}
+%\setbeamertemplate{footline}{Presentation at IBM}
+
+
+\title{Summary of Boundary-Case Exceptions and  Generalizations
+for the Second Incompleteness Theorem}
+
+
+%A New Novel Type of
+%of Self Justifying Axiom System}
+
+
+
+%On the Significance of Axiom Systems that can recognize
+%their own consistency}
+
+
+\author{\textbf{Dan E. Willard}}
+
+
+\institute{\normalsize{University at Albany -- SUNY} 
+}
+
+ \date{July 8, 2019}
+
+% }
+
+
+%%        ....
+%% 
+%%        ....
+%% 
+%% {\color{purple!80}   NEW RESEARCHERS REQUESTED TO JOIN THIS FIELD}
+%% }
+%% 
+
+
+%\bigskip
+
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%11111
+
+
+\frame
+{  \baselineskip = 1.9 \normalbaselineskip 
+\frametitle{1. Main Question from  W's Six JSL +  APAL papers :}
+{\Large
+G\"{o}del's  2nd Incomplet. Theorem indicates
+strong formalisms cannot verify their own
+consistency.}
+
+
+\begin{quote}
+\large
+  \baselineskip = 1.9 \normalbaselineskip 
+\medskip
+ .....  {\color{green!80} But Humans Presume Their Own Consistency,}
+\newline
+ at least PARTIALLY,
+ {\color{green!80}
+ as a prerequisite
+for Thinking ?} 
+\end{quote}
+%Motivating Their
+%own Cogitations ???}
+%
+
+
+% {\large {\color{blue!80} General Topic: }
+
+
+{\normalsize {\color{purple!80} Our "Main" Question:}
+{\it What
+% kinds of 
+systems}
+are 
+{\color{red!80} 
+ ADEQUATELY WEAK} to
+hold 
+{\bf  some
+ type (?) }  {\it knowledge  their own consistency?}}
+\medskip
+\begin{itemize}
+\it
+  \baselineskip = 1.7 \normalbaselineskip 
+\item
+{\large \color{blue!80}
+ ONLY PARTIAL ANSWERS } {\rm to this Question are Feasible
+ because 2nd Inc Theorem is}
+{\color{blue!80} QUITE
+ STRONG !}
+\end{itemize}
+
+%% {\large      \color{black!80}
+%% %This Question
+%% Our Answer 
+%% will  be }
+%%  { \color{purple!80}
+%% MODIFIED because of
+%% { \color{blue!80} Artemov's} Work.}
+
+}
+
+% 
+% \begin{enumerate} 
+% \item Why this project is essential
+% \item 
+% Why it is
+% { \color{green!80} TIMELY} for other reaearchers to join this project.
+% \end{enumerate}
+
+% extends them
+% in a further direction.
+% \begin{quote}
+% \color{blue!80}
+% Also has an interesting new philosophical perspective.
+% \end{quote}
+
+
+%222222
+
+\frame
+{  \baselineskip = 1.1 \normalbaselineskip 
+\frametitle{ \small
+2. Three Facts about  G\"{o}del's  Impact
+%Incompleteness
+%Theorem
+ on  Hilbert's 
+Consistency Program :} 
+% 2. G\"{o}del showed   Hilbert's 
+%Consistency ProgramNeeded $~$SERIOUS$~$ Revisions :}
+\baselineskip = 1.7 \normalbaselineskip 
+\begin{enumerate} 
+% \baselineskip = 2.2 \normalbaselineskip 
+\item  Hilbert
+ {\color{purple!80}
+ NEVER WITHDREW}
+ plan to
+{\color{purple!80} \it   repair} his program.
+% {\color{purple!80}
+% \bf Revisions} 
+% of his goal (after  G\"{o}del).
+% this {\color{purple!80} Revision} of his Goals. 
+%\medskip
+\item  G\"{o}del's seminal 1931  paper 
+states
+2nd
+ Inc Theorem 
+  {\color{blue!80} ``represents no contradiction of (main)}
+  {\color{blue!80} standpoint of Hilbert.''}
+%\medskip
+\item
+Gerald Sacks (June 2014 YouTube at UPenn) reports
+G\"{o}del (in 1962) saying 
+ Hilbert's Consistency Program was
+ {\color{purple!80}
+ ``VERY MUCH ALIVE''}
+and  {\color{purple!80} ``INTERESTING''}.
+% contiuned to raise
+% puzzling questions. 
+% above
+% % his 1930 
+% statement
+% { \color{purple!80} until 
+% at least} 1933  (according to  Dawson and Yourgrau)
+\end{enumerate}
+
+\baselineskip = 1.7 \normalbaselineskip 
+
+
+{\color{blue!80}
+ MAIN THEME OF TALK:}
+{\color{black!80}
+Hilbert's Plan to Develop
+Systems Owning Some Appreciation of their Own Consistency}
+{\color{blue!80}
+ Deserves Attention} 
+despite the 
+{\color{blue!80} Undeniable Importance}
+of G\"{o}del's Incompleteness Theorem.
+
+%% Systems by 
+%%  Artemov
+%% % (2018)
+%%  and Willard
+%% % (1993-2018)
+%% {\color{purple!80}
+%% BOTH}  (partly) 
+%% {\color{purple!80}
+%%  Confirm}
+%% their
+%%  Self Consistencies
+%% in 
+%% {\color{purple!80}
+%% NICELY COMPATIBLE} and
+%% {\color{blue!80}
+%% MUTUALLY REINFORCING} Respects.}
+
+
+}
+
+%%%coy
+
+%%%%%33333 old 4 
+
+\frame{
+% \baselineskip = 0.75 \normalbaselineskip 
+\large
+\baselineskip = 1.4 \normalbaselineskip 
+\frametitle{\large 3.  $~~$
+ 4-PART Notation Germane 
+ to
+Central Formalism :}
+%  Our  Methodology :}
+{\color{green!80} Def:} Let
+Add$(x,y,z)$ and Mult$(x,y,z)$ 
+ be
+{\color{purple!80} 
+two atomic 
+predicates.}
+Then 
+  axiom system $\alpha$  called:
+% {\small \begin{itemize}
+{ \begin{itemize}
+\item
+{\bf Type-A} iff it contains Equation 1 as axiom:
+\item
+{\bf Type-M} iff contains
+% BOTH 
+Equations 1 + 2 as axioms
+{ 
+ %%%\footnotesize
+% \baselineskip = 1.1 \normalbaselineskip 
+\setcounter{equation}{0}
+\begin{equation} 
+\label{totdefxa}
+\forall x ~\forall y~ \exists z 
+ ~~~Add(x,y,z)~~
+\end{equation}
+\begin{equation} 
+\label{totdefxm}
+\forall x ~\forall y~ \exists z 
+  ~~~Mult(x,y,z)~
+\end{equation}} 
+%\vspace*{-0.2 em}
+%\vspace*{- 0.7 em}
+\item
+{\bf Type-S} iff it 
+views
+%recognizes 
+ {\color{red!80} only}
+%  {\color{red!80} FAILS}
+%to corroborate  1 + 2 BUT CAN recognize
+Successor as 
+ {\color{red!80} ``Total'}' Function. 
+\item
+{\bf Type-NS} iff it  {\color{red!80} FAILS}
+to view
+% recognize 
+ {\color{red!80} EVEN}
+Successor as  Total.
+\end{itemize}}
+
+%%%%% \vspace*{-1.7 em}
+
+\bigskip
+\baselineskip = 1.5 \normalbaselineskip 
+{\color{black!80} Above Notation  Germane to
+ Many {\color{purple!80} Generalizations and Evasions}
+ of G\"{o}del
+  Theorem} 
+}
+
+
+%% 44444444bbbbbbbbbbb
+
+\frame{
+% \baselineskip = 0.75 \normalbaselineskip 
+\frametitle{\small 4. Summary of Our Evasions
+and Generalizations of 2nd
+ Incomp. Theorem} 
+
+\baselineskip = 1.5 \normalbaselineskip 
+{\color{purple!80} \bf PRAGMATIC}
+{\color{black!80}
+%Our
+ % {\color{red!80} Partial}
+ Evasions of
+% of
+ G\"{o}del
+ Theorem 
+ under :}
+\begin{enumerate}
+\small
+\baselineskip = 1.4 \normalbaselineskip 
+\item
+{\color{blue!80} Types A}
+  recognizing their
+ consistency under tableaux deduction.
+\item
+{\color{blue!80} Types NS}  recognizing their
+ consistency under Hilbert deduction.
+\end{enumerate}
+
+
+
+{\color{black!80} Above
+Both
+Optimal
+(due to
+  Incompleteness
+% Theorems 
+Effects
+by 
+
+\smallskip
+ 
+Pudl\'{a}k-Solovay for
+{\color{blue!80}\bf
+ Type-S}
+ and Willard for
+{\color{blue!80}\bf
+ Type-M}
+systems). }
+
+\bigskip
+\bigskip
+
+{\color{purple!80} $~~~$ REMINDER:}
+\small
+ All FOUR TYPES treat 
+Add(x,y,z) and Mult(x,y,z) as 3-way relations, 
+where
+ prior slide noted .... 
+
+
+\begin{itemize}
+\small
+\item Type-A treats 
+{\color{purple!80} only}
+additon as
+{\color{purple!80}
+ ``total''}
+function,
+\item Type-M treats add + multiply as
+{\color{purple!80}
+ ``total''}
+ functions.
+\item Type-S treats {\color{purple!80} only Successor}
+as  {\color{purple!80}
+ ``total''}
+\item Type-NS treats treats 
+{\color{purple!80} NONE} of above as ``total``.
+\end{itemize}
+
+}
+
+
+
+
+%%%%%  555555aaaaaa
+
+\frame
+{
+\frametitle{\LARGE 5a. $~~$Definition of "Self-Justification" :}
+% \frametitle{5. Main Formalism in Willard
+%55555
+\baselineskip = 2.3 \normalbaselineskip 
+% {\color{purple!80} Definition:} 
+{\Large Axiom System 
+$~\beta~$ called 
+ {\bf SELF JUSTIFYING
+RELATIVE} to Deduction Method $~d~$
+ when :}
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+{\color{purple!80} (or axioms)}
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ is 
+{\bf also actually} consistent.
+\end{enumerate}
+\bigskip
+{\color{purple!80} 
+Next Two slides Illustrates Example.}
+
+
+}
+
+
+%%%5555bbbbb
+
+\frame
+{
+\frametitle{\Large  5b. Comparing Kleene-1938 and Willard's Results}
+% \frametitle{5. Main Formalism in Willard
+%55555
+\baselineskip = 1.38 \normalbaselineskip 
+\begin{center}
+{\color{black!80} $~~~$ where}
+%Axiom 
+$~\beta~$ called 
+ {\bf ``SELF JUSTIFYING''} System 
+% relative to Deduction Method $~d~$
+ when :
+\end{center}
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+{\color{purple!80} (or axiom)}
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ 
+{\bf  actually is} consistent.
+\end{enumerate}
+
+\bigskip
+\bigskip
+
+{\color{purple!80}
+ Theorem (Kleene 1938):} 
+$\forall ~\alpha ~~ \forall ~d ~~ $
+Any axiom system $\alpha$ can be extended into
+broader system
+$\alpha^d \, \supseteq  \,  \alpha $
+satisfying
+{\color{black!80} \bf `` PART 1 ''}.
+
+\medskip
+\begin{center}
+\small
+i.e. Let  $~\alpha^d~=~\alpha~ \cup ~$SelfCons$(\alpha,d)~$
+{\color{purple!80} (where Blue Line  defines latter)}
+\end{center}
+\medskip
+{\color{blue!80}  
+\it ``Exists NO PROOF of $0=1$ from $\alpha^d$ via $d$'s  deduction method''}
+
+
+
+% \vspace*{-0.8 em}
+% $~~~~$``There is no proof 
+% (using 
+% $d$'s deduction method)
+% of  $0=1$
+% from   
+% \newline
+%  $~~~~~~~$the
+% {\color{blue!80} Union} of
+% system $\, \alpha \, $
+% with {\color{green!80} this }
+% sentence  
+% {\color{green!80}  (looking at itself)}''.
+
+\bigskip
+{\color{purple!80}  Above Well Defined}
+But Catch is $\alpha^d$
+{\color{red!80}  Usually
+Fails} {\bf ``  PART 2 '' }.
+
+%\medskip
+
+{\small {\color{blue!80}$~~~~~~$W-'s New $~$Goal:$~~$} 
+{\color{black!80}
+Show Judicious choice
+of   $~\alpha^d~$
+ preclude
+% usual
+ difficulties.}}
+
+
+}
+
+
+
+
+
+
+\frame{
+\frametitle{6. 1993  Example of ``IS($\alpha$)'' Self Justifying Arithmetic.}
+% 6666666aaaa
+\small
+ \baselineskip = 1.6 \normalbaselineskip 
+{\color{blue!80} Notation:} $\alpha$
+ is a Base Axiom System (such as Peano Arithmetic)
+
+\smallskip
+{\color{blue!80}  IS($\alpha$) $~=_{def}~$ Axiom System}
+{\color{purple!80} \bf  
+with following 3 parts:}
+\begin{enumerate}
+\item
+Initially defined functions and relations where Addition is Total
+Function and Multiplication is
+{\color{purple!80} \bf ONLY} 
+ 3-way relation.
+\item 
+Some r.e. 
+encoded 
+set of $\Pi_1$ axioms, called 
+``Group-2''  schema,
+capable of proving all $\alpha$'s 
+ $\Pi_1$ theorems.
+$~~~~${\color{blue!80}  
+Example:}
+For each $\Pi_1$ sentence $~\Phi~,~$ this schema may include
+axiom:
+\begin{center}
+\color{purple!80} 
+$\forall~p~~~\{~~ \mbox{Prf}_{\alpha}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi~~\}$
+\end{center}
+\item Declaration of IS($\alpha$)'s consistency under Sem Tableaux deduction,
+\newline
+$~~~~$
+ such as: {\color{blue!80}
+``No semantic tableaux proof of 0=1 from union of
+\newline
+$~~~~$
+ Group 1 + 2
+axioms 
+with this sentence (looking at itself)''.}
+\end{enumerate}
+
+}
+
+
+
+
+% 777777777777777
+
+\frame{
+\frametitle{7. Main Theorem about 
+ IS($\alpha$)'s 3-Part Axiom System}
+
+\Large
+ \baselineskip = 1.9 \normalbaselineskip 
+
+Main Theorem  (W-- 1993,2001,2005,2018) 
+
+% \newline
+
+{\bf
+ $~~~~$
+If $\alpha$ 
+is consistent then IS($\alpha$) is consistent}
+
+\bigskip
+\begin{enumerate}
+\large
+ \baselineskip = 1.5 \normalbaselineskip 
+% { \color{black!80} 
+\item  This theorem  {\color{red!80} is  Subtle} because 
+its Analog   
+{\color{red!80} \bf 
+FAILS} when either 
+IS($\alpha$)'s first axiom
+ includes multiplication as total function
+{\color{red!80} 
+OR}
+IS($\alpha$)'s third axiom
+uses Hilbert deduction.
+\medskip
+\item
+Next Slide explains intuition why above theorem
+allows IS($\alpha$)  to
+view Addition 
+ { \color{blue!80} BUT NOT MULTIPLICATION}
+\newline
+as total function.
+\end{enumerate}
+}
+
+
+%%%%%%% 77aaa
+\frame{ 
+\frametitle{
+\small
+7a Intuitive  Distinction Between Addition and Multiplication.}
+
+\large
+ \baselineskip = 1.8 \normalbaselineskip 
+
+Compare Sequences $a_1,~a_2,~a_3,... ~$
+and  $b_1,~b_2,~b_3,... ~$ where:
+\begin{itemize}
+\item  $~a_1~~=~2~=~~b_1$
+\item  $~a_{j+1} ~~=~~ a_j ~+~a_j$
+\item  $~b_{j+1} ~~=~~ b_j ~*~b_j$
+\end{itemize}
+{\normalsize 
+Then  existence-proofs  for $a_n$ and $ b_n$ 
+{\color{blue!80} \bf 
+BOTH HAVE} 
+ O(n)  Lengths}
+\begin {center}
+{\color{red!80} BUT} 
+$a_n=2^n$ while $b_n=2^{2^{n-1}}$
+\end{center}
+This  distinction explains why IS($\alpha$)  treats
+Addition {\color{red!80} BUT NOT} Multiply as a total
+function when it evades G\"{o}del's Theorem.
+
+}
+
+
+% 77bbbbb
+
+\frame{
+\frametitle{7b. Summary of Proof of Main Theorem
+about
+ IS($\alpha$)}
+
+\normaÜ  î   í  \  v  d   é               $  *  ,  4  8  @  F  H  N  Z  h  j  l  n  p  t  |  ~  Ä  Ç  Ü  à  ä  é  í  ò  ú  ¢  ™  ≤  ∏  ∫  ¿  ∆     Œ  –  “  ÷  ÿ  ⁄  ‡  ‚  Ë  Ó  n   ˙  ¸                      &  *  ,  .  2  4  8  <  >  D  F  H  L  R  T  Z  \  ^  `  b  d  j  l  r  t  z  |  ∂   Ç  Ü  ä  ê  í  ñ  ö  ú  û  †  ¢  §  ¶  ∂  ∫  ¿  ¬  ƒ  »     Ã  –  “  ÷  ÿ  ⁄  ‚  ‰  Í  Ù  ˆ  ˙  ˛             ^              $  &  (  ,  .  2  :  <  >  D  F  H  J  L  N  P  T  V  \  ^  `  h  n  v  Ç  Ü  å  ñ  ò  û  ¶  ®  ¨  ≤  ¥  ∂  ∏  ∫  æ  ¿  ƒ  »  Ã  –  ÷  ⁄  ‹  ﬁ  ‚  Ê  Í  Ï  Ó  Ú  ˆ  ¯  ˙                     "  $  ,  .  0  2  J   8  >  @  J  N  T  X  Z  ^  d  p  v  x  z  |  Ä  Ñ  é  ò  ú  §  ®  ∞  ≤  ¥  ∏  ∫  6   –  “  ƒ  ÿ  ⁄  ﬁ  ‡  ‚  Ë  Í             ,  0  6  <  >  B  D  F  H  J  N  R  T  \  d  h  l  n  r  t  v  x  Ç  Ñ  ä  é  ò  ú  ¢  §  ¶  ¨  ∏  ∆  Ã  Œ  ‘  ÿ  ⁄  ‹  ‡  Ê  Í  Ï    Ù  ¸      
+        ,  0  2  6  8  :  >  N  P  T  `  f  p  r  z  |  ~  Ä  ê  ñ  ò  ö  ¢  §   ™  ¬  »     Ã  –  ‘  Ñ  Ê  Ë  Ú              
+                      "   (   *   .   0   8   @   B   D   H   L   N   R   ö   V   X   Z   b   f   h   j   l   p   r   v   z   |   ~   Ä   Ç   Ü   à   å   ê   í   †   ¢   ®   Æ   ∞   ≤   ∏   ∫   æ   ∆   »       Ã   Œ   –   “   ÿ   ⁄   ‹   ﬁ   ‡   ‚   Ë   Ï      Ú   Ù   ˆ   ¯   ¸   ˛                     $  &  (  ,  .  0  6  :  >  B  H  J  T  V  X  Z  \  ^  `  b  d  h  j  l  r  v  z  ~  Ä  Ç  Ü  ñ  :   û  †  §  ¨  ∞  ∏  ∫  º  ¿  ∆     Ã  Œ  –  ÷  ÿ  ⁄  ‡  ‚  Ê  Ó  Ú  ¯  ˛                 &  
+  \   2  6  :  >  B  D  ä  L  P  T  X  `  b  d  f  r  v  x  Ñ  å  ê  î  ñ  ö  û  †  §  ¶  ®  ¨  Æ  ∞  ¥  ∂    ¬  ƒ  »  Ã  ‘  ‹  ﬁ  ‰  ‘  Í  ⁄    Ú  ¯  ˛        
+        "  $  (  0  6  :  @  B  N  P  V  X  f  h  n  p  v  x  Ä  Ñ  à  é  ò  ®  ™  Æ  ∞  ∏  º  æ  ∆  Œ  ‘  ‹  ﬁ  ‡  Ó   Ë  T     Ú  ¯      
+        "  *  0  4  8  @  B  Z  b  d  l  p  r  t  x  z  |  Ä  Ñ  à  ä  é  ê  í  î  ö  †  ¢  ÷   ™  Æ  ∞  º  ¬  ∆     Œ  æ  ‘  ÿ  ‡  ‰  Ë  û   
+           &  (  *  6  :  <  D  F  H  L  P  R  V  \  `  b  f  h  j  l  n  r  t  ~  Ç  Ü  à  ä  å  í  î  ñ  ö  û  †  ¢  ™  ¨  Æ  ∂  æ  ¿    ∆  »     Œ  ‹  ‰  Ê  Ï  Ó  Ú  Ù  ˆ  ¯  ˙  ¸  ˛                     Ï  .  2  4  8  :  Ê  L  P  V  X  Z  .  `  b  f  J  |  ~  Ä  >   Ó  ò  †  Ù  ú  î  4  í  $  “  ¥  ∂  º  æ  ¿  ¬  ƒ  »     “  ÷  ﬁ  ‚  Ú  ñ  §  ˙  ˛                  "  $  &  (  .  4  <  @  B  F  L  R  b  ¯  ^  ^  û  d  à  n  ÿ  Z  j  ~  Ê  ¯  l  å  í  î  û  †  §  æ  Ñ  (  ∞  ¥  ∏  ™  Æ  @  ¿  ∆    g  ‹  ‚  ‰  º  Ï  Ó    ˆ  ¶  ˙  ¸  ˛              &   ,   2   <   F   P   `   t   x   Ñ   Æ  ò  Äú  Ä¶  Ä™  Ä¨  Ä¥  Äº  Ä¿  Ä¬  Äƒ  Ä‘  Ä‰  ÄÊ  ÄÍ  Ä˙  Ä Ä Ä Ä Ä Ä Ä Ä* Ä2 Ä4 Ä8 Ä@ ÄL ÄN ÄP ÄR Äf Än Ät Äx Ä| Äà Äå Äé Äê Äî Ä¢ Ä¶ Ä™ ÄÆ Ä≤ Ä¥ Ä∂ Äæ Ä¬ Ä» Ä“ Ä‘ Äﬁ ÄÍ ÄÏ Ä ÄÙ Ä˙ Ä  Ä Ä
+ Ä" Ä0 Ä< ÄR ÄV Ä^ Äz Äº Äˆ Ä ÄJ Äå Äî Ä¨ Ä¥ ÄÏ Ä6 ÄR ÄX Äf Äj Ä~ Äú ÄÙ Ä¸ Ä Ä Ä ÄB Äê Ä¶ Äº ÄÃ Ä÷ Ä Ä Ä
+ Ä" Ä& Ä( Ä* Äz ÄÜ Äå Äö Ä∞ Ä∫ Ä– Ä‰ ÄË ÄÓ Ä Ä Ä Ä* ÄD ÄH ÄJ ÄX Äh Äx ÄÇ Äé Äú Ä≤ Ä∂ Ä“ Ä÷ Äﬁ Ä‡ ÄÙ Äy Äâ Ä  Ä  Ä  Ä!  ÄK  ÄQ  ÄS  ÄY  Ä[  Äe  Äm  Äw  Äy  Ä}  ÄÉ  Ä∑  Äπ  Ä«  Ä◊  Äﬂ  Ä·  ÄÂ  ÄÛ  Äı  Ä˚  Ä Ä Ä Ä Ä[ Äá Äç Ä≥ ÄÀ Ä Ä	 Ä Ä Ä Ä% Ä' Ä+ Ä/ Ä1 Ä? ÄA ÄC ÄG ÄM ÄU Ä[ Ä] Ä_ Äa Äe Äk Äm Äq Äu Äy Ä{ ÄÅ Äá Äã Äç Äë Äì Äô Äù Ä° Ä£ Ä© Ä´ Ä≠ ÄØ Ä± Ä≥ Äµ Äª Ä¡ Ä√ Ä≈ Ä« Äœ Ä— Ä” Ä◊ ÄŸ Ä€ Ä„ ÄÁ ÄÈ ÄÎ ÄÛ Ä˘ Ä Ä Ä Ä Ä Ä Ä Ä Ä! Ä% Ä' Ä) Ä/ Ä1 Ä7 Ä9 Ä? ÄC ÄE ÄG ÄM ÄW Ä[ Ä] Äc Äg Äm Äs Ä ÄÖ Äá Äã Äç Äè Äï Äó Äô Ä• Ä© Ä´ Ä± Äµ ÄΩ Äø Ä¡ Ä√ Ä« Ä… Äœ Ä— Ä” Ä’ Ä◊ Ä€ Ä› Ä· Ä„ ÄÂ ÄÁ ÄÎ ÄÌ ÄÒ Äı Ä˘ Ä˝ Äˇ Ä Ä Ä	 Ä Ä Ä Ä Ä Ä! Ä% Ä' Ä- Ä/ Ä1 Ä5 Ä7 Ä9 ÄE ÄI ÄM ÄO ÄS ÄW ÄY Äe Äg Äk Äm Äq Äw Äy Ä{ ÄÅ ÄÉ Äâ Äè Äó Äô Ä• Ä≠ ÄØ Ä≥ Ä∑ Ä¡ Ä« Ä… ÄÕ Äœ Ä’ Ä◊ Ä€ Ä· Ä„ ÄÈ ÄÔ Äı Ä˜ Ä˚ Äˇ Ä Ä	 Ä Ä Ä Ä Ä Ä Ä# Ä' Ä1 ÄG ÄM ÄQ ÄW Ä] Ä_ Äc Äs Äu Äw Ä} Ä ÄÉ Äã Äë Äì Äõ Äù Ä° Äß Ä© Ä≥ Äµ Äπ Äª Ä√ ÄÀ Ä— Ä” Ä◊ Ä€ Ä„ ÄÈ ÄÎ ÄÌ ÄÔ Äı Ä˜ Ä	 Ä Ä Ä Ä Ä! Ä/ Ä1 Ä3 Ä5 Ä= ÄA ÄC ÄI ÄK ÄS ÄU Äa Äc Äi Äk Äs Äw ÄÅ Äâ Äì Äô Ä≠ Ä± Äµ Äπ Äø Ä¡ Ä— Ä” Ä› Ä· ÄÂ ÄÁ ÄÈ ÄÌ ÄÛ Ä˚ Ä Ä Ä Ä Ä Ä Ä) Ä1 Ä? ÄI ÄK Ä_ Äi Äw Ä ÄÅ ÄÉ Äï Ä∑ ÄΩ Ä≈ ÄÎ Äı Ä˚ Ä  Ä  Ä	  Ä  Ä  Ä  Ä  Ä  Ä#  Ä%  Ä'  Ä+  Ä-  Ä/  Ä1  Ä3  Ä5  Ä7  Ä9  Ä;  Ä=  Ä?  ÄA  ÄC  ÄE  ÄI  ÄM  ÄO  ÄU  ÄW  Ä]  Ä_  Äa  Äc  Äg  Äi  Äk  Äo  Äq  Äs  Äu  Ä{  Ä  ÄÅ  ÄÖ  Äá  Äè  Äë  Äì  Äï  Äó  Äô  Äõ  Äù  Ä°  Ä´  Ä≠  ÄØ  Ä±  Ä≥  Äµ  Äª  ÄΩ  Äø  Ä√  Ä≈  Ä…  ÄÀ  ÄÕ  Ä—  Ä”  Ä’  ÄŸ  Ä€  Ä›  Ä„  ÄÁ  ÄÈ  ÄÎ  ÄÌ  ÄÔ  ÄÒ  Ä˜  Ä˘  Ä˝  Äˇ  Ä Ä	 Ä Ä Ä Ä Ä Ä Ä! Ä% Ä' Ä) Ä- Ä1 Ä3 Ä5 Ä9 Ä; Ä= Ä? ÄC ÄG ÄI ÄK ÄM ÄO ÄQ ÄS ÄY Ä] Äc Äe Äg Äi Äk Äm Äo Äw Äy Ä{ Ä} Ä ÄÅ ÄÉ ÄÖ Äã Äè Äë Äì Äï Äó Äü Ä° Ä£ ÄØ Ä± Äµ Ä∑ Äπ Ä¡ Ä≈ Ä« Äœ Ä— Ä” Ä’ Äﬂ Ä„ ÄÁ ÄÎ ÄÌ ÄÒ ÄÛ Ä˘ Äˇ Ä Ä Ä Ä Ä Ä Ä Ä Ä Ä Ä! Ä) Ä- Ä5 Ä7 Ä9 Ä; Ä= ÄE ÄI ÄK ÄO ÄQ ÄY Äc Äi Äo Äw Ä} Ä ÄÉ ÄÖ Äâ Äï Äó Äõ Äü Ä• Äß Ä∑ Äπ ÄΩ Äø Ä… ÄÀ ÄÕ Ä’ Ä› Äﬂ ÄÂ ÄÌ ÄÔ ÄÒ Äı Ä˜ Ä   ≤  V          P  ∫  Í          O  ä   ˆ             ¨  à            t  Œ          q Äu Äw Ä} ÄÉ Ä®  ñ   ä  j  ®  £ Äß Ä≥ Ä∑ Äª ÄÀ ÄÕ ÄŸ Äﬂ ÄÈ ÄÔ Ä˜ Ä˚ Ä Ä Ä Ä Ä Ä# Ä+ Ä3 Ä; Ä= Ä? ÄA ÄC ÄG ÄK ÄQ ÄU Ä[ Ä] Ä_ Äa Äo Äs Äu Ä

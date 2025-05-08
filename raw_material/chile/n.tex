@@ -1,0 +1,1700 @@
+%% 2014  aug 20, 2014  7.1 am 
+%% 
+
+
+% 2014 jan 18 noon
+
+
+\documentclass{beamer}
+%\usepacend{package{fancybox}}
+\usetheme{Warsaw}
+%\usetheme{lankton-keynote}
+\usepackage{fancybox}
+\usepackage{beamerthemesplit} 
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\setbeamertemplate{footline}[page number]{}
+\setbeamertemplate{navigation symbols}{}
+%\usepackage[macce]{inputenc}
+\setbeamertemplate{footline}[text line]{}
+%\setbeamertemplate{footline}{Presentation at IBM}
+
+
+\title{On the Broader Episitemological Significance
+of Self Justifying Axiom Systems}
+
+
+%On the Signficance of Axiom Systems that can recognize
+%their own consistency}
+
+
+\author{\textbf{Dan E. Willard}}
+
+
+\institute{\normalsize{University at Albany -- SUNY} 
+}
+
+ \date{September 2,  2014}
+
+
+
+%\bigskip
+
+
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+
+\frame
+{  \baselineskip = 1.2 \normalbaselineskip 
+\frametitle{1. Overview}
+%11111
+{\Large
+G\"{o}del's  2nd Incomplet. Theorem indicates
+strong formalisms cannot verify their own
+consistency}
+
+
+\begin{quote}
+{\Large \color{green!80}
+But Humans Presume Their Own Consistency in at least
+some PARTIAL SENSE, as a prerequisite
+for Motivating Their
+own Cogitations}
+\end{quote}
+
+
+{\Large {\color{blue!80} Research Topic: }
+What kinds of 
+systems are
+{\color{red!80} ADEQUATELY WEAK} to
+conceptualize
+{\bf
+ some type } of knowledge of their own consistency?}
+\begin{quote}
+% 
+{\Large \color{purple!80}
+ ONLY PARTIAL ANSWER } to this Question Possible
+ because 2nd Inc Theorem is very strong.
+\end{quote}
+ New Result 
+unifies our prior seven JSL, 
+ APAL and Wollic-2006 papers 
+and extends them
+in a further direction.
+\begin{quote}
+\color{blue!80}
+Also has an interesting new philosophical prespective.
+\end{quote}
+}
+
+
+
+\frame
+{  \baselineskip = 1.0 \normalbaselineskip 
+\frametitle{2.  Quotations from Hilbert and G\"{o}del}
+%2222222222
+
+{\color{green!80} 
+$~~~~~$ Hilbert (1925):}
+``Where 
+else 
+would 
+reliability and truth be found 
+if  even mathematical thinking fails?   The definitive nature
+of the infinite has become necessary,  not merely for the special
+interests of individual sciences, but rather 
+{\color{green!80} \it for the
+honor} of human understanding itself.''
+
+\medskip
+
+{\color{green!80} 
+$~~~~~$ G\"{o}del (1930-1931):}
+``It must be expressly noted 
+%that
+the Second Incomp Theorem 
+represents no contradiction of the
+% formalistic
+standpoint of Hilbert. For this standpoint
+presupposes only the existence of a consistency
+proof by finite means, and { there might
+%conceivably 
+be
+%%% finite 
+proofs} which cannot
+be stated in P (or in M or in ... )''
+
+
+\medskip
+
+{\color{green!80} 
+Two Comments about these Quotations}
+
+
+\begin{enumerate}
+%\large
+\baselineskip = 1.2 \normalbaselineskip 
+\item
+G\"{o}del did not reconsider 
+above
+% his 1930 
+statement
+{ \color{purple!80} until 
+at least} 1933  (according to  Dawson and Yourgrau)
+\item
+These Hilbert and G\"{o}del statements hint
+that
+``Human Beings essentially 
+{\color{blue!80}
+CRAVE to POSSESS} some type of {\color{purple!80} (at least
+weak)} appreciation of their own consistency''.
+\end{enumerate}
+}
+
+\frame
+{  \baselineskip = 0.94 \normalbaselineskip 
+\frametitle{3. Another Quotation from Hilbert (never
+withdrawn)}
+%3333 
+
+
+{\small \color{green!80} Motto of Hilbert's 
+%Consistency 
+Program}
+``Wir m\"{u}ssen wissen: wir werden wissen''
+
+\begin{quote}
+{\color{purple!80} 
+English translation: ``We must know; we will know''}
+\end{quote}
+{\color{blue!80} Surprsing Fact:}
+Although Hilbert co-authored with Bernays their generalization of 
+Second Incompleteness Theorem, he never ceased believing 
+in  spirit and
+motto of his Consistency Program,
+{\color{blue!80} 
+which he had  INSCRIBED
+on his tombstone !}
+
+\medskip
+
+%%%% {\color{blue!80} Another STARTLING Aspect about Hilbert's Motto:} 
+\begin{quote}
+{\color{purple!80} 
+Also Hilbert COYLY AVOIDED specifying what type of
+object ``XYZ''  his motto insists  we 
+ ``must'' ....  and 
+ \newline
+``will know'' of .... }
+\end{quote}
+{\color{blue!80} 
+Our
+%21-year old
+ Conjecture for Resolving this Mystery:}
+\begin{enumerate}
+\item 
+The elusive XYZ is, in many respects,
+{\color{purple!80}    weak and frail.}
+\item 
+SO WEAK that Second  Inc Theorem is 100 \%
+correct mathematically and has 
+%mostly miniscule 
+{\color{green!80} \it   
+only moderate-scale}
+philosophical reinterpretations.
+\item 
+{\color{purple!80} 
+But EVEN a MINOR CAVEAT here
+is IMPORTANT } because of human philosophical
+{\color{blue!80} CRAVING} for self knowledge !
+\end{enumerate}
+}
+
+
+\frame{
+\baselineskip = 0.75 \normalbaselineskip 
+\frametitle{\small 4. Our Goals and Examples of Tightly
+Matching
+Positive and Negative
+ Results}
+% 4444
+\footnotesize
+{\color{purple!80} Notation:}
+Add$(a,b,c)$ and Mult$(a,b,c)$ 
+ are 
+{\color{purple!80} 
+3-way atomic predicates}
+employed by our axiom system.
+
+\smallskip
+
+{\color{purple!80} Definition:}
+ An axiom system $\alpha$ is
+{\footnotesize \begin{itemize}
+\item
+{\bf Type-A} iff it contains Equation 1 as axiom:
+\item
+{\bf Type-M} iff it contains 1 + 2 as axiom:
+\item
+{\bf Type-S} iff it  {\color{red!80} FAILS}
+to corroborate  1 + 2 BUT CAN recognize
+Successor as a Total Function. 
+\end{itemize}}
+\vspace*{- 1.7 em}
+{\footnotesize
+\setcounter{equation}{0}
+\begin{equation} 
+\label{totdefxa}
+\forall a ~\forall b~ \exists c 
+ ~~~Add(a,b,c)~~
+\end{equation}
+%%lics \vspace*{- 2.2 em}
+\begin{equation} 
+\label{totdefxm}
+\forall a ~\forall b~ \exists c 
+  ~~~Mult(a,b,c)~
+\end{equation}} 
+
+\vspace*{-1.7 em}
+{\footnotesize
+{\color{purple!80} Four Closely Matching  Results:}
+\begin{enumerate}
+\item
+Solovay strengthened Pudl\'{a}k 1985 to show 
+NO Natural Type-S System can recognize its Hilbert consistency.
+\item
+Willard (1999) strengthened
+ Adamowicz-Zbierski
+to show  
+NO Natural Type-M System can recognize its 
+Semantic Tableaux  consistency.
+\item
+Yet 
+Willard (1993) showed
+some Type-A systems can recognize their semantic tableaux
+consistency and prove all PA's $\Pi_1$ theorems
+\item
+Moreover, Willard (2005) improved above so 
+%resulting formalism
+it can also recognize its self-consistency under a refined
+version of semantic tableaux owning a modus ponus rule
+for  $\Pi_1$ and  $\Sigma_1$ sentences
+\end{enumerate}
+}
+{\color{purple!80}
+Current Paper shows 
+{\color{blue!80}
+FINITE SIZED}
+Logics
+ also satisfy 3+4}
+\begin{center}
+Most Other  improvements
+{\color{red!80}  IMPOSSIBLE} due to 1 + 2
+\end{center}
+ }
+
+
+%%%%%
+
+\frame
+{
+\frametitle{5. Background Literature (summarized in 3 slides)}
+%888888 
+
+{\color{purple!80} Definition:} 
+Axiom System 
+$~\beta~$ called 
+ {\bf Self Justifying}
+relative to Deduction Method $~d~$
+ when :
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ is 
+{\bf also actually} consistent.
+\end{enumerate}
+
+\bigskip
+
+$\forall ~\alpha ~~ \forall ~d ~~ $
+Kleene (1938), Rogers (1966) \& Jersolow (1971)
+noted 
+{\color{purple!80}
+Easy 
+To Construct}  
+axiom system
+$\alpha^d \, \supseteq  \,  \alpha $
+satisfying
+{\color{blue!80} Requirement 1}
+
+\vspace*{-0.8 em}
+\begin{center}
+i.e. set  $~\alpha^d~=~\alpha~ \cup ~$SelfCons$(\alpha,d)~$
+(defined below)
+\end{center}
+
+\vspace*{-0.8 em}
+$~~~~$``There is no proof 
+(using 
+$d$'s deduction method)
+of  $0=1$
+from   
+\newline
+ $~~~~~~~$the
+{\color{blue!80} Union} of
+system $\, \alpha \, $
+with {\color{green!80} this }
+sentence  
+{\color{green!80}  (looking at itself)}''
+
+\medskip
+{\color{purple!80}  Above Well Defined}
+But Catch is $\alpha^d$ 
+{\color{red!80}  Usually
+Fails} Item 2.
+\begin{itemize}
+\item
+{\color{blue!80}
+i.e.  $~\alpha^d~$
+usually inconsistent via  G\"{o}del diagonalization.}
+\item
+Thus prior to Willard (1993), this topic mostly shunned.
+\begin{quote}
+{\color{purple!80}  Our goal was to show that a judicious choice
+of .  $~\alpha^d~$
+will preclude usual difficulties.}
+\end{quote}
+\end{itemize} }
+
+
+\frame
+{
+\frametitle{6. Other Approaches to Self Knowledge in Prior Literature}
+% 99999999999999999999999
+
+Kreisel-Takeuti (1974) constructed
+ Second-Order Generalization
+of Cut-Free Deduction Verifying Its
+Own Consistency.
+
+
+\begin{center}
+\Large
+{\color{purple!80} Pudl\'{a}k's 1985 Generalization:} 
+\end{center}
+
+Let 
+$\alpha$ 
+denote 
+an
+%any finite
+axiom system 
+{\color{blue!80},
+possibly
+lacking 
+Induction Principle.}
+Let  $~\Psi(x)~$
+define a formula where 
+$\alpha$ can prove:
+
+%\vspace*{-0.8 em}
+\begin{equation}
+\label{eq1}
+\Psi(0)~~~~AND~~~~\forall ~x~~~\Psi (x)~\rightarrow~
+\Psi (x+1)
+\end{equation}
+
+%\vspace*{-0.8 em}
+{\color{purple!80} Pudl\'{a}k 1985: } 
+Then all axiom systems of
+finite cardinality own such formulae $\Psi$
+where $\alpha$ can verify its Herbrand and Semantic Tableaux
+Consistency {\color{blue!80} for every  $x$
+satisfying $\Psi(x)$  } 
+\begin{itemize}
+%\item
+%{\color{purple!80} Nelson 1986: }
+%$~$Similar Localized-Consistency Result for Q 
+\item
+{\color{blue!80}
+Intuition:}
+% Behind 
+% Pudl\'{a}k and
+% Nelson : }
+All integers $~x~$ satisfy $\Psi(x)$ 
+{\color{red!80} BUT $~\alpha~$ DOES NOT KNOW THIS !}
+\item Above generalization applies to Kreisel-Takeuti result.
+\item It does not apply to Hilbert Deduction,
+\end{itemize}
+
+\bigskip
+}
+\frame
+{
+\frametitle{7. Generalizations of Second Inc Theorem}
+% 1000000101010
+\begin{itemize}
+\item
+{\color{purple!80} Bezboruah-Shepherdson 1976:} Showed
+some G\"{o}del encodings of
+Robinson's Q       CANNOT VERIFY their Hilbert
+consistency.
+
+\smallskip
+
+\item
+{\color{purple!80} Pudl\'{a}k 1985: } Generalized Above for all
+G\"{o}del 
+encodings of proofs and for 
+{\color{blue!80} All 
+Initial Segments} (defined on
+prior slide)  
+when Hilbert Deduction Present.
+
+
+\smallskip
+
+\item
+{\color{purple!80} Wilkie-Paris 1987 : } 
+showed I$\Sigma_0+$Exp 
+{\color{purple!80} CANNOT PROVE}
+Hilbert Consistency of Q,
+
+
+
+\smallskip
+
+\item
+{\color{purple!80} Solovay (1994 Private Com.) : } 
+Showed 
+{\bf NO SYSTEM} 
+{\color{blue!80} (weaker than Q)} Recognizing
+{\bf MERELY SUCCESSOR} as total function can
+VERIFY its Hilbert Consistency.
+
+
+\smallskip
+
+\item
+{\color{purple!80} Friedman (1978-2012)} Results
+About Various Finitized Implications of Second
+Incompleteness Theorem 
+
+
+\smallskip
+
+\item
+{\color{purple!80}  W---    2002-2009 : } 
+generalized work of Adamowicz-Zbierski
+to show 
+{\color{blue!80} 
+THREE DIFFERENT ENCODINGS}
+of  I$\Sigma_0$ CANNOT PROVE
+their semantic tableaux consistency.
+\end{itemize}
+Hence Self-Justifying Formalisms
+{\bf Always Contain} weaknesses. 
+% ccccc
+
+
+}
+
+
+\frame{
+\frametitle{8. Example of ``IS(A)'' Self Justifying Axiom System}
+% 0aaaaa
+\small
+ \baselineskip = 0.95 \normalbaselineskip 
+{\color{blue!80} Notation:} A is a Base Axiom System (such as Peano Arithmetic)
+
+\smallskip
+{\color{blue!80}  IS(A) $~=_{def}~$ Axiom System with following 3 parts:}
+\begin{enumerate}
+\item
+Initially defined functions and relations where Addition is Total
+Function and Multiplication 3-way relation
+\item 
+Some r.e. 
+encoding of 
+set of $\Pi_1$ sentences, called 
+``Group-2''  schema,
+capable of proving all A's 
+ $\Pi_1$ theorems.
+\begin{quote}
+{\color{blue!80}  
+Example:}
+For each $\Pi_1$ sentence $~\Phi~,~$ this schema could include
+an axiom of form:
+\begin{center}
+$\forall~p~~~\{~~ \mbox{Prf}_{A}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi~~\}$
+\end{center}
+\end{quote}
+\item A  declaration of IS(A)'s consistency under semantic tabl deduction
+\begin{quote}
+``No semantic tableaux proof of 0=1 from union of Group 1 + 2
+axioms 
+with this sentence (looking at itself).
+\end{quote}
+\end{enumerate}
+{\color{purple!80}
+Theorem  (1993,2001)} $~$If A is consistent then IS(A) consistent
+
+\medskip
+{ \color{blue!80} 
+ Above Result is Subtle because its
+Analog   
+{\color{red!80} 
+Would Fail} if either Item 1 included multiplication as total function
+{\color{red!80} 
+OR}
+ Item 3 used Hilbert rather than Semantic Tableaux consistency.}
+
+}
+
+
+
+\frame{ 
+%\small
+\footnotesize
+\baselineskip = 0.75 \normalbaselineskip
+\frametitle{9. Improvements of  ``IS(A)'' in our Wollic Paper}
+% nnnnn
+
+
+{\color{green!80} Nice Aspect of Prior Slide's IS(A):}
+\begin{quote}
+ If A is consistent then IS(A) consistent
+\end{quote}
+\setcounter{equation}{0}
+{\color{purple!80} Difficulty with IS(A):}
+ \begin{quote}
+ Its  Group-2 schema has 
+{\color{red!80}  awkward} infinite size because for each
+$\Pi_1$ sentence, it contains an axiom: 
+\begin{equation}
+%\color{blue!80}
+\forall~p~~~\{~~ \mbox{Prf}_{A}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi~~\}
+\end{equation}
+\end{quote}
+{\color{purple!80} Nice Engineering-Style Fix-up in New Paper:}
+\begin{itemize}
+\item 
+Define $T$ to be a {\color{blue!80} Nice Mapping}
+of $\Pi_1$ sentences into $\Pi_1$ sentences iff
+Peano Arith can prove $\Phi^T \, \Leftrightarrow \, \Phi$ 
+%$\Phi^T \, \equiv \, \Phi$ under  standard model. 
+\item 
+Then for many ``nice'' T, smart encodings can 
+produce 
+{\color{blue!80} FINITE SIZED}
+``IS$^T(A)$''
+ axiom systems
+when Equation (2) replaces (1).
+\begin{equation}
+%\color{blue!80}
+\forall~\Phi~
+\forall~p~
+~~\{~~ \mbox{Prf}_{A}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi^T~~\}
+\end{equation}
+%Above System called IS$^T(A)$
+\end{itemize}
+{\color{purple!80}   Virtues of IS$^T(A)$ when 
+A = Peano Arithmetic (PA)} 
+\begin{quote}
+{\color{blue!80} FINITE SIZED}
+IS$^T$(PA)  proves T-transforms of all Peano's
+$\Pi_1$ theorems while recognizing its  semantic tableaux
+consistency.
+\end{quote}
+{\color{purple!80}  Is above a }
+{\color{blue!80} miniscule 
+ fragment }
+{\color{purple!80}  
+of what Hilbert wanted?}
+
+% \begin{quote}
+% E.G At least {\color{blue!80}  SOMETHING TINY} 
+% in context where
+% Hilbert's Full Goals {\color{green!80}  INFEASIBLE    }
+% \end{quote} 
+
+}
+
+
+
+\frame{ 
+\small
+%\footnotesize
+\baselineskip = 0.75 \normalbaselineskip
+%\frametitle{10. ``Nice'' Mappings in Engineering Environments}
+\frametitle{10. Engineering Details about ``Nice'' Mappings}
+\setcounter{equation}{0}
+{\color{green!80}Definition 1:} The $i-$th Kernel Predicate $K_i(t,x)$
+is a $\Delta_0$ formula assuring each $\Pi_1$ sentence $\, \Phi\,$
+satisfies:
+\begin{equation}
+\label{good}
+\Phi ~~~ \Leftrightarrow~~~ \forall~x~~K_i
+ (~ \ulcorner \Phi \urcorner~,~x~)~~
+\end{equation}
+
+%\medskip
+
+{\color{green!80}Definition 2:} The $i-$th ``Kernel Mapping'' will map
+sentence $~\Phi~$ onto 
+\begin{center}
+``$~ \forall~x~~K_i  (~ \ulcorner \Phi \urcorner~,~x~)~$''
+\end{center}
+
+
+There are infinitely many different $K_i$ satisfying 
+(\ref{good})'s 
+invariancce. Each such $K_i$ generates a
+nice mapping $T_i$ safisfying  $\Phi^{T_i} \, \Leftrightarrow \, \Phi$
+For each such nice $T_i$, our IS(A) formalism could employ a
+Group-2 like axiom of form 
+\begin{equation}
+%\color{blue!80}
+\label{fold}
+\forall~\Phi~
+\forall~p~
+ ~~\{~~ \mbox{Prf}_{A}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi^{T_i}~~\}
+\end{equation}
+
+%}
+%\end{document}
+
+{\color{purple!80} L-Fold Generalization of our IS(A) System:}
+\begin{quote}
+Self-justifying
+logic that employs L copies of (\ref{fold})'s sentence for L different
+nice transforms $T_1,T_2...T_L$.
+\end{quote}
+
+{\color{purple!80} 
+Fascinating Engineering Issue:} No single
+$T_j$ transformation is likely to meet needs of an automated
+problem solver. However, a finite collection of 
+ $T_1,T_2...T_L$ could possibly be of
+{\color{purple!80} 
+ Engineering Interest?}
+{\color{blue!80} 
+$~~$ E.G. They
+simulate how an automated system could solve a wide range of
+problems while 
+%simultaneously 
+owning a 
+%fragmented 
+{\color{purple!80} FINITIZED}
+knowledge
+of its self-consistency.}
+}
+
+
+
+\frame{
+\frametitle{11.  ``IS$_L$(A)'' Refinement of  IS(A) }
+% 0aaaaa
+\small
+ \baselineskip = 0.95 \normalbaselineskip 
+{\color{blue!80} Notation:} A is a Base Axiom System (such as Peano Arithmetic)
+
+\smallskip
+{\color{blue!80}  IS$_L$(A) $~=_{def}~$ Refinement of IS(A) with Revised
+Item 2}
+\begin{enumerate}
+\item
+Initially defined functions and relations where Addition is Total
+Function and Multiplication 3-way relation
+\item 
+{\color{purple!80}  
+For each of  L Transforms $T_1,T_2...T_L$
+a unfied $\Pi_1$  axiom:}
+% of form:
+\begin{quote}
+$\forall~\Phi~
+\forall~p~
+~~\{~~ \mbox{Prf}_{A}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi^T~~\}$
+\end{quote}
+\item A  declaration of IS(A)'s consistency under semantic tabl deduction
+\begin{quote}
+``No semantic tableaux proof of 0=1 from union of Group 1 + 2
+axioms 
+with this sentence (looking at itself).
+\end{quote}
+\end{enumerate}
+{\color{purple!80}
+Revisited Theorem:} If A is consistent then IS(A) consistent
+
+\medskip
+{ \color{blue!80} 
+ Above 
+{ \color{purple!80} Much 
+Better} than Old Result Because Item 2 has Finite Size.}
+
+\bigskip
+
+$~~~~$  Proof is Subtle because its
+Analog   
+{\color{red!80} 
+FAILS} if either Item 1 includes multiplication as total function
+{\color{red!80} 
+OR}
+ Item 3 uses Hilbert rather than Semantic Tableaux consistency.
+
+}
+
+
+
+
+\frame{
+\frametitle{12. Intuition Behind Proof of Main Theorem}
+% bbbbbbbb
+\small
+\baselineskip = 0.95 \normalbaselineskip 
+%KMutiplication Makes Numbers Grow at {\color{blue!80} ASTOISHING SPEED:}
+Compare $~X_1,X_2,X_3~...$ and $~Y_1,Y_2,Y_3~...$ Sequences Below:
+\setcounter{equation}{0}
+\begin{equation}
+% \mbox{Consider sequences where: $~$}
+X_1~~=~~2~~=~~Y_1
+\end{equation}
+\begin{equation}
+X_{i+1}~~=~~X_i+X_i
+\end{equation}
+\begin{equation}
+Y_{i+1}~~=~~Y_i*Y_i
+\end{equation}
+Then $X_n=2^n$ and $Y_n=2^{2^n}$ Hence, Log$(X_n)=n$ and Log$(Y_n)=2^n$ 
+\begin{quote}
+Hence, $Y_n$ {\color{blue!80} BUT NOT $X_n$} Longer than sequence
+defining it.
+\end{quote}
+Latter Intuitively Explains Why Multiplication's Totality Axiom
+{\color{purple!80} 
+Connected to} G\"{o}del-like Diagonalization Argument.
+\begin{quote}
+i.e. Diagonalizing Contradiction
+{\color{purple!80}  Only Possible When} 
+Object
+{\color{purple!80}  Long Enough} to
+reference 
+{\color{blue!80} Its Own Encoded Definition}
+\end{quote}
+Thus Multiplication's Totality Axiom causes $Y_n$'s Very Fast
+Growth \newline
+% $~...~~$ 
+{\color{blue!80} which explains why :}
+\begin{quote}
+Semantic Tableaux Version of 2nd Inc Theorem Requires
+{\color{purple!80} Formal Use of}
+Multiplication's Totality Axiom
+\end{quote}
+Hence IS(A) evades  2nd Inc Theorem
+{\color{blue!80} By Dropping} Mult Totality axiom.
+
+}
+
+%\end{document}
+
+\frame{
+\frametitle{13. Many 
+%Tight 
+Contrasts Between Positive and Negative Results}
+% ccccccc
+%\small
+\large
+\baselineskip = 1.05 \normalbaselineskip 
+\begin{enumerate}
+\item
+Our Self-Justifying Systems can Recognize Addition
+{\color{red!80} 
+BUT NOT} Multiplication as Total Function
+\item
+Our Self-Justifying Systems
+{\color{blue!80} Smart Enough} to Recognize No
+Proof of a $\Pi_1$ sentence and its Negation   
+{\color{red!80} 
+BUT NOT} similar for 
+ $\Pi_2$ sentences.
+\item
+Our Self-Justifying Systems
+{\color{blue!80} Smart Enough} to 
+enhance Tableaux Deductive Rule with Modus Ponens
+for 
+$\Pi_1+\Sigma_1$ sentences
+{\color{red!80} 
+BUT NOT} similar Modus Ponens for
+$\Pi_2+\Sigma_2$ sentences
+sentences.
+\item
+L\"{o}b's Theorem implies no arithmetic can 
+verify
+%recognize 
+%consistency of 
+its reflection principle for $\Pi_1$ sentences, 
+{\color{red!80} 
+BUT} Self-Justifying Logics can do so for $\Sigma_1$ sentences.
+\end{enumerate}
+
+ {\color{purple!80} YET BETTER THAN (4): Self-Justifying logics can verify
+ {\color{purple!80} ``Root Reflection'' Principle} for
+ $\Pi_2$ sentences.}
+
+\begin{center}
+$\forall~p~~~
+ \{~~ \mbox{Prf}(~ \ulcorner ~\forall x ~\phi(x)~  \urcorner~,~p~)~~
+\Rightarrow ~~
+\forall ~z~~\forall ~x < \sqrt{z}~~
+ \phi(x)~~\}$
+\end{center}
+}
+
+
+
+
+
+\frame{
+\frametitle{14. Revisiting Hilbert's Second Open Question}
+% ccccccc
+%\small
+\baselineskip = 1.1 \normalbaselineskip 
+%KMutiplication Makes Numbers Grow at {\color{blue!80} ASTOISHING SPEED:}
+\large
+Perhaps, it should be {\color{purple!80} TWO QUESTIONS}, instead of one ?
+\begin {enumerate}
+\item Can any systems verify their own consistency in a strong sense?
+\item Can Thinking Beings Justify why they choose to cogitate?
+\end{enumerate}
+
+\medskip
+
+{\color{blue!80} Answer to Question 1} is at least 95\% ``No'' because
+Incomp Theorem is Very Robust 
+
+\bigskip
+
+{\color{blue!80} Yet Ironically,} Question 2 must have
+{\color{purple!80} PARTIAL POSITIVE}
+answer  explaining how Thinking Beings motivate themselves to cogitate,
+{\color{blue!80} E.G. showing}  Thinking Beings 
+{\color{red!80} own} some
+type of 
+{\color{red!80}
+INSTINCTIVE  INNER FAITH}
+ in their own consistency.
+
+\bigskip
+
+\begin{quote}
+\normalsize
+{\color{purple!80} 
+%IMPORTANT 
+CLARIFICATION:}
+Goal of ``Self-Justifying''  Systems is to Answer Question 2 
+ {\color{red!80} AND NOT} Question 1. 
+\end{quote}
+
+%% {\color{green!80} 
+%% More Details can be found in our eight published
+%% paper,six of which appeared in JSL and APAL, or in the
+%% new  report  http://arxiv.org/abs/1307.0150}
+%% \begin{quote}
+%% {\color{purple!80}  briefly summarizing the  implications of
+%% prior articles}
+%% \end{quote}
+
+}
+
+
+
+\frame
+{  \baselineskip = 1.0 \normalbaselineskip 
+\frametitle{15.  Quotations from Hilbert and G\"{o}del Revisited}
+\small
+
+{\color{green!80} 
+$~~~~~$ Hilbert 1925:}
+``Where 
+else 
+would 
+reliability and truth be found 
+if  even mathematical thinking fails?   The definitive nature
+of the infinite has become necessary,  not merely for the special
+interests of individual sciences, but rather 
+{\color{green!80} \it for the
+honor} of human understanding itself.''
+
+\medskip
+
+{\color{green!80} 
+$~~~~~$ G\"{o}del 1931:}
+``It must be expressly noted 
+%that
+the Second Incomp Theorem 
+represents no contradiction of the
+% formalistic
+standpoint of Hilbert. For this standpoint
+presupposes only the existence of a consistency
+proof by finite means, and { there might
+%conceivably 
+be
+%%% finite 
+proofs} which cannot
+be stated in  ... ''
+
+\bigskip
+
+Meaning of Above Statements Easier to Interpret if Hilbert's
+1900 Open Question is Viewed as a 
+{\color{purple!80} 2-PART} question:
+\begin {enumerate}
+\item Can any systems verify their own consistency in a strong sense?
+\item Can Thinking Beings Justify why they choose to cogitate?
+\end{enumerate}
+
+\bigskip
+
+{\color{blue!80} Answer to (1)}
+% is 
+%at least
+certainly
+ 98\% ``No'' because
+Incomp Theorem is  Robust 
+
+
+\bigskip
+
+{\color{blue!80} Yet Ironically,} (2) must have 
+{\color{blue!80} PARTIAL POSITIVE}
+answer to explain how Thinking Beings motivate themselves to cogitate,
+{\color{purple!80} by owning
+some
+% type of 
+{\color{blue!80}
+ INNER INSTINCTIVE  FAITH}
+ in their own consistency.}
+}
+
+\end{document}
+
+\frame{
+\baselineskip = 0.75 \normalbaselineskip 
+\frametitle{\small 6xx. More on  our Reply to Hilbert's
+``Wir m\"{u}ssen wissen: wir werden wissen''}
+% 66666
+
+
+{\footnotesize
+{\color{blue!80} Prior Slide Noted:}
+\begin{enumerate}
+\item
+Solovay strengthened Pudl\'{a}k 1985 to show 
+NO Natural 
+%Type-M 
+Type-S 
+System can recognize its Hilbert consistency.
+\item
+Willard (1999) strengthened
+ Adamowicz-Zbierski
+to show  
+NO Natural Type-M System can recognize its
+Semantic Tableaux  consistency.
+\item
+Yet 
+Willard (1993) showed
+some Type-A systems can recognize their semantic tableaux
+consistency and prove all PA's $\Pi_1$ theorems
+\item
+Moreover, Willard (2005) improved above so resulting
+formalism can also recognize its consistency under a refined
+version of semantic tableaux owning a modus ponus rule
+for  $\Pi_1$ and  $\Sigma_1$ sentences
+\end{enumerate}
+
+
+
+%\medskip
+
+{\color{blue!80} Also Slide 4 Observed:}                        } 
+\begin{quote}
+{\footnotesize \color{purple!80} 
+Hilbert never described the
+object XYZ that his motto insisted that we 
+ ``must'' and `` will know'' of !}
+\end{quote}
+{\footnotesize \color{blue!80} 
+Our
+General
+ Perspective on this Mystery:}
+\begin{itemize}
+\footnotesize
+\item 
+Items 1+2 show any evasion of 2nd Inc Theorem
+must be of limited scope and frail.
+\item 
+{\footnotesize
+\color{purple!80} 
+But EVEN a MINOR CAVEAT here
+is IMPORTANT } because of human philosophical
+{\color{blue!80} CRAVING} for self knowledge, as well as to
+help historians appreciate Hilbert's and G\"{o}del's
+initial aspirations.
+\item \footnotesize
+Thus Item 3+4's evasions of 2nd Inc Theorem are
+{\color{blue!80}
+fail-and-limited} 
+BUT NOT insignificant.
+\end{itemize}
+%{\footnotesize \color{blue!80} 
+% Remainder of this Talk provides additional coroborating details. }
+}
+
+%old b below bbbbb
+
+
+
+\frame
+{ 
+\frametitle{7xx. Nature of Our New Paper}
+%7777
+\baselineskip = 1.3 \normalbaselineskip 
+%{\normalsize
+% %\large
+% Our Paper seeks to:}
+\begin{enumerate}
+%\large
+\normalsize
+ \baselineskip = 1.3 \normalbaselineskip 
+\item
+Material is
+{\color{purple!80} MUCH EASIER} for
+wide audience to appreciate than  prior work
+\item
+Contains 
+{\color{blue!80} 
+New Theorems}
+ about self-justifying systems
+of {\color{purple!80} PURELY FINITE} cardinality
+\smallskip
+\item
+Explains how Humans 
+{\color{blue!80} 
+INSTICTIVELY CONCEPTUALIZE}
+ their Own Consistency,
+{\color{red!80} 
+despite evident strength of the Second Incompleteness Theorem.}
+\begin{itemize}
+%\begin{quote}
+% \small
+\item Latter Differs from
+{\color{blue!80} ``Strongly Proving''}
+Self Consistency
+\end{itemize} 
+%\end{quote} 
+\item
+Emphasizes 
+the
+{\color{purple!80} 
+CLOSE MATCH}
+ between 2nd Inc Theorem's
+feasible  ``Boundary-Case Exceptions''and its fascinating
+generalizations.
+\end{enumerate}
+{ \large Second Half of This talk will give a 10-minute
+summary of techniques 
+used in our paper.}
+%that we use in both new paper and
+%prior six  JSL and APAL papers} 
+
+}
+
+
+\end{document}
+stopxstopxstopxstopxstopxstopxstopxstopxstopx
+
+\frame{
+\frametitle{14xxx.  OLD Concluding Remarks}
+% kkkkkkk
+% \small
+
+\noindent
+Wide Significance of 
+G\"{o}del's 2nd Incomp Theorem illustrated
+by:
+\begin{itemize}
+\item
+Its generalization  using 1939
+Hilbert-Bernays Derivation Conditions 
+\item
+% {\color{purple!80} 
+Solovay's 1994 Extension of Pudl\"{a}k's 1985 Work:
+% with the added techniques of Wilkie-Paris and Nelson:
+%$~$stating no
+
+%\vspace*{-0.6 em}
+
+\begin{quote}
+{\bf No 
+Axiom System} viewing successor as a total
+function can justify its own Hilbert consistency.
+\end{quote}
+\end{itemize}
+
+%\vspace*{-0.9 em}
+
+Above Precludes 
+{\color{blue!80}
+many but not all}
+uses of 
+% Kleene-like 
+{\bf ``I am consistent''} axioms: 
+\begin{enumerate}
+\item This is because Reflection Principles explain how
+Thinking Beings Motivate Themselves to Cogitate
+\item
+This use of Reflection Principles {\color{blue!80}
+Is Very Helpful,} EVEN IF it does not formalize
+a 
+{\color{purple!80} STRONG RESPECT}
+where systems confirm their own consistency. 
+\end{enumerate}
+}
+
+\end{document}
+
+\frame{
+\frametitle{xx8. Summary of 2009 Information \& Computation}
+% 88888
+\small
+\begin{center}
+$\beta~\supseteq~\alpha~~~~ =_{\rm df}~~~~\beta$ can prove all $\alpha$'s
+theorems
+\end{center}
+\begin{center}
+$\beta~\geq~\alpha~~~~ =_{\rm df}~~~~\beta$ does contain all $\alpha$'s
+axioms
+\end{center}
+{\color{purple!80} Theorem 1.} 
+An unusual Ax-3 axiomatization of I$\Sigma_0$ has  an
+extension $\beta \, \geq $Ax-3 that can recognize
+its Herbrand consistency.
+\begin{itemize}
+\item
+Proven by setting $\,~\beta\, =~$ Ax-3$~+~$SelfCons(Ax-3,Herbrand)
+and showing $\beta$ 
+{\color{red!80} escapes being
+inconsistent} (via  
+a G\"{o}del Diagonalization)
+\end{itemize}
+
+{\color{purple!80} Theorem 2.}
+Above {\bf fails} for semantic tableaux,
+i.e. every consistent 
+$\beta \, \geq $Ax-3 
+{\bf unable to prove}
+its own semantic tableaux consistency.
+\begin{itemize}
+\item
+Herbrand and Tableaux consistency different because
+{\bf only former} has skolemization {\bf required}
+in underlying structure of its proofs.
+\end{itemize}
+
+
+{\color{purple!80} New Observation (not in paper):}
+Resolution (in automated deduction)
+{\bf more analogous} to Herbrand Deduction
+because skolemization built into 
+%almost all 
+its implementations.
+\begin{itemize}
+\item
+Thus, Theorem 1 generalizes for resolution, i.e.
+ $\exists ~\beta^* \, \geq $Ax-3 that {\bf can recognize
+its own  consistency}
+under resolution.
+\end{itemize}
+
+
+
+}
+
+
+
+
+
+\frame{
+\frametitle{9x. Sketch of How Theorem 1 Proven}
+% 99999
+
+
+{\color{purple!80} Definition 1.} 
+A 
+{\bf Bounded Quantifier} is expression  ``$~\forall~x \, \leq \, T~$'' or
+ ``$~\exists~x \, \leq \, T~$'' 
+where $~T~$ built out of add and multiply
+primitives.
+
+\bigskip
+
+
+{\color{purple!80} Definition 2.} 
+A formula is $\Delta_0$ iff all its quantifiers are so bounded.
+
+
+\bigskip
+
+
+{\color{purple!80} Definition 3.} 
+A formula is $\Delta_0^R$ 
+iff it is a {\bf restricted type of}
+$\Delta_0$ with no bounded quantifiers employing multiplication.
+\begin{itemize}
+\item
+{\color{blue!80} Example:}
+{\footnotesize 
+$\forall ~y \leq x+x~~~ \exists ~z \leq y+y+x~~~~ (z*z=x+y~\vee x*y=z)$ }
+\end{itemize}
+
+
+
+
+\medskip
+
+
+{\color{purple!80} Definition 4.} 
+A formula is $\Pi_1$ 
+(respectively  $\Pi_1^R~$) 
+iff it can be written in form
+$~\forall v~~\phi(v)~$ where $~\phi~$ is
+ $\Delta_0~$ 
+(resp.  $\Delta_0^R~)$ 
+
+
+\bigskip
+
+
+{\color{purple!80} Fact$^*~$}
+$\exists$ an unusual ``Ax-3'' encoding of I$\Sigma_0$
+whose axioms are  $\Pi_1^R$.
+\begin{itemize}
+\item
+``Unusual'' because typically 
+ $\Pi_1$ sentences
+% used to 
+encode
+I$\Sigma_0$.
+\end{itemize}
+
+
+%% Thus, Ax-3 proves same theorems as conventional 
+%% I$\Sigma_0$ encodings despite fact all its axioms
+%% are  $\Pi_1^R$.
+
+
+
+
+
+
+\bigskip
+
+{\color{purple!80} Theorem 1.} 
+Ax-3  has  an
+extension $\beta \, \geq $Ax-3 that can recognize
+its own Herbrand consistency.
+\begin{itemize}
+%\footnotesize
+\item
+Proven by setting $\,~\beta\, =~$ Ax-3$~+~$SelfCons(Ax-3,Herbrand)
+and 
+using Fact* to
+show $\beta$ 
+{\color{red!80} escapes being
+inconsistent}.
+\item
+JSL2002 + Above answers a
+%Answers a
+1981 Paris-Wilkie 
+%open 
+question.
+% 
+% Together with JSL 2002, this answers
+% a Paris-Wilkie 
+% %open 
+% question
+% 
+\end{itemize}
+
+}
+
+\frame{
+\frametitle{1xxxx0. Concluding Remarks}
+\small
+Wide Significance of 
+G\"{o}del's 2nd Incomp Theorem illustrated
+by:
+\begin{itemize}
+\item
+Its generalization  using 1939
+Hilbert-Bernays Derivation Conditions 
+\item
+% {\color{purple!80} 
+Solovay's 1994 Extension of Pudl\"{a}k's 1985 Work with
+the added techniques of Wilkie-Paris and Nelson:
+%$~$stating no
+
+\vspace*{-0.6 em}
+
+\begin{quote}
+{\bf No 
+Axiom System} viewing successor as a total
+function can justify its own Hilbert consistency.
+\end{quote}
+\end{itemize}
+
+\vspace*{-0.9 em}
+
+Above Precludes 
+{\color{blue!80}
+many but not all}
+uses of 
+% Kleene-like 
+{\bf ``I am consistent''} axioms: 
+\begin{enumerate}
+\item Formalisms recognizing their non-skolemized semantic
+tableaux consistency while proving  Peano's $\Pi_1$ theorems
+and  treating addition as a total function and multiplication
+as a 3-way relation (JSL 2005)
+\item 
+Formalisms recognizing their Herbrandized or Resolution-like
+consistency while proving all I$\Sigma_0$'s theorems.
+(Inf Comp 2009)
+\item Generalizations of 
+Item 1's Semantic Tableaux
+ with a Modus Ponens rule
+for $\Pi_1$ and $\Sigma_1$ sentences 
+ (JSL 2005)
+\item
+Generalizations of above where {\bf Floating Point Multiplication}
+treated as a {\bf total function} (JSL 2006)
+\end{enumerate}
+
+Items 1--4 are of interest, despite their limitations,
+
+}
+
+\end{document}
+
+
+\frame{
+\frametitle{11. Revisiting Hilbert's Second Open Question}
+% xxxxxxxxxxxxxxxxxxxxx
+\small
+
+
+{\bf Very Awkward Problem} is that:
+\begin{enumerate}
+%\footnotesize
+\item
+G\"{o}del's 2nd Incomp Theorem and its {\bf many}
+generalizations show mathematically
+strong forms of self-justification
+{\bf are  infeasible.} 
+\item
+{\bf
+ But yet
+%  awkward} 
+difficult}
+to explain how humans
+{\color{blue!80} 
+can motivate themselves}
+to cogitate without 
+{\color{blue!80} some (?) understanding} of their
+self-consistency.
+\item
+G\"{o}del's 1931 paper recognized this problem in
+one of its last paragraphs {\bf and  hedged.}
+\end{enumerate}
+{\bf Eighty years of experience} (summarized by Item 1)
+suggests this near-paradoxical
+dilemma
+{\bf  never to
+be fully resolved !}
+
+
+\bigskip
+
+{\bf Partial Progress with Self-Justifying Formalisms}
+(starting with Kreisel-Takeuti 1976) can be made.
+\begin{itemize}
+\item
+{\color{purple!80} Example:}
+Our research with ``I am consistent'' axiom sentences
+\end{itemize}
+% {\bf 
+But below are {\bf Two Fundamental Caveats:}
+\begin{itemize}
+\item
+1939 Generalization of Incompleteness Theorem using
+{\bf Hilbert-Bernays Derivation Conditions.}
+\item
+{\color{purple!80} Half-Published PSWPN Theorem:} 
+%$~$stating no
+{\bf No 
+Axiom System} viewing successor as a total
+function can justify its own Hilbert consistency.
+\end{itemize}
+
+% eeeeeeee e
+}
+\end{document}
+
+
+{\color{purple!80} Theorem 1.} 
+Ax-3  has  an
+extension $\beta \, \geq $Ax-3 that can recognize
+its own Herbrand consistency.
+
+%\footnotesize
+\item
+Proven by setting $\,~\beta\, =~$ Ax-3$~+~$SelfCons(Ax-3,Herbrand)
+and 
+using Fact* to
+show $\beta$ 
+{\color{red!80} escapes being
+inconsistent}.
+\item
+Together with JSL 2002, this answers
+a Paris-Wilkie 
+%open 
+question
+\end{itemize}
+
+
+
+{\color{purple!80} Definition 1.} 
+A 
+{\bf Bounded Quantifier} is expression  ``$~\forall~x \, \leq \, T~$'' or
+ ``$~\exists~x \, \leq \, T~$'' 
+where $~T~$ built out of add and multiply
+primitives.
+
+\bigskip
+
+
+% 
+
+
+
+eeeeeeeeeeeeeeeeeeee
+
+\frame
+{
+\frametitle{2. Several Types of Deduction Methods}
+% 2222222222
+{{\color{purple!80} Conventional Deduction $=_{\rm df}$}
+Method using either Modus Ponens or Sequent Calculus Cut Rule}
+\begin{itemize}
+\item
+{\color{blue!80} 
+Second Inc Theorem 
+Usually Applies
+        to Conventional Deduct.}
+\end{itemize}
+\medskip
+{{\color{purple!80} Restricted  Deduction $=_{\rm df}$}
+Neither  MP nor  Cut used.
+Has
+% Essentially falls into 
+{\color{blue!80} two}
+sub-classes :}
+\begin{enumerate}
+\item
+{\color{purple!80} Skolemized Deduction} which proves $\phi$
+from axiom system $\alpha$ by skolemizing
+ $\neg \, \phi$ and
+$\alpha$'s axioms
+ and 
+%then 
+deriving
+contradiction.
+%% 
+%% 
+\item
+{\color{purple!80} E-Based Deduction $=$} 
+Other Non-Skolemized Restricted  methods
+(i.e. mostly use  $\exists$ Elimination or Introduction
+rules to process existential quantifiers)
+\end{enumerate}
+%\medskip
+{\color{purple!80} Examples:} 
+\begin{itemize}
+\item
+Herbrand Deduction and  automated deduction 
+ Resolution systems
+are examples  of {\color{blue!80} Item 1} 
+\item
+Cut-Free Sequent Calculus and many
+variants of Semantic Tableaux
+are examples  of {\color{blue!80} Item 2} 
+\end{itemize}
+
+\medskip
+% \bigskip
+{\color{purple!80} Main Result:} {\bf  More} evasions of
+Second Incompleteness Theorem 
+ {\bf  Feasible} under  {\color{blue!80} Item 1} 
+than under {\color{blue!80} Item 2} }
+
+\frame
+{
+\frametitle{3. Statement of Main Theorem}
+%  33333}
+
+%{\large
+{{\color{purple!80} Restricted  Deduction $=_{\rm df}$}
+Neither  MP nor  Cut used.
+Has
+% Essentially falls into 
+{\color{blue!80} two}
+sub-classes :}
+\begin{enumerate}
+\item
+{\color{purple!80} Skolemized Deduction} which proves $\phi$
+from axiom system $\alpha$ by skolemizing
+ $\neg \, \phi$ and
+$\alpha$'s axioms
+ and 
+%then 
+deriving
+contradiction.
+%% 
+%% 
+\item
+{\color{purple!80} E-Based Deduction $=$} 
+Other Non-Skolemized Restricted  methods
+(i.e. mostly use  $\exists$ Elimination or Introduction
+rules to process existential quantifiers)
+\end{enumerate}
+%\medskip
+{\color{purple!80} Examples:} 
+\begin{itemize}
+\item
+Herbrand Deduction and  automated deduction 
+ Resolution systems
+are examples  of {\color{blue!80} Item 1} 
+\item
+Cut-Free Sequent Calculus and many
+variants of Semantic Tableaux
+are examples  of {\color{blue!80} Item 2} 
+\end{itemize}
+
+{\color{purple!80} Goal:} An
+axiom system that proves all I$\Sigma_0$'s theorems
+and recognizes its  consistency under Skolemized deduction.
+\begin{itemize}
+\item
+%{\color{blue!80}
+ No analog of above under E-Based Deduction. 
+\item
+This
++ JSL2002 will
+ answer a
+%Answers a
+1981 Paris-Wilkie 
+open 
+question
+\end{itemize} 
+}
+
+%eeeee
+
+\end{document}
+
+
+
+
+
+\frame
+{  \baselineskip = 1.1 \normalbaselineskip 
+\frametitle{2.xxx. More Detailed Description of Goals}
+%old2-2-2
+
+
+{\large {\color{blue!80} Main Research Topic: }
+{\color{green!80}
+What kinds of 
+systems are
+{\color{green!80} ADEQUATELY WEAK} to
+bolster
+ some type (?)  of knowledge of their own consistency?}}
+
+\medskip
+
+
+{\large {\color{blue!80} Six Prior Articles in JSL and APAL} Sought to:}
+
+\begin{enumerate}
+%\large
+\baselineskip = 1.2 \normalbaselineskip 
+\item
+Develop New Generalizations of Second Inc Theorem
+\item
+Formalize 
+{\bf Unusual} 
+%  axiom systems that are 
+``Boundary-Case Exceptions'' to It.
+\item Produce Tightest Possible Match
+Between Items 1 + 2.
+\end{enumerate}
+
+
+
+
+{\large {\color{purple!80} Our New paper 
+ http://arxiv.org/abs/1307.0150 
+uses Item 3 to formalize 
+partial
+answer to
+Green Question.}}
+
+\begin{quote}
+{\color{blue!80}
+It is Significant because:}
+\begin{itemize}
+\item
+Item 3 establishes a 
+{\color{purple!80}
+VERY TIGHT} match
+\item
+Human Beings 
+{\color{blue!80}
+CRAVE to POSSESS} some type of (at least
+weak) appreciation of their own consistency.
+\item
+These Points Enable us to
+{\color{blue!80} Better Understand}
+ Hilbert's and G\"{o}del's
+%Published
+1925 and 1931  Goals.
+\end{itemize}
+\end{quote}
+
+}

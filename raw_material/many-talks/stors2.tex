@@ -1,0 +1,1114 @@
+% 2016 may 24 3.1am 
+
+%% 2016 may 23 5.1 am Buss  added plus slide 13 revised 
+%%   775 746 3630 
+
+
+%   2014 jan 18 noon
+
+
+\documentclass{beamer}
+%\usepacend{package{fancybox}}
+\usetheme{Warsaw}
+%\usetheme{lankton-keynote}
+\usepackage{fancybox}
+\usepackage{beamerthemesplit} 
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\setbeamertemplate{footline}[page number]{}
+\setbeamertemplate{navigation symbols}{}
+%\usepackage[macce]{inputenc}
+\setbeamertemplate{footline}[text line]{}
+%\setbeamertemplate{footline}{Presentation at IBM}
+
+
+\title{A New Novel Type of
+of Self Justifying Axiom System}
+
+
+
+%On the Significance of Axiom Systems that can recognize
+%their own consistency}
+
+
+\author{\textbf{Dan E. Willard}}
+
+
+\institute{\normalsize{University at Albany -- SUNY} 
+}
+
+ \date{May 24,  2016}
+
+
+
+%\bigskip
+
+
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+
+\frame
+{  \baselineskip = 1.2 \normalbaselineskip 
+\frametitle{1. Overview}
+%11111
+{\Large
+G\"{o}del's  2nd Incomplet. Theorem indicates
+strong formalisms cannot verify their own
+consistency}
+
+
+\begin{quote}
+{\Large \color{green!80}
+But Humans Presume Their Own Consistency in at least
+some PARTIAL SENSE, as a prerequisite
+for Motivating Their
+own Cogitations}
+\end{quote}
+
+
+{\Large {\color{blue!80} Research Topic: }
+What kinds of 
+systems are
+{\color{red!80} ADEQUATELY WEAK} to
+conceptualize
+{\bf
+ some type } of knowledge of their own consistency?}
+\begin{quote}
+% 
+{\Large \color{purple!80}
+ ONLY PARTIAL ANSWER } to this Question Possible
+ because 2nd Inc Theorem is very strong.
+\end{quote}
+ New Result 
+unifies our prior six JSL and 
+ APAL papers 
+and extends them
+in a further direction.
+\begin{quote}
+\color{blue!80}
+Also has an interesting new philosophical perspective.
+\end{quote}
+}
+
+
+\frame
+{  \baselineskip = 0.94 \normalbaselineskip 
+\frametitle{3. Hilbert's Motto (justifyiing Consistency
+Program)}
+%3333 
+
+
+{\small \color{green!80} Motto of Hilbert's 
+%Consistency 
+Program}
+``Wir m\"{u}ssen wissen: wir werden wissen''
+
+\begin{quote}
+{\color{purple!80} 
+English translation: ``We must know; we will know''}
+\end{quote}
+{\color{blue!80} Surprising Fact:}
+Although Hilbert co-authored with Bernays their generalization of 
+Second Incompleteness Theorem, he never ceased believing 
+in  spirit and
+motto of his Consistency Program,
+{\color{blue!80} 
+which he had  INSCRIBED
+on his tombstone !}
+
+\medskip
+
+%%%% {\color{blue!80} Another STARTLING Aspect about Hilbert's Motto:} 
+\begin{quote}
+{\color{purple!80} 
+Also Hilbert COYLY AVOIDED specifying what type of
+object ``XYZ''  his motto insists  we 
+ ``must'' ....  and 
+ \newline
+``will know'' of .... }
+\end{quote}
+{\color{blue!80} 
+Our
+%21-year old
+ Conjecture for Resolving this Mystery:}
+\begin{enumerate}
+\item 
+The elusive XYZ is, in many respects,
+{\color{purple!80}    weak and frail.}
+\item 
+SO WEAK that Second  Inc Theorem is 100 \%
+correct mathematically and has 
+%mostly miniscule 
+{\color{green!80} \it   
+only moderate-scale}
+philosophical reinterpretations.
+\item 
+{\color{purple!80} 
+But EVEN a MINOR CAVEAT here
+is IMPORTANT } because of human philosophical
+{\color{blue!80} CRAVING} for self knowledge !
+\end{enumerate}
+}
+
+
+\frame{
+\baselineskip = 0.75 \normalbaselineskip 
+\frametitle{\small 4. Examples of Tightly
+Matching
+Positive and Negative
+ Results}
+% 4444
+\footnotesize
+\baselineskip = 0.55 \normalbaselineskip 
+{\color{green!80} Notation:}
+Add$(a,b,c)$ and Mult$(a,b,c)$ 
+ are 
+{\color{purple!80} 
+3-way atomic predicates}
+% employed by our axiom system.
+
+%\smallskip
+
+{\color{green!80} Definition:}
+ An axiom system $\alpha$ is
+{\footnotesize \begin{itemize}
+\item
+{\bf Type-A} iff it contains Equation 1 as axiom:
+\item
+{\bf Type-M} iff contains BOTH Equations 1 + 2 as axioms
+\vspace*{- 0.7 em}
+{\footnotesize
+\setcounter{equation}{0}
+\begin{equation} 
+\label{totdefxa}
+\forall a ~\forall b~ \exists c 
+ ~~~Add(a,b,c)~~
+\end{equation}
+%%lics \vspace*{- 2.2 em}
+\vspace*{- 1.5 em}
+\begin{equation} 
+\label{totdefxm}
+\forall a ~\forall b~ \exists c 
+  ~~~Mult(a,b,c)~
+\end{equation}} 
+\vspace*{-1.7 em}
+%\vspace*{- 0.7 em}
+\item
+{\bf Type-S} iff it 
+recognizes 
+ {\color{red!80} ONLY}
+%  {\color{red!80} FAILS}
+%to corroborate  1 + 2 BUT CAN recognize
+Successor as a Total Function. 
+\item
+{\bf Type-NS} iff it  {\color{red!80} FAILS}
+to recognize  {\color{red!80} EVEN}
+Successor as  Total Function. 
+\end{itemize}}
+
+%%%%% \vspace*{-1.7 em}
+
+
+{\color{green!80} FOUR CLOSELY MATCHING  RESULTS:}
+\begin{enumerate}
+\footnotesize
+\item
+( Pudl\'{a}k.Solovay) 
+Type-S Sys  {\color{red!80} Fail} recognize their Hilbert consistency
+\item
+In contrast, Willard-2006 showed some Type-NS arithmetics
+recognize their  Hilbert consistency and prove all
+Peano's   $\Pi_1$ and  $\Sigma_1$ theorems.
+\item
+Willard (1999) strengthened
+ Adamowicz-Zbierski
+to show  
+NO Natural Type-M System can recognize its 
+Semantic Tableaux  consistency.
+\item
+Yet 
+Willard (1993) showed
+some Type-A systems can recognize their semantic tableaux
+consistency and prove all PA's $\Pi_1$ theorems
+%% 
+%% \item
+%% Moreover, Willard (2005) improved above so 
+%% %resulting formalism
+%% it can also recognize its self-consistency under a refined
+%% version of semantic tableaux owning a modus ponus rule
+%% for  $\Pi_1$ and  $\Sigma_1$ sentences
+%% 
+\end{enumerate}
+
+% \vspace*{- 1.2 em}
+{\color{purple!80} \normalsize
+Current Paper 
+{\color{green!80} REDUCES GAP}
+Between 1 \& 2.}
+}
+
+
+
+
+%%%%%
+
+\frame
+{
+\frametitle{5. Background Literature (summarized in 3 slides)}
+%888888 
+
+{\color{purple!80} Definition:} 
+Axiom System 
+$~\beta~$ called 
+ {\bf Self Justifying}
+relative to Deduction Method $~d~$
+ when :
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ is 
+{\bf also actually} consistent.
+\end{enumerate}
+
+\bigskip
+
+$\forall ~\alpha ~~ \forall ~d ~~ $
+Kleene (1938), Rogers (1966) \& Jeroslow (1971)
+noted 
+{\color{purple!80}
+Easy 
+To Construct}  
+axiom system
+$\alpha^d \, \supseteq  \,  \alpha $
+satisfying
+{\color{blue!80} Requirement 1}
+
+\vspace*{-0.8 em}
+\begin{center}
+i.e. set  $~\alpha^d~=~\alpha~ \cup ~$SelfCons$(\alpha,d)~$
+(defined below)
+\end{center}
+
+\vspace*{-0.8 em}
+$~~~~$``There is no proof 
+(using 
+$d$'s deduction method)
+of  $0=1$
+from   
+\newline
+ $~~~~~~~$the
+{\color{blue!80} Union} of
+system $\, \alpha \, $
+with {\color{green!80} this }
+sentence  
+{\color{green!80}  (looking at itself)}''
+
+\medskip
+{\color{purple!80}  Above Well Defined}
+But Catch is $\alpha^d$
+{\color{red!80}  Usually
+Fails} Item 2.
+\begin{itemize}
+\item
+{\color{blue!80}
+i.e.  $~\alpha^d~$
+usually inconsistent via  G\"{o}del diagonalization.}
+\item
+Thus prior to Willard (1993), this topic mostly shunned.
+\begin{quote}
+{\color{purple!80}  Our goal was to show that a judicious choice
+of .  $~\alpha^d~$
+will preclude usual difficulties.}
+\end{quote}
+\end{itemize} }
+
+
+\frame
+{
+\frametitle{6. Other Approaches to Self Knowledge in Prior Literature}
+% 99999999999999999999999
+
+Kreisel-Takeuti (1974) constructed
+ Second-Order Generalization
+of Cut-Free Deduction Verifying Its
+Own Consistency.
+
+
+\begin{center}
+\Large
+{\color{purple!80} Pudl\'{a}k's 1985 Generalization:} 
+\end{center}
+
+Let 
+$\alpha$ 
+denote 
+an
+%any finite
+axiom system 
+{\color{blue!80},
+possibly
+lacking 
+Induction Principle.}
+Let  $~\Psi(x)~$
+define a formula where 
+$\alpha$ can prove:
+
+%\vspace*{-0.8 em}
+\begin{equation}
+\label{eq1}
+\Psi(0)~~~~AND~~~~\forall ~x~~~\Psi (x)~\rightarrow~
+\Psi (x+1)
+\end{equation}
+
+%\vspace*{-0.8 em}
+{\color{purple!80} Pudl\'{a}k 1985: } 
+Then all axiom systems of
+finite cardinality own such formulae $\Psi$
+where $\alpha$ can verify its Herbrand and Semantic Tableaux
+Consistency {\color{blue!80} for every  $x$
+satisfying $\Psi(x)$  } 
+\begin{itemize}
+%\item
+%{\color{purple!80} Nelson 1986: }
+%$~$Similar Localized-Consistency Result for Q 
+\item
+{\color{blue!80}
+Intuition:}
+% Behind 
+% Pudl\'{a}k and
+% Nelson : }
+All integers $~x~$ satisfy $\Psi(x)$ 
+{\color{red!80} BUT $~\alpha~$ DOES NOT KNOW THIS !}
+\item Above generalization applies to Kreisel-Takeuti result.
+\item It does not apply to Hilbert Deduction,
+\end{itemize}
+
+\bigskip
+}
+\frame
+{
+\frametitle{7. Generalizations of Second Inc Theorem}
+% 1000000101010
+\begin{itemize}
+\small
+\item
+{\color{purple!80} Bezboruah-Shepherdson 1976:} Showed
+some G\"{o}del encodings of
+Robinson's Q       CANNOT VERIFY their Hilbert
+consistency.
+
+\smallskip
+
+\item
+{\color{purple!80} Pudl\'{a}k 1985: } Generalized Above for all
+G\"{o}del 
+encodings of proofs and for 
+{\color{blue!80} All 
+Initial Segments} (defined on
+prior slide)  
+when Hilbert Deduction Present.
+
+
+\smallskip
+
+\item
+{\color{purple!80} Wilkie-Paris 1987 : } 
+showed I$\Sigma_0+$Exp 
+{\color{purple!80} CANNOT PROVE}
+Hilbert Consistency of Q,
+
+
+
+\smallskip
+
+\item
+{\color{purple!80} Solovay (1994 Private Com.) : } 
+Showed 
+{\bf NO SYSTEM} 
+{\color{blue!80} (weaker than Q)} Recognizing
+{\bf MERELY SUCCESSOR} as total function can
+VERIFY its Hilbert Consistency.
+
+
+\smallskip
+
+
+\item
+{\color{purple!80} Friedman (1978-2012)}
+and {\color{purple!80}  Buss-Ignjatovic (1996) }
+Other  Results
+About Various Finitized Implications of Second
+Incompleteness Theorem 
+
+
+\smallskip
+
+\item
+{\color{purple!80}  W---    2002-2009 : } 
+generalized work of Adamowicz-Zbierski
+to show 
+{\color{blue!80} 
+THREE DIFFERENT ENCODINGS}
+of  I$\Sigma_0$ CANNOT PROVE
+their semantic tableaux consistency.
+\end{itemize}
+Hence Self-Justifying Formalisms
+{\bf Always Contain} weaknesses. 
+% ccccc
+
+
+}
+
+
+\frame{
+\frametitle{8. 1993  Example of ``IS(A)'' Self Justifying Arithmetic}
+% x8888
+\small
+ \baselineskip = 0.95 \normalbaselineskip 
+{\color{blue!80} Notation:} A is a Base Axiom System (such as Peano Arithmetic)
+
+\smallskip
+{\color{blue!80}  IS(A) $~=_{def}~$ Axiom System with following 3 parts:}
+\begin{enumerate}
+\item
+Initially defined functions and relations where Addition is Total
+Function and Multiplication 3-way relation
+\item 
+Some r.e. 
+encoding of 
+set of $\Pi_1$ sentences, called 
+``Group-2''  schema,
+capable of proving all A's 
+ $\Pi_1$ theorems.
+\begin{quote}
+{\color{blue!80}  
+Example:}
+For each $\Pi_1$ sentence $~\Phi~,~$ this schema could include
+an axiom of form:
+\begin{center}
+$\forall~p~~~\{~~ \mbox{Prf}_{A}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi~~\}$
+\end{center}
+\end{quote}
+\item A  declaration of IS(A)'s consistency under semantic tabl deduction
+\begin{quote}
+``No semantic tableaux proof of 0=1 from union of Group 1 + 2
+axioms 
+with this sentence (looking at itself).
+\end{quote}
+\end{enumerate}
+{\color{purple!80}
+Theorem  (1993,2001)} $~$If A is consistent then IS(A) consistent
+
+\medskip
+{ \color{blue!80} 
+ Above Result is Subtle because its
+Analog   
+{\color{red!80} 
+Would Fail} if either Item 1 included multiplication as total function
+{\color{red!80} 
+OR}
+ Item 3 used Hilbert rather than Semantic Tableaux consistency.}
+
+}
+
+
+\frame{ 
+%\small
+\footnotesize
+\baselineskip = 0.75 \normalbaselineskip
+\frametitle{9. Topic of Our APAL 2006 Paper}
+% NNN999999
+\normalsize
+ 
+\small
+\baselineskip = 1.1 \normalbaselineskip 
+
+$~~~$
+{\color{purple!80} Def.} 
+An arithmetic is 
+{\color{green!80} TYPE-S} iff 
+it
+recognizes Successor as total function,
+e.g. 
+{\color{green!80} 
+$~\forall x ~ \exists y
+ ~~~~~Add(\, x \, , \, 1 \, . \, ,y \,)   $  }
+
+%\vspace*{- 0.5 em}
+
+%\noindent
+$~~~$
+{\color{purple!80}  
+ Pudlak.Solovay Theorem:} 
+NO natural
+Type-S Arithmetic ABLE TO 
+RECOGNIZE its own Hilbert consistency.
+
+\medskip
+
+
+$~~~${\color{purple!80}  
+Topic of APAL-2006 Paper:}
+Omit ``Type-S'' Axiom 
+(defining Successor operation).
+Instead
+ use
+INFINITE SEQUENCE of constant symbols to simulate
+infinite continuum of integers,e,g.
+\begin{quote}
+A sequence
+ $C_0,C_1,C_2....$   
+where $C_i=2^i$ follows
+from infinite axiom scheme of form:
+{\color{purple!80}    Add$(C_j,C_j,C_{j+1})$}  
+\end{quote}
+
+{\color{purple!80}  
+Main Results of APAL-2006 Paper:}
+\begin{enumerate}
+\footnotesize
+\item Modification of Prior Slides IS(A) system then
+available where a system can  recognize its
+own 
+{\color{purple!80}  Hilbert-Consistency} 
+via the use of a self-referencing
+axiom sentence.
+\item
+But {\color{green!80} Analog UNAVAILABLE} if ``Mult'' replaces
+``Add'' 
+% in definition of constant symbols 
+in $C_j$'s definition 
+% $C_0,C_1,C_2....$   
+\end{enumerate}
+{\color{purple!80} Goal of Our New Talk:} Explore 
+Different Techniques to Improve Result 1.
+}
+
+
+\frame{ 
+%\small
+\footnotesize
+\baselineskip = 0.75 \normalbaselineskip
+\frametitle{10. Detailed Description of Challenge We Face}
+% nnnn00000
+\small
+\baselineskip = 0.8 \normalbaselineskip 
+
+Our {\color{purple!80} FRAIL GOAL} 
+is to develop  systems
+that can {\color{purple!80} simultaneously:}
+\begin{enumerate}
+\footnotesize
+\item 
+recognize its own Hilbert consistency  (via a counterpart
+of our usual self-justifying axioms).
+\item
+ prove isomorphic counterparts of all Peano's
+$\Pi_1$ and $\Sigma_1$ theorems.
+\item 
+require only a finite number of axiom statements
+to do the above.
+\end{enumerate}
+Task is Challenging because 
+ Pudl{\'a}k.Solovay Theorem indicates No ``Type-S''
+formalism (defining Successor oper)  can achieve 1-3.
+\begin{quote}
+{\color{green!80} Good NEWS:} 
+{\color{purple!80} Some FRAIL
+Alternatives are Available.} 
+\end{quote}
+{\color{green!80} Definition:$~$} A function $F(x,y)$ is  
+{\color{purple!80} Non-Growth} iff  $F(x,y) \, \leq \,$Max($x,y)$
+
+\smallskip
+
+{\color{green!80} Example:$~$} APAL-2006's
+{\color{purple!80} Initial Set} of Non-Growth functions include: 
+\begin{enumerate}
+\footnotesize
+\item
+Integer Subtraction (with rounding to nearest non-neg integer)
+\item
+Integer Division (with rounding to nearest non-neg integer)
+\item 
+Logarithm  (with integer rounding)
+\item 
+Power$(x) \, =\, 1$ if x power of 2, and zero otherwise.
+\end{enumerate}
+
+
+ {\color{green!80} 
+APAL 2006 acheived
+ {\color{blue!80} Self-Justification} 
+by using
+ infinite sequence of
+constants 1,2,4,8... to avoid prohibited growth functions.}
+
+\bigskip
+
+New Formalism uses only three constant symbols + NEW operator
+
+
+
+
+% 
+%  {\color{green!80} Reason for Good NEWS:}
+%  There exists efficient Non-Growth functions for 
+%  enabling evasions of  Pudl\'{a}k-Solovay Theorem. 
+
+% xxxx
+
+}
+
+
+\frame{ 
+%\small
+\frametitle{11. More Notation and Key New Idea}
+% nnnn111111
+% \small
+
+
+\normalsize
+\baselineskip = 0.9 \normalbaselineskip 
+
+{\color{green!80} Definition 1:} 
+A function $F(x)$ is 
+{\color{purple!80} Growth
+Permitting} iff:
+
+\begin{center} 
+$\forall \,~a~ \exists \, b \leq a \, \exists \, c > a~~~~~
+F(b) =c$
+\end{center}
+
+
+
+ {\color{green!80} Definition 2:} 
+A funct symbol $F$ is {\color{blue!80} Deterministic
+Relative} to an axiom system $\alpha$ iff 
+
+
+% }
+
+% \end{document}
+
+\vspace*{- 0.7 em}
+
+\begin{center}
+$~\forall ~i~~\exists ~j~~~~~ \alpha~\vdash ~F(i)=j$
+\end{center}   
+
+\vspace*{- 0.7 em}
+
+ {\color{green!80} Also,}  F 
+called  {\color{blue!80} Indeterminate}
+Relative 
+to $\alpha$
+iff above false.
+
+
+\smallskip
+
+ $~~~$ 
+ {\color{purple!80}
+First Key Intuition:} 
+  Pudl\'{a}k-Solovay 2nd Incomp Theorem holds because
+Successor is a 
+ {\color{blue!80} 
+Deterministic Growth Permitting} function symbol. 
+A   {\color{purple!80}  FRAIL but PLAUSIBLE}
+fix-up arises when: 
+%under axiom systems when:
+
+
+% }
+
+%\end{document}
+
+\begin{enumerate}
+\footnotesize
+\item 
+Built-in Atomic Growth-Permitting function is
+{\color{blue!80} INDETERMINATE}
+\item 
+{\color{blue!80}
+ FULLY ALL}
+Atomic Non-Growth Function Symbols are
+{\color{blue!80}  DETERMINISTIC}
+\end{enumerate}
+
+%\smallskip
+
+
+$~~~$ 
+ {\color{purple!80} 
+Second Key Intuition:} A properly
+ chosen Indeterminate
+   Growth-Permitting  function 
+will lead to
+ {\color{blue!80} EFFICIENT} 
+self-referencing
+arithmetics verifying both their own
+Hilbert Consistency and Peano's
+$\Pi_1 ~+~\Sigma_1$ theorems
+
+}
+
+
+
+\frame{ 
+%\small
+\frametitle{12. Two Examples of `` INDETERMINATE
+   GROWTH PERMITTING''  Functions and Their Differences} 
+% nnnn22222
+\small
+\baselineskip = 0.9 \normalbaselineskip 
+
+1) Pigeon-Hole Function $~G(x)~$ defined by axioms of:
+\begin{itemize}
+\footnotesize
+\item
+$~~~\forall~x~~~G(x)>2$
+\item
+$~~~\forall~x~~\forall~y~~~~x \neq y ~~\Rightarrow ~~G(x) \neq G(y)$
+\end{itemize}
+2) More Refined  $~G^*(x)~$ function also including THIRD axiom of:
+\begin{itemize}
+\footnotesize
+\item
+  $~~\forall~x~~~$ If $\, x \,$ is Power of 2 then  
+ $\, G^*(x)$\,  Power of 2
+\end{itemize}
+\begin{quote}
+\footnotesize
+{\color{blue!80} 
+ Pudl\'{a}k suggested we use $G(x)$ operator
+to refine  our APAL-2006 results, and we realized
+that  $G^*(x)$ more efficient.}
+\end{quote}
+
+%$~~~~$
+
+{\color{purple!80} 
+First Reduction Theorem:}
+Easy to construct a
+{\color{blue!80}  FINITE SET} 
+of $\Pi_1$ axioms
+for APAL-2006's 
+{\color{blue!80}  Non-Growth} 
+functions of Subtract,
+Divide, Logarithm + Maximum, our new
+ $G^*$ operator and the
+%  the three
+ built-in constants of 0, 1 and 2, so any integer
+$~n~$ can be represented by a term $~T(n)~$ where:
+\begin{enumerate}
+\footnotesize
+\item
+Length$(~T(n)~)\, \leq~ $PolyLog$(n)$ when 
+$T(n)$
+encoded in tree format.
+\item
+Length$(~T(n)~)\, \leq \, Log(n) \cdot  LogLog(n)$  when 
+$T(n)$ uses
+DAG encoding. 
+%format.
+\end{enumerate}
+
+
+\bigskip
+
+{\color{purple!80} 
+Second Reduction Theorem:}
+Neither (1) nor (2) 
+% will
+do
+hold when $G$ replaces $G^*$. Instead, both of 
+$T(n)$'s lengths then exceed  $\Omega(n)$.
+
+}
+
+
+
+\frame{ 
+%\small
+\frametitle{13. Example How ``16'' Built From ``2'' via $G^*$ Reductions}
+% nnnn3333
+% oooo44444
+
+
+\large
+\baselineskip = 1.2 \normalbaselineskip 
+
+{\color{green!80} 
+ONLY STARTING OBJECTS that will be UTILIZED:}
+\begin{itemize}
+\normalsize
+\item Input Integer of ``2''  + Division, Max and $G^*$ Functions, 
+\item Half($x)~=~ ~$abbreviation for $~x \div 2$
+\end{itemize}
+
+\bigskip
+
+{\color{blue!80} 
+4-Step procedure for constructing Term( ``16'' )   }
+\begin{enumerate}
+\item
+Set $a_1=G^*(2)$, $~a_2=G^*(a_1)$,   $~a_3=G^*(a_2)$
+%   $~a_4=G^*(a_3)$,  
+\item
+Set $b~=~$Max$(a_1,a_2,a_3)~~~~~~~$
+{\color{green!80} (Easy to prove $b \geq 16$ ) }   
+\item
+Set $c~=~$Half (Half (Half (Half$(~b~) ~) ~) ~) $
+\item
+Answer $~=~$ $c \div b$
+\end{enumerate}
+
+\bigskip
+
+\normalsize
+
+$~~~$
+{\color{purple!80} Above Example will generalize to show any
+input integer $n$ can be represented by a term $T(n)$ with} 
+\begin{enumerate}
+\footnotesize
+\item
+Length$(~T(n)~)\, \leq~ $PolyLog$(n)$ when 
+$T(n)$
+encoded in tree format.
+\item
+Length$(~T(n)~)\, \leq \, Log(n) \cdot  LogLog(n)$  when 
+$T(n)$ uses
+DAG encoding. 
+%format.
+\end{enumerate}
+
+
+
+}
+
+
+\frame{ 
+\frametitle{14. Why Reduction Theorem is Significant?}
+% nnnn4444
+% oooo3333
+\normalsize
+\baselineskip = 1.2 \normalbaselineskip 
+
+$~~~$
+Reduction
+Theorem
+ is Helpful
+because most arithmetics 
+unable to recognize their own Hilbert consistency when
+they treat any of successor, addition or multiplication
+as total functions. Its alternative $~G^*~$ function
+plays  
+{\color{green!80} 
+UNIQUE ROLE} 
+as an 
+{\color{blue!80} 
+ ``Indeterminate
+   Growth Permitting  function''} 
+because this Indeterminacy
+{\color{green!80} 
+ PERMITS EVASIONS}
+of 2nd Incompleteness Effect.
+
+
+
+% allowing one to construct
+% the full infinite range of integers  
+% {\color{blue!80}  
+% WITHOUT INVOKING}
+% the force of the Second Incompleteness
+% Theorem.
+
+\bigskip
+
+$~~~$
+{\color{purple!80} 
+Main Reduction Theorem:}
+It is possible to construct a
+{\color{blue!80}  FINITE SET} 
+of $\Pi_1$ axioms
+for APAL-2006's 
+{\color{blue!80}  Non-Growth} 
+functions of Subtract,
+Divide, Logarithm + Maximum, our new
+ $G^*$ operator and the
+%  the three
+ built-in constants of 0, 1 and 2, so any integer
+$~n~$ can be represented by a term $~T(n)~$
+% (employing $G*$ operator)
+ where:
+\begin{enumerate}
+\footnotesize
+\item
+Length$(~T(n)~)\, \leq~ $PolyLog$(n)$ when 
+$T(n)$
+encoded in tree format.
+\item
+Length$(~T(n)~) \leq  O \{ Log(n) \cdot  LogLog(n) \} $  when 
+$T(n)$ encoded as Directed Acyclic Graph (DAG).
+%format.
+\end{enumerate}
+
+\medskip
+{\color{green!80} In other words, terms $T(n)$ have nice
+lengths under $G^*$ Reductions.} 
+
+ }
+
+
+% Also, Example generalizes to show
+% {\color{purple!80} 
+%  1+2 Fail}
+% when $G^*$ replaced by $G$
+
+
+
+
+% Next Slide Provides Example of Detailed Reduction
+% Mechanics} 
+% 
+% Second Reduction Theorem:}
+% Neither (1) nor (2) 
+% % will
+% do
+% hold when $G$ replaces $G^*$. Instead, both of 
+% $T(n)$'s lengths then exceed  $\Omega(n)$.
+% 
+
+
+
+
+\frame{
+\frametitle{15. A Small Revisit of  Hilbert's Second Open Question}
+% nnnn5555
+%\small
+\normalsize
+\small
+\baselineskip = 0.9 \normalbaselineskip 
+%KMutiplication Makes Numbers Grow at {\color{blue!80} ASTONISHING SPEED:}
+Perhaps, it should be {\color{purple!80} TWO QUESTIONS}, instead of one ?
+\begin {enumerate}
+\item Can systems verify their own consistency in strong sense?
+\item Can Thinking Beings Justify why they choose to cogitate?
+\end{enumerate}
+
+\medskip
+
+{\color{blue!80} Answer to Q-1} is at least 95\% ``No'' because
+Incomp Theorem is Robust 
+
+\bigskip
+
+{\color{blue!80} Yet,}
+ Question 2 must have
+{\color{purple!80} PARTIAL POSITIVE}
+answer for  explaining how Humans motivate themselves to cogitate.
+
+\bigskip
+
+Our Revisit of Q-2 involves {\color{blue!80} WEAK}  Arithmetics
+owning a {\color{blue!80} FRAIL 
+instinctive faith} in their own consistency via either:
+\begin{itemize}
+\item a formalism recognizing only its sem tableaux consistency in
+a context of our JSL-2001 and JSL-2005 formalisms. 
+\item a formalism recognizing its own Hilbert consistency,
+with the $~G^*~$ growth primitive replacing
+addition, multiplication and Successor.
+\end{itemize}
+Above formalisms are certainly 
+{\color{blue!80} FRAIL and WEAK}, but they 
+{\color{blue!80}
+Partially Renew} Interest in
+Question 2.
+
+}
+
+
+
+\end{document}
+
+
+\frame
+{  \baselineskip = 1.0 \normalbaselineskip 
+\frametitle{2.  Quotations from Hilbert and G\"{o}del}
+%2222222222
+{\color{green!80} 
+$~~~~~$ Hilbert (1925):}
+``The definitive nature
+of the infinite has become necessary,  not merely for the special
+interests of individual sciences, but rather 
+{\color{green!80} 
+\it for the
+honor} of human understanding itself$~$''....$~$.
+{\color{green!80}  ``Where 
+else}
+would 
+reliability and truth be found 
+if  even mathematical thinking fails?''   
+
+
+\medskip
+
+{\color{green!80} 
+$~~~~~$ G\"{o}del (1930-1931):}
+``It must be expressly noted 
+%that
+the Second Incomp Theorem 
+represents no contradiction of the
+% formalistic
+standpoint of Hilbert. For this standpoint
+presupposes only the existence of a consistency
+proof by finite means, and { there might
+%conceivably 
+be
+%%% finite 
+proofs} which cannot
+be stated in P (or in M or in ... )''
+
+
+\medskip
+
+{\color{green!80} 
+Two Comments about these Quotations}
+
+
+\begin{enumerate}
+%\large
+\baselineskip = 1.2 \normalbaselineskip 
+\item
+G\"{o}del did not reconsider 
+above
+% his 1930 
+statement
+{ \color{purple!80} until 
+at least} 1933  (according to  Dawson and Yourgrau)
+\item
+These Hilbert and G\"{o}del statements hint
+that
+``Human Beings essentially 
+{\color{blue!80}
+CRAVE to POSSESS} some type of {\color{purple!80} (at least
+weak)} appreciation of their own consistency''.
+\end{enumerate}
+}
+

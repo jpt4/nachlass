@@ -1,0 +1,666 @@
+% 2017 june 9 3.01 pm  after more pills and talking to Jon Silver
+
+%% 2016 may 23 5.1 am Buss  added plus slide 13 revised 
+%%   775 746 3630 
+
+
+%   2014 jan 18 noon
+
+
+\documentclass{beamer}
+%\usepacend{package{fancybox}}
+\usetheme{Warsaw}
+%\usetheme{lankton-keynote}
+\usepackage{fancybox}
+\usepackage{beamerthemesplit} 
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\setbeamertemplate{footline}[page number]{}
+\setbeamertemplate{navigation symbols}{}
+%\usepackage[macce]{inputenc}
+\setbeamertemplate{footline}[text line]{}
+%\setbeamertemplate{footline}{Presentation at IBM}
+
+
+\title{Implications of the Trivers-Willard Hypotheis
+for Avian Species and Poultry Production}
+
+
+
+%On the Significance of Axiom Systems that can recognize
+%their own consistency}
+
+
+\author{\textbf{Dan E. Willard}}
+
+
+\institute{\normalsize{University at Albany -- SUNY} 
+}
+
+ \date{June 18, 2017}
+
+
+
+%\bigskip
+
+
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{1. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+\begin{enumerate}
+\Large
+\item Fisher's 1930 Sex Ratio Equillibium Princible
+\item Trivers-Willard Hypothesis (TW 1973)
+\item Burley's Study  of Australian Zebra Finch (1981)
+\end{enumerate}
+\bigskip
+Next Develop New Theory that conjectures
+\begin{itemize}
+\Large
+\medskip
+\item
+Avian Species follows TW's predictions
+WITH GREATER PRECISION than mammals.
+\medskip
+\item
+How to improve efficiency of
+Poultry Farms
+\end{itemize}
+{\Large \color{blue!80} 
+\bigskip
+Lastly, Summarize Willard's Non-Biology  Research}
+} }
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{2. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE \baselineskip = 1.4 \normalbaselineskip 
+\begin{enumerate}
+\item 
+All species invest EQUAL ENERGY RAISING SONS AND DAUGHTERS
+\item 
+Birth Rate of Sons/Daughter thus 50/50 IFF Equal Energy
+Required to Feed Sons \& Daughters
+\end{enumerate}
+\bigskip
+{\color{blue!80} \baselineskip = 1.4 \normalbaselineskip 
+Justiciation of Fisher Theory Uses Equilibrium Stability
+Argument (similar to Economics's 
+``Law of Supply and Demand'')}
+} }
+
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{3. TW's 1973 Hypothesis Predicted}
+%11111
+{\Large
+\begin{enumerate} \baselineskip = 1.3 \normalbaselineskip 
+\item
+Darwininian Evolution  adjusts sex ratio so parents
+have whichever sex child optimizes likely quantity
+of grandchildren
+\item
+Above implies better fed mothers should have more sons
+(because of anthropology theory)
+\item
+Attractive women slightly more likely to have more daughters
+\end{enumerate}
+\bigskip
+{\color{blue!80} \baselineskip = 1.4 \normalbaselineskip 
+Statistics Have Corroborated These Predictions
+\begin{itemize}
+\item
+As documented by Many Subsequent Papers
+\end{itemize}  } 
+} }
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{4. TW Theory in Popular News Media}
+%11111
+{\Large
+\begin{enumerate} \baselineskip = 1.3 \normalbaselineskip 
+\item
+New York Times, January 21, 2017 
+\item
+New York Times, February 13, 1981
+\item
+Pschology Today, August 2007
+\item
+Economist (of London), July 11, 2009
+\end{enumerate}
+\bigskip
+{\color{blue!80} \baselineskip = 1.4 \normalbaselineskip 
+Above Raises Question: $~$ Where will TW go in Future
+\begin{itemize}
+\item
+E.g. Our Avian Amendment to TW Theory an example.
+\end{itemize}  } 
+} }
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{5. Burley's Observations of Australian Zebra Finch (1981)}
+%11111
+{\Large
+\begin{enumerate} \baselineskip = 1.3 \normalbaselineskip 
+\item
+Produce More Male Offspring when Mating Couple 
+Wearing Male Colored Plastic Bands.
+\item
+Produce More Female Offspring when Couple 
+Wearing Female Colored Plastic Bands.
+\end{enumerate}
+\bigskip
+{\color{blue!80} \baselineskip = 1.4 \normalbaselineskip 
+W--- $~$DID NOT Predict Such Result
+\begin{itemize}
+\item
+BUT IN RETROSPECT,  Developed  UNUSUAL AVIAN AMENDMENT to
+TW Theory that explores its Significance.
+\end{itemize}  } 
+} }
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{6. Difference Between Mammals and Avian Species}
+{\large
+\begin{enumerate} \baselineskip = 1.3 \normalbaselineskip 
+\item
+XY = Male and XX = Female among Mammala
+\item
+OPPOSITE IN BIRDS: $~$  E.g.  ``ZZ'' = Male 
+and  
+\newline
+``ZW'' = Female.
+\item
+Thus, Unfertilized Egg rather than Sperm Type Determines
+Sex of Offspring.
+\end{enumerate}
+\bigskip
+\begin{center}
+{\color{purple!80} \baselineskip = 1.4 \normalbaselineskip 
+W's $~$BASIC AMENDMENT TO TW Theory:}
+\end{center}
+% \newline
+{\color{blue!80} \baselineskip = 1.4 \normalbaselineskip 
+Setting 2 MAKES CONTROLLING Sex of Offspring EASIER  because:}
+\begin{itemize} \baselineskip = 1.3 \normalbaselineskip 
+\item
+Race Between 50 million competing sperms Unpredicatable.
+\item
+Small Number of  Receptive Eggs Implies More Discrete Control.
+\end{itemize}
+} }
+
+
+
+
+\frame
+{  \baselineskip = 1.4 \normalbaselineskip 
+\frametitle{7. Revised TW Theory Could Improve Financial Efficiency
+of Poultry Production Because:}
+{\large
+\begin{itemize} \baselineskip = 1.4 \normalbaselineskip 
+\item
+Egg Produstion Enhanced when More Females Present.
+\item
+Also possibly (?) Meat production More Cost effective.
+\end{itemize}
+\bigskip
+% \begin{center}
+{\color{blue!80} \baselineskip = 1.4 \normalbaselineskip 
+Two Examples of Possible TW Effects:}
+% \end{center}
+\begin{enumerate} \baselineskip = 1.4 \normalbaselineskip 
+\item
+Attaching Female-Sex Color Bands May Increase Daughter Production.
+\item
+Pumping in
+Excess of 
+ Male-Rooster-like sounds may Increase Daughter Production
+(by creating an illusion of excess of Male Species Members).
+\end{enumerate}
+\bigskip
+{\color{purple!80} \baselineskip = 1.4 \normalbaselineskip
+BUT THERE IS PROBLEM (explained on next slide) } 
+} }
+
+\frame
+{  \baselineskip = 1.4 \normalbaselineskip 
+\frametitle{8. Challenges and Solution to
+Improve Poultry Production}
+{\Large
+
+\indent
+{\color{purple!80} 
+CHALLENGE}: $~$
+
+Any temporarily good solution will DECAY as
+GRAVITATIONAL FORCE of Fisher's 50/50 theory causes
+locally farm inbred population to
+RETURN TO EQUILIBIUM.
+
+\bigskip
+
+\indent
+{\color{purple!80} Old Labor-Intensive  INEFFICIENT SOLUTION}:
+
+Keep a Log of which chickens spawn mostly daughters and 
+and arrange for these chickens to Reproduce.
+
+\bigskip
+
+\indent
+{\color{purple!80} Modern  IMPROVEMENT  of ``Inefficient Solution''}:
+
+Year-2017
+Computers and Robotics can  automate above task and make
+Cost Effective. 
+
+} }
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{9. Summary of Dan Willard's Research Career}
+{\Large
+\begin{enumerate} \baselineskip = 1.3 \normalbaselineskip 
+\item
+Co-Authored with Robert Trivers the TW Hypothesis (1973)
+\item
+Worked on Classic Computer Science Problems  during 1974-1992.
+\newline
+{\Large \color{blue!80} 
+Best-Known for ``Sorting'' Result (with Fredman). It was 
+% chronologically
+FIRST of SIX items mentioned in {\it ``Math and Computer Science''}
+section of {\it ``1991 Annual Report of the NSF''}}
+
+\item
+Researched Goedel's Second Incompleteness Theorem since 1992
+(see next slide).
+\end{enumerate}
+} }
+
+
+
+
+\frame
+{  \baselineskip = 1.5 \normalbaselineskip 
+\frametitle{10. Goedel's  Incompleteness Theorem is 2-PART RESULT} 
+{\large
+\begin{enumerate} \baselineskip = 1.3 \normalbaselineskip 
+\item
+``FIRST''  Incompleteness Theorem:$~$
+\newline
+{\large \color{blue!80} 
+No Computerized Axiom System Can Answer All 
+Questions about SIMPLEST BRANCH of Arithmetic.}
+\item
+``Second''  Incompleteness Theorem:$~$
+\newline
+{\large \color{blue!80} 
+No Conventional Axiom System is Capable of 
+Appreciating Its Own Consistency.}
+\end{enumerate}
+Item 2 raises Question; {\large \color{purple!80} 
+``How 
+do 
+Humans Motivate
+Themselves to Cogitate WITHOUT appreciating Their Own Self-Consistency? ''}
+\begin{quote}
+{\large \color{blue!80} 
+  W's 25-year Research Project Attempts to Answer this Question:}
+\end{quote}
+Solution is {\large \color{purple!80}  Unconventional}
+ Axiom System 
+ {\large \color{purple!80}  Capturing Content}
+of PRAGMATIC SUBSET of Arithmetic.
+} }
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{11. Five Reasons for Giving This Talk:}
+{\Large
+\begin{enumerate} \baselineskip = 1.2 \normalbaselineskip 
+\item
+Describe Avian Amendment to TW Hypothesis
+% Sex Ratio Theory.
+\item
+Explore Financial Implications of Avian 
+Theory for Poultry Industry
+\item
+Briefly Summarize W's ``Other Research'' during
+Last 44 years.
+\item
+Renew Contacts with Evolutionary Psychology Community.
+\item
+Encourage Others to Join in Applying
+Sex Ratio Theory to Avian Species.
+\end{enumerate}
+\medskip
+{\Large \color{blue!80} 
+Please sign on Email List to Receive a Tech Report
+summarizing this talk} ..... Thank You.
+
+} }
+%%%%  1,3
+\end{document}
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{ggggg. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE
+\begin{enumerate}
+\item
+\end{enumerate}
+} }
+
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{ggggg. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE
+\begin{enumerate}
+\item
+\end{enumerate}
+} }
+
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{ggggg. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE
+\begin{enumerate}
+\item
+\end{enumerate}
+} }
+
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{ggggg. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE
+\begin{enumerate}
+\item
+\end{enumerate}
+} }
+
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{ggggg. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE
+\begin{enumerate}
+\item
+\end{enumerate}
+} }
+
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{ggggg. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE
+\begin{enumerate}
+\item
+\end{enumerate}
+} }
+
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{ggggg. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE
+\begin{enumerate}
+\item
+\end{enumerate}
+} }
+
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{ggggg. Fisher's 1930 50/50 Ratio Theory  Explained: }
+%11111
+{\LARGE
+\begin{enumerate}
+\item
+\end{enumerate}
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+
+\frame
+{  \baselineskip = 1.3 \normalbaselineskip 
+\frametitle{xxxxx. THREE PARTS TO THIS TALK:}
+%11111
+{\LARGE
+First Summarize Prior Literature Concerning
+} }
+
+
+
+
+\frame
+{  \baselineskip = 0.94 \normalbaselineskip 
+\frametitle{3. Hilbert's Motto (justifyiing Consistency
+Program)}
+%3333 
+
+
+{\small \color{green!80} Motto of Hilbert's 
+%Consistency 
+Program}
+``Wir m\"{u}ssen wissen: wir werden wissen''
+
+\begin{quote}
+{\color{purple!80} 
+English translation: ``We must know; we will know''}
+\end{quote}
+{\color{blue!80} Surprising Fact:}
+Although Hilbert co-authored with Bernays their generalization of 
+Second Incompleteness Theorem, he never ceased believing 
+in  spirit and
+motto of his Consistency Program,
+{\color{blue!80} 
+which he had  INSCRIBED
+on his tombstone !}
+
+\medskip
+
+%%%% {\color{blue!80} Another STARTLING Aspect about Hilbert's Motto:} 
+\begin{quote}
+{\color{purple!80} 
+Also Hilbert COYLY AVOIDED specifying what type of
+object ``XYZ''  his motto insists  we 
+ ``must'' ....  and 
+ \newline
+``will know'' of .... }
+\end{quote}
+{\color{blue!80} 
+Our
+%21-year old
+ Conjecture for Resolving this Mystery:}
+\begin{enumerate}
+\item 
+The elusive XYZ is, in many respects,
+{\color{purple!80}    weak and frail.}
+\item 
+SO WEAK that Second  Inc Theorem is 100 \%
+correct mathematically and has 
+%mostly miniscule 
+{\color{green!80} \it   
+only moderate-scale}
+philosophical reinterpretations.
+\item 
+{\color{purple!80} 
+But EVEN a MINOR CAVEAT here
+is IMPORTANT } because of human philosophical
+{\color{blue!80} CRAVING} for self knowledge !
+\end{enumerate}
+}
+
+\end{document}
+yyyyyyy

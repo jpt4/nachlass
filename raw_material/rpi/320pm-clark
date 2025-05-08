@@ -1,0 +1,983 @@
+  %% 2019 june 30, 2019 3.20 pm dick-clark
+
+%% Last Train 1045pm 
+
+\documentclass{beamer}
+%\usepacend{package{fancybox}}
+\usetheme{Warsaw}
+%\usetheme{lankton-keynote}
+\usepackage{fancybox}
+\usepackage{beamerthemesplit} 
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\setbeamertemplate{footline}[page number]{}
+\setbeamertemplate{navigation symbols}{}
+%\usepackage[macce]{inputenc}
+\setbeamertemplate{footline}[text line]{}
+%\setbeamertemplate{footline}{Presentation at IBM}
+
+
+\title{Summary of Boundary-Case Exceptions and  Generalizations
+for the Second Incompleteness Theorem}
+
+
+%A New Novel Type of
+%of Self Justifying Axiom System}
+
+
+
+%On the Significance of Axiom Systems that can recognize
+%their own consistency}
+
+
+\author{\textbf{Dan E. Willard}}
+
+
+\institute{\normalsize{University at Albany -- SUNY} 
+}
+
+ \date{July 8, 2019}
+
+% }
+
+
+%%        ....
+%% 
+%%        ....
+%% 
+%% {\color{purple!80}   NEW RESEARCHERS REQUESTED TO JOIN THIS FIELD}
+%% }
+%% 
+
+
+%\bigskip
+
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%11111
+
+
+\frame
+{  \baselineskip = 1.9 \normalbaselineskip 
+\frametitle{1. Main Question from  W's Six JSL +  APAL papers :}
+{\Large
+G\"{o}del's  2nd Incomplet. Theorem indicates
+strong formalisms cannot verify their own
+consistency.}
+
+
+\begin{quote}
+\large
+  \baselineskip = 1.9 \normalbaselineskip 
+\medskip
+ .....  {\color{green!80} But Humans Presume Their Own Consistency,}
+\newline
+ at least PARTIALLY,
+ {\color{green!80}
+ as a prerequisite
+for Thinking ?} 
+\end{quote}
+%Motivating Their
+%own Cogitations ???}
+%
+
+
+% {\large {\color{blue!80} General Topic: }
+
+
+{\normalsize {\color{purple!80} Our "Main" Question:}
+{\it What
+% kinds of 
+systems}
+are 
+{\color{red!80} 
+ ADEQUATELY WEAK} to
+hold 
+{\bf  some
+ type (?) }  {\it knowledge  their own consistency?}}
+\medskip
+\begin{itemize}
+\it
+  \baselineskip = 1.7 \normalbaselineskip 
+\item
+{\large \color{blue!80}
+ ONLY PARTIAL ANSWERS } {\rm to this Question are Feasible
+ because 2nd Inc Theorem is}
+{\color{blue!80} QUITE
+ STRONG !}
+\end{itemize}
+
+%% {\large      \color{black!80}
+%% %This Question
+%% Our Answer 
+%% will  be }
+%%  { \color{purple!80}
+%% MODIFIED because of
+%% { \color{blue!80} Artemov's} Work.}
+
+}
+
+% 
+% \begin{enumerate} 
+% \item Why this project is essential
+% \item 
+% Why it is
+% { \color{green!80} TIMELY} for other reaearchers to join this project.
+% \end{enumerate}
+
+% extends them
+% in a further direction.
+% \begin{quote}
+% \color{blue!80}
+% Also has an interesting new philosophical perspective.
+% \end{quote}
+
+
+%222222
+
+\frame
+{  \baselineskip = 1.1 \normalbaselineskip 
+\frametitle{ \small
+2. Three Facts about  G\"{o}del's  Impact
+%Incompleteness
+%Theorem
+ on  Hilbert's 
+Consistency Program :} 
+% 2. G\"{o}del showed   Hilbert's 
+%Consistency ProgramNeeded $~$SERIOUS$~$ Revisions :}
+\baselineskip = 1.7 \normalbaselineskip 
+\begin{enumerate} 
+% \baselineskip = 2.2 \normalbaselineskip 
+\item  Hilbert
+ {\color{purple!80}
+ NEVER WITHDREW}
+ plan to
+{\color{purple!80} \it   repair} his program.
+% {\color{purple!80}
+% \bf Revisions} 
+% of his goal (after  G\"{o}del).
+% this {\color{purple!80} Revision} of his Goals. 
+%\medskip
+\item  G\"{o}del's seminal 1931  paper 
+states
+2nd
+ Inc Theorem 
+  {\color{blue!80} ``represents no contradiction of (main)}
+  {\color{blue!80} standpoint of Hilbert.''}
+%\medskip
+\item
+Gerald Sacks (June 2014 YouTube at UPenn) reports
+G\"{o}del (in 1962) saying 
+ Hilbert's Consistency Program was
+ {\color{purple!80}
+ ``VERY MUCH ALIVE''}
+and  {\color{purple!80} ``INTERESTING''}.
+% contiuned to raise
+% puzzling questions. 
+% above
+% % his 1930 
+% statement
+% { \color{purple!80} until 
+% at least} 1933  (according to  Dawson and Yourgrau)
+\end{enumerate}
+
+\baselineskip = 1.7 \normalbaselineskip 
+
+
+{\color{blue!80}
+ MAIN THEME OF TALK:}
+{\color{black!80}
+Hilbert's Plan to Develop
+Systems Owning Some Appreciation of their Own Consistency}
+{\color{blue!80}
+ Deserves Attention} 
+despite the 
+{\color{blue!80} Undeniable Importance}
+of G\"{o}del's Incompleteness Theorem.
+
+%% Systems by 
+%%  Artemov
+%% % (2018)
+%%  and Willard
+%% % (1993-2018)
+%% {\color{purple!80}
+%% BOTH}  (partly) 
+%% {\color{purple!80}
+%%  Confirm}
+%% their
+%%  Self Consistencies
+%% in 
+%% {\color{purple!80}
+%% NICELY COMPATIBLE} and
+%% {\color{blue!80}
+%% MUTUALLY REINFORCING} Respects.}
+
+
+}
+
+%%%coy
+
+%%%%%33333 old 4 
+
+\frame{
+% \baselineskip = 0.75 \normalbaselineskip 
+\large
+\baselineskip = 1.4 \normalbaselineskip 
+\frametitle{\large 3.  $~~$
+ 4-PART Notation Germane 
+ to
+Central Formalism :}
+%  Our  Methodology :}
+{\color{green!80} Def:} Let
+Add$(x,y,z)$ and Mult$(x,y,z)$ 
+ be
+{\color{purple!80} 
+two atomic 
+predicates.}
+Then 
+  axiom system $\alpha$  called:
+% {\small \begin{itemize}
+{ \begin{itemize}
+\item
+{\bf Type-A} iff it contains Equation 1 as axiom:
+\item
+{\bf Type-M} iff contains
+% BOTH 
+Equations 1 + 2 as axioms
+{ 
+ %%%\footnotesize
+% \baselineskip = 1.1 \normalbaselineskip 
+\setcounter{equation}{0}
+\begin{equation} 
+\label{totdefxa}
+\forall x ~\forall y~ \exists z 
+ ~~~Add(x,y,z)~~
+\end{equation}
+\begin{equation} 
+\label{totdefxm}
+\forall x ~\forall y~ \exists z 
+  ~~~Mult(x,y,z)~
+\end{equation}} 
+%\vspace*{-0.2 em}
+%\vspace*{- 0.7 em}
+\item
+{\bf Type-S} iff it 
+views
+%recognizes 
+ {\color{red!80} only}
+%  {\color{red!80} FAILS}
+%to corroborate  1 + 2 BUT CAN recognize
+Successor as 
+ {\color{red!80} ``Total'}' Function. 
+\item
+{\bf Type-NS} iff it  {\color{red!80} FAILS}
+to view
+% recognize 
+ {\color{red!80} EVEN}
+Successor as  Total.
+\end{itemize}}
+
+%%%%% \vspace*{-1.7 em}
+
+\bigskip
+\baselineskip = 1.5 \normalbaselineskip 
+{\color{black!80} Above Notation  Germane to
+ Many {\color{purple!80} Generalizations and Evasions}
+ of G\"{o}del
+  Theorem} 
+}
+
+
+%% 44444444bbbbbbbbbbb
+
+\frame{
+% \baselineskip = 0.75 \normalbaselineskip 
+\frametitle{\small 4. Summary of Our Evasions
+and Generalizations of 2nd
+ Incomp. Theorem} 
+
+\baselineskip = 1.5 \normalbaselineskip 
+{\color{purple!80} \bf PRAGMATIC}
+{\color{black!80}
+%Our
+ % {\color{red!80} Partial}
+ Evasions of
+% of
+ G\"{o}del
+ Theorem 
+ under :}
+\begin{enumerate}
+\small
+\baselineskip = 1.4 \normalbaselineskip 
+\item
+{\color{blue!80} Types A}
+  recognizing their
+ consistency under tableaux deduction.
+\item
+{\color{blue!80} Types NS}  recognizing their
+ consistency under Hilbert deduction.
+\end{enumerate}
+
+
+
+{\color{black!80} Above
+Both
+Optimal
+(due to
+  Incompleteness
+% Theorems 
+Effects
+by 
+
+\smallskip
+ 
+Pudl\'{a}k-Solovay for
+{\color{blue!80}\bf
+ Type-S}
+ and Willard for
+{\color{blue!80}\bf
+ Type-M}
+systems). }
+
+\bigskip
+\bigskip
+
+{\color{purple!80} $~~~$ REMINDER:}
+\small
+ All FOUR TYPES treat 
+Add(x,y,z) and Mult(x,y,z) as 3-way relations, 
+where
+ prior slide noted .... 
+
+
+\begin{itemize}
+\small
+\item Type-A treats 
+{\color{purple!80} only}
+additon as
+{\color{purple!80}
+ ``total''}
+function,
+\item Type-M treats add + multiply as
+{\color{purple!80}
+ ``total''}
+ functions.
+\item Type-S treats {\color{purple!80} only Successor}
+as  {\color{purple!80}
+ ``total''}
+\item Type-NS treats treats 
+{\color{purple!80} NONE} of above as ``total``.
+\end{itemize}
+
+}
+
+
+
+
+%%%%%  555555aaaaaa
+
+\frame
+{
+\frametitle{\LARGE 5a. $~~$Definition of "Self-Justification" :}
+% \frametitle{5. Main Formalism in Willard
+%55555
+\baselineskip = 2.3 \normalbaselineskip 
+% {\color{purple!80} Definition:} 
+{\Large Axiom System 
+$~\beta~$ called 
+ {\bf SELF JUSTIFYING
+RELATIVE} to Deduction Method $~d~$
+ when :}
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+{\color{purple!80} (or axioms)}
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ is 
+{\bf also actually} consistent.
+\end{enumerate}
+\bigskip
+{\color{purple!80} 
+Next Two slides Illustrates Example.}
+
+
+}
+
+
+%%%5555bbbbb
+
+\frame
+{
+\frametitle{\Large  5b. Comparing Kleene-1938 and Willard's Results}
+% \frametitle{5. Main Formalism in Willard
+%55555
+\baselineskip = 1.38 \normalbaselineskip 
+\begin{center}
+{\color{black!80} $~~~$ where}
+%Axiom 
+$~\beta~$ called 
+ {\bf ``SELF JUSTIFYING''} System 
+% relative to Deduction Method $~d~$
+ when :
+\end{center}
+\begin{enumerate}
+  \item 
+one of $~\beta \,$'s formal theorems
+{\color{purple!80} (or axiom)}
+states
+ $~d\,$'s  deduction method,
+applied to 
+axiom system $~\beta,~$ is consistent.
+\item 
+and the axiom system $~\beta ~$ 
+{\bf  actually is} consistent.
+\end{enumerate}
+
+\bigskip
+\bigskip
+
+{\color{purple!80}
+ Theorem (Kleene 1938):} 
+$\forall ~\alpha ~~ \forall ~d ~~ $
+Any axiom system $\alpha$ can be extended into
+broader system
+$\alpha^d \, \supseteq  \,  \alpha $
+satisfying
+{\color{black!80} \bf `` PART 1 ''}.
+
+\medskip
+\begin{center}
+\small
+i.e. Let  $~\alpha^d~=~\alpha~ \cup ~$SelfCons$(\alpha,d)~$
+{\color{purple!80} (where Blue Line  defines latter)}
+\end{center}
+\medskip
+{\color{blue!80}  
+\it ``Exists NO PROOF of $0=1$ from $\alpha^d$ via $d$'s  deduction method''}
+
+
+
+% \vspace*{-0.8 em}
+% $~~~~$``There is no proof 
+% (using 
+% $d$'s deduction method)
+% of  $0=1$
+% from   
+% \newline
+%  $~~~~~~~$the
+% {\color{blue!80} Union} of
+% system $\, \alpha \, $
+% with {\color{green!80} this }
+% sentence  
+% {\color{green!80}  (looking at itself)}''.
+
+\bigskip
+{\color{purple!80}  Above Well Defined}
+But Catch is $\alpha^d$
+{\color{red!80}  Usually
+Fails} {\bf ``  PART 2 '' }.
+
+%\medskip
+
+{\small {\color{blue!80}$~~~~~~$W-'s New $~$Goal:$~~$} 
+{\color{black!80}
+Show Judicious choice
+of   $~\alpha^d~$
+ preclude
+% usual
+ difficulties.}}
+
+
+}
+
+
+
+
+
+
+\frame{
+\frametitle{6. 1993  Example of ``IS($\alpha$)'' Self Justifying Arithmetic.}
+% 6666666aaaa
+\small
+ \baselineskip = 1.6 \normalbaselineskip 
+{\color{blue!80} Notation:} $\alpha$
+ is a Base Axiom System (such as Peano Arithmetic)
+
+\smallskip
+{\color{blue!80}  IS($\alpha$) $~=_{def}~$ Axiom System}
+{\color{purple!80} \bf  
+with following 3 parts:}
+\begin{enumerate}
+\item
+Initially defined functions and relations where Addition is Total
+Function and Multiplication is
+{\color{purple!80} \bf ONLY} 
+ 3-way relation.
+\item 
+Some r.e. 
+encoded 
+set of $\Pi_1$ axioms, called 
+``Group-2''  schema,
+capable of proving all $\alpha$'s 
+ $\Pi_1$ theorems.
+$~~~~${\color{blue!80}  
+Example:}
+For each $\Pi_1$ sentence $~\Phi~,~$ this schema may include
+axiom:
+\begin{center}
+\color{purple!80} 
+$\forall~p~~~\{~~ \mbox{Prf}_{\alpha}(~ \ulcorner \Phi \urcorner~,~p~)~~
+\Rightarrow ~~ \Phi~~\}$
+\end{center}
+\item Declaration of IS($\alpha$)'s consistency under Sem Tableaux deduction,
+\newline
+$~~~~$
+ such as: {\color{blue!80}
+``No semantic tableaux proof of 0=1 from union of
+\newline
+$~~~~$
+ Group 1 + 2
+axioms 
+with this sentence (looking at itself)''.}
+\end{enumerate}
+
+}
+
+
+
+
+% 777777777777777
+
+\frame{
+\frametitle{7. Main Theorem about 
+ IS($\alpha$)'s 3-Part Axiom System}
+
+\Large
+ \baselineskip = 1.9 \normalbaselineskip 
+
+Main Theorem  (W-- 1993,2001,2005,2018) 
+
+% \newline
+
+{\bf
+ $~~~~$
+If $\alpha$ 
+is consistent then IS($\alpha$) is consistent}
+
+\bigskip
+\begin{enumerate}
+\large
+ \baselineskip = 1.5 \normalbaselineskip 
+% { \color{black!80} 
+\item  This theorem  {\color{red!80} is  Subtle} because 
+its Analog   
+{\color{red!80} \bf 
+FAILS} when either 
+IS($\alpha$)'s first axiom
+ includes multiplication as total function
+{\color{red!80} 
+OR}
+IS($\alpha$)'s third axiom
+uses Hilbert deduction.
+\medskip
+\item
+Next Slide explains intuition why above theorem
+allows IS($\alpha$)  to
+view Addition 
+ { \color{blue!80} BUT NOT MULTIPLICATION}
+\newline
+as total function.
+\end{enumerate}
+}
+
+
+%%%%%%% 77aaa
+\frame{ 
+\frametitle{
+\small
+7a Intuitive  Distinction Between Addition and Multiplication.}
+
+\large
+ \baselineskip = 1.8 \normalbaselineskip 
+
+Compare Sequences $a_1,~a_2,~a_3,... ~$
+and  $b_1,~b_2,~b_3,... ~$ where:
+\begin{itemize}
+\item  $~a_1~~=~2~=~~b_1$
+\item  $~a_{j+1} ~~=~~ a_j ~+~a_j$
+\item  $~b_{j+1} ~~=~~ b_j ~*~b_j$
+\end{itemize}
+{\normalsize 
+Then  existence-proofs  for $a_n$ and $ b_n$ 
+{\color{blue!80} \bf 
+BOTH HAVE} 
+ O(n)  Lengths}
+\begin {center}
+{\color{red!80} BUT} 
+$a_n=2^n$ while $b_n=2^{2^{n-1}}$
+\end{center}
+This  distinction explains why IS($\alpha$)  treats
+Addition {\color{red!80} BUT NOT} Multiply as a total
+function when it evades G\"{o}del's Theorem.
+
+}
+
+
+% 77bbbbb
+
+\frame{
+\frametitle{7b. Summary of Proof of Main Theorem
+about
+ IS($\alpha$)}
+
+\normalsize
+ \baselineskip = 1.7 \normalbaselineskip 
+
+Main Theorem  (W-- 1993,2001,2005,2018) 
+
+% \newline
+
+{\bf
+ $~~~~$
+If $\alpha$ 
+is consistent then IS($\alpha$) is consistent}
+
+\smallskip
+{ \color{purple!80} Proof by Contradiction:}
+ 
+\begin{enumerate} 
+\large
+% \baselineskip = 1.5 \normalbaselineskip 
+% { \color{black!80} 
+\item  If IS($\alpha$) is inconsistent then
+{ \color{purple!80} 
+MINIMAL-SIZED proof of $0=1$ from 
+IS($\alpha$)} must exist.
+\item
+Such a proof $P$
+{ \color{purple!80} 
+ CANNOT REFERENCE ITSELF} or any other proof
+of $0=1$ from 
+IS($\alpha$) because of  Addition's Slow Growth property.
+\item
+Therefore, P { \color{purple!80} MUST ALSO} be Proof of $0=1$
+{ \color{purple!80}  FROM $\alpha$}
+\end{enumerate}
+Latter Observation {\bf FINISHES PROOF}
+ because it contradicts 
+
+\medskip
+ {\bf Initial Assumption} that $\alpha$ is consistent.
+}
+
+
+
+
+
+%8888
+
+\normalsize
+\baselineskip = 1.7 \normalbaselineskip 
+\frame{ 
+\frametitle{8. Three New Results in Cornell Archive Reports :}
+% \large \baselineskip = 1.8 \normalbaselineskip
+\begin{enumerate}
+\normalsize
+\baselineskip = 1.4 \normalbaselineskip 
+\item
+\baselineskip = 1.4 \normalbaselineskip 
+ {\color{purple!80}
+  Type-NS} logics in
+  arXiv.org/abs/1612.08071, 
+that are
+\newline 
+\medskip
+ {\color{purple!80} 
+conjectured} 
+to verify their own Hilbert-style consistency
+\begin{itemize}
+\baselineskip = 1.4 \normalbaselineskip 
+They
+replace Successor and Addition growth primitives
+with a {\color{purple!80 }
+STARTLING
+ NEW} $\Theta$ 
+operator for producing  growth.
+\end{itemize}
+\item
+ {\color{purple!80}  Type-A alternative} in
+  arXiv.org/abs/1807.04717 
+that recognizes its Tableaux consistency
+under a  {\color{green!80} broader formalism
+that includes a $\Delta_0$ version} of the
+Law of Excluded Middle.
+\item 
+ {\color{red!80} 
+% Drastic 
+Collapse of Item 2's Tableaux
+Consistency} when Law of Excluded Middle
+ {\color{red!80} EXPANDED} to 
+  {\color{red!80} ALL} arithmetic sentences.
+\end{enumerate}
+
+ {\color{blue!80} 
+Item 3's 
+ {\color{red!80} 
+``COLLAPSE'' Occurs} because its
+ {\color{red!80}
+ ``Expansion''}
+activates
+ {\color{black!80}
+ EXCESSIVELY-STRONG}
+ Analogs of }
+Modus Ponens.
+
+%%\newpage
+%%{\bf BOTH of above logics can NICELY :}
+%%\begin{itemize}
+%%\normalsize
+%%\baselineskip = 1.8 \normalbaselineskip 
+%%\item Prove 
+%%{\color{purple!80}More} $\Pi_1$ theorems than Peano Arithmetic.
+%%\item
+%%Enhance  AI abilities of computers
+%%%seeking
+%%via
+%%  {\color{purple!80} Self-Justification.}
+%%\end{itemize}
+
+%% \medskip
+%%   { \color{purple!80}   \bf 
+%% POWERFUL COMBINATION:}
+%% Above Two Features.
+
+}
+
+
+
+
+    \frame{ 
+    \frametitle{\small  9.  Difference Between Traditional and W's
+Approach to Hilbert's 2nd Question :}   
+ %999999
+\normalsize
+%\large
+ \baselineskip = 1.3 \normalbaselineskip
+%\begin{itemize}
+%\item
+ {\footnotesize Traditionally,   {\color{purple!80}
+ \bf COMPLICATED}
+proofs 
+%%%  were {\color{purple!80} sought} for Self-Consistency} 
+%seeked
+sought
+% meant
+for showing  Self-Consistency,} 
+\begin{center}
+%\Large
+%{ {\color{blue!80}
+But W- 
+ INSTEAD seeks to:
+\end{center}
+  \begin{enumerate}
+    \large
+  \baselineskip = 2,0 \normalbaselineskip
+  \item Treat  ``Self-Consistency'' as a
+{\color{blue!80} Built-in Axiom.}
+  % { \baselineskip = 1.3 \normalbaselineskip
+  \item Study how to make 
+ {\color{purple!80}
+ Surrounding Axiom System}
+\newline
+Sufficiently Weak
+ to 
+ {\color{purple!80} Avoid}
+G\"{o}del-like Contradictions.
+  \end{enumerate}
+ \baselineskip = 1.3 \normalbaselineskip
+\begin{center}
+{\color{green!80}
+Our hopes are
+{ \bf TENTATIVE,}  but}
+\end{center}
+ {\color{blue!80}
+Resulting
+ Logics   make NEW TYPES of deductions
+for a Broad 
+
+\medskip
+
+Spectrum 
+of
+% NEW 
+ Research Fields Possible :}
+
+\smallskip
+
+\begin{itemize}
+\normalsize
+\baselineskip = 1.3 \normalbaselineskip 
+\item  They  Prove 
+{\color{purple!80}More} $\Pi_1$ theorems than Peano Arithmetic !
+\end{itemize}
+
+}
+
+% 1000000000000
+
+
+\frame{ 
+\frametitle{\normalsize  {10. $~$Why  \color{red!80} 
+Reconstruction}
+%%``Fragmented Forms''}
+of Hilbert's Consistency Program is Desirable :}
+ \large
+ \baselineskip = 1.35 \normalbaselineskip
+\begin{enumerate}
+  \item 
+G\"{o}del 
+ {\color{red!80} NEVER ADVOCATED} killing H-Program in 1931.
+\begin{center}
+ {\color{blue!80}
+He 
+{\color{purple!80} 
+``EXPRESSLY''} encouraged}
+{\color{purple!80} H's
+Continuation.}
+% Investigation.}
+
+\end{center}
+\item
+  Gerald Sacks 
+ (YouTube from UPenn) 
+ RECALLS G\"{o}del making 
+{\color{purple!80} 
+SIMILAR} comments in
+{\color{purple!80} 
+ 1962.}
+\item
+Artemov 2019 
+ {\color{purple!80} NICELY ACHIEVES}
+ Hilbert's Central
+ Goal
+\begin{center}
+%If
+When ... 
+  {\color{purple!80} Infinite
+% $\infty$-sized
+  Schema } Affirming
+\end{center}
+ Self-Consistency  $~$REPLACES$~$ {\color{blue!80} \it   Fixed $~$Isolated$~$ 
+Theorem .}
+% Statement.
+\item
+Willard in six $~$JSL+APAL articles shows {\color{purple!80}
+ DILUTED} form
+of H-Program
+{\color{purple!80}
+ FEASIBLE}
+ when using a {\color{blue!80} \it   Fixed Isolated} 
+% COMPRESSED}
+\newline
+``I am Consistent'' axiom-sentence.
+\end{enumerate}
+{\color{blue!80}
+FUTURE GOAL:}
+Explore
+{\color{purple!80} More}
+% Engineering 
+Implications of Items 3+4.
+\medskip
+\begin{itemize}
+\item
+\normalsize
+Artemov+W's Results
+{\color{purple!80}
+ Will 
+{\color{blue!80} NICELY}
+ Combine
+ Together ...}
+\end{itemize}
+
+
+}
+
+
+%%%%%%% eeeeeee
+\frame{
+\frametitle{ee.  xxxxain Theorem about .
+ IS($\alpha$)'s 3-Part Axiom System}
+
+\large
+ \baselineskip = 2.2 \normalbaselineskip 
+
+Main Theorem  (W-- 1993,2001,2005,2018) 
+
+{\color{red!80} \bf 
+FAILS} when either 
+
+
+}
+
+
+
+\end{document}
+
+
+
+%%% old33333
+\frame{ 
+%\small
+
+\normalsize
+\baselineskip = 1.5 \normalbaselineskip
+\frametitle{\normalsize
+3. Different Advantages of Artemov's and Willard's Methods:}
+
+%\baselineskip = 1.1 \normalbaselineskip 
+\begin{enumerate}
+\item 
+Willard's System can 
+ { \color{purple!80} 
+COMPRESS} appreciation of its self-consistency
+into a { \color{purple!80}  SINGLE-SENTENCE} statement,
+\begin{center}
+ { \color{blue!80} 
+BUT ITS DRAWBACKS ARE} 
+\end{center}
+ { \color{purple!80}  LIMITATIONS} 
+on its allowed types of deduction, as well as restrictions on
+permitted forms of Proper Axioms.
+\item
+Artemov's Method 
+ { \color{purple!80}  NICELY 
+ AVOIDS} these limitations
+\begin{center}
+ { \color{blue!80} 
+BUT IT UNFORTUNATELY} 
+\end{center}
+Treats Peano Arith's Knowledge of its Self-Consistency
+as
+ { \color{purple!80} 
+ Infinte Schema of Theorems} rather than as 
+ { \color{purple!80}  SINGLE theorem}
+\end{enumerate}
+ { \color{blue!80} GOAL FOR FUTURE:$~~$} A Hybiridiztion of 1 + 2 
+that comes as
+ { \color{purple!80}
+ Close as Feasible (?) }
+to meeting
+ { \color{purple!80}
+ Hilbert's Year-1900  Goal.}
+
+}

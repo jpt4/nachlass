@@ -28,11 +28,7 @@ Library Archives 2016.
 [Willard2014]
 
 [71] D. Willard, “On the broader epistemological significance of self-justifying axiom systems”, Proceedings of 21st Wollic Conference, Springer Verlag LNCS 8652 (2014),
-pp. 221-236.
-
-https://sci-hub.se/https://link.springer.com/chapter/10.1007/978-3-662-44145-9_16
-
-[TODO: Organize and download the following:]
+pp. 221-236. https://sci-hub.se/https://link.springer.com/chapter/10.1007/978-3-662-44145-9_16
 
 [Willard2011]
 
@@ -49,13 +45,13 @@ herbrandized version of the second incompleteness theorem”, Information and Co
 [68] D. Willard, “Passive induction and a solution to a Paris-Wilkie question”, Annals of
 Pure and Applied Logic 146(2007) pp. 124-149.
 
-[Willard2006b]
+[Willard2006a]
 
 [67] D. Willard, “On the available partial respects in which an axiomatization for real
 valued arithmetic can recognize its consistency”, Journal of Symbolic Logic 71 (2006)
 pp. 1189-1199.
 
-[Willard2006a]
+[Willard2006b]
 
 [66] D. Willard, “A generalization of the second incompleteness theorem and some exceptions to it”. Annals of Pure and Applied Logic 141 (2006) pp. 472-496.
 
@@ -126,7 +122,13 @@ on Computing, 14(1985), pp. 232-253.
 [53] D. Willard, “Log-Logarithmic Worst-Case Range Queries are Possible in Space
 O(N),” Information Processing Letters 17 (1983), pp. 81-84.
 
+[Willard1984]
+[52] D. Willard, “Efficient Processing of Relational Calculus Expressions 
+Using Range Query Theory.” Proceedings of the 1984 ACM SIGMOD International Conference 
+on Management of Data, ACM, (1984), pp. 164–75. https://doi.org/10.1145/602259.602281.
+
+
 [Willard1982]
 
-D. Willard, “Polygon Retrieval,” SIAM Journal on Computing, 11 (1982), pp. 149-
+[51] D. Willard, “Polygon Retrieval,” SIAM Journal on Computing, 11 (1982), pp. 149-
 166.

@@ -12,7 +12,7 @@
 | Corpus key | `Willard2002c` |
 | Title | Some New Exceptions for the Semantic Tableaux Version of the Second Incompleteness Theorem |
 | Venue | TABLEAUX 2002, Springer LNCS **2381**, pp. 281–297 |
-| Witness | `nachlass/papers/willard2002_new_exceptions_tableaux_author_tab2.pdf` (17 pp.) |
+| Witness | `papers/willard2002_new_exceptions_tableaux_author_tab2.pdf` (17 pp.) |
 | Funding | NSF Grant CCR 99-02726 |
 | Structure | §1 Introduction (1–3); §1.1 Notation and main theorem (3–4); §1.2 Definition of `IS-1(A)` (4–7); §2 Conservative branches and Lemma 1 (8–9); §2.1 Structure of main proof (9–12); §2.2 Proofs of (11) and (12) (12–16); Generalizations (16); References (17) |
 

@@ -2066,7 +2066,7 @@ now proved as well.
 
 ## 7. What is mechanized
 
-The implementation (ADR-0005, directory `code/lcert` at the repository root)
+The implementation (ADR-0005, directory [code/lcert](https://github.com/jpt4/sjas/tree/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/lcert) in the SJAS repository)
 mechanizes two layers.
 
 **The Ansatz kernel.** Ansatz is a Lean-4-compatible kernel for Clojure. It

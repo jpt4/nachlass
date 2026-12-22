@@ -883,7 +883,7 @@ Shamkanov (it satisfies L1–L3 and lacks the *boxed diagonal*) agrees with
 `refined-sjas.md` §2.5 and `R2` §2.3; its identification of Willard's Type-A
 breach as HBL **(2)** agrees with §2.3; its limits section carries the AU
 source's sketch-level §6 Löb derivation; and its declared witness
-`../../lit/2004.10482.pdf` is held.
+`../lit/2004.10482.pdf` is held.
 
 **Verified and found correct** in this pass: §2.1's statement of **Lawvere's
 Fixed Point Theorem** (the uncurried weakly-point-surjective form, `f : A × A → B`

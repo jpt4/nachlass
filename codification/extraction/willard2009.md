@@ -11,7 +11,7 @@
 | Corpus key | `Willard2009` |
 | Title | Some Specially Formulated Axiomizations for IΣ₀ Manage to Evade the Herbrandized Version of the Second Incompleteness Theorem |
 | Venue | Information and Computation 207 (2009) pp. 1078–1093 |
-| Witness | `nachlass/papers/willard2009_i_sigma0_herbrand_author_inf9.pdf` (33 pp.) |
+| Witness | `papers/willard2009_i_sigma0_herbrand_author_inf9.pdf` (33 pp.) |
 | MSC | 03B52; 03F25; 03F45; 03H13 |
 | Conference form | `Willard2006-WoLLIC` (15 pp.) — see [`willard2006-wollic.md`](willard2006-wollic.md) |
 

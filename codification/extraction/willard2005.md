@@ -14,7 +14,7 @@
 | Corpus key | `Willard2005` |
 | Title | An Exploration of the Partial Respects in Which an Axiom System Recognizing Solely Addition as a Total Function Can Verify Its Own Consistency |
 | Venue of record | Journal of Symbolic Logic 70 (2005), pp. 1171–1209 |
-| Witness | `nachlass/papers/willard2005_addition_total_consistency_author_jsl5.pdf` (43 pp., author-archived copy from the SUNY Albany page, `jsl5.pdf`) |
+| Witness | `papers/willard2005_addition_total_consistency_author_jsl5.pdf` (43 pp., author-archived copy from the SUNY Albany page, `jsl5.pdf`) |
 | Text aid | `../sources-text/willard2005.txt` (22,107 words) |
 | Submitted | August 2004 (Remark 7, p. 30) |
 | Structure | §1 Introduction (pp. 1–4); §2 Description of Main Results (pp. 4–8); §3 Formal Description of `IS_D(A)` and `NS^{k,m}_D(A)` (pp. 8–12); §4 Literature Survey (pp. 12–18); §5 Consistency Preservation of `IS_D(·)` (pp. 18–30, subsections 5.1–5.3); §6 Inconsistency of `NS^{k,m}_D(A)` (pp. 30–37, subsections 6.1–6.2); §7 Concluding Remarks (pp. 37–38); Appendix A Gödel encoding (pp. 39–40); Appendix B Part-(B) compactification proof (pp. 40–41); References (pp. 41–43) |

@@ -18,7 +18,7 @@
 | Corpus key | `Willard2020` |
 | Title | How the Law of Excluded Middle Pertains to the Second Incompleteness Theorem and its Boundary-Case Exceptions |
 | Venue | arXiv:2006.01057v1 [math.LO], 1 June 2020 (28 pp.) |
-| Witness | `nachlass/papers/willard2020.pdf` — byte-identical to `lit/willard_2020_how_lem_pertains_2nd_inc_thm_boundary_case_exceptions.pdf` (sha256 `777816bc…`); one document, two paths |
+| Witness | `papers/willard2020.pdf` — byte-identical to `lit/willard_2020_how_lem_pertains_2nd_inc_thm_boundary_case_exceptions.pdf` (sha256 `777816bc…`); one document, two paths |
 | Text aid | `../sources-text/willard2020.txt` (~10,100 words) |
 | MSC | 03F25; 03F30 |
 | Self-described status | "Short conference announcements of these results at ASL-2020's Virtual N. American Meeting and at LFCS-2020"; called an "extended abstract" at p. 15 |

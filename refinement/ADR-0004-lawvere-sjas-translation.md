@@ -17,7 +17,7 @@ for Beklemishev–Shamkanov, and the source's actual AU construction.
 
 ## Context
 
-The programme statement (`../../README.md`, `../../sjas.org`) names an explicit gap:
+The programme statement ([README.md](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/README.md), [sjas.org](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/sjas.org)) names an explicit gap:
 Lawvere / Yanofsky subsume Cantor, Russell, Tarski, Gödel's *First*, and
 Halting, but **not** Gödel's Second. Filling that gap is what would connect
 Willard's SJAS to LFPT and ask whether SJAS-style evasion generalises to the

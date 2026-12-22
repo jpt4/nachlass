@@ -13,7 +13,7 @@
 | Corpus key | `Willard2000-TAB` |
 | Title | The Semantic Tableaux Version of the Second Incompleteness Theorem Extends Almost to Robinson's Arithmetic Q |
 | Venue | TABLEAUX 2000, Springer LNAI **1847**, pp. 415–430 |
-| Witness | `nachlass/papers/willard2000_tableaux_robinson_q_author_tab2000.pdf` (16 pp.) |
+| Witness | `papers/willard2000_tableaux_robinson_q_author_tab2000.pdf` (16 pp.) |
 | Funding | NSF Grant CCR 99-02726 |
 | Relation | The conference form of `Willard2002a` (JSL 67, 2002, pp. 465–496). `Willard2001` ref. [44] calls this "presented initially as a 16–page conference abstract"; `Willard2002a` itself nowhere mentions the conference version |
 

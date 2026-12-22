@@ -10,7 +10,7 @@
 | Corpus key | `dew-2020-incompleteness-notes` |
 | Title | Quick Notes on the Incompleteness Theorem (Oct. 4, 2020) |
 | Subtitle | October 2020 Expansion of the April 2010 draft (broader than March 2004 by including Löb's Theorem) |
-| Witness | `nachlass/collected_dew_materials/2020Notes.pdf` (81 pp.) |
+| Witness | `collected_dew_materials/2020Notes.pdf` (81 pp.) |
 | Page images | `page-images/dew-2020-incompleteness-notes/p-01.png` … `p-81.png` |
 | Address | Dep of CS, SUNYA / dew@cs.albany.edu |
 

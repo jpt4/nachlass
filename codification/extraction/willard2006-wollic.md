@@ -7,7 +7,7 @@
 | --- | --- |
 | Corpus key | `Willard2006-WoLLIC` |
 | Venue | WoLLIC 2006 |
-| Witness | `nachlass/papers/willard2006_i_sigma0_herbrand_author_wollic.pdf` (15 pp.) |
+| Witness | `papers/willard2006_i_sigma0_herbrand_author_wollic.pdf` (15 pp.) |
 | Relation | The conference form of `Willard2009` |
 
 ## Item correspondence

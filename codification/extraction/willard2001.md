@@ -21,7 +21,7 @@
 | Corpus key | `Willard2001` |
 | Title | Self-Verifying Axiom Systems, the Incompleteness Theorem and Related Reflection Principles |
 | Venue | Journal of Symbolic Logic 66(2), 2001, pp. 536–596 |
-| Witness | `nachlass/papers/willard2001_self_verifying_axiom_systems_author_jsl1.pdf` (67 pp., author's repaginated copy) |
+| Witness | `papers/willard2001_self_verifying_axiom_systems_author_jsl1.pdf` (67 pp., author's repaginated copy) |
 | Text aid | `../sources-text/willard2001.txt` |
 | Structure | §1 Introduction (2–8); §2 The Definitions of IS(A), ISREF(A) and IS^λ(A) (9–12); §3 Analysis of ISREF(A) (12–15); §4 The IS(A) Axiom System and the Intuition Behind IS^λ(A) (15–28); §5 The Consistency of IS^λ(A) (28–34); §6 The Tangibility Reflection Principle and Its Limitations (34–36); §7 Three New Variations of the Second Incompleteness Theorem (37–41); §8 Conclusion (41–43); Acknowledgments (43); Appendix A Solovay's Extension of Pudlák's Theorem (44–48); Appendix B The Turing-Function Encoding of Group-3 Axioms (48–55); Appendix C The Π⁻₁ Encoding for the Group-3 Axioms (55–61); Appendix D Proof of Theorem C.2 (61–63); Table I (63–64); Table II (65); References (65–67) |
 

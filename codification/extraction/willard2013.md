@@ -14,7 +14,7 @@
 | Corpus key | `Willard2013` |
 | Title | On the Significance of Self-Justifying Axiom Systems from the Perspective of Analytic Tableaux |
 | Venue | arXiv:1307.0150v2 [math.LO], 13 January 2014 |
-| Witness | `nachlass/papers/willard2013_significance_self_justifying_axiom_systems_arxiv_1307.0150.pdf` (34 pp.) |
+| Witness | `papers/willard2013_significance_self_justifying_axiom_systems_arxiv_1307.0150.pdf` (34 pp.) |
 | Lit duplicate | `lit/willard2014sjassignificanceanalytictableaux.pdf` |
 | Funding | NSF Grant CCR 0956495 |
 | MSC | 03B52; 03F25; 03F45; 03H13 |

@@ -13,7 +13,7 @@
 | Corpus key | `Willard2018` |
 | Title | About the Chasm Separating the Goals of Hilbert's Consistency Program From the Second Incompleteness Theorem |
 | Venue | arXiv:1807.04717v2 [math.LO], 15 November 2018 |
-| Witness | `nachlass/papers/willard2018.pdf` (35 pp.) |
+| Witness | `papers/willard2018.pdf` (35 pp.) |
 | Funding | NSF Grant CCR 0956495 |
 | Author's later ruling | `Willard2020` Ref [56]: "quite preliminary announcement of [57]'s results … roughly written summary-abstract form" |
 | Comment | Bibliography cites "all Willard's major prior papers about logic during 1993–2017" |

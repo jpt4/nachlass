@@ -14,7 +14,7 @@
 | Corpus key | `Willard2007-APAL` |
 | Title | Passive Induction and a Solution to a Paris-Wilkie Open Question |
 | Venue | Annals of Pure and Applied Logic 146 (2007) pp. 124–149 |
-| Witness | `nachlass/papers/willard2007_passive_induction_author_apal7.pdf` (48 pp.) |
+| Witness | `papers/willard2007_passive_induction_author_apal7.pdf` (48 pp.) |
 | Preprint | SUNY Albany Computer Science Technical Report **SUNYA-CS-06-01**, 1 February 2006 — cited under that number by `Willard2006-WoLLIC` [40] |
 | Companion | `Willard2006-WoLLIC` / `Willard2009` ([45] there) |
 | Self-description | "This paper is self-contained. It will not require a knowledge of our earlier results." |

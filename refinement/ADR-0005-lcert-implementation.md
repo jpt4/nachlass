@@ -33,7 +33,7 @@ may run at a time.
 ## Decision
 
 **1. The language.** A minimal implementation of λᶜᵉʳᵗ₀ in Clojure, under the
-new directory code/lcert of this repository. Its components:
+[code/lcert](https://github.com/jpt4/sjas/tree/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/lcert) in jpt4/sjas. Its components:
 - **Surface syntax** in EDN, with named variables, compiled to de Bruijn
   terms.
 - **A type checker** with usage accounting, following the metatheory's rule
@@ -138,7 +138,7 @@ possible defects of the proofs, not only of the code.
 ## AAR (2026-09-26)
 
 **What was built.**
-- The language: the directory `code/lcert`, in eight namespaces, documented in
+- The language: the directory [code/lcert](https://github.com/jpt4/sjas/tree/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/lcert), in eight namespaces, documented in
   its README.
 - The kernel: six theorems checked by Ansatz.
 - The tests:
@@ -257,7 +257,7 @@ measures never disagreed.
   scheme and rule into the language. Its tests found two defects in the
   metatheory's first templates: `PLUS`'s first argument had to be usage 1,
   and A4 had to instantiate an irrelevant term's variables.
-- *A tutorial,* `code/lcert/TUTORIAL.md`, whose every stated result the fast
+- *A tutorial,* [code/lcert/TUTORIAL.md](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/lcert/TUTORIAL.md), whose every stated result the fast
   suite checks. With it, `certificate-form`, which writes the program that
   builds a code's certificate, joined the API.
 - *A probe for Theorem 5.2*, `lcert.eval/*unreachable*`. The metatheory now

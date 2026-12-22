@@ -15,7 +15,7 @@
 | Corpus key | `Willard2005-TAB` |
 | Title | On the Partial Respects in which a Real Valued Arithmetic System Can Verify its Tableaux Consistency |
 | Venue | TABLEAUX 2005, Springer LNCS **3702**, pp. 292–306 |
-| Witness | `nachlass/papers/willard2005_real_valued_tableaux_author_tab5.pdf` (15 pp.) |
+| Witness | `papers/willard2005_real_valued_tableaux_author_tab5.pdf` (15 pp.) |
 | Journal successor | `Willard2006b` — *Journal of Symbolic Logic* 71 (2006) pp. **1189–1199** (page range corrected from this witness's typo; drift **D72**) |
 | Funding | NSF Grant CCR 99-02726 |
 | Related gaps | **G3**, **G36** (ASL-2005 floating-point TR still unlocated); **G37** (deferred "longer version" proofs) |

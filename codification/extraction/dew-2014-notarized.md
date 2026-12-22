@@ -9,7 +9,7 @@
 | --- | --- |
 | Corpus key | `dew-2014-notarized` |
 | Title | Recording of Scientific Notes Notarized by Dan E. Willard on May 10, 2014 |
-| Witnesses | `nachlass/collected_dew_materials/2024-10-08 20.13.17_05102014_notarized_notes_scan_higher_res.pdf` (4 pp.); `…/05102014_notarized_notes_scan_low_res.pdf` (2 pp.) |
+| Witnesses | `collected_dew_materials/2024-10-08 20.13.17_05102014_notarized_notes_scan_higher_res.pdf` (4 pp.); `…/05102014_notarized_notes_scan_low_res.pdf` (2 pp.) |
 | Page images | `page-images/dew-2014-notarized/hires/p-1.png` … `p-4.png`; lores `p-1.png`–`p-2.png` |
 | Notary | Jodi Sherman Schultz / Lucy A. Pemberton markings (Albany County, NY); sworn **5-10-14** / **5/10/14** |
 

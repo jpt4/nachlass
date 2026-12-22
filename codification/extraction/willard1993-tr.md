@@ -14,7 +14,7 @@
 | Corpus key | `Willard1993-TR` |
 | Title | Self-Verifying Axiom Systems and the Incompleteness Theorem |
 | Venue | SUNY-Albany Computer Science Department, Technical Report 93-10 |
-| Witness | `nachlass/papers/1993technicalreport/willard1993_self_verifying_axiom_systems_tr93_10_searchable.pdf` (61 collated pp.; title + preface + printed pp. 1–55 + Figures 1–4) |
+| Witness | `papers/1993technicalreport/willard1993_self_verifying_axiom_systems_tr93_10_searchable.pdf` (61 collated pp.; title + preface + printed pp. 1–55 + Figures 1–4) |
 | Text aid | `../sources-text/willard1993-tr.txt` (24,221 words, OCR — **not authoritative**) |
 | Relation to `Willard1993` | The full-length original. Its preface states the published KGC chapter is "a 12-page abbreviated version of this paper"; its own reference list cites the chapter as `[Wi93]`, so the TR postdates it |
 | **Actual date** | **No earlier than April 1994** — see §7 D1-resolution |
@@ -664,7 +664,7 @@ quoted in the codified statement until pass 2 verifies it. Rendering:
 
 ```bash
 pdftoppm -f <collated> -l <collated> -r 135 -png \
-  nachlass/papers/1993technicalreport/willard1993_self_verifying_axiom_systems_tr93_10_searchable.pdf out/c
+  papers/1993technicalreport/willard1993_self_verifying_axiom_systems_tr93_10_searchable.pdf out/c
 # collated page = printed page + 2
 ```
 

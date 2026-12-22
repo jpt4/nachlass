@@ -4,7 +4,7 @@ SJAS Codification component **C2** (precautionary web coverage verification).
 Question: has any Willard-authored literature escaped the nachlass
 encapsulation? Baseline: `../paperlist`, `../papers/README.md` +
 `../papers/SHA256SUMS`, `../collected_dew_materials/manifest.tsv`, and the
-Willard-authored items in `../../lit/`. Predecessor: the 2026-05-10
+Willard-authored items in `../lit/`. Predecessor: the 2026-05-10
 public-witness aggregation pass (`../LOG.md`).
 
 ## Method and sources queried
@@ -15,7 +15,7 @@ public-witness aggregation pass (`../LOG.md`).
   complete 1978–2021 publication list.
 - Targeted web searches (LFCS/JLC metadata; SUNY-Albany technical reports).
 - Willard's own résumé (September 2015), held locally as
-  `../../lit/dewresume.pdf` — his publication list A.1–A.31, B.1–B.8, and his
+  `../lit/dewresume.pdf` — his publication list A.1–A.31, B.1–B.8, and his
   own accounting of unrefereed items.
 - Internal cross-reference sweep: every "technical report" and "Bulletin of
   Symbolic Logic" mention across all witnessed Willard logic PDFs.

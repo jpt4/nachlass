@@ -62,13 +62,13 @@ why `Willard2005` Eq. (4) has the shape it has: with no `·` available, the grap
 of multiplication must be written from function symbols that do exist, which is
 what `z/x = y ∧ (z−1)/x < y` does. `M(x,y,z)` is then a *formula*, and formulas
 cannot occupy a bound position, so `∃w ≤ M(x,y,z)` is no more formable than
-`∃w ≤ x·y`. `code/tabt` now carries a recogniser for the term layer — `ugrounding_term`, with a policy flag defaulting to the file's previous open behaviour.
+`∃w ≤ x·y`. [code/tabt](https://github.com/jpt4/sjas/tree/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/tabt) now carries a recogniser for the term layer — `ugrounding_term`, with a policy flag defaulting to the file's previous open behaviour.
 
 *Two signature differences found while stating this, both recorded in the
 Codification drift ledger and neither load-bearing:* **D83**, `Willard2005` lists
 `<` as primitive where `Willard2011` Definition D.1 lists `≤`; **D84**, the 2005
 page writes its bounded quantifiers with `≤` two sentences before listing `<` as
-primitive, which a checker must decide between — `code/tabt` currently reads `≤`
+primitive, which a checker must decide between — [code/tabt](https://github.com/jpt4/sjas/tree/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/tabt) currently reads `≤`
 as primitive, carrying it as a binary `leq` formula constructor.
 
 ## 2. Admitting a new function symbol: a static side condition, and Willard states it

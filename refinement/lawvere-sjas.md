@@ -683,7 +683,7 @@ Their proof status and image anchors are recorded in
   arXiv:2004.10482: Lemma 5.15;
   Theorem 5.20; §6 Definitions 6.1-6.3, Propositions 6.5-6.10, Lemma 6.12,
   Theorem 6.13, Remark 6.14. Local witness:
-  [`AU source PDF`](../../lit/2004.10482.pdf).
+  [`AU source PDF`](../lit/2004.10482.pdf).
 - L. Beklemishev and D. Shamkanov, [*Some abstract versions of Gödel's second
   incompleteness theorem based on non-classical logics*](https://arxiv.org/abs/1602.05728),
   arXiv:1602.05728:

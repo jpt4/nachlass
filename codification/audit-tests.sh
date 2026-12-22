@@ -9,7 +9,7 @@
 
 set -u
 cd "$(dirname "$0")"
-ROOT="$(cd ../.. && pwd)"
+ROOT="$(cd .. && pwd)"
 PASS=0
 FAILN=0
 ok() { echo "OK  $*"; PASS=$((PASS+1)); }

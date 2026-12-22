@@ -9,7 +9,7 @@
 | Field | Value |
 | --- | --- |
 | Corpus key | `dew-2025-tab-xtab-notes` |
-| Witness | `nachlass/collected_dew_materials/2025-12-22 09.58.14.pdf` (9 pp.) |
+| Witness | `collected_dew_materials/2025-12-22 09.58.14.pdf` (9 pp.) |
 | Page images | `page-images/dew-2025-tab-xtab-notes/p-1.png` … `p-9.png` |
 
 ## 2. Role in corpus

@@ -9,7 +9,7 @@
 | --- | --- |
 | Corpus key | `dew-hajek-correspondence` |
 | Title | Correspondence packet addressed to Professor Hájek (Aug 17, 1976) |
-| Witness | `nachlass/collected_dew_materials/Correspondence_Hajek.pdf` (9 pp.) |
+| Witness | `collected_dew_materials/Correspondence_Hajek.pdf` (9 pp.) |
 | Page images | `page-images/dew-hajek-correspondence/p-1.png` … `p-9.png` |
 | Authorship | **Not Willard's.** Closing signature (PDF p. 9 / handwritten p. 16) reads **"Bill …"** (surname uncertain from the image). Retained in the nachlass as correspondence with Hájek |
 

@@ -9,7 +9,7 @@
 3.6, CheckSpec and Theorems 4 and 4′ in Ansatz); [ADR-0008](ADR-0008-extraction.md)
 (extraction).
 
-**Rationale.** [`docs/tslc/RATIONALE.md`](../../docs/tslc/RATIONALE.md) gives the full
+**Rationale.** [docs/tslc/RATIONALE.md](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/docs/tslc/RATIONALE.md) gives the full
 reasoning, the evidence and the review record. This ADR records only the decision.
 
 ## Context
@@ -53,7 +53,7 @@ The rationale establishes four points:
    `Π(d :ω Syn). Π(self :ω Syn). Π(i :ω I). Π(r :₁ R). O ⊗ Σ(c :ω Syn). Σ(b :ω Bool). T(if b then chk c d else tt)`,
    with I base, and `O := Σ(a :₁ Nat). T(safe a)` for a closed `safe` that contains no
    `reflect`. Add a variant that passes state.
-3. **The runner** `lc/run-agent`, with the gates above. Until ADR-0008 lands, it uses
+3. **The runner** <code>lc/run-agent</code>, with the gates above. Until ADR-0008 lands, it uses
    the current checker as the test oracle.
 4. **The lineage theorem in Ansatz**, under hypotheses (h1)–(h6) of the rationale
    §5.2. It needs two lemmas:
@@ -73,7 +73,7 @@ The rationale establishes four points:
    This is go/no-go for Phase D's regime (t). Alongside it, write the step-limited
    evaluator in λᶜᵉʳᵗ₀, prove it correct, and test it on the same candidates. It is
    the practical route for in-run evaluation and Phase D's baseline (b4). It passed at toy size on 2026-11-13
-   ([`probe-candidate-evaluation.clj`](../../docs/tslc/probe-candidate-evaluation.clj)):
+   ([`probe-candidate-evaluation.clj`](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/docs/tslc/probe-candidate-evaluation.clj)):
    a `Nat → Nat` candidate evaluated on 3 gives its real output, and a certificate of
    any other program gives the fallback. What remains is to apply it to the
    projections of agent candidates, at stated sizes.
@@ -127,7 +127,7 @@ Each is recorded with what the agent loses.
 ### Scope note for ADR-0008
 
 Extraction should cover the decoder, the evaluator and the runner path used by
-`lc/run-agent`, not only `Check`.
+<code>lc/run-agent</code>, not only `Check`.
 
 ## Order and resources
 

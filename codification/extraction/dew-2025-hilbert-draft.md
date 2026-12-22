@@ -10,7 +10,7 @@
 | Corpus key | `dew-2025-hilbert-draft` |
 | Printed title | On a 3-Part "Tripod" Styled Reply to Hilbert's Mysterious Second Problem |
 | Author | Dan E. Willard, SUNY Albany |
-| Witness | `nachlass/collected_dew_materials/2025-12-24 14.44.42.pdf` (8 pp.) |
+| Witness | `collected_dew_materials/2025-12-24 14.44.42.pdf` (8 pp.) |
 | Page images | `page-images/dew-2025-hilbert-draft/p-1.png` … `p-8.png` |
 | Overlaps | `Willard2018` chasm essay; Artemov consistency program; `Willard2020` historical §§ |
 

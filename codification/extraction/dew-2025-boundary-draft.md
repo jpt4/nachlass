@@ -9,7 +9,7 @@
 | --- | --- |
 | Corpus key | `dew-2025-boundary-draft` |
 | Printed title | On the Tender Line Separating Generalizations and Boundary-Case Exceptions for the Second Incompleteness Theorem under Semantic Tableaux Deduction |
-| Witness | `nachlass/collected_dew_materials/2025-12-22 09.55.35.pdf` (28 pp.) |
+| Witness | `collected_dew_materials/2025-12-22 09.55.35.pdf` (28 pp.) |
 | Page images | `page-images/dew-2025-boundary-draft/p-01.png` … `p-28.png` |
 | Relation | Pipeline for **Willard2021** (JLC) / expansion of `Willard2020-LFCS` [57]; see gap **G1** |
 

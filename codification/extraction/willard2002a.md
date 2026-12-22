@@ -13,7 +13,7 @@
 | Corpus key | `Willard2002a` |
 | Title | How to Extend The Semantic Tableaux And Cut-Free Versions of the Second Incompleteness Theorem Almost to Robinson's Arithmetic Q |
 | Venue | Journal of Symbolic Logic 67 (2002) pp. 465–496 |
-| Witness | `nachlass/papers/willard2002_semantic_tableaux_robinson_q_author_jsl2.pdf` (33 pp.) |
+| Witness | `papers/willard2002_semantic_tableaux_robinson_q_author_jsl2.pdf` (33 pp.) |
 | Funding | NSF Grant CCR 99-02726 |
 | Structure | §1 Introduction (1–4); §2 Notation and Intuition (4–8); §3 The Two Main Theorems (9–12); §4 The Consistency of Q+V (12–20); §5 (20–23); §6 Two Further Generalizations (23–29); Appendix (30–33) |
 

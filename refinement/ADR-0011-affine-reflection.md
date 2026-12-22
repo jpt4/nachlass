@@ -34,8 +34,8 @@ Acceptance criteria:
    project's H0/H1 statements about its own raw-code checker.
 
 This experiment has no agent/safety-performance claim and makes no changes
-to lambda-cert or Tiler. Branch: `research/affine-reflection`. Implementation
-and standalone tests live in `code/affine-reflection/`. The research record
+to lambda-cert or Tiler. Branch: <code>research/affine-reflection</code>. Implementation
+and standalone tests live in [code/affine-reflection/](https://github.com/jpt4/sjas/tree/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/affine-reflection/). The research record
 belongs in `docs/log/` and LOG.md. A machine proof is desirable but must not be
 confused with bounded enumeration or a measure assertion in the evaluator.
 
@@ -59,7 +59,7 @@ W keeps full typed evaluation and removes the explicit diagonal cycle.
 It does not preserve the original H0/H1 formulation over internally checked
 raw codes, nor does it verify Python's unification implementation. Those
 are open obligations for the broader research goal, documented in the
-[research note](../../docs/log/2026-11-27-affine-reflection.md). No Tiler or
+[research note](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/docs/log/2026-11-27-affine-reflection.md). No Tiler or
 lambda-cert implementation was changed, and no agent-performance claim is
 made.
 
@@ -139,7 +139,7 @@ reported theorems now use only propext and Quot.sound. No source contains a
 proof placeholder or native-decide shortcut. The old duplication-cycle
 counterexample remains available.
 
-The [scope audit and evidence](../../docs/log/2026-11-27-raw-self-justifying-machine.md)
+The [scope audit and evidence](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/docs/log/2026-11-27-raw-self-justifying-machine.md)
 record the whole result. The original core's historical open-obligation
 paragraph above is superseded for the raw machine, not retroactively
 reinterpreted as a proof about the Python checker.
@@ -175,7 +175,7 @@ Write acceptance checks before these proof extensions, retain a red result,
 then compile the added proofs and checks with warnings treated as errors.
 Audit theorem axioms and rerun the existing Lean checks and Python regressions.
 Update the scope discussion and append an after-action report with actual
-results. These refinements remain on `research/affine-reflection`.
+results. These refinements remain on <code>research/affine-reflection</code>.
 
 ### Review after-action report
 
@@ -201,8 +201,8 @@ The documentation now calls E primitive unquotation, distinguishes external
 package interpretation from internal arithmetic formulas, and fixes the
 structural-encoding requirement for a future BCKI checker. Pure-BCKI
 self-hosting and useful agent self-improvement remain unproved.
-See [the review](../../docs/log/2026-11-28-affine-reflection-design-review.md)
-and [validation](../../code/affine-reflection/validation-review.txt).
+See [the review](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/docs/log/2026-11-28-affine-reflection-design-review.md)
+and [validation](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/affine-reflection/validation-review.txt).
 
 ## Self-hosting obstruction review (2026-11-29; criteria)
 
@@ -247,5 +247,5 @@ initial choice-dependent injectivity simplification was replaced with explicit
 constructor cases. All six public theorem dependencies are confined to
 propext/Quot.sound or none. No safe instruction or typing rule was changed.
 
-See [the scoped result](../../docs/log/2026-11-29-affine-self-hosting-obstructions.md)
-and [validation](../../code/affine-reflection/validation-self-hosting.txt).
+See [the scoped result](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/docs/log/2026-11-29-affine-self-hosting-obstructions.md)
+and [validation](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/affine-reflection/validation-self-hosting.txt).

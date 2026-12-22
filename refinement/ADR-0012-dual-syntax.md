@@ -2,7 +2,7 @@
 
 Date: 2026-11-29. Status: complete for the syntax-equality component;
 full self-hosting remains unresolved.
-Branch: `research/affine-dual-code`, based on `a8d64379`.
+Branch: <code>research/affine-dual-code</code>, based on `a8d64379`.
 
 The active goal remains a concrete executable analogue of self-justification,
 including the unresolved self-hosting question. ADR-0011 rules out the native
@@ -70,5 +70,5 @@ Validation comprises 17 new and 57 existing Lean acceptance examples,
 the dependency audit, and 20 Python tests. Tests began red. All added public
 theorems exclude classical choice and sorry. Python/Lean refinement and
 confluence are not formalized. See the
-[research record](../../docs/log/2026-11-29-dual-syntax-bcki.md) and
-[validation](../../code/affine-reflection/validation-dual.txt).
+[research record](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/docs/log/2026-11-29-dual-syntax-bcki.md) and
+[validation](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/affine-reflection/validation-dual.txt).

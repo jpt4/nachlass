@@ -14,8 +14,8 @@
 | Corpus key | `Willard2014` |
 | Title | On the Broader Epistemological Significance of Self-Justifying Axiom Systems |
 | Venue | WoLLIC 2014, LNCS 8652, pp. 221–236 |
-| Primary witness | `nachlass/papers/willard2014.pdf` (16 pp.) |
-| Archive witness | `nachlass/papers/willard2014_broader_epistemological_author_archive.pdf` (20 pp.; author preprint, §§5–6 mathematically identical) |
+| Primary witness | `papers/willard2014.pdf` (16 pp.) |
+| Archive witness | `papers/willard2014_broader_epistemological_author_archive.pdf` (20 pp.; author preprint, §§5–6 mathematically identical) |
 | Funding | NSF Grant CCR 0956495 |
 | Self-description | "extended abstract" (Theorem 2's proof omitted as "almost identical to [40]'s proof of Theorem 1") |
 | Role claim (resume) | Willard's recommended entry-point overview |

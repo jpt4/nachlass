@@ -21,7 +21,7 @@ self-justification criterion (`../LOG.md`, entries of 2026-09-24 and
 > The core calculus is implemented as a small programming language, with an
 > Ansatz-verified kernel, under
 > [`ADR-0005-lcert-implementation.md`](ADR-0005-lcert-implementation.md), in
-> `code/lcert` at the repository root. §2.7's example is its test oracle.
+> [code/lcert](https://github.com/jpt4/sjas/tree/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/lcert) in the SJAS repository. §2.7's example is its test oracle.
 >
 > Claims about Hofmann and Atkey rest on page images of the held witnesses,
 > recorded in [`VERIFICATION.md`](VERIFICATION.md). Claims about Willard carry

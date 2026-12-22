@@ -8,7 +8,7 @@
 | --- | --- |
 | Corpus key | `dew-1991-nsf-report` |
 | Title | National Science Foundation Annual Report 1991 (excerpt) |
-| Witness | `nachlass/collected_dew_materials/NSF_1991_Report.pdf` (3 pp.) |
+| Witness | `collected_dew_materials/NSF_1991_Report.pdf` (3 pp.) |
 | Page images | `page-images/dew-1991-nsf-report/p-1.png` … `p-3.png` |
 
 ## 2. Role in corpus

@@ -19,7 +19,7 @@
 | Title | On the Available Partial Respects in Which an Axiomatization for Real Valued Arithmetic Can Recognize Its Consistency |
 | Running header | *Real Valued Arithmetics Can Partially Recognize Their Own Consistency* |
 | Venue of record | Journal of Symbolic Logic **71** (2006), pp. **1189–1199** |
-| Witness | `nachlass/papers/willard2006_real_valued_arithmetic_author_jsl6.pdf` (11 pp., author-archived TeX copy) |
+| Witness | `papers/willard2006_real_valued_arithmetic_author_jsl6.pdf` (11 pp., author-archived TeX copy) |
 | Text aid | `../sources-text/willard2006b.txt` |
 | Companion | `Willard2005-TAB` (TABLEAUX 2005, Springer LNCS **3702**, pp. 292–306) — footnote 1, p. 2: "This result was first announced at the Tableaux-2005 Symposium" |
 | Related gaps | **G3**, **G36** (ASL-2005 floating-point TR behind `Willard2005` ref. [71]); this journal form and the TAB chapter are the published successors |

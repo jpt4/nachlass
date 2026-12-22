@@ -13,7 +13,7 @@
 | Corpus key | `Willard2020-LFCS` |
 | Title | On the Tender Line Separating Generalizations and Boundary-Case Exceptions for the Second Incompleteness Theorem under Semantic Tableaux Deduction |
 | Venue | LFCS 2020, Springer LNCS **11972**, pp. 268–286 (conference 4–7 January 2020) |
-| Witness | `nachlass/papers/willard2020_tender_line_lfcs2020_lncs11972_chapter.pdf` (19 pp.), extracted from `..._volume.pdf` |
+| Witness | `papers/willard2020_tender_line_lfcs2020_lncs11972_chapter.pdf` (19 pp.), extracted from `..._volume.pdf` |
 | Relation | The **initial 19-page draft** of `Willard2020` (arXiv:2006.01057v1), per that paper's p. 20 and its ref. [57] |
 
 ## 2. Item correspondence with `Willard2020`

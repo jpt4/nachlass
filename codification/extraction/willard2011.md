@@ -14,7 +14,7 @@
 | Corpus key | `Willard2011` |
 | Title | A Detailed Examination of Methods for Unifying, Simplifying and Extending Several Results About Self-Justifying Logics |
 | Venue | arXiv 1108.6330, **v8, 31 Dec 2011** (never journal-published; see §7) |
-| Witness | `nachlass/papers/willard2011_self_justifying_logics_arxiv_1108.6330.pdf` (64 pp.) |
+| Witness | `papers/willard2011_self_justifying_logics_arxiv_1108.6330.pdf` (64 pp.) |
 | Text aid | `../sources-text/willard2011.txt` (27,813 words) |
 | Funding | NSF Grant CCR 0956495 |
 | Structure | §1 Introduction (1–7); §2 Literature Survey (3–7); §3 Generic Configurations (7–12); §4 Five Helpful Definitions and An Informative Lemma (12–16); §5 The First Two Meta-Theorems about Self-Justification (15–20); §6 Four Further Meta-Theorems (20–30); §7 Concluding Remarks (30–31); Appendix A (32–33); B (33–35); C (35–37); D (37–50); E (50–52); F (52–55); G (55–59); References (60–64) |

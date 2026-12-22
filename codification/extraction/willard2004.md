@@ -11,7 +11,7 @@
 | Corpus key | `Willard2004` |
 | Title | A Version of the Second Incompleteness Theorem for Axiom Systems that Recognize Addition but not Multiplication as a Total Function |
 | Venue | *First Order Logic Revisited* (eds. Hendricks, Neuhaus, Pedersen, Scheffler, Wansing), Logos Verlag Berlin, 2004, pp. 337–368 |
-| Witness | `nachlass/papers/willard2004_addition_not_multiplication_fol75.pdf` (32 pp.) |
+| Witness | `papers/willard2004_addition_not_multiplication_fol75.pdf` (32 pp.) |
 | Structure | §1–2 Introduction and notation (1–9); §3 Structure of Theorem 1's proof (9–15); §4–5 Lemmas and Theorem 2 (16–25); §6 and appendix (25–32) |
 
 ## 2. Role in corpus

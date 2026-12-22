@@ -23,7 +23,7 @@ LC_ALL=C
 
 # When sourced from audit.sh these are already set; when run alone, set them.
 : "${FAIL:=0}"
-: "${ROOT:=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+: "${ROOT:=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 err() { echo "AUDIT-FAIL: $*"; FAIL=1; }
@@ -386,7 +386,7 @@ run_m4() {
   heads=$(mktemp)
   secs=$(mktemp)
   awk '
-    /^#{2,3} / {
+    /^###? / {
       line=$0
       sub(/^#+ /, "", line)
       if (match(line, /^[0-9]+(\.[0-9]+)*/)) {
@@ -544,7 +544,7 @@ run_m7() {
       lineno=$(echo "$hit" | cut -d: -f1)
       line=$(echo "$hit" | cut -d: -f2-)
       while IFS=$'\t' read -r id lab proof; do
-        if echo "$line" | grep -qF "$id"; then
+        if [[ $line == *"$id"* ]]; then
           warn "M7[$f:$lineno]: '$id' is $proof, near strong status verb — review queue"
         fi
       done < "$soft"
@@ -598,13 +598,13 @@ run_m8() {
       date = ""
       next
     }
-    cur != "" && /explained:[0-9]{4}-[0-9]{2}-[0-9]{2}/ {
-      if (match($0, /explained:[0-9]{4}-[0-9]{2}-[0-9]{2}/)) {
+    cur != "" && /explained:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/ {
+      if (match($0, /explained:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/)) {
         date = substr($0, RSTART+10, 10)
       }
     }
-    cur != "" && /Status:.*[0-9]{4}-[0-9]{2}-[0-9]{2}/ {
-      if (date == "" && match($0, /[0-9]{4}-[0-9]{2}-[0-9]{2}/)) date = substr($0, RSTART, 10)
+    cur != "" && /Status:.*[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/ {
+      if (date == "" && match($0, /[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/)) date = substr($0, RSTART, 10)
     }
     END {
       if (cur != "" && date != "" && date >= since) print cur "\t" date

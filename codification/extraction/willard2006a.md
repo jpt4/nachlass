@@ -11,7 +11,7 @@
 | Corpus key | `Willard2006a` |
 | Title | A Generalization of the Second Incompleteness Theorem and Some Exceptions to It |
 | Venue | Annals of Pure and Applied Logic 141(3), 2006, pp. 472–496 |
-| Witness | `nachlass/papers/willard2006_generalization_second_incompleteness_author_apal6.pdf` (45 pp.) |
+| Witness | `papers/willard2006_generalization_second_incompleteness_author_apal6.pdf` (45 pp.) |
 | Structure | §1 Introduction (1–9); §2 Literature survey (9–16); §3–4 `ISCE(A)` (16–22); §5 Concise Encoding and Theorem 4 (22–31); §6 `ISINF(A)` (31–36); Appendices A–D (36–45) |
 
 ## 2. Role in corpus

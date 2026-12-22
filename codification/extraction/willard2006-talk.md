@@ -11,7 +11,7 @@
 | Corpus key | `Willard2006-Talk` |
 | Title | On the Nature of Gödel's Second Incompleteness Theorem |
 | Venue | Dartmouth logic seminar talk abstract |
-| Witness | `nachlass/papers/willard2006_nature_godel_second_incompleteness_talk.pdf` (1 pp.) |
+| Witness | `papers/willard2006_nature_godel_second_incompleteness_talk.pdf` (1 pp.) |
 | Hosted copy | `https://math.dartmouth.edu/~logic/pdfs/willardtalk.pdf` — **byte-identical** to the nachlass witness (md5 `048c70b7…`) |
 
 ## 2. Role in corpus

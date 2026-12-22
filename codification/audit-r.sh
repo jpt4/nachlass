@@ -73,7 +73,7 @@ run_r_b() {
 
 run_r_c() {
   local f n=0
-  for f in $(grep -ho '\(\.\./\.\./\)\?lit/[A-Za-z0-9._-]*\.pdf' $(r_docs) "$REF/VERIFICATION.md" 2>/dev/null | sort -u); do
+  for f in $(grep -ho '\(\.\./\)\?lit/[A-Za-z0-9._-]*\.pdf' $(r_docs) "$REF/VERIFICATION.md" 2>/dev/null | sort -u); do
     if [ -f "$REF/$f" ]; then n=$((n + 1)); else err "R-C: refinement cites missing witness '$f'"; fi
   done
   # A citation whose path is elided cannot be followed or checked. The pattern
@@ -182,7 +182,7 @@ run_r_e() {
 #        marker are skipped -- the same line-local exemption R-D uses.
 run_r_f() {
   local f d path root bad=0 n=0
-  root=$(cd ../.. && pwd)
+  root=$(cd .. && pwd)
   for f in $(r_docs) "$REF/VERIFICATION.md"; do
     d=$(dirname "$f")
     while IFS= read -r path; do

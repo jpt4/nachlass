@@ -10,7 +10,7 @@
 | Corpus key | `Willard2007-KGS6` |
 | Title | On the Results of a 14-Year Effort to Generalize Gödel's Second Incompleteness Theorem and Explore Its Partial Exceptions |
 | Venue | Collegium Logicum IX (2007) pp. 81–86 |
-| Witness | `nachlass/papers/willard2007_fourteen_year_effort_author_kgs6.pdf` (7 pp.) |
+| Witness | `papers/willard2007_fourteen_year_effort_author_kgs6.pdf` (7 pp.) |
 | Funding | NSF Grant CCR 99-02726 |
 | Self-description | "extended abstract" summarizing ~dozen articles |
 

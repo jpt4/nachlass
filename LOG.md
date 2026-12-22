@@ -7608,3 +7608,7 @@ namespaces listed (`code/lcert/test-runs/afix-suite-20261016T033712Z.log`):
 3:25:12, peak RSS 3.9 GB. ADR-0006's status and its phase-1 after-action
 report are updated. Phase 2 (ADR-0007) continues on `adr-0007-phase2`;
 ADR-0008 (extraction) follows in the main lane.
+
+## 2026-12-22 — Establish Codification and Refinement in jpt4/nachlass
+
+See [migration notes](MIGRATION.md). Rebased witness paths, repaired symlinks, linked external implementations and adjusted the audit for the new root and mawk. Registry audit passed and all 13 mutation and baseline checks passed in an isolated copy.

@@ -7,7 +7,7 @@
 
 **Branch.** `tiler`.
 
-**Rationale.** [`docs/tslc/TILER.md`](../../docs/tslc/TILER.md).
+**Rationale.** [docs/tslc/TILER.md](https://github.com/jpt4/sjas/blob/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/docs/tslc/TILER.md).
 
 ## Context
 
@@ -35,7 +35,7 @@
 
 ## Decision
 
-1. **Tiler v1** (done): `code/tiler/`, 41 tests, the experiment of TILER.md §5.
+1. **Tiler v1** (done): [code/tiler/](https://github.com/jpt4/sjas/tree/416b36afdcd1c0e2d48cf785442bdaa6ed64cdff/code/tiler/), 41 tests, the experiment of TILER.md §5.
 2. **Self-modifying agents use the split-criterion design**, with a fixed checker and a
    designer-proved invariant. No self-justification is built for agents.
 3. **Optional research, the user's decision: Tiler v2.**

@@ -4,7 +4,7 @@
 > arXiv:1612.08071 **v5, dated 12 Oct 2017**, not the 2016 v1 the corpus key
 > suggests. Its own comment: "All the theorems and propositons are the same in
 > this Version 5 as in Version 4. The difference is that the writing style is
-> now significantly more polished." `nachlass/papers/willard2017.pdf` and
+> now significantly more polished." `papers/willard2017.pdf` and
 > `lit/willard2017thetafunction.pdf` are the same document.
 
 ## 1. Identity and witness
@@ -14,7 +14,7 @@
 | Corpus key | `Willard2016` |
 | Title | On How the Introducing of a New θ Function Symbol Into Arithmetic's Formalism Is Germane to Devising Axiom Systems that Can Appreciate Fragments of Their Own Hilbert Consistency |
 | Venue | arXiv:1612.08071v5 [math.LO], 12 October 2017 (never journal-published) |
-| Witness | `nachlass/papers/willard2016_theta_function_symbol_arxiv_1612.08071.pdf` (34 pp.) |
+| Witness | `papers/willard2016_theta_function_symbol_arxiv_1612.08071.pdf` (34 pp.) |
 | Funding | NSF Grant CCR 0956495 |
 | MSC | 03B52; 03F25; 03F45; 03H13 |
 

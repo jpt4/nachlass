@@ -22,7 +22,7 @@
 | Corpus key | `Willard1998` |
 | Title | Self-Reflection Principles and NP-Hardness |
 | Venue | DIMACS Series in Discrete Mathematics and Theoretical Computer Science, Volume 39 (January 1998), pp. 297–320 |
-| Witness | `nachlass/papers/willard1998_self_reflection_np_hardness_dimacs_volume.pdf` → `lit/Dimacs1996.pdf` (170 pp., volume containing the chapter; image-only, no text layer) |
+| Witness | `papers/willard1998_self_reflection_np_hardness_dimacs_volume.pdf` → `lit/Dimacs1996.pdf` (170 pp., volume containing the chapter; image-only, no text layer) |
 | Funding | NSF Grant CCR 93-02920 |
 | MSC 1991 | 68QXX, 03FXX, 03BXX |
 | Text aid | `../sources-text/willard1998.txt` (chapter OCR; search aid) |

@@ -17,7 +17,7 @@
 set -u
 LC_ALL=C
 cd "$(dirname "$0")"
-ROOT="$(cd ../.. && pwd)"   # repository root
+ROOT="$(cd .. && pwd)"   # repository root
 FAIL=0
 err() { echo "AUDIT-FAIL: $*"; FAIL=1; }
 

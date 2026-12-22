@@ -37,8 +37,8 @@ This pass intentionally does not add Sci-Hub material as a new witness.
 | Willard2001 | `willard2001_self_verifying_axiom_systems_author_jsl1.pdf` | archived SUNY author copy `jsl1.pdf` |
 | Willard2000 logic | `willard2000_tableaux_robinson_q_author_tab2000.pdf` | archived SUNY author copy `tab2000.pdf` |
 | Willard2000 data structures | `willard2000_fusion_tree_perspective_sicomp.pdf` | archived SUNY author copy `sicomp.pdf` |
-| Willard1998 | `willard1998_self_reflection_np_hardness_dimacs_volume.pdf` | symlink to existing `../../lit/Dimacs1996.pdf` volume witness |
-| Willard1993 | `willard1993_self_verifying_axiom_systems_kgc_lncs713.pdf` | symlink to existing `../../lit/danwillard1993.pdf` (published 12-page KGC chapter; reconciled 2026-08-20 coverage pass) |
+| Willard1998 | `willard1998_self_reflection_np_hardness_dimacs_volume.pdf` | symlink to existing `../lit/Dimacs1996.pdf` volume witness |
+| Willard1993 | `willard1993_self_verifying_axiom_systems_kgc_lncs713.pdf` | symlink to existing `../lit/danwillard1993.pdf` (published 12-page KGC chapter; reconciled 2026-08-20 coverage pass) |
 | Willard2020-LFCS | `willard2020_tender_line_lfcs2020_lncs11972_chapter.pdf` | chapter extract (LNCS 11972 pp. 268–286, DOI `10.1007/978-3-030-36755-8_17`) from the volume witness below |
 | Willard2020-LFCS | `willard2020_tender_line_lfcs2020_lncs11972_volume.pdf` | full LNCS 11972 proceedings volume; dokumen.pub upload, user browser download 2026-08-20 (Cloudflare-blocked for automation; see `../codification/coverage-report-2026-08-20.md`) |
 | Willard1994 | `WillardFredman_SUNYarchive.pdf` | existing SUNY archive scan; not OCR text |
@@ -71,7 +71,7 @@ Additional related Willard witnesses that are not direct paperlist rows:
   reference [41] cites the same report as "SUNY-Albany Technical Report,
   March 1994" (50 pages) — treated as the same artifact under a loose
   date/page description pending contrary evidence. The LNCS 713 volume also
-  exists in `lit/` as DJVU.
+  is held as `lit/kgc1993.djvu`.
 - Post-2020 coverage gap found by the 2026-08-20 pass (see
   `../codification/coverage-report-2026-08-20.md`): the LFCS 2020 conference
   paper "On the Tender Line Separating Generalizations and Boundary-Case

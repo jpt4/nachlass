@@ -16,7 +16,7 @@
 | Title | Self-Verifying Axiom Systems |
 | Venue | Computational Logic and Proof Theory: Third Kurt Gödel Colloquium (KGC 3), Springer LNCS 713 (1993), pp. 325–336 |
 | Presented | 25 August 1993 (per the TR's preface page) |
-| Witness | `nachlass/papers/willard1993_self_verifying_axiom_systems_kgc_lncs713.pdf` → `lit/danwillard1993.pdf` (12 pp.) |
+| Witness | `papers/willard1993_self_verifying_axiom_systems_kgc_lncs713.pdf` → `lit/danwillard1993.pdf` (12 pp.) |
 | Text aid | `../sources-text/willard1993.txt` (6,038 words) |
 | Funding | NSF 9060509 |
 | Structure | §1 Introduction (325); §2 General Perspectives (326–330); §3 Formal Summary of Main Results (330); §4 Intuition Behind Main Theorem (331); §5 Details of Main Proof (332–334); §6 Philosophical Implications and Main Conjecture (334–335); Acknowledgements (335); References (336) |

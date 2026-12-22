@@ -19,22 +19,20 @@ what every negative result turns on.
 
 | Position | Total | Non-total (relations only) | Systems |
 | --- | --- | --- | --- |
-| **Type-M** | successor, addition, multiplication | — | `Q`, `PA`, `PA-UGrounding`; **no SJAS lives here** |
+| **Type-M** | successor, addition, multiplication | — | `Q`, `PA`, `PA-UGrounding`; exclusions depend on the apparatus and hypotheses |
 | **Type-A** | successor, addition | multiplication (`M(x,y,z)`) | `SJAS-Tableaux-Level1`, `SJAS-TabList-Level1`, `SJAS-Add-Level1`, `SJAS-SimReal-*` |
-| **Type-S** | successor | addition, multiplication | *empty* — excluded by Solovay's Theorem `∗` under any Hilbert-style apparatus |
+| **Type-S** | successor | addition, multiplication | Hilbert self-verification excluded under the assumptions below |
 | **Type-NS** | none | all three | `SJAS-NoAddition-Hilbert`, `ISCE`, `ISINF`, `IQFS` |
 
 The **Type** vocabulary is `Willard2016` Example 3.3; `Willard2020-LFCS`
 Remark 1 uses it too. Earlier papers say "recognizes Addition but not
 Multiplication as a total function", which is the same distinction.
 
-**Why Type-S is empty** is the architecture of the corpus. Solovay's Theorem
-`∗` (`Willard2005` §4, `Willard2006a` Theorem 2) says that a system proving
-merely `∀x ∃z Add(x,1,z)`, with addition and multiplication as 3-way relations
-carrying their associative/commutative/distributive/identity axioms, cannot
-prove its own Hilbert consistency. So on the Hilbert line one must drop to
-Type-NS; on the tableaux line one may stay at Type-A because Theorem `∗`
-does not apply there.
+**What the exclusion covers.** `Willard2006a` Theorem 2 (pp. 4–5)
+requires consistency, canonical arithmetic, successor totality and the
+specified Π₁ algebraic laws for addition and multiplication. It rules out
+a proof of Hilbert consistency under those conditions. It neither excludes
+Type-S as a profile nor decides the tableaux case.
 
 **The grounding functions** are what remains when the arithmetic functions go.
 Six in `Willard2002c`, `Willard2016` (subtraction, division, maximum,
@@ -44,11 +42,10 @@ plus addition and `Double`). The Non-Growth condition itself varies (drift
 **D35**), and `Root` rounds up in four papers and down in `Willard2016`
 (**D53**).
 
-**Formula classes** track the profile, and there are eleven of them (**D50**):
+**Formula classes** track the profile, and seven notation families are indexed here (**D50**):
 `Π₁`/`Σ₁`; `Δ*₀`/`Π*ₙ`/`Σ*ₙ` (no multiplication symbol); `Q*ₙ`;
 `Δ^R₀`/`Π^R₁` (bounding terms use only `Max`); `Δ⁻₀`/`Π⁻₁` (grounding
-primitives); `Δ^ANC₀`; `Δ^Q₀`. Only two relations between them are ever stated
-in print, both by `Willard2009`.
+primitives); `Δ^ANC₀`; `Δ^Q₀`. See also the explicit Π⁻₁ restriction in `Willard2006b` p. 9 and the bounded-real extension in `Willard2005-TAB` p. 13.
 
 ---
 
@@ -78,7 +75,7 @@ corpus never presents them together: LEM-as-axioms (`Xtab`), the TabList
 restricted-cut hierarchy, and **Passive Induction** (`Willard2007-APAL` §3).
 See [`replication-map.md`](replication-map.md) §2.
 
-**Apparatus-generality is claimed five times and proved never.**
+**Claims of apparatus generality require separate evidence.** See also `Willard2001` Remark 5.6 (p. 34).
 `Willard2002a` p. 5 (Herbrand, resolution, cut-free sequent); `Willard2005`
 Rem. 1 (adds `Tab-Q*₁-List` and a `Q*₁`-restricted **Hilbert** variant);
 `Willard2004` §7; `Willard2006a` Added Comment (p. 30); `Willard2020` §8
@@ -141,11 +138,13 @@ constructed system is consistent*. "Good" means three different things.
 | **β together with Groups 0 and 1** is consistent | `Willard2016` Def. 5.2 | `ISCE`, `IQFS` |
 | **all β's axioms** hold in the standard model | `Willard2020` Def. 4.3 | `SJAS-Tableaux-Level1`, `SJAS-Tab1-Level1` |
 
-All three are called "Consistency Preserving" and none implies another (drift
-**D55**). This is the axis most likely to produce a false unification, because
-the phrase is identical and the theorems look like instances of one schema.
+For a fixed interpretation and sound deduction, truth of all axioms
+suffices for truth of all Π*₁ theorems. Comparing different constructions
+also requires aligning the languages and base groups (**D55**).
 
-`Willard2016` Example 5.3 shows what the strongest form buys: **"If PA is
+`Willard2016` Example 5.3 illustrates the union-consistency form.
+
+**"If PA is
 consistent then `ISCE(PA+)` is self-justifying"** — and PA is "sufficiently
 agile" to prove exactly that.
 

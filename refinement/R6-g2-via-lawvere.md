@@ -789,9 +789,9 @@ remainder of this paper". This is HBL (2) in the open: **modus ponens over
 exactly what the system does not have internally and uniformly.**
 `lawvere-sjas.md` §4.2 asserted that division of labour without citing a
 passage; Remark 2 is the passage. It is also Codification obligation **O19**
-("Flag the Meta-Logic convention"), one of the twenty-four still open under gap
-**G40** — so this check discharges the Refinement's use of O19 and leaves the
-Codification's half of it open.
+("Flag the Meta-Logic convention"). The 2026-12-22 revision of the
+[Codification](../codification/codified-sjas.md) addresses O19 in §4.3
+and closes G40.
 
 **Is the product an artifact of the coding?** No, and `Willard2011` settles it by
 promoting the encoding from a construction to a **condition**. Definition D.1(iv)

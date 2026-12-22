@@ -3,8 +3,8 @@
 *A single mature statement of Dan Willard's Self-Justifying Axiom Systems,
 1993–2021.*
 
-> **Status.** C15 — full draft. All ten chapters written. Acceptance tests
-> T1–T5, the results/statement cross-map and the AAR are C16.
+> **Status.** Revised draft, 2026-12-22. The [correctness review](review/2026-12-22.md)
+> records the source checks and unresolved issues after C16.
 
 ---
 
@@ -16,7 +16,21 @@ but are **not coincident**: the same system appears under five names, the same
 device under ten, and the same word — "cut" — means two unrelated things. This
 document states the subject once.
 
-Four conventions govern it.
+**What the systems have in common.** Fix a language, an axiom presentation,
+a deduction method and its coding, a consistency assertion, and a condition
+on the input theory. The positive construction must both derive that assertion
+about its own proofs and remain consistent under the stated input condition.
+Changing even one coordinate can change the answer. A negative theorem rules
+out the specified combination under its own hypotheses. It need not be the
+logical converse of a neighbouring construction. The matrix in §8 is an index
+to these conditional results.
+
+Willard’s own caution in `Willard1993-TR` (printed p. 12) is that
+“a modest change in a formalism’s definition will cause Propositions 1 thru 7
+and Solovay’s Theorem to produce starkly different results”. This is why the
+variants are tracked separately. Obligation **O21**.
+
+Five conventions govern it.
 
 **Provenance is carried, not summarised.** Every substantive claim names its
 source and page. Where two papers differ, both readings are given and the
@@ -109,6 +123,24 @@ These are recollections, not documents. Willard notes that Gödel "published
 fewer than 85 pages in his life" and "never explicitly recorded, during the
 second half of his life, his partial reluctance". They are presented here as
 what they are. Obligation **O77**.
+
+**A one-unit change in a reflection bound.** In `Willard2001` Theorem 3.5
+(pp. 14–15, `full`), with the coding condition `Size(y) < y−1` of (13),
+`ISREF(A)` proves (15) for each prenex* sentence Ψ. A Hilbert proof of Ψ
+with code y gives Ψ with its unbounded universals restricted to y−1.
+Remark 3.6 contrasts the bound y. The negative theorem it cites, Theorem 7.2
+(p. 38, `full`), has hypotheses. For consistent α, an α-sound and α-complete
+D, a Δ⁻₀ proof predicate and verification by α of all Π⁻₁ theorems of PAX,
+α cannot prove (62) for every Π⁻₁ sentence. On that class (62) uses y itself.
+The result concerns a whole scheme. It does not forbid every individual
+instance. Obligation **O32**.
+
+**Why simulated reals matter.** Willard argues that integer bounds of the
+form `K·Max(v̄)` leave little room for number theory, whereas a bounded real
+can reach roughly `R^J`. He sees room for efficiency assertions about
+converging Cauchy sequences in numerical analysis. This is his motivation
+(`Willard2006b`, Remarks 1–2, pp. 8–9), not a classification theorem about
+either discipline. See §8.2 and obligation **O91**.
 
 ### 1.3 What this corpus is
 
@@ -204,6 +236,16 @@ configuration** when:
    that `D` applied to `α` produces a consistent set of theorems; and
 2. the axiom system `α` **is in fact consistent**.
 
+This document names the pair unless it specifies an existential choice
+of method. The predicate changes arguments across papers (**O25**).
+
+| Witness | Term | Subject |
+| --- | --- | --- |
+| `Willard1993` p. 325 | self-verifying | A system, with no separate method argument in the definition |
+| `Willard2005` p. 2 | Introspectively Unified | The specified pair (α,D) |
+| Same page | Self-Justifying | α, for some frequently used D making the pair introspectively unified |
+| `Willard2011` printed p. 1 | Self Justifying | The specified pair (α,d) |
+
 Clause (i)'s disjunction is not incidental. Under a cut-free apparatus, a
 sentence held as an **axiom** licenses inferences that the same sentence held
 as a **theorem** does not, and several results in this corpus turn on exactly
@@ -240,7 +282,7 @@ that `α` proves all `β`'s theorems". Then for a consistent `α` and apparatus
 That `⊇` is axiom containment, not theorem containment, is load-bearing;
 obligation **O63**.
 
-### 2.4 Solovay's theorem, and why there are exactly two branches
+### 2.4 Solovay's theorem and the two original branches
 
 The constraint the whole corpus is built around was communicated to Willard by
 **Robert Solovay in telephone conversations during April 1994**, generalising a
@@ -260,10 +302,11 @@ that appendix proves a **weaker** version, "not quite as strong as the broader
 version of Solovay's Theorem 2", with the virtue of a four-page proof
 (`Willard2006a` item 7). Obligations **O5**, **O75**.
 
-**The architecture follows immediately.** `Willard1993-TR` p. 2 reads the
+**The historical choices.** `Willard1993-TR` p. 2 reads the
 theorem as forbidding two things *together*: a cut-permitting apparatus, and
-Addition-totality. That leaves exactly two directions of retreat, and the
-corpus is the exploration of both:
+Addition-totality. Willard explores two ways to relax one constraint at a time.
+Theorem 2 above concerns Hilbert consistency. It does not classify every
+deduction method that admits some form of cut.
 
 | Branch | Retreat | 1993 derivation | 2016 restatement |
 | --- | --- | --- | --- |
@@ -290,10 +333,10 @@ prove **total**? Following `Willard2016` Example 3.3, with `A(x,y,z)` and
 
 | Type | Proves total | Systems |
 | --- | --- | --- |
-| **Type-M** | successor, addition, multiplication | `Q`, `PA`, `PA+`; **no SJAS** |
-| **Type-A** | successor, addition | the whole tableaux line |
-| **Type-S** | successor only | **empty** |
-| **Type-NS** | none | the whole Hilbert line |
+| **Type-M** | successor, addition, multiplication | `Q`, `PA`, `PA+`. See §8 for exclusions by apparatus |
+| **Type-A** | successor, addition | e.g. `IS(A)` with semantic tableaux |
+| **Type-S** | successor only | Hilbert self-verification excluded under §2.4 |
+| **Type-NS** | none | e.g. `ISREF(A)` with Hilbert deduction |
 
 **What "multiplication" means in this table.** The *variable* operation `x·y`.
 Multiplication by any **fixed** constant was total from the beginning:
@@ -307,6 +350,16 @@ So the boundary is about *uniform* multiplication, and is one more instance of
 the fixed-parameter-versus-uniform split that runs through the whole programme
 (obligation **O22**). Stated here because without it the whole boundary reads as
 stronger than the corpus proves. Obligation **O17**.
+
+**Other fixed parameters.** `Willard1993-TR` p. 12 describes internal
+modus ponens for fixed proof codes x and y. Lemma 5.3 (p. 17) handles the
+proof transformation T(p,k) with either argument fixed. Neither statement
+supplies a uniform joint operation. On p. 37, each fixed numeral k admits a
+substitution witness, while the system cannot prove the universally
+quantified totality assertion. Observation A.10 (p. 46) likewise separates
+a Δ₀ test of an alleged concatenation from provable totality of concatenation.
+These are distinct uses of the difference between checking a result and
+producing it uniformly. Obligations **O16**, **O22**.
 
 **A fifth class sits off this lattice.** `Willard2011` defines **Type-Almost-M**:
 `α` proves `∀x∀y∃z x+y=z` and `∀x∀y∃z x·y=z` **as theorems while treating none
@@ -328,10 +381,11 @@ Type-Almost-M systems "verify their Herbrand but not also semantic tableaux
 consistency" is the same phenomenon as `Ax-3`'s (§7.4), which is why that
 section and this one describe one fact. Drift **D29**.
 
-**Type-S is empty by Solovay's theorem** (§2.4), and that emptiness is the
-corpus's organising fact. On the Hilbert line one must fall all the way to
-Type-NS; on the tableaux line one may stay at Type-A, because Solovay's theorem
-is about Hilbert-style deduction and does not apply.
+**Type-S describes a totality profile.** The exclusion concerns proving
+one’s own Hilbert consistency under the remaining hypotheses of §2.4.
+`Willard2016`, Example 3.3(a) (PDF pp. 6–7), also explicitly requires successor
+to be injective and nonzero in its statement of `++`. Neither version rules
+out the existence of Type-S theories. Neither settles their tableaux cell.
 
 Willard weakens the *theory*, never the vocabulary: "total function" keeps its
 usual meaning throughout, and a system that fails to prove `∀x∀y∃z M(x,y,z)`
@@ -340,7 +394,7 @@ is simply a system that fails to prove it. Obligation **O26**.
 ### 3.2 The grounding functions
 
 When the arithmetic functions are given up as *functions*, something must
-remain to build terms from. A function `F` is **Non-Growth** when
+remain to build terms from. A function `F` is **Non-Growth** in the 2005 convention when
 `F(a₁,…,a_j) ≤ Max(a₁,…,a_j)`; the corpus's base language is a set of such
 functions, called the **Grounding** (or Ground-Level) functions.
 
@@ -352,8 +406,26 @@ The set varies, and the variation is not cosmetic:
 | `Willard2001`, `Willard2006a` | **seven** | the six plus predecessor |
 | `Willard2005`, `Willard2020-LFCS` | **eight** (`U-Grounding`) | the six plus **addition** and `Double(x) = x+x` |
 
-The U-Grounding set is the tableaux line's language: addition is total there,
-so it may be a function symbol. The six-function set is the Hilbert line's.
+**Two lists of eight.** The earlier `G₀` in `Willard1993-TR` (printed
+pp. 3–4) has Addition, Subtraction, Division, StringCount, Shift, Extract,
+Andreverse and Address. Only the first three names recur in the 2005 list.
+Even Division changes at zero. The report sets x/0 to 0, while
+`Willard2005` p. 4 sets it to x. StringCount counts bit-pattern occurrences,
+whereas Count counts ones among a specified number of low bits. See **D11**,
+**D86**, obligations **O10**, **O97**.
+
+The report writes addition totality as a Π₂ axiom. With Addition and
+Double available as function symbols in 2005, the term x+y itself supplies
+a bound on the sum. This lets the axioms fit the Π*₁/Σ*₁ restriction of
+Definition 4 (§6.3). This consequence of the signature choice is distinct
+from Willard’s stated convenience in naming numbers (pp. 4, 8, 19).
+Obligation **O11**.
+
+**Why Count and Logarithm?** In `Willard2001` Theorem C.2 (pp. 59–60),
+making them primitive avoids the intermediate work of representing the
+logarithm via an exponentiation encoding and constructing the bit count
+NUON in the weaker language. This simplifies the representation of LinH
+decisions by Δ⁻₀ formulas. Obligation **O34**.
 
 Three variations are recorded rather than resolved. The **set size** itself
 divides the corpus — six functions against seven, the seventh being
@@ -373,35 +445,40 @@ split without a drift id of its own, and its anchor is the extraction record. Th
 not one outlier against a consensus, and a codified grounding language must
 choose.
 
-The **eight**-function U-Grounding set is not a fourth divergence and carries
-no drift id: it is the six- or seven-function set plus the two symbols that
-Type-A totality licenses, and it moves with the language profile of §3.1
-rather than against the other sources.
+The 2005 list adds the two growth functions to the **six** non-growth
+functions on p. 4. Adding them to a seven-function list would give nine.
 
 ### 3.3 Formula classes
 
 The bounded-formula hierarchy is relativised to whichever language is in play,
-and the corpus contains **ten** such relativisations (drift **D50**), of which
-the principal families are:
+and the following table distinguishes the seven notation families indexed
+by drift **D50** and two further families.
 
 | Notation | Restriction | Papers |
 | --- | --- | --- |
 | `Δ₀`, `Π₁`, `Σ₁` | conventional | `Willard1993-TR`, `Willard2007-APAL` |
 | `Δ*₀`, `Π*ₙ`, `Σ*ₙ` | **no multiplication symbol**; `M(x,y,z)` instead | `Willard2002a`, `Willard2004`, `Willard2005`, `Willard2011`, `Willard2020` |
-| `Q*ₙ` | Boolean combinations, for Level(n+) | `Willard2004` |
+| `Q*ₙ` | Boolean combinations, for Level(n+) | `Willard2004`, `Willard2005` p. 5 |
 | `Δ^R₀`, `Π^R₁`, `Σ^R_k` | quantifier-bounding terms use **only `Max`** | `Willard2009`, `Willard2006-WoLLIC` |
-| `Δ⁻₀`, `Π⁻ₙ`, `Σ⁻ₙ` | over the grounding primitives | `Willard2001`, `Willard2002c`, `Willard2006a`, `Willard1998` |
+| `Δ⁻₀`, `Π⁻ₙ`, `Σ⁻ₙ` | over the grounding primitives | `Willard2001`, `Willard2002c`, `Willard2006a` |
+| `Δ₀⁺`, `Π₁⁺` | non-growth language including machine simulation | `Willard1998` pp. 302–303 |
 | `Δ^ANC₀`, `Π^ANC_n` | over the Additive-Naming language | `Willard2016` §5 |
 | `Δ^Q₀`, `Π^Q_n` | over `L^Q`, every `C_J` replaced by `E_{J−1}` | `Willard2016` §5 |
+| `Δ₀^⊕`, `Π₁^⊕`, `Σ₁^⊕` | bounded integer and bounded real quantifiers | `Willard2005-TAB` p. 13, `Willard2006b` pp. 8–9 |
 
-**Only two relations between them are ever stated in print**, both by
-`Willard2009`: the starred classes are "roughly analogous" to the
-R-superscripted ones "except that they contain no multiplication function
-symbol" (p. 20), and `Δ^R₀` is "broader than `Δ⁻₀`" (footnote 3, p. 13). Every
-other pair is unrelated in the literature. Obligation **O12**.
+`Willard2009` compares the starred and R classes (p. 20) and the R and
+minus classes (footnote 3, p. 13). A further explicit relation occurs in
+`Willard2006b` p. 9. There `Π⁻₁` consists of the `Π*₁` sentences without
+Addition or Double. Keep this restriction local to that paper.
+
+**Definition versus theorem scope.** The Max-only row gives the chosen
+syntax. In `Willard2009` Remark 2 (p. 15) Willard says Theorem 4 would
+still hold with Addition allowed alongside Maximum in the bounding terms.
+This is a remark about that result, not permission to widen all R-class
+results. Obligation **O68**.
 
 Two further cautions. `Willard1993-TR` writes `Δ₀/Π₁/Σ₁` for what 2005 writes
-starred — the classes are the same, the notation is not. And it is the **growth
+starred — the analogous levels are over different signatures (§3.2). And it is the **growth
 class**, not the signature, that is load-bearing: `Willard1993-TR` Remark 6 (p. 34)
 says so directly (obligation **O13**).
 
@@ -492,6 +569,67 @@ here and as obligations **O52** and **O78**, not as drift.
 Willard's own systems are **not** cut-localized (`Willard2002c` Remark 6, p. 6): their
 consistency statements are global, not relativised to a definable cut.
 
+**Which proof device?** In `Willard2006a` p. 12 the choice depends on the
+deduction method. Definable cuts and thinnings serve the Hilbert arguments.
+When definable cuts are ill-suited to a cut-free argument, the generalized
+Gödel sentence denies that a pair (y,z) certifies its own proof. In
+`ShortPrf^λ_α(x,y,z)`, y codes a proof of x from α and `y = Log^λ(z)`.
+The extra coordinate constrains which proof codes qualify. The 2004
+argument combines devices from both lines (**D40**, **O52**).
+
+**Cut in the metatheory.** Remark 2 of `Willard1993-TR` (printed p. 24)
+explains the proof of Lemma 7.1. From proofs of α and α ⇒ β, cut
+elimination establishes the existence of a cut-free proof of β. Willard
+can omit its construction. No bound on the size of the eliminated proof
+follows from that convention. Read such arguments as existence arguments
+unless an explicit construction is supplied. Obligation **O19**.
+
+**Tangibility and cuts.** In `Willard2001` Definition 1.2, Eq. (2)
+(pp. 4–6), provability of Ψ and tangibility of x imply Ψ restricted
+to x on its unbounded universal quantifiers. The proof code y is unrestricted.
+The following are the alternatives in the introductory results (i) and (ii).
+For the indexed predicates k is fixed, k ≥ 2.
+
+| Proof method | Predicate on x | Arithmetic permitted in the example |
+| --- | --- | --- |
+| Hilbert or Gentzen with cut | TangPred, ∃v x < v−1 | neither addition nor multiplication total |
+| Same methods | TangDiv₂, ∃v x < v/2 | Bitwise-Or total |
+| Cut-free, including tableaux or Herbrand | TangRootₖ, ∃v x < v^(1/k) | addition total |
+
+A definable cut requires provability at each fixed numeral, downward closure
+and successor closure. The first two are the tangibility criteria. Successor
+closure can hold, but is not required. On p. 6 item III, `ISREF(A)` cannot
+establish that TangPred is a cut, whereas `IS^λ(A)` can do so for its
+TangRoot. The introductory list does not itself prove all those apparatus
+variants. See Remark 3.8 (p. 15) for the citation behind `ISTR` and Remark
+5.6 (p. 34) for the stated cut-free extension. Obligations **O28**, **O29**.
+
+**Earlier uses and later terminology.** The report already speaks of
+tangible Δ₀ sentences (printed p. 30) and tangible power (p. 34). These are
+informal uses. The named predicates occur in `Willard1998` p. 300. The
+2011 treatment instead organizes the argument around stability. The C6
+inventory did not find the earlier term there. A change in vocabulary
+alone cannot establish abandonment of the idea. Obligations **O15**, **O58**.
+
+**The DIMACS variants.** `Willard1998` pp. 300–306 uses ∃z x = z−1 for
+TangPred and ceiling for Root, versus ∃v x < v−1 and floor in
+`Willard2001` pp. 4, 9 (**D79**, **D80**). Its `ISREF` uses size reflection.
+Page 306 already couples Bitwise-Or to TangDiv₂ and addition to a cut-free
+method with TangRoot. The `ISTR` proof cited in 2001 Remark 3.8 remains
+unwitnessed (G2, G17).
+
+In the same chapter, pp. 308–309, `ISREF^R` bounds the output computation by
+R. The Cognitive Conjecture asks for consistency at PAX for some R growing
+faster than polylogarithmic bounds. Theorem 9.5 (p. 314) conditionally
+rules out a PA proof of the specified SAT time bound. Theorem 9.6
+(`sketch`) uses the stronger premise of consistency preservation for the
+mapping to infer P ≠ NP. Neither establishes that premise. Page 315’s
+`ISTM^λ` changes the numeral axioms and bounds the time at which a tape
+could contain a contradiction proof. Cascade self-verification requires
+a separate exclusion of concatenated proof codes for each fixed number
+of pieces. The chapter refers the either-or claims elsewhere. These
+conditional proposals are part of the 1998 programme (**O96**).
+
 ### 4.4 The tableau apparatus, and which definition to fix
 
 Semantic tableaux is presented three ways across the corpus (drift **D54**):
@@ -533,50 +671,42 @@ Passive Induction deserves emphasis: it obtains the effect from the **induction
 schema the system already has**, with no added axiom, and it is what
 `Willard2009`'s Appendix B depends on.
 
-### 4.6 Apparatus generality: claimed five times, proved never
+### 4.6 Apparatus generality and its proof status
 
+`Willard2001` Remark 5.6 (p. 34) extends the λ scheme in words to Herbrand, resolution and cut-free sequent calculus.
 `Willard2002a` p. 5 (2002) — Herbrand, **resolution**, cut-free sequent
 calculus, subject to replacing `V` by an apparatus-specific `V_d`.
 `Willard2005` Remark 1 (p. 20) — cut-free sequent, Herbrand, `Tab-Q*₁-List`, and a
 `Q*₁`-restricted **Hilbert** variant. `Willard2004` §7. `Willard2006a` p. 30.
 `Willard2020` §8 — `Res`/`Xres`.
 
-All `stated-only`. The corpus asserts apparatus-generality for both its
-negative results (from 2002) and its affirmative ones (2020) and proves it for
-neither. Obligations **O4**, **O67**, **O80**.
+These generalizations are `stated-only`. They include both affirmative
+and negative claims. In particular, the 2005 Hilbert variant restricts
+intermediate formulas, so it cannot be substituted for ordinary Hilbert
+deduction in §8. Obligations **O4**, **O67**, **O80**.
 
 ---
 
 ## 5. The construction
 
-Every affirmative system in the corpus has the same four-part shape. This
-section states it once; per-system deltas are in
-[`registry/systems.md`](registry/systems.md).
+The four groups below follow `Willard2005` pp. 8–10. The earlier
+`Willard1993-TR` (printed pp. 3–4) places constants and arithmetic together
+in Group-1, then gives reflection and self-reference in Groups 2 and 3.
+See the [systems registry](registry/systems.md) for the individual presentations.
 
 ### 5.1 The four axiom groups
 
-Given a base theory `A` (or `β`) and an apparatus `D`, the constructed system
-`IS_D(A)` consists of:
+**Group-0 — constants and naming.** In 2005 four axioms specify constants
+for 0 and 1, Addition and Double. Terms name n ≥ 2 using O(log n)
+function occurrences. In contrast, `Willard2001` p. 10 gives `IS(A)` a
+constant for each natural number, even though it too uses tableaux.
+A naming scheme depends on the language as well as the proof method.
 
-**Group-0 — constants and the naming convention.** Axioms fixing `C₀ = 0`,
-`C₁ = 1`, `C₂ = 2`, together with the scheme that generates the rest of the
-integers. This is where the language profile of §3 lives, and on the Hilbert
-line it is the *only* thing that varies between systems (§5.5).
-
-On the **tableaux** line the question of a naming scheme does not arise, and
-that asymmetry should be stated rather than left as a silence: `Willard2005`'s
-Group-0 is four axioms giving the constants `c̄₀`, `c̄₁` and the two growth
-functions addition and `Double(x) = x+x`, and every `n ≥ 2` is then named by an
-ordinary term using `O(Log n)` function-symbol occurrences. A naming
-*convention* is needed only where addition is not available as a function
-symbol — that is, only on the Hilbert line, which is exactly why §5.5 is a
-Hilbert-line table.
-
-**Group-1 — the finite base.** A **finite** set of `Π₁`-class axioms which,
-with Group-0, proves every **true** `Δ₀`-class sentence and gives `=` and `≤`
-their transitivity, reflexivity, symmetry and total-ordering properties. Any
-finite set with these properties will serve; the particular choice is
-immaterial.
+**Group-1 — the finite base.** The 2005 finite Π*₁ set F together with
+Group-0 must prove all true Δ*₀ sentences. In 2001 Group-1 includes the
+explicit totality axiom (6) and a finite Π⁻₁ part for the relations and
+grounding functions. Do not move the 2001 existential axiom unchanged
+into the 2005 norming argument.
 
 **Group-2 — the reflection schema.** For each `Π₁`-class sentence `Φ` of the
 base theory's language, the axiom
@@ -604,16 +734,31 @@ The essential technical requirement is that Group-3 admit a **`Π₁`-class**
 encoding. `Willard2005` stresses that a `Π*₁` — not `Π*₂` — encoding is what
 makes the preservation argument work.
 
+**A second proof predicate.** `Willard1993` p. 327 offers `Prf*_A` and
+`Willard1993-TR` Lemma 5.4 (p. 19, informal sketch) gives `Prf2_B(x,y₁,y₂)`.
+Here y₁ is a proof and y₂ records successive states of the machine checking
+it. For the weaker IS2 construction, the report says the results of its
+sections 6–14 translate by replacing the proof code with this pair, without
+requiring the full Appendix A construction. The trace is already present
+in Willard’s presentation. Obligation **O20**.
+
 ### 5.2 What Group-3 asserts: the consistency level
 
 Group-3 can say more or less, and how much it says is an independent axis.
 
 | Level | The axiom asserts | Introduced | Systems at this level |
 | --- | --- | --- | --- |
-| **primitive / Level(0−)** | there is no `D`-proof of `0=1` from me | `Willard1993-TR`; `Willard2001` Thm 3.4 (p. 13, `full`), Thm 4.3 (p. 20, `full`) | the whole Hilbert line: `ISREF(A)`, `IS(A)`, `ISCE(A)` (`Willard2006a` Thm 3, p. 6 — "the non-existence of a **Hilbert-style** proof of `0=1` from itself"), `IQFS(β)` (`Willard2016` Thm 6.7, p. 24, whose minimal-proof argument is over proofs of `0=1`); and `Willard2011`'s `ξ^R` at the `Δ^R₀`-relativised **Level(0^R)** (App. D, pp. 47–48) |
-| **Level(1)** | for no `Π*₁` sentence `Ψ` do proofs of both `Ψ` and `¬Ψ` exist | `Willard2002c` Thm 2 (p. 11, `full`) | `IS-1(A)`; `Willard2005`'s `IS_D(A)` (Eq. 6) and hence every system of §6 |
+| **primitive / Level(0−)** | there is no `D`-proof of `0=1` from me | `Willard1993-TR`; `Willard2001` Thm 3.4 (p. 13, `full`), Thm 4.3 (p. 20, `full`) | tableaux `IS(A)` (2001 Eq. 8), Hilbert `ISREF(A)` (reflection implies consistency), `ISCE(A)` (`Willard2006a` Thm 3, p. 6 — "the non-existence of a **Hilbert-style** proof of `0=1` from itself"), `IQFS(β)` (`Willard2016` Thm 6.7, p. 24, whose minimal-proof argument is over proofs of `0=1`); and `Willard2011`'s `ξ^R` at the `Δ^R₀`-relativised **Level(0^R)** (App. D, pp. 47–48) |
+| **Level(1)** | for no `Π*₁` sentence `Ψ` do proofs of both `Ψ` and `¬Ψ` exist | `Willard2002c` Thm 2 (p. 11, `full`) | `IS-1(A)`; `Willard2005`'s `IS_D(A)` (Eq. 6) |
 | **Level(n)** | as Level(1), over `Π*ₙ` | `Willard2004` §1 (p. 3) | none constructed — the dial's negative half (§7.5) |
 | **Level(n+)** | as Level(n), over `Q*ₙ` | `Willard2004` §1 (p. 3) | none constructed — Thm 1 (p. 6, `full`) closes Level(2+) |
+
+**The subscript matters.** In `Willard2001` pp. 10–11, `IS(A)` adds
+addition totality by (6) and excludes a semantic tableaux proof of `0=1`
+by (8). Its variant `IS^λ(A)` instead uses the reflection scheme (9).
+In `Willard2005`, `IS_D(A)` names the apparatus and excludes a pair of
+opposing proofs at Level(1). The four groups do not make these three
+Group-3 assertions interchangeable. Obligation **O7**.
 
 `Willard2004` §§1–2 state the crucial qualification:
 
@@ -627,6 +772,12 @@ studies — which is the point, not a defect. `Willard2002c` gives the concrete
 reason Level(1) is a genuine advance on Level(0−): "there exists **no decision
 procedure** for enumerating all true `Π⁻₁` sentences." Obligations **O41**,
 **O45**, **O59**.
+
+**Choosing the level.** `Willard2002c` p. 2 gives a useful rule for
+comparing results. A negative theorem excludes more possibilities if
+it rules out even the weakest candidate for consistency. A positive
+construction establishes more if it attains the strongest feasible
+level. The ordering applies with the other parameters held fixed. **O59**.
 
 ### 5.3 Why the growth restriction is what makes it work
 
@@ -729,13 +880,22 @@ solution sequences (`Willard2016` Def. 3.6). Its term for `n` costs
 Group-2 is infinite by construction. Three results reduce it, and each charges
 a price the codified statement must state.
 
-**`Willard2011` Appendix G** — **three added sentences** suffice to prove every
-*Braced* theorem purely and to assert self-consistency (Thm G.2, p. 56,
-`full`); and for any constant `c`, all `Π^ξ₁` theorems with at most `c`
-quantifiers are provable purely (Thm G.3, p. 57, `sketch` — printed as a "Proof
-Sketch"). *The price:* `c` is fixed in advance. This is the answer to
-the finite-axiomatization question put to Willard in this repository's own
-correspondence (obligation **O23**).
+**`Willard2011` has two stages.** A single global simulation sentence
+`GlobSim` lets the base derive `∀x Test^ξ_j(⌜Ψ⌝,x)` for each `Π^ξ₁` theorem
+Ψ being simulated (Remark 6.9, Eq. 32, p. 24). Standard-model equivalence
+alone gives the weak base no derivation of Ψ from that sentence.
+
+Appendix G adds **three sentences** to the base. They are Φ, the global
+simulation sentence and the self-consistency sentence for the construction.
+A theorem is *Braced* when the base with Φ proves the implication from
+its Test form to Ψ. Theorem G.2 (p. 56, `full`) gives these theorems
+in their original form. Theorem G.3 (p. 57, `sketch`) allows any fixed
+`c > 0`, counting both bounded and unbounded quantifiers, and covers all
+`Π^ξ₁` theorems with at most c quantifiers. The level is 1 for `ξ*`, `ξ**` and
+`ξ⁻`, and 0 for `ξ^R`. The distinction matters for [question 2 in the
+correspondence](../prose/to-dw-20201206z.txt). Choosing a system for each
+bound leaves open whether one finite replacement recovers the entire
+unbounded family in its original form. **O23**.
 
 **`Willard2014` §§5–6** — `IS_D^#(β)`, a finite-Group-2 variant. For
 standard-model-valid `A` and a kernel index `i`, a finite `β_{A,i}` exists such
@@ -758,7 +918,7 @@ This section states the machinery that proves it. `Willard2005` §5 is the
 fullest treatment and is followed here; the other papers' versions are given as
 the variants they are.
 
-### 6.1 What has to be proved, and the three things it can mean
+### 6.1 What has to be proved and which bases qualify
 
 The construction of §5 makes clause (i) of self-justification trivial. Clause
 (ii) — that the result is *in fact consistent* — is the whole difficulty, and
@@ -768,23 +928,26 @@ it is what "consistency preserving" names.
 to a system is **consistency preserving** iff `ℑ(A)` is consistent whenever
 `A`'s `Π*₁` theorems are valid in the standard model.
 
-Two other papers use the same phrase for different hypotheses:
+Five conditions on inputs and bases appear
+below. Read the first row as the convention for §§6.2–6.8. The last row
+constrains a component of a generic configuration.
 
 | Hypothesis on the base theory | Source |
 | --- | --- |
 | `A`'s **`Π*₁` theorems** are valid in the standard model | `Willard2005` Def. 1 |
 | **`β` together with Groups 0 and 1** is consistent | `Willard2016` Def. 5.2 |
 | **all `β`'s axioms** hold in the standard model | `Willard2020` Def. 4.3 |
+| **regular consistency** requires a Δ⁻₀ proof predicate and valid Group-2 instances for every Π⁻₁ sentence | `Willard2001` p. 12 |
+| the fixed base B^ξ has true axioms and proves every true Σ^ξ₁ sentence | `Willard2011` Def. 3.4, p. 9 |
 
-They are not interchangeable, and the relations between them are not uniform.
-`Willard2005`'s **hypothesis** is the weakest of the three — only `A`'s `Π*₁`
-theorems need be true, not the whole theory — so as a *property of the map* it
-is correspondingly the **strongest**: 2020-preservation follows from
-2005-preservation, not the reverse. `Willard2016`'s is **incomparable** with
-both: a theory true in ℕ may still be inconsistent with a particular Group-1,
-and a theory consistent with Groups 0–1 need not be true in ℕ. All three are
-the hypothesis of a headline theorem. Drift **D55**: the phrase is never to be
-written unqualified, and the direction of any comparison must be stated.
+**Comparison under fixed conventions (editorial).** For the same input
+language, standard interpretation and sound deduction, truth of all axioms
+implies truth of the `Π*₁` theorems. Thus a *fixed* map preserving consistency
+on the 2005 domain also does so on the 2020 domain. This implication does
+not identify two different maps. If Groups 0–1 are true in that same model,
+it also witnesses consistency of their union with a true base. Without a
+shared interpretation and an alignment of the groups, the definitions alone
+give no unconditional ordering of all three domains. See **D55**.
 
 ### 6.2 The envelope: bounding how far a sentence really reaches
 
@@ -842,7 +1005,7 @@ apparatus `D` is **`θ`-Compactified** iff every such tuple satisfies
 - **(A)** if `Φ` is `Σ*₁`, then `Φ` has `App∃(b·p^θ)` validity;
 - **(B)** if `Φ` is `Π*₁`, then `Φ` has `App∀(a/p^θ)` validity.
 
-In words: a proof of length `p` can stretch the envelope by at most a factor
+In words: a proof with Gödel number `p` can stretch the envelope by at most a factor
 `p^θ`. Willard calls this "the main engine used to prove `IS_D(·)`'s
 consistency preservation property… **It did not exist in our prior papers**".
 
@@ -852,15 +1015,25 @@ consistency preservation property… **It did not exist in our prior papers**".
 > some positive `θ < 1/3`, then the `IS_D(·)` mapping is consistency
 > preserving.
 
-This is the corpus's central theorem, and it is entirely **apparatus-neutral**:
-it says nothing about tableaux, Herbrand or Hilbert. Any apparatus that
-compactifies gets a self-justifying system for free. Everything apparatus-
-specific is pushed into the single hypothesis, which each apparatus must then
-be shown to satisfy.
+The conclusion is conditional on the input theory’s `Π*₁` theorems being
+true in the standard model. The hypothesis quantifies over proof **codes**
+for a particular deduction method and numbering. It must be checked afresh
+when those change.
 
-One side condition is glossed in the printed argument and must be restored:
-the closing inequality needs **`m ≥ 3`**, since `g > h` unfolds to
-`m − 1 > m^{2θ}`, which fails for small `m`. Obligation **O1**.
+**Checking the last inequality (editorial, O1).** On p. 20 choose the
+opposing pair minimizing the maximum m of its two proof codes. Norming at
+`(m−1,1)` gives the code bound `p ≤ m` in (18). The proof compares
+`g = (m−1)/m^θ` with `h = m^θ`. For θ = 1/4, m ≥ 3 suffices for
+`m−1 > m^(2θ)`. For the full interval 0 < θ < 1/3, **m ≥ 4** suffices,
+since `m−1 ≥ 3m/4 > m^(2/3)`. At m = 3 and θ = 8/25 the strict
+inequality fails (`3^16 > 2^25`). Nevertheless, at m = 3 both bounds lie
+between 1 and 2 for every allowed θ. By (16)–(17) on p. 18 they admit
+exactly the same natural numbers, still giving the contradiction.
+For m ≤ 2 even Definition 4’s `a > b` fails here. Applying the argument
+requires excluding such a pair in the chosen numbering. Appendix A (pp. 39–40) opens a tableau with a parenthesis coded
+between 32 and 55 in base 64, and a nonempty list concatenates such
+trees. This excludes the small codes for those concrete encodings.
+It is not a bound on an arbitrary numbering of D.
 
 ### 6.5 Discharging the hypothesis for semantic tableaux
 
@@ -947,6 +1120,36 @@ Density bounds `θ` from **below**, not above: a denser encoding permits a
 correction is drift **D6** and obligation **O3**. This was the C4 pilot's
 principal finding and the reason the pilot existed.
 
+**Checking the six-bit calculation.** In `Willard2001` p. 51 the formula
+code is in base 64. Atomic symbols have leading bit 1. A numeral starts
+with a symbol byte, then uses base-32 digits, each carried in a six-bit
+byte with leading bit 0. The five payload bits do not change the byte size.
+In Case 11 (p. 28, (34)–(39)) the value assigned to u is the sum of two
+values each strictly below the old bound B. The new value is strictly
+below 2B. Six additional bits raise ⌊β/6⌋ by at least one, so the new
+bound is **at least** 2B. Equality of the two bounds is possible. The
+strict inequality comes from the summands. Repeated squaring from 2
+instead gives `2^(2^n)` and defeats the analogous bound on parameters
+(Remark 4.5, p. 21). Obligation **O30**.
+
+**Which quantity is counted?** `Willard1993-TR` p. 46 compares a
+number i with its encoded form i* using the exponent 6/5. The 2001
+calculation above counts actual bits. The 2005 inequality (20) bounds
+U-Height using the logarithm of a proof code. `Willard2011` footnote 23
+(printed p. 39) requires a code at least `32^J` for J function symbols,
+equivalently at least 5J in log₂ units. Those last two comparisons concern
+different statistics. The six-bit convention helps explain the numbers
+without making the bounds interchangeable. The 2011 argument counts
+at least 2J logical symbols to obtain its 5J bits. **O2**, **O33**, **D25**.
+
+**Compression and proof size.** The calculation in Case 11 requires a
+minimum increase in bit length. Making a code longer need not violate
+that inequality. `Willard2005` Appendix A (p. 40) expressly extends the
+claim to uncompressed encodings. So does `Willard2006a` pp. 15, 37 for
+the Hilbert results. A claim
+of analogous results does not verify the hypotheses for an arbitrary
+recoding. **O51**, **D41**.
+
 ### 6.7 Why the boundary sits where it does
 
 `Willard2005` Remark 4 (p. 21) is the strongest apparatus-independent statement in the
@@ -1016,14 +1219,11 @@ walk both flagged the mismatch against its own table.)
 | `ISCE(A)` | `Willard2006a` Thm 3 (p. 6) | `full` | `A` consistent, `Π⁻₁` theorems standard-model-valid, `HilbPrf_A` `Δ⁻₀`-encodable | as Thm 3.4, with additive naming |
 | `IQFS(β)` | `Willard2016` Thm 6.7 (p. 24) | `full`, **conditional** | `β` consistent with `IQFS`'s Groups 0–1 (`Willard2016` Def. 5.2, §6.1's second row) | on Conjecture 6.6 (p. 24, `stated-only`) |
 
-Note that `Willard2001`'s admission condition is a **fourth** reading of the
-antecedent beside §6.1's three: unlike `Willard2005`'s and `Willard2011`'s,
-which are purely semantic, it conjoins an **encoding** requirement to the
-semantic one, and despite its name it is a soundness rather than a consistency
-condition. Drift **D24** tabulates three admission conditions, but a *different*
-three — `Willard2001`'s, `Willard2005`'s and `Willard2011`'s. Between §6.1's
-table and D24's the corpus carries **five** distinct conditions, and no single
-place lists all five; D24 is open on exactly that.
+**Two roles of the base.** Regular consistency in `Willard2001`
+requires both the encoding and validity conditions on the input A.
+In `Willard2011`, Σ^ξ₁ completeness concerns provability in the fixed
+base B^ξ. It goes beyond truth of the axioms. The method and its coding
+are separate components of ξ. See the comparison in §6.1 and **D24**.
 
 `Willard2016`'s conditionality must be carried **wherever the result is used**,
 not only where it is introduced (obligation **O66**). Theorem 6.7 is a full
@@ -1035,13 +1235,14 @@ what the appendix's evidence does and does not establish.
 
 ## 7. The boundary and the negative side
 
-Half of this corpus proves that self-justification is **impossible**, and those
-results are what give the affirmative half its meaning. They also behave
-differently in one respect worth stating at the outset: **the negative results
-are non-constructive while the positive ones are not** (obligation **O37**).
-An affirmative result exhibits a system; a negative result shows that a
-hypothetical short proof would have to exist, and derives a contradiction from
-its minimality.
+A size estimate for one construction need not accompany a proof of
+impossibility. In `Willard2001` Theorem 7.2 (pp. 38–39), (68) supplies
+provability of Θ. The metatheorist takes a proof code m and uses the
+truth of the bounded proof predicate, together with α’s arithmetic
+hypotheses, to infer (69). This yields (70), provability of ¬Θ, without
+giving a numerical bound on both derivations. Compare §7.3, where
+an explicit short proof does figure in a negative argument. The type
+of evidence depends on the proof (**O37**).
 
 ### 7.1 The tableaux boundary and the Paris–Wilkie question
 
@@ -1134,11 +1335,20 @@ Earlier statements of the same point are in `Willard1993` pp. 328–331 and
 of Lemma 4.2**, because "multiplication allows a sequence of parameters
 `u₀, u₁, …, u_n` to grow at a *very much, much faster rate*".
 
+**Two explanations of the obstruction.** `Willard1993` p. 328 already
+links the duplicated variable in x·x to diagonalization in an informal
+storage argument (**O9**). In the report, Lemma 12.1 (printed p. 32,
+sketch) uses multiplication totality to obtain local Π₁ reflection as
+theorems of INVALID.2. The proof of Proposition 6 must still bridge the
+difference from Proposition 5, where reflection was axiomatic. In contrast,
+`Willard2005` Remark 4 (p. 21) describes how adding multiplication to
+the signature overwhelms the compactification bounds. The failure of a
+sufficient criterion alone would not prove inconsistency. **O14**.
+
 ### 7.3 The negative controls
 
-Each affirmative result is paired with a minimally different system that fails.
-The controls isolate exactly one variable, and they are as load-bearing as the
-theorems.
+The following comparisons test which changes can invalidate a positive
+result. Each comparison depends on its own hypotheses.
 
 **Axiom versus theorem.** `Willard2005` Theorem 6 (p. 34, `full` as printed,
 resting on Lemma 3, a `sketch`): `NS^{k,m}_D(PA+)` is **inconsistent** for `k`
@@ -1155,11 +1365,17 @@ equivalent to Equation (30)'s curly bracket expression" (p. 35). By
 Definition 6, though, `q` proves "`℧(k−1,m)` is provable", while (30) concerns
 proofs of `¬℧(k−1,m)`, which also carries the length bound and the
 substitution. A proof proves one sentence, so the two conditions never hold
-together. The repair is Willard's own later construction: `Willard2007-APAL`
+together. A related argument appears in a different setting in `Willard2007-APAL`
 Lemma 7 (p. 24, `full`), for `T-i` under semantic tableaux, has its checking
 proof prove its Gödel sentence's **negation**, closing three bounded facts by
 Lemmas 4–6 (`sketch`, `sketch`, `stated-only`). Lemma 3 reaches Theorem 6 through Corollary 1 and Lemma 4, and
 its bound is far stronger than Corollary 1 needs.
+
+**Scope of the negative control.** Page 37 contrasts the particular
+Σ*₁ family Υ(k,m) with the extension by a true Π*₁ sentence Ψ under the
+hypotheses of Theorem 5, including truth of A’s Π*₁ theorems. Theorem 6
+does not quantify over all true Σ*₁ sentences. In both constructions the
+Group-3 reference must change with the extra axiom. **O99**.
 
 **Multiplication.** `Willard2001`'s `ISMULT(A)`, and `Willard2020`'s
 `IS^M_Tab(β)`.
@@ -1174,6 +1390,26 @@ carrying `φ ∨ ¬φ`) is already named in `Willard1993-TR` printed p. 33 as a
 viewed as*" performing Gentzen-style cuts under that definition is a hedge
 about one system, not a general identification of LEM-as-axioms with cuts
 (drift **D42**). Obligation **O55**.
+
+**The intervening step for Xtab.** In `Willard2020-LFCS`, Appendix B
+(printed pp. 283–284, PDF pp. 16–17), a regular base is consistent,
+takes the U-Grounding operations as total, proves the true Δ*₀ sentences
+and verifies the specified Π*₁ algebraic laws. Definition 4 requires
+Φ at 0, 1 and 2, closure under the graph ψⱼ of the growth operation
+(11), and downward closure (12). Theorem 3 asserts such a Locally-J-Closed
+predicate for each fixed J ≥ 1. Its proof is deferred (`stated-only`).
+Willard’s explanation runs from excluded middle as logical axioms to the
+Linear-Sum Effect, then to compressed use of intermediate closure results
+in the definable-cut diagonalization. Footnote 7 says local 1-closure
+suffices. This supplies the motivation behind ⊙, not a completed proof
+(**O48**).
+
+**Arithmetic discrepancy in that account.** The chapter gives
+`ω₀(x) = x²` and `ω_{j+1}(x) = 2^{ω_j(2·log₂(x+1))}`. It also claims
+`ω₁(x) ≥ x^x`. At x = 63 the logarithm is exactly 6, so the recurrence
+gives `2^144 < 2^315 < 63^63`. This refutes the printed lower bound.
+The effect on the deferred proof is unresolved. Do not substitute a
+different growth hierarchy to fix it. See **D82**, **O101**.
 
 ### 7.4 The axiomatization line: one theory, opposite properties
 
@@ -1242,16 +1478,22 @@ proof**" (gap **G35**).
 
 ### 7.6 What the negative side does not establish
 
-Three qualifications the codified statement must carry.
+The negative results have the following limits.
 
 **Deferred proofs.** `Willard2004` defers four obligations to a longer version
-that does not exist — the `T* ≤ N²` bound, Lemma 7's formal proof, Theorem 2's
+that has not been located — the `T* ≤ N²` bound, Lemma 7's formal proof, Theorem 2's
 derivation, and Theorem 3's PROBE construction (**G35**). `Willard2000-TAB`
 Lemma 1 refers to an "unabridged version" holding an infinite-cardinality
 strengthening of its Theorem 4 and generalizations to Herbrand deduction, the
 cut-free sequent calculus and **resolution** (**G30**, accepted at C12 after
 the nachlass search found nothing). These are open, not discharged by the
-journal forms (obligation **O93**).
+journal forms.
+
+**Three deferred arguments.** `Willard2005-TAB` defers the Δ*₀ compression
+analysis for multiplication and division (Lemma 1, p. 8), the derivation
+of successor totality from (13) (Theorem 4, p. 10), and the translation
+from Tier(1)^⊕ to Tier(1) (Theorem 7, p. 13). `Willard2006b` Theorem 3
+sketches the translation. The other two deferrals still stand. **O93**, **G37**.
 
 **Proof status.** Of the governing negative results, `Willard2002a` Thms 3.5,
 5.2, 5.4, `Willard2004` Thm 1 and `Willard2007-APAL` Thm 6 are `full`; but
@@ -1260,8 +1502,9 @@ journal forms (obligation **O93**).
 
 **Apparatus generality.** `Willard2002a` p. 5 claims the negative results
 generalize to Herbrand deduction, resolution and the cut-free sequent calculus,
-subject to replacing `V` by an apparatus-specific `V_d` — eighteen years before
-the corresponding affirmative claim in `Willard2020` §8, and equally unproved.
+subject to replacing `V` by an apparatus-specific `V_d`. Keep that negative
+claim separate from the affirmative extensions proposed in `Willard2001`
+Remark 5.6, `Willard2005` Remark 1 and `Willard2020` §8 (§4.6).
 
 ---
 
@@ -1273,14 +1516,14 @@ grid with its per-cell derivations. The shape is:
 | Profile ↓ / Apparatus → | Hilbert | Tableaux | TabList | Herbrand | Xtab |
 | --- | --- | --- | --- | --- | --- |
 | **Type-M** | **−** Pudlák/Solovay | **−** `sketch` / `full` | — | **−** *not a Willard result* (§7.4) | — |
-| **Type-A** | **−** by Solovay `∗` | **+** Level(1) `full` | **+** Level(1) `full` | — | **−** `sketch` |
+| **Type-A** | **−** by Solovay `∗` | **+** Level(0−) and Level(1) `full` | **+** Level(1) `full` | **+** extensions `stated-only` | **−** `sketch` |
 | **Type-S** | **−** Solovay `∗`, *cited, unpublished* | not studied | — | — | — |
 | **Type-NS** | **+** — by naming convention, §5.5 | — | — | — | — |
 | **Type-Almost-M** *(off-lattice, §3.1)* | — | **−** `Ax-3`, `sketch` | — | **+** Level(0^R) `Willard2011` `ξ^R`; **+** `Ax-3` `full` | — |
 
-### 8.0 The eleven populated cells, with their third coordinate and source
+### 8.0 The twelve populated cells, with their third coordinate and source
 
-The grid above has two axes; the corpus has three (§5.2's consistency **level**
+The grid projects five axes onto two. A third coordinate (§5.2’s consistency **level**
 is the axis a two-dimensional picture cannot show). The table below restores
 it, and gives each cell the paper, numbered item and page that bears its proof
 status, so that a cell can be read off rather than chased. Every populated cell
@@ -1292,23 +1535,25 @@ reasons in §8.2.
 | Type-M | Hilbert | Level(0−), Hilbert | **−** | `cited`, never published | Pudlák 1985 as generalised by Solovay `∗`; the corpus's most formal presentation is `Willard2006a` pp. 4–5, Theorem 2 (§2.4) |
 | Type-M | Tableaux | Level(0−) | **−** | `sketch`, and `full` for the two `IΣ₀` axiomatizations | `Willard2002a` Thm 6.4 (p. 25, `sketch`) — the Paris–Wilkie question; `Willard2007-APAL` Thm 6 (p. 29, `full`) for `T-1`/`T-2` = `Ax-1`/`Ax-2` (§7.1, §7.4) |
 | Type-M | Herbrand | Herbrand consistency | **−** | **no status recorded** — see right | **Not a Willard result.** `Willard2009` p. 18 credits Adamowicz–Zbierski [1,3] and Salehi [33]; the corpus supplies no Willard proof (§7.4), and this document assigns statuses only to Willard's own witnesses. The systems concerned are `Ax-1`/`Ax-2` |
-| Type-A | Hilbert | Level(0−) and above | **−** | `cited` | Solovay `∗` (§2.4) a fortiori: Type-A proves successor totality, which is that theorem's hypothesis (A) |
-| Type-A | Tableaux | **Level(1)** | **+** | `full` | `Willard2002c` Thm 2 (p. 11, `full`) for `IS-1(A)`; `Willard2005` Thm 3 (p. 27, `full`) for `IS_D(A)`, from Thm 1 (p. 19) and Thm 2 (p. 26) |
+| Type-A | Hilbert | Level(0−) and above | **−** | `cited` | Solovay `∗` (§2.4) a fortiori: Type-A proves successor totality, giving hypothesis (A). The theorem still requires (B) and the ambient assumptions |
+| Type-A | Herbrand | λ-reflection extension and Level(1) | **+** | `stated-only` | `Willard2001` Remark 5.6 (p. 34) proposes changing the method inside Group-3. Theorem 5.1 itself treats tableaux at λ = 3/4. `Willard2005` Remark 1 (p. 20) asserts preservation for the Level(1) construction with Herbrand deduction |
+| Type-A | Tableaux | Level(0−) and **Level(1)** | **+** | `full` | `Willard2001` Thm 4.3 (p. 20) for `IS(A)` at Level(0−), assuming regular consistency. At Level(1), `Willard2002c` Thm 2 (p. 11, `full`) for `IS-1(A)`; `Willard2005` Thm 3 (p. 27, `full`) for `IS_D(A)`, from Thm 1 (p. 19) and Thm 2 (p. 26) |
 | Type-A | TabList | **Level(1)** | **+** | `full`; the `ℜ = Π*₁ ∪ Σ*₁` strengthening only `sketch` | `Willard2005` Thm 5 (p. 29, `full`) for `Tab-U*₁-List`, via Thm 4 (p. 28, `full`); `Willard2004` Thm 3 (p. 8, `sketch`) for `Tab₁List` (gap **G35**) |
-| Type-A | Xtab | Level(1) | **−** | `sketch` | `Willard2020` Thm 4.5 (p. 13, `sketch`) — §7.3 |
-| Type-S | Hilbert | Level(0−), Hilbert | **−** | `cited`, unpublished | Solovay `∗` (§2.4). The class is empty (§3.1), and this cell is why |
-| Type-NS | Hilbert | Level(0−) | **+** | `full`; `IQFS` conditional | `Willard2001` Thm 3.4 (p. 13, `full`) and Thm 4.3 (p. 20, `full`); `Willard2006a` Thm 3 (p. 6, `full`); `Willard2016` Thm 6.7 (p. 24, `full`, conditional on Conj. 6.6) — §5.5, §6.9 |
+| Type-A | Xtab | Level(1) | **−** | `sketch` | `Willard2020` Thm 4.5 (PDF p. 13, `sketch`) under its algebraic hypotheses — §7.3 |
+| Type-S | Hilbert | Level(0−), Hilbert | **−** | `cited`, unpublished | Solovay `∗` (§2.4). The exclusion is conditional on the other arithmetic hypotheses (§3.1) |
+| Type-NS | Hilbert | Level(0−) | **+** | `full`; `IQFS` conditional | `Willard2001` Thm 3.4 (p. 13, `full`) for `ISREF(A)` under regular consistency; `Willard2006a` Thm 3 (p. 6, `full`); `Willard2016` Thm 6.7 (p. 24, `full`, conditional on Conj. 6.6) — §5.5, §6.9 |
 | Type-Almost-M | Tableaux | Level(0^R) — the `Δ^R₀`-relativised primitive level (§3.3) | **−** | `sketch` | `Willard2009` Thm 5 (p. 29, `sketch`) for `Ax-3`; Lem. 5 (p. 24, `sketch`) for `Ax-4` |
 | Type-Almost-M | Herbrand | Level(0^R) | **+** | `full` for `Ax-3`; `sketch` for `Ax-4` | `Willard2009` Thm 4 (p. 14, `full`) for `Ax-3`; Lem. 6 (p. 26, `sketch`) for `Ax-4`; `Willard2011`'s `ξ^R`, App. D pp. 47–48 |
 
-The last two rows are one system read under two apparatuses, and that is the
-content of §7.4: the sign flips while the profile and the notion stay fixed.
+For Ax-3 and Ax-4 the sign changes with the apparatus (§7.4, **O100**).
+This comparison gives no negative conclusion for every other member of
+the same profile. In `Willard2001`, keep the Hilbert construction,
+tableaux construction and proposed extension separate (**O98**).
 
 ### 8.1 State the boundary once, then coordinatise it
 
 The corpus contains **five** parameterisations of "how much may I have before
-the effect bites", and no paper relates any two of them. They are one boundary
-in five coordinate systems, not five results (obligations **O49**, **O60**;
+the effect bites", and no paper relates any two of them. These are related questions with distinct hypotheses and conclusions (obligations **O49**, **O60**;
 drift **D38**).
 
 | Dial | Positive | Negative | Status of the two halves |
@@ -1321,10 +1566,13 @@ drift **D38**).
 
 Two of these must **not** be merged. `Willard2004`'s `ℜ` parameterises which
 *intermediate theorems* a TabList proof may use; `Willard2020`'s `Z`
-parameterises which *LEM instances* are logical axioms. Both report a `Π*₁`-level
-positive and a `Π*₂` negative, and `Willard2020` does not say they are different
-dials (drift **D34**, obligation **O46**). §9.1 shows that this distinction is
-exactly what makes the corpus's open problem statable.
+parameterises which *LEM instances* are logical axioms. Theorem 3 of `Willard2004` (PDF pp. 8–9) gives a sketched Level(1)
+construction for each consistent extension of PA with intermediates from
+`Π*₁ ∪ Σ*₁`. Theorem 2 rules out even Level(0−) for the two second-level
+classes under the respective additional PA theorems V_A and V_B and the
+U-Grounding setting. In `Willard2020` (PDF p. 19) the claimed positive
+case is **Δ*₀**, for both enrichment variants. The **Π*₁ case is conjectural**.
+Willard asserts failure at Π*₂ and above. See §9.1, **D34** and **O46**.
 
 Three dials name their transition point rather than bracketing it — note that
 this three is a different tally from the five above, and one of its members is
@@ -1338,27 +1586,30 @@ halves. Obligation **O60**.
 
 ### 8.2 Reading the matrix honestly
 
-Counted by status across the governing results: **the affirmative side is
-mostly `full`, the negative side is mostly `sketch`, and both exactly-located
-dials are `stated-only` throughout.** A presentation that showed the boundary
-as sharply determined everywhere would overstate what the corpus proves.
+An affirmative entry can rest on a construction, a cited proof or an
+asserted extension. For example, the Herbrand variant of the 2001 reflection
+scheme has weaker evidence than the tableaux case. Preserve the status of
+each result when reading across a row.
 
-The cells that are empty are empty for reasons, not by oversight: Type-S under
-Hilbert is closed by Solovay; Type-NS is studied only under Hilbert and Type-A
-only under cut-free apparatuses, because those are the two retreats §2.4 allows;
-cut-free sequent calculus and resolution are claimed but never proved; and the
+A dash means no entry here. It does not express impossibility. The
 real-valued line (`Willard2005-TAB`, `Willard2006b`) sits outside the integer
 grid entirely, since `IS_D(A′)` recognises multiplication as total over
 simulated reals — and the qualifier that must travel with that sentence is
 **truncated-mantissa**: `Willard2006b` Theorem 2 admits Definition 4's
-*truncated* floating-point `×`, while Theorem 6 **forbids** Definition 6's
-untruncated `LongMult`, which also "recognises multiplication as total over
-simulated reals" and is fatal. Remark 3 gives the reason in one example
+*truncated* floating-point `×`, while Theorem 6 (pp. 9–10, `sketch`) supplies a Π⁻₁ sentence W such that no consistent extension containing W can both verify tableaux consistency and include totality of Definition 6’s
+untruncated `LongMult`, the operation retaining the full mantissa. Remark 3 gives the reason in one example
 (`R₀ = 2.0`, `R_{i+1} = R_i · R_i`): Def. 4 stores `2^{2^n}` in `k + n` bits,
-Def. 6 needs `O(k·2^n)`. This is the corpus's only affirmative
-multiplication-totality result for a self-justifying system, so it is never to
-be stated without the qualifier (obligation **O90**). Its primary witness, the
-ASL-2005 technical report, is unlocated (**G36**).
+Def. 6 needs `O(k·2^n)`. Keep this distinction even when reading the informal descriptions
+(obligation **O90**). The ASL-2005 technical report is unlocated (**G36**).
+
+**Why the stronger method matters.** `Willard2005-TAB` Theorem 6 (p. 12,
+`sketch`) adds self-consistency under Tab-1. Its restricted cut applies
+to Tier(1). Theorem 7 (p. 13, `stated-only`) supplies the crucial computable
+translation of each Tier(1)^⊕ formula with bounded-real quantifiers into a
+logically equivalent Tier(1) formula. Thus the restriction allows the
+translated real bounds of §1.2. The conference paper defers the translation
+proof. Compare `Willard2006b` Theorem 3 and its proof ending on p. 8.
+Obligation **O92**.
 
 ---
 
@@ -1372,15 +1623,11 @@ corpus's sharpest open problem, and drift **D34** sharpens it further.
 
 On `Willard2004`'s `ℜ` dial, the `Π*₁ ∪ Σ*₁` case is **affirmative but only
 `sketch`** (Theorem 3, at Level(1); gap **G35** records that its PROBE
-construction was deferred to a longer version that does not exist, and accepts
-that status as permanent). On `Willard2020`'s `Z` dial, the `Π*₁` case is
-**conjectured**. Since the two dials are different parameterisations (§8.1), the
-conjecture is precisely the claim that
-
-> **`Willard2004`'s affirmative `ℜ`-dial result transfers to the `Z` dial.**
-
-The transfer question is therefore harder than it first looks: what would be
-transferred is itself only sketched.
+construction was deferred to a longer version that has not been located). On `Willard2020`'s `Z` dial, the `Π*₁` case is
+**conjectured**. A transfer between the two mechanisms would require a separate
+argument controlling the changed proof codes and self-reference. Willard’s
+2020 conjecture concerns the enriched systems directly. It asserts no
+translation theorem about 2004 proofs.
 
 `Willard2004`'s `W₄` and `W₅` (Eqs. 12–13) make the connection concrete: they
 are already Z-enrichment axioms in `Willard2020`'s sense, for the two `Σ*₀`
@@ -1388,6 +1635,14 @@ predicates `Prf` and `Subst`, and Lemma 5's proof uses them exactly to generate
 the `∨`-elimination splits its case analysis needs. So the LEM-as-axiom device
 that `Willard2020` makes its centrepiece is present in restricted form in the
 base theory of the 2004 negative theorem, sixteen years earlier (drift **D39**).
+
+**The earlier bounded case.** `Willard1993-TR` printed p. 35, footnote,
+describes adding Φ ∨ ¬Φ for each Δ₀ sentence. Willard argues that Group-2
+already supplies the conditional from A-provability of this disjunction
+to the disjunction itself, allowing Δ₀ cut simulation with only polynomial
+overhead. This explains the earlier construction. It does not establish
+the 2020 extensions for the changed language or for base-variable
+enrichment, still less for Π*₁. **O56**, G22.
 
 ### 9.2 Conjecture 6.6, and why `IQFS` is conditional
 
@@ -1418,8 +1673,14 @@ strictly minimalistic perspective, is for the Conjecture 6.6 to hold true
 **under the Standard Model** (even if its formal proof is independent from …
 Peano Arithmetic and/or ZF Set Theory)."
 
-Obligation **O53** requires both frontier problems to be carried, not just the
-better-known one.
+**Pudlák’s Extender question.** Can an injective F whose range omits zero
+support a self-justifying system of Infinite Far Reach? `Willard2006a`
+pp. 33–34 adds F with (43)–(44) to Group-1 of `ISCE` and adjusts Group-3
+to refer to the enlarged system. Consistency of `IS.Extender(A)` is
+conjectural. Theorem 7 (p. 34, sketch) identifies an obstruction if F
+is also strictly increasing. There exists a Π⁻₁ theorem W of PA such
+that no consistent α proves W, (43)–(45) and its own Hilbert consistency
+together. The extra premises matter. **G27**, **O53**.
 
 ### 9.3 A smaller open question, and a refuted conjecture
 
@@ -1499,44 +1760,43 @@ here can be checked against a known total.
 | Registry | Contents |
 | --- | --- |
 | [`registry/corpus.md`](registry/corpus.md) | 45 items ruled by the throughline test; 33 extracted |
-| [`registry/systems.md`](registry/systems.md) | 62 rows → ~20 systems, names frozen at C13 |
+| [`registry/systems.md`](registry/systems.md) | 62 rows, 50 distinct canonical labels at C13 |
 | [`registry/results.md`](registry/results.md) | 528 numbered items, 24 canonical topics |
-| [`registry/notation.md`](registry/notation.md) | 224 symbol rows |
+| [`registry/notation.md`](registry/notation.md) | 227 notation rows |
 | [`registry/coverage.md`](registry/coverage.md) | what was actually read, as page ranges — 33 rows, all `complete` |
-| [`registry/gaps.md`](registry/gaps.md) | 37 gaps, each actioned or accepted |
+| [`registry/gaps.md`](registry/gaps.md) | 41 gaps, including unresolved coverage questions |
 
 And the two concordance registers this document cites by id:
 
 | Register | Contents |
 | --- | --- |
-| [`concordance/drift-ledger.md`](concordance/drift-ledger.md) | **73 entries under 72 ids.** Ids run **D1–D51, D53–D57, D70–D85**; **D52 and D58–D69 were never issued**, so id continuity may not be assumed. The 73rd entry is `D1-supplement`, a later corroboration filed against D1 |
-| [`concordance/composition-obligations.md`](concordance/composition-obligations.md) | 87 obligations; ids O1–O80 and O90–O96, with O81–O89 never issued (§10.4) |
+| [`concordance/drift-ledger.md`](concordance/drift-ledger.md) | **74 entries under 73 ids.** Ids run **D1–D51, D53–D57, D70–D86**; **D52 and D58–D69 were never issued**, so id continuity may not be assumed. The additional entry is `D1-supplement`, a later corroboration filed against D1 |
+| [`concordance/composition-obligations.md`](concordance/composition-obligations.md) | 92 obligations; ids O1–O80 and O90–O101, with O81–O89 never issued (§10.4) |
 
 ### 10.2.1 Drift by concept: the index
 
 The ledger's own order is chronological, by the extraction pass that found each
 entry, so it cannot be read by subject. This index supplies the subject order,
-and it is **exhaustive**: every one of the 72 ids appears below exactly once,
+and it is **exhaustive**: every one of the 73 ids appears below exactly once,
 under the concept it primarily concerns. A reader asked to enumerate all known
 drift for a concept should read the row, then read those entries in the ledger.
 
 | Concept | Drift entries |
 | --- | --- |
-| **Bibliographic and witness identity** — which artifact is which, and what the page actually shows | D1 (+ `D1-supplement`), D2, D20, D22, D27, D37, D57, D70, D71, D72, D73, D77, D78 |
+| **Bibliographic and witness identity** — which artifact is which, and what the page actually shows | D1 (+ `D1-supplement`), D2, D20, D22, D27, D37, D57, D70, D71, D72, D73, **D77**, D78 |
 | **The Solovay communication** and its formulations | D4, D19 |
-| **System identity and naming** | D5, D8, D18, D21, D33, D51, D75, **D76** |
-| **Language: grounding functions and signature** | D10, D11, **D23**, **D35**, **D53**, **D80**, D83, D84 |
+| **System identity and naming** | D5, **D8**, D18, D21, D33, D51, D75, **D76** |
+| **Language: grounding functions and signature** | D10, **D11**, **D23**, **D35**, **D53**, **D80**, D83, D84, **D86** |
 | **Formula classes** | D9, **D50**, D74 |
 | **Deductive apparatus, tableaux rules, and "cut"** | D7, D17, **D30**, **D32**, **D42**, D48, **D54** |
-| **Totality, growth, and axiom-versus-theorem** | D12, D15, D16, **D29**, D82 |
-| **The envelope and its constants** | **D3**, **D6**, D25, D26, D41, D45, **D56** |
-| **Consistency notion, reflection, and admission conditions** | **D24**, D31, **D55**, D79 |
+| **Totality, growth, and axiom-versus-theorem** | D12, D15, D16, **D29**, **D82** |
+| **The envelope and its constants** | **D3**, **D6**, **D25**, D26, **D41**, D45, **D56** |
+| **Consistency notion, reflection, and admission conditions** | **D24**, **D31**, **D55**, **D79** |
 | **Arithmetization and the diagonal step** — bounded proof predicates and the checking proof | D81, **D85** |
 | **Boundary dials, the two branches, and the frontier** | **D34**, **D38**, **D39**, D43, D44, **D46**, **D47**, **D49** |
-| **Corpus architecture and the downstream lines** (§10.5) | D13, D14, D28, D36, D40 |
+| **Corpus architecture and the downstream lines** (§10.5) | D13, D14, D28, D36, **D40** |
 
-Ids in **bold** are the twenty-three this document cites at their point of use;
-the rest are recorded in the ledger and not needed by the statement above. Five
+Ids in **bold** have explicit citations in §§1–9 or §10.5. Five
 entries bear on a second concept and should be read from both rows: **D29**
 (also Type-Almost-M, §3.1), **D32** (also "cut", §4.3), **D42** (also the `Z`
 dial, §7.3), **D46** (also system naming, §8.1), and **D85** (also axiom versus
@@ -1582,12 +1842,12 @@ read twice, once as text and once as an image.**
 
 ### 10.4 Where the composition obligations stand
 
-The 87 obligations in
+The 92 obligations in
 [`concordance/composition-obligations.md`](concordance/composition-obligations.md)
 are the checklist this document was composed against. Ids run O1–O80 and
-O90–O96; O81–O89 were never issued. Obligations discharged in this draft are
-cited inline at the point of discharge; those still outstanding are marked in
-the register.
+O90–O101; O81–O89 were never issued. See the register for the disposition of each item. The [December review](review/2026-12-22.md)
+identifies the limits of this check. Open mathematical and source questions
+remain in the gaps ledger.
 
 ### 10.5 Who reads this document next, and the two re-derivation targets
 
@@ -1619,7 +1879,7 @@ these are its entries with the section that states each:
 | `Normed(a,b)`, both clauses, including "absolutely no other function symbols" | `Willard2005` Def. 4, p. 19 | §6.3 |
 | `θ`-Compactification, parts (A) and (B), with side condition `p ≤ ⌈a/b⌉+1` and `θ < 1/3` | Def. 5 + Eq. (18), p. 19 | §6.3 |
 | The engine theorem | Thm 1, p. 19, `full` | §6.4 |
-| Its proof recital: minimal pair, `Normed(m−1, 1)`, and the **`m ≥ 3`** side condition the printed argument glosses | pp. 19–20; obligation **O1** | §6.4 |
+| Its proof recital: minimal pair, `Normed(m−1, 1)`, and the small-code check including the m = 3 endpoint | pp. 19–20; obligation **O1** | §6.4 |
 | `App∀(a)` / `App∃(b)`, restricting **unbounded** quantifiers only | Eqs. (16)–(17) | §6.2, §6.3 |
 | U-Length, U-Depth, U-Height | p. 22 | §6.5 |
 | The valuation bound `Val(u) ≤ b·2^{Δ(s)}`, and "the Double operation is the fastest available growth function" | Eq. (19); Lemma 1 case (c) | §6.5 |
@@ -1640,7 +1900,7 @@ inversion has failed the check; one that reproduces §6.6's window has passed.
 
 **Target 2 — the 2026-07-27 apparatus-audit claims.** One artifact, dated two
 ways, and both dates are correct: the survey is
-`docs/interdev/2026-07-27-willard-deductive-apparatus-survey.md`, written
+[apparatus survey](review/2026-07-27-willard-deductive-apparatus-survey.md), written
 2026-07-27 and committed as Proflog `a7af9f7` on 2026-07-28. It asked which
 mechanisms besides tableaux, Hilbert and Herbrand can serve as the `D` of a
 self-justifying system. It made five claims, each of which this document

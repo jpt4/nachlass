@@ -444,6 +444,7 @@ run_m5() {
     check_one "$f" '[0-9]+ results,' "$n_results" results
     check_one "$f" '[0-9]+ numbered items' "$n_results" results
     check_one "$f" '[0-9]+ notation rows' "$n_notation" notation
+    check_one "$f" '[0-9]+ gaps,' "$n_gaps" gaps
     # systems: require a digit-run immediately before " systems," not preceded by ~
     hit=$(grep -nE '[^~0-9][0-9]+ systems,|^[0-9]+ systems,' "$f" 2>/dev/null || true)
     while IFS= read -r line; do

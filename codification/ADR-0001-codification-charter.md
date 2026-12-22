@@ -212,3 +212,14 @@ in state `complete`, not a prose assertion.
   the drift ledger, and the recorded hooks (Beklemishev simplification
   claim; Lawvere-FPT and Rosser-analogue formulations; the Solovay
   private-communication thread surfaced in Willard2020-LFCS ref. 41).
+
+## After-action report, 2026-12-22
+
+The [correctness review](review/2026-12-22.md) found errors that a green
+registry audit had missed. The most consequential were a theorem assigned
+to the wrong apparatus, negative results classified as positive, and a
+printed growth bound contradicted by its own recurrence. Future checks
+should compare the input hypotheses and proof method in each matrix entry
+with the source statement, and test numerical bounds at their endpoints.
+The new section references close G40. The draft inventory opens G41.
+The earlier C16 completion date describes that pass only.

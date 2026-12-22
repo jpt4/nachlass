@@ -1,5 +1,16 @@
 # Nachlass Log
 
+## 2026-12-22 — SJAS migration and correctness review
+
+Integrated both SJAS documentation histories into this collection.
+[Migration notes](MIGRATION.md) identify the source commits, remaining
+external work and the original filenames that required changes.
+
+The [review](codification/review/2026-12-22.md) records the pages checked,
+corrections to system identity, proof status and hypotheses, and the
+counterexample to the printed LFCS bound. G40 closes with new passages.
+G41 records the remaining work on drafts and talks.
+
 ## 2026-10-14 - Statement audit A11, Lemma 2.4 formation
 
 Corrected the paper's Lemma 2.4 to require `∅ ⊢ A :⁰ 1` explicitly.

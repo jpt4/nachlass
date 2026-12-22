@@ -28,7 +28,7 @@ run_one() {
   FAIL=0
   # shellcheck source=audit-m.sh
   . ./audit-m.sh
-  "$fn" >/tmp/audit-tests-out.txt 2>&1
+  "$fn" >"$TMP/audit-tests-out.txt" 2>&1
   echo "$FAIL"
 }
 
@@ -36,11 +36,11 @@ expect_fail() {
   local name="$1" fn="$2" needle="$3"
   local rc
   rc=$(run_one "$fn")
-  if [ "$rc" = "1" ] && grep -q "$needle" /tmp/audit-tests-out.txt; then
+  if [ "$rc" = "1" ] && grep -q "$needle" "$TMP/audit-tests-out.txt"; then
     ok "$name red (caught: $needle)"
   else
     bad "$name red — expected FAIL with /$needle/; got FAIL=$rc"
-    sed -n '1,20p' /tmp/audit-tests-out.txt
+    sed -n '1,20p' "$TMP/audit-tests-out.txt"
   fi
 }
 
@@ -52,7 +52,7 @@ expect_pass() {
     ok "$name green"
   else
     bad "$name green — expected PASS; got FAIL=$rc"
-    grep 'AUDIT-FAIL' /tmp/audit-tests-out.txt | head -20
+    grep 'AUDIT-FAIL' "$TMP/audit-tests-out.txt" | head -20
   fi
 }
 
@@ -102,19 +102,25 @@ PY
 expect_fail "M5" run_m5 "999 results"
 restore README.md
 
+# ----- M5 red: stale count in the provenance table -----
+backup codified-sjas.md
+sed -i -E 's/[0-9]+ gaps,/999 gaps,/' codified-sjas.md
+expect_fail "M5" run_m5 "999 gaps"
+restore codified-sjas.md
+
 # ----- M6: report-only — just ensure it runs -----
-FAIL=0; . ./audit-m.sh; run_m6 >/tmp/audit-tests-out.txt 2>&1
-if grep -q 'M6:' /tmp/audit-tests-out.txt; then
+FAIL=0; . ./audit-m.sh; run_m6 >"$TMP/audit-tests-out.txt" 2>&1
+if grep -q 'M6:' "$TMP/audit-tests-out.txt"; then
   ok "M6 report emitted"
 else
   bad "M6 produced no report"
 fi
 
 # ----- M7 / M8: advisory — ensure they run -----
-FAIL=0; . ./audit-m.sh; run_m7 >/tmp/audit-tests-out.txt 2>&1
+FAIL=0; . ./audit-m.sh; run_m7 >"$TMP/audit-tests-out.txt" 2>&1
 ok "M7 ran (advisory)"
-FAIL=0; . ./audit-m.sh; AMENDED_AFTER=2026-08-28 run_m8 >/tmp/audit-tests-out.txt 2>&1
-if grep -q 'M8:' /tmp/audit-tests-out.txt; then
+FAIL=0; . ./audit-m.sh; AMENDED_AFTER=2026-08-28 run_m8 >"$TMP/audit-tests-out.txt" 2>&1
+if grep -q 'M8:' "$TMP/audit-tests-out.txt"; then
   ok "M8 report emitted"
 else
   bad "M8 produced no report"

@@ -12,12 +12,12 @@ two constructs **share a name** and are not the same thing.
 
 ---
 
-## 1. The two branches, and why there are exactly two
+## 1. The two original branches
 
 `Willard1993-TR` p. 2 derives the architecture from a theorem it attributes to
 Solovay: no consistent system can have **both** a cut-permitting apparatus
-**and** Addition-totality and still prove its own consistency. That leaves two
-directions of retreat, and the corpus is the exploration of both:
+**and** Addition-totality and still prove its own consistency. These are the two historical responses. For the precise Hilbert hypotheses
+and the limits of this summary see the codified statement, §2.4.
 
 | Branch | Retreat | Origin | Mature form |
 | --- | --- | --- | --- |

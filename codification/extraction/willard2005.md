@@ -100,9 +100,9 @@ pp. 30–32).
 ### 3.3 `N_D(A,Ψ)` (§6 Remark-adjacent, p. 37)
 
 The generalization of `NS^{k,m}_D(A)` where an arbitrary sentence `Ψ` is the
-added Group-0 axiom. **Σ\*₁/Π\*₁ asymmetry**: Theorem 6 makes `N_D(A,Υ(k,m))`
-inconsistent for a valid **Σ\*₁** `Ψ`, but when `Ψ` is a valid **Π\*₁**
-sentence, Theorem 5 generalizes and `N_D(A,Ψ)` is *always* consistent (p. 37).
+added Group-0 axiom. Theorem 6 concerns Υ(k,m) under its specific assumptions.
+For true Π*₁ Ψ, p. 37 asserts an extension of Theorem 5 conditional on
+truth of all Π*₁ theorems of A in the standard model.
 
 ### 3.4 Auxiliary / cited systems
 
@@ -382,11 +382,9 @@ pilot record stands. Findings worth carrying forward:
   universal set of all sentences, then `Tab-ℜ-List` deduction will have a
   deductive-efficiency essentially equivalent to that of a **Hilbert-style
   proof**." That is the structural reason the `ℜ` and `Z` dials behave alike.
-- **A sharp `Σ*₁`/`Π*₁` dichotomy on adding a valid sentence as an axiom**
-  (p. 37): with `N_D(A,Ψ)` the analogue of `NS^{k,m}_D(A)` that adds `Ψ` to
-  Group-zero, "there is no analog of this inconsistency when `Ψ` is a logically
-  valid `Π*₁` sentence… `N_D(A,Ψ)` is always consistent". **The ancestor of
-  `Willard2011` Lemma 6.1.**
+- The contrast on p. 37 between the Υ family and a true Π*₁ addition
+  retains the standard-model condition on A’s Π*₁ theorems. See §3.3.
+
 - The **unlimited-bounded-quantifier property** (p. 37) is a named side-condition
   Willard says carries the result's strength.
 - **Remark 7 identifies the unlocated ASL-2005 companion TR's content**: on

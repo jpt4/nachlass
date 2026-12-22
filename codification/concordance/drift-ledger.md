@@ -19,11 +19,11 @@ back.
 
 **Reading order.** Entries are in the order they were written, not in numeric
 order: D1, D7–D14, D2–D6, D15–D48, D51, D49, D1-supplement, D50, D53–D57,
-D70–D85. Two consequences a reader should not have to reconstruct (finding
+D70–D86. Two consequences a reader should not have to reconstruct (finding
 F-L5, stated 2026-09-05):
 
 - **Ids 52 and 58–69 were never issued.** Their absence is a deliberate gap in
-  the numbering, not a misfiled or deleted entry. Every other id from D1 to D85
+  the numbering, not a misfiled or deleted entry. Every other id from D1 to D86
   is present exactly once.
 - **`D1-supplement`** is a distinct entry, not a second D1. It corroborates
   D1's Solovay dating from `Willard2016` and is filed next to the entries it
@@ -561,21 +561,20 @@ result.
 - Status: **resolved** — presentational, not substantive. Recorded so a reader
   comparing papers does not mistake it for a divergence.
 
-## D24 — The admission condition on the base system has three names
+## D24 — Input hypotheses and the fixed base
 
-| Source | Statement |
+The comparison is tabulated in [§6.1](../codified-sjas.md) alongside
+the 2016 and 2020 formulations (**D55**).
+
+| Source | Requirement |
 | --- | --- |
-| `Willard2001` p. 12 | `A` is **Regularly Consistent** iff `Prf_A(x,y)` has a Δ⁻₀ encoding **and** the Group-2 axioms (7) are **valid in the Standard Model** for every Π⁻₁ sentence `Φ` |
-| `Willard2005` | `A` is **Π\*₁-true** |
-| `Willard2011` | the base `B^ξ` is a Σ^ξ₁-complete set true in Standard-M |
+| `Willard2001` p. 12 | Regular consistency of A includes a Δ⁻₀ encoding of the proof predicate and validity of (7) for each Π⁻₁ sentence. |
+| `Willard2005` Def. 1 | A’s Π*₁ theorems are true in the standard model. |
+| `Willard2011` Def. 3.4, p. 9 | The configuration’s fixed base B^ξ has true axioms and is Σ^ξ₁ complete. Its proof method and coding are separate components of ξ. |
 
-- These are not the same predicate. 2001's condition is a conjunction that
-  carries an **encoding requirement** (Δ⁻₀ `Prf_A`) alongside the semantic one;
-  2005's and 2011's are purely semantic, with the encoding requirement carried
-  separately (2011 by the generic configuration's `g` component).
-- Note also that "regularly consistent" names a **soundness** condition, not a
-  consistency condition — the word is misleading in isolation.
-- Status: open — C13 must state one admission condition and tabulate the rest.
+The last condition combines truth with a requirement about what B^ξ can
+prove. The role of B^ξ differs from the input A to a preservation map.
+Status: resolved 2026-12-22 (§6.1).
 
 ## D25 — The coding-density constant, apparently 6 / 5 / 6-over-5 / 32
 
@@ -587,13 +586,10 @@ result.
 | `Willard2005` Eq. (20) | `U-Height(p) < (1/5)Log₂ p` |
 | `Willard2011` | "Conventional Tableaux Encoding Requirement": Gödel number `≥ 32^J` |
 
-- **These do not conflict.** One scheme: a byte is six bits, of which five are
-  base-32 payload and one is a tag. 2001 counts **bits per byte** (6, base 64);
-  2005 and 2011 count **payload bits per byte** (5, base 32); 1993's exponent
-  `6/5` is exactly the ratio of the two.
-- Status: **resolved on sight**. Recorded because a naive collation produces
-  four incompatible-looking requirements; obligation O33 requires the codified
-  statement to state the bits/payload distinction once, explicitly.
+- The 2001 byte format distinguishes six stored bits from five digit bits.
+  The TR conversion exponent, 2005 U-Height and 2011 count of function
+  symbols measure different things. Numerical agreement alone does not
+  transfer a proof bound. Status: resolved 2026-12-22 in §6.6 (O33).
 
 ## D26 — Where the size threshold lives: object language versus metatheory
 
@@ -772,13 +768,11 @@ result.
 | `Willard2004` | **ℜ** — which *intermediate theorems* a `Tab-ℜ-List` proof may use |
 | `Willard2020` §7 | **Z** — which *LEM instances* are admitted as logical axioms |
 
-- Both report the same shape of answer — a `Π*₁`-level positive and a `Π*₂`
-  negative — but they are not the same dial, and 2020 does not say so.
-- **This sharpens the open conjecture.** On 2004's dial the `Π*₁ ∪ Σ*₁` case is
-  affirmative but only **`sketch`** (Theorem 3, at Level(1); gap G35 accepts
-  that status as permanent); on 2020's dial the `Π*₁` case is
-  **conjectured**. So `Willard2020`'s conjecture is precisely the claim that
-  2004's proved positive result **transfers from the `ℜ` dial to the `Z` dial**.
+- `Willard2004` Theorem 3, PDF pp. 8–9, sketches the positive
+  Π*₁ ∪ Σ*₁ intermediate case. `Willard2020` PDF p. 19 asserts survival at
+  Δ*₀ and failure from Π*₂ up, while conjecturing survival at Π*₁.
+  The open case is not a theorem transferring 2004 proofs.
+
 - Status: **resolved 2026-09-05** — discharged at §8.1, which states the prohibition on merging the `ℜ` and `Z` dials and gives the reason (C16 R6 walk, dispositioned `resolved` 2026-09-01; the ledger was never written back). Prior status: open — appended to gap G22 and obligation O46.
 
 ## D35 — the Non-Growth condition itself varies
@@ -903,21 +897,18 @@ result.
   rather than letting each paper's apparatus appear ad hoc.
 - Status: open (C13).
 
-## D41 — coding compression is load-bearing on the tableaux side and merely clarifying on the Hilbert side
+## D41 — minimum code growth versus efficient compression
 
 | Source | Statement |
 | --- | --- |
-| `Willard2001` p. 28, `Willard2020` §5 | density is what makes the positive tableaux engine work; without it Case 11 and Lemma 4.2 fail |
+| `Willard2001` p. 28, `Willard2020` §5 | Case 11 needs a lower bound on bits added per step |
 | `Willard2006a` p. 15 | "Our results also generalize in various forms for **non-compressed encodings**, where `C_i` has an `O(i)` bit-length instead… uncompressed encodings are inherently unnatural" |
 | `Willard2006a` p. 37 | "All our theorems have analogs under such uncompressed encoding methods, but they are **substantially more meaningful** when one uses efficiently compressed encodings" |
 
-- So D6/O30's thesis — that coding density is a hypothesis rather than a
-  convenience — holds for the **tableaux** results but is explicitly disclaimed
-  for `Willard2006a`'s **Hilbert** results, where compression affects
-  significance rather than validity.
-- Record the distinction; a codified statement that makes density universally
-  load-bearing would misstate the Hilbert side.
-- Status: open (C13).
+- `Willard2005` p. 40 expressly claims validity under uncompressed
+  encodings too. Case 11 needs enough bits, not a short encoding as such.
+  Check the individual inequalities under any change of numbering.
+- Status: resolved 2026-12-22 in §6.6 (O51).
 
 ## D42 — `Willard2020`'s `Xtab` is TR 93-10's "tableaux proof with cuts", verbatim
 
@@ -1128,24 +1119,17 @@ Appendix A of `Willard2001` as subsequent explorations.
 | `Willard2016` §5 | `Δ^ANC₀`, `Π^ANC_n`, `Σ^ANC_n` — over the Additive-Naming-Convention language |
 | `Willard2016` §5 | `Δ^Q₀`, `Π^Q_n`, `Σ^Q_n` — over `L^Q`, with every `C_J` replaced by `E_{J−1}` |
 
-- Every one of these is "the bounded formulas of *this* language". **Two**
-  relations between them are stated anywhere in the corpus, both by
-  `Willard2009`: p. 20 says the starred classes are "roughly analogous" to the
-  R-superscripted ones **except that they contain no multiplication function
-  symbol** (drift D33), and **footnote 3 on p. 13** says "the `Δ^R₀` class of
-  formulae is **broader than** `Δ⁻₀`" — so `Willard2001`/`Willard2002c`'s
-  minus-superscript class is a proper subclass of `Willard2009`'s. Every other
-  pair is unrelated in print.
-- **Count reconciled 2026-09-05.** The heading read "ten" and the table listed
-  six families, omitting the minus-superscript row although the bullet above
-  depends on it. Both are now **seven**, matching `../codified-sjas.md` §3.3's
-  table row for row — the two are the same enumeration and are now checkable
-  against each other (finding F-L3).
+- This table indexes seven families. Also distinguish the simulated-real
+  extension in `Willard2005-TAB` p. 13. `Willard2009` compares the R class
+  with the starred and minus classes (p. 20 and footnote 3 on p. 13).
+  `Willard2006b` p. 9 directly defines Π⁻₁ by excluding Addition and Double
+  from Π*₁. In `Willard2009` Remark 2 (p. 15), Theorem 4 survives allowing
+  Addition alongside Max in the bounds. See §3.3 of the synthesis.
+
 - `Willard2016`'s two are the most constrained: a formula lies in `Δ^Q₀` **iff**
   it is built by the `C_J → E_{J−1}` substitution, which is what guarantees
   every primary term in it is an *observable*.
-- The codified statement needs one canonical class notation with a translation
-  table, not ten. Status: open (C13).
+- Status: resolved 2026-12-22 in §3.3 with the variant restrictions retained.
 
 ## D53 — `Root(x, y)` rounds two different ways
 
@@ -1192,32 +1176,18 @@ Appendix A of `Willard2001` as subsequent explorations.
 | `Willard2016` Definition 5.2 (p. 18) | `I(•)` is Consistency Preserving iff `I(β)` is consistent **whenever the union of β with the Groups 0 and 1 axiom schemas is consistent** |
 | `Willard2005` Definition 1 (p. 11) | `ℑ(•)` is Consistency Preserving iff `ℑ(A)` is consistent **whenever `A`'s `Π*₁` theorems are valid in the standard model** |
 
-- The 2020 hypothesis is **semantic** (β is true in ℕ); the 2016 hypothesis is
-  **syntactic and weaker in one direction, stronger in another** (β together
-  with the target system's own base groups is consistent). Neither implies the
-  other: a β true in ℕ may be inconsistent with Group-1 if the two disagree,
-  and a β consistent with Groups 0–1 need not be true in ℕ.
-- **The third, and the count, corrected 2026-09-05.** The heading read "two" and
-  this analysis covered only 2020 and 2016, although the table has carried
-  `Willard2005` Definition 1 throughout. 2005's is the **weakest hypothesis** of
-  the three — only `A`'s `Π*₁` theorems need be true, not the whole theory — and
-  therefore the **strongest** property of the map: 2020-preservation follows
-  from 2005-preservation, not the reverse, while 2016's is incomparable with
-  both. `../codified-sjas.md` §6.1 tabulates all three with that direction
-  stated, and was correct while this entry was not.
+- Under fixed language and sound deduction the 2020 premise implies the
+  2005 premise. Thus for the same map a guarantee on the latter domain
+  covers the former. If Groups 0–1 share the standard model with β, their
+  union with β is consistent too. There is no blanket ordering of the three
+  maps without comparing their languages, interpretations and groups.
+
 - This matters because `Willard2016` Example 5.3's headline consequence — "**if
   PA is consistent then ISCE(PA+) is self-justifying**" — is read off the 2016
   definition, while `Willard2020` Theorem 4.4's `IS_Tab` result is read off the
   2020 one. Stating both as "consistency preserving" without qualification
   makes them look like instances of one theorem schema when they are not.
-- **Amended 2026-08-28**: there are **three**, not two. `Willard2005`'s is
-  weaker than `Willard2020`'s (only `A`'s `Π*₁` theorems need be true in ℕ, not
-  all of `A`) and incomparable with `Willard2016`'s. All three are called
-  "Consistency Preserving" and all three are the hypothesis of a headline
-  theorem — `Willard2005` Theorems 3 and 5, `Willard2016` Theorem 6.7,
-  `Willard2020` Theorems 4.4 and 4.5.
-- Status: **resolved 2026-09-05** — discharged at §6.1, which tabulates all three hypotheses with sources and the direction of the only available comparison (C16 R6 walk, dispositioned `resolved` 2026-09-01; the ledger was never written back). Prior status: open (C13); the codified statement must name the three hypotheses
-  separately and never write the phrase unqualified.
+- Status: resolved 2026-12-22 in §6.1. The comparison is conditional on shared conventions.
 
 ## D56 — four names for the branch that is allowed to stay open
 
@@ -1361,7 +1331,7 @@ deleted so both inbound links resolve.
   ISREF-style `x−1` size reflection, so the *intended* apparatus link is the
   same, but the printed predicates differ.
 - Action: keep both printings; never silently rewrite 1998 into 2001’s form.
-- Status: open (C13 must choose a canonical TangPred or record the delta).
+- Status: resolved 2026-12-22 in §4.3, with both printings.
 
 ## D80 — `Willard1998` Root uses ceiling; `Willard2001` uses floor
 
@@ -1374,7 +1344,7 @@ deleted so both inbound links resolve.
   lists seven (Bit recoverable from Count).
 - Action: treat as presentational / early-vs-journal polishing unless a proof
   is found that depends on ceiling vs floor.
-- Status: open (note at C13; low urgency).
+- Status: resolved 2026-12-22 in §§3.2 and 4.3.
 
 ## D81 — `SemPrf^K`'s bound is strict in 2000 and non-strict in 2007
 
@@ -1409,12 +1379,14 @@ reader should not have to reconstruct why.)*
 | `Willard2001` p. 45 — **Hájek–Pudlák** convention | `ω₀(x) = 2x`; `ω_{i+1}(0) = 0`, `ω_{i+1}(x) = 2^{ω_i(⌈Log₂(x+1)⌉−1)}` | `ω₁(x) ≈ x²` |
 | `Willard2001` p. 45 — **Wilkie–Paris** convention, written `ϖ` | `ϖ₀(x) = x`; `ϖ_{i+1}(x) = x^{ϖ_i(⌈Log₂(x+1)⌉−1)}` | `ϖ₁(x) = x^{⌈Log₂(x+1)⌉−1} ≈ x^{Log x}` |
 | `Willard2007-APAL` §4 (printed p. 18) | "Let `ω₁(x)` denote the usual function operator that maps the integer `x` onto the quantity **`x^{Log(x)}`**"; `ω₁^K` is `K` iterations | `ω₁(x) = x^{Log x}` |
-| `Willard2020-LFCS` (printed p. 16) | `ω₀(x) = x²`; `ω_{j+1}(x) = 2^{ω_j(2·Log₂(x+1))}` | `ω₁(x) ≥ x^x` |
+| `Willard2020-LFCS` (printed p. 283, PDF p. 16) | `ω₀(x) = x²`; `ω_{j+1}(x) = 2^{ω_j(2·Log₂(x+1))}` | printed claim `ω₁(x) ≥ x^x` fails at 63 |
 
-**The collision, precisely.** Two papers use the letter `ω₁` for different
-functions: `Willard2007-APAL`'s is `x^{Log x}` (quasi-polynomial),
-`Willard2020-LFCS`'s is at least `x^x` (exponential). They are not within a
-constant of each other, and neither paper cites the other's use.
+**Check of the printed claim, 2026-12-22.** The LFCS recurrence gives
+`ω₁(63) = 2^((2·6)^2) = 2^144`, while `63^63 > 32^63 = 2^315`.
+This uses an exact logarithm. The LFCS expression grows as
+`2^Θ((log x)^2)`, as does the APAL expression, although the functions
+differ. The claimed lower bound cannot justify an exponential versus
+quasi-polynomial contrast. See §7.3.
 
 **The concordance the collision hides.** `Willard2007-APAL`'s `ω₁` is not a new
 function: it is the **Wilkie–Paris `ϖ₁`** that `Willard2001` p. 45 already
@@ -1526,3 +1498,12 @@ different notations" — which is how the letters came to drift.
 - Status: resolved 2026-10-28 — discharged at
   [`../codified-sjas.md`](../codified-sjas.md) §7.3, which states the defect,
   the repair and the `sketch` the theorem rests on.
+
+
+## D86 — Division at zero
+
+`Willard1993-TR` printed p. 3 sets x/0 to 0. `Willard2005` p. 4 sets x/0
+to x. The functions disagree already at x = 1. Both conventions obey
+the same non-growth bound, so that bound alone cannot identify a language.
+
+Status: resolved 2026-12-22 in §3.2. Both conventions retained.

@@ -204,20 +204,14 @@ run_r_f() {
   [ "$bad" = "0" ] && echo "  R-F: $n repository paths cited, all resolving"
 }
 
-#   R-G  (informational) obligations the Codification dispositioned toward the
-#        Refinement, and whether the Refinement actually cites them. `carried`
-#        means "deferred to Refinement", but the register has no fourth status
-#        and uses it for plain absence from `codified-sjas.md` too, so the two
-#        are indistinguishable in the register itself. Three genuine deferrals
-#        -- O17, O31, O90 -- sat unnoticed in this bucket for three days and
-#        were found by hand. This check makes the bucket visible on every run.
-#        Informational, not a gate: the uncited remainder is gap G40, a
-#        Codification completeness item, not a Refinement defect.
+#   R-G  Report any G40 omissions and whether the Refinement cites them.
+#        The register distinguishes these from intentional deferrals.
+
 run_r_g() {
   local ids id cited=0 uncited=0 list=""
   ids=$(grep -o '^| O[0-9]\+ |.*absent:[^|]*G40[^|]*|' "$OBL" \
         | sed 's/^| \(O[0-9]*\) |.*/\1/' | sort -u -V)
-  [ -n "$ids" ] || { echo "  R-G (informational): no obligations dispositioned toward the Refinement"; return; }
+  [ -n "$ids" ] || { echo "  R-G (informational): no G40 omissions recorded"; return; }
   for id in $ids; do
     if grep -qw -- "$id" $(r_docs) "$REF/VERIFICATION.md" 2>/dev/null; then
       cited=$((cited + 1))

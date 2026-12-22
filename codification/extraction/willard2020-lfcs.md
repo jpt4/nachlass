@@ -49,8 +49,12 @@ identity-operator properties.
 
 ```
 ω₀(x) = x²          ω_{j+1}(x) = 2^{ω_j(2·Log₂(x+1))}
-⟹  ω_{j+1}(x) > ω_j(x)   and   ω₁(x) ≥ x^x
+Printed claim (second inequality fails):  ω_{j+1}(x) > ω_j(x)   and   ω₁(x) ≥ x^x
 ```
+
+**Editorial check, 2026-12-22.** On PDF p. 16 (printed 283), substituting
+x = 63 yields ω₁(63) = 2^144, less than 63^63. The image confirms the
+printing, not the implication. See D82. Theorem 3 remains stated-only.
 
 Since `L*` admits no function symbol growing as fast as multiplication, the
 `ω_j` are not primitives; a `Δ*₀` formula `ψ_j(x,y)` capturing

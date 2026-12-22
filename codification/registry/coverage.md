@@ -98,6 +98,7 @@ item is missing from any extraction record**. It did find nine `Willard2011`
 items that existed only inside combined inventory rows and had no `results.md`
 row; those are now added. The sweep must be case-insensitive because hazard H1
 turns "D EFINITION" into all-caps `DEFINITION`.
-The four `unrecorded` rows are C4-C6 items extracted before this registry
-existed; their ranges are not reconstructible and are **not** to be guessed.
-Recorded as gap **G25**.
+The four early rows originally lacked page ranges. G25 records the recovery
+and G29 the subsequent completion of the technical report. The table above
+records the original extraction work. The [December review](../review/2026-12-22.md)
+lists the pages independently checked in that pass.

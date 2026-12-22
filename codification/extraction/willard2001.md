@@ -352,9 +352,10 @@ proof-compression hypothesis (76) ⟹ α cannot prove the **Second Uniform**
 Reflection Principle (77) for all Δ⁻₀ `φ`. Footnote 15 warns (76) can fail for
 unusual tableaux systems.
 
-**Remark 3.6 states the margin**: Theorem 7.2 implies no consistent axiom system
-can prove Theorem 3.5's Eq. (15) with the superscript `y − 1` replaced by `y`.
-**`y−1` is attainable and `y` is not.** Obligation **O32**.
+**Remark 3.6** contrasts the superscripts y−1 and y in (15).
+For the negative claim use Theorem 7.2 with its stated hypotheses above,
+including soundness and completeness relative to α. It concerns proving
+the entire Π⁻₁ scheme. Obligation **O32**.
 
 ### 3.8 The arithmetization (Appendices B–D)
 
@@ -497,7 +498,7 @@ Anchors are this witness's printed pages. Proof status vocabulary per charter:
 | Remark 3.3 | 13 | Converse for `Σ⁻₁`/`Δ⁻₀` sentences: valid in `M_i` ⟹ valid in Standard Model | stated-only |
 | Theorem 3.4 | 13 | `ISREF(•)` is consistency-preserving | full |
 | Theorem 3.5 | 14 | Given Eq. (13) `∀y Size(y) < y−1`, `ISREF(A)` proves its `TangPred` reflection principle for every prenex\* `Ψ` | full |
-| Remark 3.6 | 15 | Theorem 7.2 forbids Eq. (15) with `y−1` strengthened to `y` — the margin is exactly one | cited |
+| Remark 3.6 | 15 | Comparison of (15) at y−1 with the scheme at y under Theorem 7.2’s hypotheses | cited |
 | Remark 3.7 | 15 | Even Group-3 weakened to "I cannot produce a Hilbert proof of 0=1" is inconsistent if Successor is total (Pudlák/Solovay) | cited |
 | Remark 3.8 | 15 | Defines `ISTR(A)` (Bitwise-Or total, Eq. 16); its analogues of Thms 3.4/3.5 are proved in **[43]**; finite-set reading | cited |
 | Lemma 4.1 | 17 | `VALUE(c_K) < √y` for any tableaux proof `y` from `IS(A)` or `IS^λ(A)` | full |
@@ -518,7 +519,7 @@ Anchors are this witness's printed pages. Proof status vocabulary per charter:
 | Corollary 6.2 | 35 | The same, with a **semantic tableaux** proof (via Gentzen cut-elimination) | full |
 | Remark 6.3 | 35 | **Uniform** Tangibility Reflection Principle Eq. (60); systems `ISREF^U(A)`, `IS^{λU}(A)` support it; consistency proofs omitted | stated-only |
 | Lemma 7.1 | 37 | For α-sound and α-complete `D`: (A) syntactic and (B) semantic closure under modus ponens | full |
-| Theorem 7.2 | 38 | No consistent α with Δ⁻₀ `Prf^D_α` proving PAX's Π⁻₁ theorems can prove the Canonical Reflection Principle for every Π⁻₁ sentence | full |
+| Theorem 7.2 | 38 | For D α-sound and α-complete, no consistent α with Δ⁻₀ `Prf^D_α` proving PAX's Π⁻₁ theorems can prove the Canonical Reflection Principle for every Π⁻₁ sentence | full |
 | Theorem 7.3 | 40 | `XIS^λ(PAX)` is inconsistent **for all** `λ` | full |
 | Theorem 7.4 | 41 | A Multiplication-total α satisfying compression hypothesis (76) cannot prove the Second Uniform Reflection Principle (77) for all Δ⁻₀ `φ` | sketch |
 | Theorem A.1 | 44 | Hilbert–Bernays generalised: α proving PAX's Π⁻₁ theorems with `Der` satisfying the three derivability conditions cannot prove `¬Der(⌜0=1⌝)` | stated-only (footnote 16 argues identity with Hilbert–Bernays) |

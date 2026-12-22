@@ -10,6 +10,8 @@ The [synthesis proposal](prose/sjas_synthesis.txt) motivates two projects.
    [matrix](codification/concordance/result-matrix.md), [variants](codification/concordance/axes.md)
    and [unresolved questions](codification/registry/gaps.md). Each result has
    a [source and proof status](codification/registry/results.md).
+   The [correctness review](codification/review/2026-12-22.md) identifies
+   corrected claims and the pages checked.
 2. **[Refinement](refinement/ADR-0002-refinement-charter.md)** develops a
    presentation that can depart from Willard. Start with the [refined statement](refinement/refined-sjas.md),
    [Lawvere treatment](refinement/lawvere-sjas.md) and [verification record](refinement/VERIFICATION.md).

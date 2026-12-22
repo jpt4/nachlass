@@ -1,5 +1,48 @@
 # Nachlass Log
 
+## 2026-10-14 - Statement audit A11, Lemma 2.4 formation
+
+Corrected the paper's Lemma 2.4 to require `∅ ⊢ A :⁰ 1` explicitly.
+`closedTy A = true` checks free-variable scope and is not a formation proof;
+the existing kernel theorem `lemma24` already requires that derivation. The
+existing focused test checks this distinction with a closed non-type term.
+The warm-server `derivations` suite passed: 3 tests, 45 assertions, 0 failures,
+0 errors. No definitions or formal proofs changed; the ADR and audit now
+describe the paper's corrected premise.
+
+## 2026-10-14 - Statement audit A17, Proposition 4.10 witness
+
+The focused test first failed for the absent `id00_closed` and
+`prop410_witness`. Added a generated runtime derivation tree and formation
+tree for the closed identity `λ(x :₁ 0). x :¹ 0 ⊸ 0`; the kernel checks them
+through `dtCheck_sound` and `check_complete_lbl`. The latter yields an accepted
+label-safe F7 certificate `v`, and `prop410_witness` specializes `prop410` at
+`K = cnodes v`. The new namespace's warm-server check passed 1 test with
+3 assertions, 0 failures, 0 errors. No existing definitions changed.
+
+## 2026-10-14 - Statement audit A09, phantom premise witness
+
+The focused test first failed because `phok_safe` did not exist. Added the
+extractable constant safe-leaf family `safePhantoms` and proved `phok_safe :
+∀ J, PhOk J safePhantoms` in the kernel. The focused warm-server `rint` suite
+passed: 1 test, 63 assertions, 0 failures, 0 errors. For the intended theorem
+inputs, each accepted label-safe certificate from `check_complete_lbl` gives
+one entry of the `PhOk` family. The dependent recheck was still running when
+this item was committed. No existing definitions changed.
+
+## 2026-10-14 - Statement audit A03, Lemma 2.8
+
+Added `lemma28_print` in `section4b.clj`. A focused `test-formal` assertion
+first failed because the constant was absent. The theorem now connects the
+object-language reduction of `print (litAt v off)` to `codeTerm v` and proves
+that reading the canonical result yields exactly `v`, preserving its labels
+and internal-node count. It packages the existing `wr_print` and
+`codeTerm_of` kernel proofs. No definitions changed. The audit and ADR-0006
+statement index now record this exact canonical-literal scope.
+The warm-server focused `lcert.formal-test.section4b` run passed: 1 test,
+16 assertions, 0 failures, 0 errors. The dependent recheck was still running
+when this item was committed.
+
 ## 2026-09-06 - Constructive SJAS and the tableaux variants
 
 At the user's request, preserved the question about a constructive Willard-style
@@ -6375,3 +6418,1193 @@ Corrections #143–#149 in `refinement/VERIFICATION.md`. `audit.sh` green and
 `audit-tests.sh` 13/13. Made on `sjas-codification`, because `f6-p5`'s audit is
 red for an unrelated reason: `refinement/ADR-0008-extraction.md` cites
 `TUTORIAL.md` bare, since 4748f11. That file was not touched.
+## 2026-09-27 — Formalization in Ansatz (ADR-0006), F0–F3 so far
+
+Branch `adr-0006-formalization`; suite `code/lcert/bin/test-formal`.
+- **Kernel-checked:** usages and their laws; `Exp`, lifting and substitution;
+  skeletons, head steps, conversion, the rule table (`Tl`, `Rt`, `SkJ`);
+  Lemma 2.5 (skeletons are preserved by typing, substitution and steps);
+  carriers, coercion, the denotation `den` and the semantic types `V`;
+  `denT_stable`; Lemma 3.3's monotonicity (`V_mono`); Theorem 2 for `H`.
+- **Stated only:** Lemma 3.6, Theorem 1, Corollary 3.7.
+- **Deviations** are recorded in ADR-0006; two came from reviewers'
+  counterexamples (Codex: the `tBrs` skeleton; Grok: reflect at open types).
+- **Ansatz lessons** (the ones that cost hours): Type-valued definitions go
+  through a kernel-only `kdef` with explicit universe levels; recursors must
+  never be over-applied; large generated forms exceed the JVM method limit and
+  are split per constructor; folded definitions must be restated with
+  `have`/`change` before use; a `(peek)` tactic prints the goals, since errors
+  do not say which tactic failed.
+- **Agents.** Codex wrote the congruence generator and the lift algebra; Grok
+  the coercion lemmas; a Claude subagent Lemma 2.5. Each was reviewed and
+  merged here. A Claude subagent is now on the substitution lemmas (3.1, 3.3).
+
+## 2026-09-30 — RecSyn case of the fundamental lemma (Lemma 3.6)
+
+Branch `f3-recs`, namespace `lcert.formal.recsyn`. The case is `F_recS`.
+Both methods run once per constructor, in ω-scaled contexts, so by induction
+on the code (`recrec_inv`) every result is in `V(P)` at footprint 0
+(`recS_leaf`, `recS_node`); `V_mono` raises that to the context's footprint.
+`V(P[c/x])` is `V(P)` at `(⟦c⟧, η)` by `V_subst1`, and `c`'s hypothesis is
+`lblOk ⟦c⟧`.
+
+The motive instances are substitutions, not lifts. `subOK` and `envOf` for
+`sLeafI`, `sNodeI`, and `sAt 1 3` / `sAt 1 4` are the RecSyn analogues of
+`subOK_sSucc` and `envOf_sSucc`. `V_leafTy` and `V_nodeTy` read `V` back
+through those substitutions; `V_y1_val` and `V_y2_val` put the recursive
+results into `V(y1Ty P)` and `V(y2Ty P)` by transporting the carrier along
+`skel(yᵢTy P) = skel P` (`carTo`). The node method's context is those
+skeletons, so the induction hypothesis runs at the transported environment
+and `node_v_raw` moves the denotation back to the raw one `Code.rec` builds.
+
+Formation premises for `y1Ty P` and `y2Ty P` were not added to `rRecS`.
+`V_subst` needs the skeleton judgment of `P`, which `hP` already gives, and
+neither `EnvSat` nor `Sound` asks the entries to be formed.
+
+## 2026-09-30 — Lemma 3.6 assembled; Theorems 1–3 and Corollary 3.7
+
+Branch `adr-0006-formalization`.
+- **Cases.** RecN, CaseL, Bcons, ItR, the code constructors (with label
+  bounds), Reflect, H₁ and Inspect (`outer.clj`, the outer induction on the
+  budget); RecSyn by Grok (`recsyn.clj`). `lemma36.clj` assembles them by
+  induction on the derivation with motive `WFCtx D → Sound …`, and discharges
+  the outer hypothesis by induction on the budget at the token environment.
+- **Results.** Theorem 1, Corollary 3.7, Theorem 3 (first claim), and
+  `model.clj`'s `Lemma_3_6`/`Theorem_1`/`Corollary_3_7` exactly as stated,
+  all given the Conv case (`ConvCase`/`ConvAll`), which awaits Lemma 3.2.
+  Theorem 2 for H₁. Propositions 4.1 and 4.7 (`section4.clj`).
+- **Corrections found by the formalization** (ADR-0006, deviations): V of a
+  branch list read its elements at the label rather than its position, which
+  made Bcons unprovable; Syn and R values need labels below NL; Bcons,
+  RecSyn and Inspect need the formation of the types they add; CheckSpec
+  gives the decoded type's formation (H₁'s Lemma 2.4 needs it).
+- **Conversion.** Lemma 3.2 fails over plain `Cv`: a skeleton-typed β-step
+  with a branch list in argument position changes the denotation (kernel
+  counterexample). `Cv` now requires `nbr` of every element. Head steps are
+  proved (Codex, then Grok, branch `agent-a851…`); path congruence and F_conv
+  remain.
+- **Agents.** Codex ran out of credits mid-task; GPT-5.6 Sol (Cursor) hit its
+  usage limit; Grok 4.7 carried RecSyn, conversion and now F5 (branch
+  `f5-eval`). The machine rebooted once and lost every running process; the
+  durable logs are now under `code/lcert/test-runs/`.
+
+## 2026-10-01 — Propositions 4.2, 4.10 and 4.5 (branch f4-derivs)
+
+`section4b.clj`. Each statement is for an arbitrary checker, decoder and encoder.
+- **Proposition 4.2** (`prop42`). A certificate v of A — labels of v and of encTy A below NL, and chkf v (encTy A) = tt — gives Θ_{‖v‖} ⊢ (lit v, ⋆) :¹ □A. lit rebuilds v in preorder, one token per node. The Cv chain is print's ι-steps to the canonical code, δ to tt, and T(tt) ⇝ 1. The decoder is unused.
+- **Proposition 4.10** (`prop410`). The same for 0 ⊸ 0, under CheckSpec, gives Θ_{‖v‖} ⊢ λr. λe. H₁ r (lit v) c⊥ e ⋆ :¹ H°. neg c⊥ is ⌜0 ⊸ 0⌝ from E5 and the base code of 0.
+- **Proposition 4.5.** D3 (`prop45_d3`): □A ⊸ □□A at budget ‖w‖ for a certificate w of □A; the lambda discards its input and ⋆ carries that usage. Boxed contraction (`prop45_contraction`): □A ⊸ □A ⊗ □A at budget 2‖v‖, two copies of (lit v, ⋆) on disjoint token blocks (Lemma 2.1). The tensor is a usage-1 sigma, so both blocks survive.
+- **Load fixes.** `lit_scope` was one parenthesis short, so a fresh read never left that form. `getP_nil` and `setP_nil` are conversion.clj's constants (one kernel environment). The child-step packers are `step_child` / `step_child0`, because convcase.clj's `prove!` skips a constant named `step_pack` that already exists.
+- **Suite.** `bin/test-formal`: 42 tests, 792 assertions, 0 failures, 0 errors.
+
+## 2026-10-01 — Theorem 4, Corollary 5.1, Propositions 4.3, 4.4 (1), 4.10′
+
+- **Theorem 4 and Corollary 5.1** (`theorem4.clj`, Grok, merged b75beb1): eval
+  is adequate when the checker decodes a smaller derivation; ConvCase is
+  discharged (ff10b6e).
+- **Proposition 4.10′** (`prop410.clj`): `H` does not give `H₁`. A χ-model
+  (`chiF chkf N` accepts every pair whose second code exceeds N nodes) and a
+  transport `rt_tr` moving a derivation to any checker agreeing below a size
+  bound.
+- **Propositions 4.3 and 4.4 (1)** (`prop434.clj`). The size facts are split
+  as the user asked, each as weak as its use: `TokSize` (2f < ‖c‖) and
+  `TypeSize` (‖⌜A⌝‖ < ‖c‖) are hypotheses beside CheckSpec until F7's
+  concrete checker meets them (50c31ce).
+- **F5 infrastructure** (Grok, `f5-eval`): erasure as a relation, usage
+  skeletons, `E` on base skeletons, defaults related (merged 5db793e).
+
+## 2026-10-02 — 4.4 (2)(3), 4.11, 4.12 (1), 4.9 in part; suites by namespace; the warm server
+
+- **Propositions 4.4 (2), (3)** (00a1e80): no uniform D3, no uniform boxed
+  contraction. **4.11, 4.12 (1), 4.9 in part** (`section4c.clj`, Grok, branch
+  `f4-constructions`, merged fddbb69). 4.9's closed inhabitant for every depth
+  `k` was not built: `Hd.delta` fires only on canonical codes, so the paper's
+  proof needs nested `recSyn`/`caseLbl` with 100 branches per label, doubly
+  exponential in `k`.
+- **Kernel-name clashes** cost two 50-minute suite runs (`lenU_cons`,
+  `den_refl_none`): `bin/check-formal-names` now rejects them in seconds.
+- **Suites by namespace** (1a1ae02): one suite per formal namespace;
+  `bin/test-formal X Y` runs only those. The full run: 27 minutes.
+- **The warm server** (`bin/formal-server`, `bin/formal-check`). Ansatz's
+  persistent store (`init!` from a konserve store) is import-oriented (it
+  wants NDJSON parser state), and replaying our declarations would skip the
+  Clojure-side registrations (matchers, equation lemmas) of `a/defn` and
+  `a/inductive`; a long-lived JVM was simpler. First design: snapshot
+  Ansatz's atoms before each namespace, reload from the earliest changed one
+  — but load order puts siblings alphabetically, so an edit to `check.clj`
+  reloaded most of the formalization (11 minutes). Second design (bd1be02):
+  record each namespace's added constants; rebuild the environment from the
+  post-base env plus the unaffected namespaces' constants, carry over the Env
+  extensions (simp, matchers, attributes, instances), reload only the
+  dependents-closure of what changed. The fresh-JVM suite stays the check
+  before a push.
+- **F7** (the concrete checker): plan in ADR-0006 (dfe8fb7); decidable
+  equality of codes and expressions (`check.clj`). Codex wrote head-step,
+  skeleton-typing and derivation-tree checkers (`check_hd`, `check_skj`,
+  `check_dt`) and then ran out of credits; saved unverified on `f7-checker`.
+- **Agents.** Codex is out of credits again; Cursor (Grok) is out of usage
+  after 10 more F5 cases (let, eliminators, constructors, recN, recSyn, itR,
+  print, chk′). A Claude subagent continues F5 in Grok's still-loaded REPL.
+
+## 2026-10-02 — F7 derivation data and the first concrete checkers
+
+On the clean `f7-checker` worktree, implemented the first checker units of
+[ADR-0006's F7 plan](refinement/ADR-0006-formalization.md#f7-plan-the-concrete-checker).
+No existing kernel definition was changed.
+
+- `check_hd.clj`: `HdDT`, `hdCheck_sound`, all 18
+  `hdCheck_<rule>_sound` lemmas, and `stepCheck_sound`. The checker computes
+  substitution, checks the selected branch or both decoded δ codes, compares
+  both endpoints with `expEq`, and validates the complete path replacement.
+- `check_skj.clj`: `SkDT`, `skjCheck_sound` and all 40
+  `skjCheck_<rule>_sound` lemmas. Hidden skeletons are recorded in trees;
+  contexts are supplied and extended by each rule. This handles branch
+  lists, where `skOf` deliberately returns `none`, without altering `SkJ`.
+- `check_dt.clj`: ordinary derivation data for all 30 `Tl`, 28 `Rt` and
+  3 `Cv` rules, `DTJ` and `concl`; `StepDT` and `stepDTCheck_sound` reuse
+  the proved path checker. `concl` extracts a claim, including malformed
+  claims, and is not evidence that the claim is derivable. `Cv`/`Tl`/`Rt`
+  checking, derivation encoding/decoding and the final `CheckSpec`, `TokSize`
+  and `TypeSize` proofs remain open.
+
+**Validation.** Before loading each new unit, its positive statement failed
+because its constants were absent. The same computations passed after loading.
+Focused socket-REPL suites passed: head/path 4 tests / 64 assertions;
+skeleton 3 / 181; derivation data 2 / 73. These include every head and
+skeleton constructor, both δ outcomes, false code claims, absent branches,
+invalid paths, altered siblings, bad annotations and malformed premises.
+The initial dependency load and a premature socket require overlapped,
+causing a missing-`lemma24` elaboration error; the initializer then completed,
+and new units were loaded sequentially. Fresh-JVM replay is the authority.
+Codex ran out of credits before the full suite. Its sandbox mounted
+`.git/worktrees/f7` read-only, so it committed into a side store
+(`code/lcert/test-runs/f7-commits`, bundle `f7-checker.bundle`); the source
+edits also stayed in the worktree, and were committed from there as
+2626a30. Fresh-JVM check (`bin/test-formal check check-hd check-skj
+check-dt`): 9 tests, 320 assertions, 0 failures (22 min). Reviewed: no axioms; the
+soundness statements are `hdCheck … = true → Hd …`, `stepCheck … = true →
+Step …`, `skjCheck … = true → SkJ …`, each for an arbitrary `chkf`.
+
+## 2026-10-03 — F7 done: a concrete checker meets the trust base
+
+Branch `adr-0006-formalization`. All developed in the warm server
+(`bin/formal-check`), each namespace red first against a stub.
+- **`check_der.clj`** — `dtCheck chkf t J` checks a derivation tree against a
+  judgment; `dtCheck_sound` (every `chkf`, no hypothesis), 61 per-rule
+  lemmas over Codex's `check_hd`/`check_skj`/`check_dt`.
+- **The circularity.** CheckSpec wants derivations *at the checker itself*,
+  and δ-steps consult the checker. `prop410`'s `rt_tr` cannot break it (its
+  bound only exists, and it measures the second code). Instead
+  **`check_agree.clj`**: `dtCheck_agree`, a transport for tree *data* along
+  agreement on first codes below the tree's δ-bound.
+- **`check_spec.clj`** — `Check decD` by fuel recursion on the certificate,
+  restricted below it; `check_fix` (strong induction on fuel); CheckSpec,
+  TokSize, TypeSize as theorems, for every decoder. The size facts are
+  tested by the checker (deviation from Lemmas 2.6–2.7, recorded in ADR-0006).
+- **`certenc.clj`** — the certificate encoding and `decCert` (structural for
+  base types, fuel for the two tree types; the certificate records its
+  fuel), round trips for every type (~100 constructors, generated), and
+  `check_complete`.
+- **Ansatz lessons** (to memory): inside an induction, `have` + `rw` leaves
+  the next case in front (prove cases as separate lemmas); `rw` closes goals
+  by `rfl` as soon as the rest computes, so later rewrites need `try`;
+  combined `rw [a b c]` can fail where three `rw`s succeed; generated `have`
+  names must avoid rule field names (`hc`, `e2`); `cases` on an `Option` of
+  tuples trips the elaborator (use `Option.some.inj` and projections);
+  `exact` against a folded goal can mis-unify `congr`'s `f a` (state the
+  unfolded equality with `have` first).
+- **Agents.** Codex worked on Theorem 4′ (`theorem4e.clj`, `safety52.clj`)
+  and ran out of credits again; saved unverified on `f5-eval` (25e5a20).
+
+## 2026-10-04 — The runner, made explicit
+
+The user observed that programs inherit their budget from a runner, which can
+mint tokens outside λᶜᵉʳᵗ₀, and asked what an astronomical declared budget
+does operationally. The session logs held the provenance (2026-09-26: "From
+outside the language … `(lc/run n prog)`"; "the host is unbounded"; "if a
+program could mint tokens …"), but no document stated it. Now
+`R4-metatheory.md` §1.1a and the draft's §2.6 do:
+- the runner fixes `n` before typing, may mint and materialize lazily, and
+  may restage between runs, but never grows `n` during a run (the
+  consistency induction needs `reflect`'s descent at a fixed budget);
+- **the effective budget is the tokens a program names** (Lemma 2.3, Theorem
+  3's refinement), so an astronomical `n` changes nothing operationally;
+- so the uniform-cost results (Theorem 4.6, Propositions 4.3–4.4) bound
+  *program size*: a program composing certificates of every `B` up to size
+  `N` has size at least `N`, whatever `n` is. This corrects my answer of
+  earlier the same night, which said a large `n` made those results
+  practically vacuous;
+- the implementation builds `Θₙ` eagerly (length-`n` usage vectors), so it
+  cannot run an astronomical `n` until `Θₙ` is symbolic.
+
+## 2026-10-04 — The two-tape machine model, reviewed adversarially
+
+The user likened the token discipline to a bounded automaton; I elaborated a
+two-tape reading (free `Syn`, bounded notarized `R`), attacked it, and
+repaired it to "unary resource declaration (E3) is the operative fact". The
+user predicted an imperative implementation of self-justification and asked
+for an adversarial review by Opus 5.5 at X-High effort (headless `claude -p`,
+read-only). Record: [review and brief](../docs/log/2026-10-04-two-tape-model-review.md).
+
+**What the review established** (I checked the central points):
+- **The repair is misidentified.** Unary declaration carries no weight: the
+  kernel-checked `Theorem_1` holds for every checker satisfying `CheckSpec`,
+  whose only size clause is `m < ‖c‖`; F7's own certificate format writes `m`
+  as one leaf and meets the inequality by padding. With E4, the decoded
+  term's free tokens are already fewer than the certificate's nodes, so
+  descent survives binary budgets. Willard's compression corresponds to a
+  *compressed program* (violating E4), not a binary budget. R4 (around line
+  1014) and the draft (§6–7, "must still declare the budget entry by entry")
+  make the same misattribution; to be corrected.
+- **Retracted claims:** boxed contraction needs `μ(A)`, not `2μ(A)`
+  (`λp. (p, (lit_v, ⋆))`); `reflect` is not a simulation with overhead;
+  "Willard has one bounded tape" conflates growth restriction with
+  possession; the Pudlák mapping fails for source reasons (Willard uses
+  Pudlák for G2 over Q-extensions, not finite consistency) and target reasons
+  (λᶜᵉʳᵗ₀'s finite consistency is Prop 4.9, token-free).
+- **The prediction fails as a test of self-justification.** Theorem 5.2 is
+  "well-typed programs don't go wrong" and holds identically without `H`; a
+  machine with the predicted properties runs identically with `H` deleted.
+  Self-justification has no runtime signature; it lives in the verifier's
+  acceptance set (a typing rule that mentions its own verifier).
+- **Defensible core:** a program spends only tokens it names, and a certified
+  program is written inside its certificate, so running a certificate leaves
+  strictly fewer spendable tokens than holding it cost — affine naming plus a
+  stored program (Hofmann non-size-increase on `R`).
+- **Defects found:** F7's `certenc` encodes every Nat as the leaf `sl n`,
+  but `V(Syn)`/`V(R)` require labels below NL = 100 (`skel.clj` `lblOk`), so
+  accepted certificates with budget, fuel or Nat fields ≥ 100 cannot be held
+  as `R` values (confirmed). `eval.clj`'s function default returns one shared
+  phantom token on every call (unreachable in typed programs).
+- **Open obligations it surfaced:** token distinctness and the bound on
+  intermediate states under `evalᴱ` are unproved (R4 §5); falsifiers that can
+  actually fail: strip `reflect`'s runtime check and fuzz; check distinctness
+  at every intermediate state; adversarial search for `Check(c, c⊥) = tt`.
+
+**Amendment, same night (the user's rebuttal).** The review's verdicts
+above overreach in four places, and the corresponding retractions are
+withdrawn:
+- *"Tokens don't bound computation"* was too broad. Trusted execution of a
+  program held as data needs its certificate held, so tokens bound the
+  **size of trusted code**. What they do not bound is the **work** that code
+  does: a certificate of N nodes can certify a program that runs System-T
+  computations of any length at no further token cost.
+- *Linear vs affine* is no objection: affine is weaker, and an upper bound on
+  held certificate nodes survives it.
+- *"Two tapes"* read as **two memory arenas** (free `Syn`/ordinary data;
+  a capacity-bounded affine arena of certificates) is accurate — it is the
+  draft's §2.0 table.
+- *"Program text, not runtime storage"* is a false contrast: program text is
+  storage. Under §1.1a, the bounded arena's capacity is provisioned through
+  the text (each named token is a cell), so held certificate nodes ≤ named
+  tokens ≤ text size.
+- *The lower bounds:* that one figure was misread does not remove the
+  concept. In arena terms: boxed contraction needs μ(A) **fresh** cells
+  (2μ(A) occupied in all); D2 needs μ(B) fresh cells, and — Theorem 4.6's
+  real content — a uniform transformation cannot rely on recycling its
+  inputs' cells (the phantom model gives inputs with none); D3's figure
+  depends on the encoding (E3).
+- *No universal executor* holds in arena form: no fixed program can
+  trustfully run every certified program, because it holds at most its own
+  arena's worth of certificate. This is distinct from the free arena's
+  impossibility (no total interpreter of its own codes, by the diagonal).
+What stands from the review: the unary-declaration explanation of descent
+(false: E4 plus a checked inequality suffice, as F7 shows); the Willard
+one-arena and Pudlák mappings; and that self-justification has no runtime
+signature (a machine with these arenas runs identically without `H`).
+
+**Second amendment: `H` does have a runtime signature.** The user observed
+that whether a program is run at all is runtime behaviour, and `H`/`H₁`
+decide it for programs that use them. That withdraws the review's D4 ("a
+machine with these properties runs identically with `H` deleted") and my
+"deleting `H` changes which programs run, never what any of them do". There
+are two senses of "deleting `H`":
+- *Keep the checker* (Proposition 4.10′'s setting: `chk′` still denotes the
+  same `Check`). Then programs accepted in both systems do run identically,
+  and the difference is run versus reject.
+- *Delete it from the system, its own checker included* — the self-referential
+  reading, since `Check` is the system's own verifier. Then `Check` rejects
+  every derivation that uses `H`, and even an `H`-free program accepted in
+  both systems can behave differently, by inspecting or reflecting such a
+  certificate. Example: `inspect_Nat r ⌜Nat⌝ (x e. reflect_Nat x e) (x e. 0)`,
+  given a certificate `r` of `inspect_Nat r′ c⊥ (y e′. abort_Nat (H y e′)) (y e′. 5)`,
+  returns 5 with `H` and 0 without.
+So a machine's trust in its own consistency is observable at run time, in
+which held programs it will execute and how `inspect` branches.
+
+## 2026-10-05 — Encodings within the label set
+
+The adversarial review (2026-10-04) found that F7's certificates wrote
+numbers as single leaves `sl n`, putting labels ≥ 100 into accepted
+certificates no program could hold (`V(R)` asks `lblOk`); `encE`'s
+pseudo-type `tBrs` also used label 100. The user asked for every label below
+100 "regardless of whether parametrized labels are introduced". Branch
+`adr-0006-label-bound` (from `f5-finish`, the F5 work merged with the main
+line):
+- `tBrs` takes label 11 (`:isType`, unused by the expression encoding);
+  numbers in certificates are unary (`encNat`).
+- `enclabels.clj` and `certenc.clj` prove the bound for every limit
+  `nb ≥ 97` (the encoding labels), generated from the encoders' own clauses
+  and constructor tables; `check_complete_lbl` yields an `lblOk` certificate.
+- Red first (the REPL showed both encodings out of range), green in the
+  warm server: 19 suites, 591 assertions (f5f8693).
+- On the way: the label count (97 + 3 user labels = NL = 100) has no recorded
+  rationale; every `caseLbl` carries one branch per label.
+
+## 2026-10-05 — F6 (P5) at the meta level: PA, the hypotheses, Proposition 5
+
+The user chose to formalize P5 at the meta level now, with S1–S3 and the
+internal versions of R4's Proposition 6.1 and Lemma 6.4 as named hypotheses.
+Each needs a rigorous informal justification: exacting paper proofs, and
+citations checked where possible. Phase 2 proves them with Mathlib and
+Foundation. Plan in ADR-0006 ("F6 plan").
+- **`pa.clj` (F6.1):** H_PA as a deep embedding, its semantics in ℕ, and
+  soundness, so `pa_consistent`. §6.4's step 4 is proved, not assumed. DN is
+  sound by stability (decidable atoms, →, ⊥, ∀), so no classical axiom.
+- **`P5-hypotheses.md` (F6.6):** exact statements, sources and paper proofs.
+  - S1: Saitou–Noguchi's mechanized G2 (Lean, Theorem 2.18), checked.
+  - S2: Open Logic's Σ₁-completeness of Q, checked.
+  - S3: van den Berg–van Slooten, *Arithmetical conservation results*,
+    Theorem 4.13 (Kohlenbach): E-PA^ω + QF-AC is conservative over PA,
+    checked; with Avigad–Feferman §3.1 on why full extensionality needs
+    Luckhardt's elimination.
+  - The classical sources (Gödel, Hilbert–Bernays, Löb, Feferman 1960,
+    Troelstra 1973, Kohlenbach 2008) were not accessible and are marked
+    unverified.
+  - Int-6.1 and Int-6.4 get paper proofs built on the standard
+    arithmetization of primitive recursion in IΣ₁. The naturalness of the
+    presentations (D1–D3; Feferman 1960) is named as the one thing the
+    formal anchors cannot fix.
+- **`p5.clj` (F6.5):** Proposition 5 and Proposition 4.8 at the concrete
+  checker, from the named hypotheses. The application step for 4.8 —
+  weakening T2's `H°` inhabitant and the two formations into `Θₙ` — holds
+  for every checker.
+- **F6.4's route:** an instance of Theorem 4.6's generic R-interpretation
+  model, with `reflect` always returning its default.
+- **Review gate:** the user wants an ultrareview (`/code-review ultra`,
+  user-triggered) once the branch is in an appropriate state.
+
+**Correction, same day (the user's).** I wrote that PA is "proved
+consistent". That is wrong as stated: only a relative consistency proof is
+possible. `pa_consistent` is a theorem of the formal metatheory (Lean 4's
+type theory, as the Ansatz kernel implements it, using only Init). It shows
+Con(PA) *if* that metatheory is consistent. The proof — a truth predicate,
+and induction on derivations for statements mentioning it — needs roughly
+ACA's strength, beyond PA's (G2). The same holds of every consistency result
+here, T1 included: "self-justification with no hypotheses" means none beyond
+the metatheory. ADR-0006's trust base now lists the metatheory explicitly.
+`pa.clj`, `selfjust.clj`, `P5-hypotheses.md` and the suite docstrings are
+corrected.
+
+## 2026-10-06 — Artemov's explicit provability, against λᶜᵉʳᵗ₀
+
+The user asked for an assessment of a ChatGPT conversation on the
+computational reading of the HBL conditions (Artemov's m(s,t), c(t); LP's
+`·`, `!`, lifting) and a critical comparison with λᶜᵉʳᵗ₀. Record:
+[assessment](../docs/log/2026-10-06-artemov-lp-and-lambda-cert.md).
+- **The conversation assessed the wrong system.** It read `jpt4/proflog`'s
+  Willard tableau code, not λᶜᵉʳᵗ, which it could not access. Its
+  "no typed proofs, no proof application" verdict does not apply to
+  λᶜᵉʳᵗ₀.
+- **Artemov 2001 checked:** the m, c functions behind D2 and D3, and the key
+  observation that explicit reflection Proof(n, F) → F is provable for each
+  n, while implicit reflection is not.
+- **The comparison.** λᶜᵉʳᵗ₀'s H° is explicit reflection at ⊥, but stated
+  *internally and uniformly* over held certificates. LP's x:⊥ → ⊥ is only
+  schematic. LP can afford free `·` and `!` because nothing internal
+  quantifies over proofs. λᶜᵉʳᵗ₀ prices certificate composition and
+  quotation (Theorem 4.6, Props 4.3–4.5) instead. Arithmetically, H° at
+  budget n is the bounded fact BF₀(n), which is LP's per-instance content.
+  The "missing ingredient" is uniform, fixed-budget D2 and D3 on held
+  certificates, not the application operation.
+
+## 2026-10-06 — Artemov and λᶜᵉʳᵗ₀, in detail: correctness, novelty, computational meaning
+
+The user set aside the shared conversation's assessment of proflog, and asked
+for a detailed comparison of Artemov's computational interpretation of
+provability with λᶜᵉʳᵗ₀. The aim: to establish that λᶜᵉʳᵗ₀ is correct and
+novel, and that it gives self-justification a computational meaning. The
+[assessment](../docs/log/2026-10-06-artemov-lp-and-lambda-cert.md) was
+rewritten. Artemov 2019 (held in `works-citing-dew/`) was read in full;
+Artemov 2001, Alt–Artemov 2001, Artemov 2024, Gadsby 2025 and Kavvos 2020 in
+part.
+- **H°'s derivation is explicit reflection.** Its inhabitant is
+  λr e. reflect₀ r e. By Artemov's criterion it is the non-contentual
+  selector, LP's t:⊥ → ⊥. The contentual argument is the metatheory's model
+  (T1). That is Willard's Definition 3.4, but not "proves its own
+  consistency" in Hilbert's sense. The papers' wording must say so.
+- **The arithmetical ceiling** (Ignjatović; Gadsby, Proposition 4.1).
+  Selector-provable consistency is exactly relative consistency. H° is a
+  constant selector for the series {BF₀(n)}.
+- **The computational boundary is Kavvos's Ω.** Eval plus intensional
+  fixed points inhabits ⊥. reflect descends in budget (Lemma 2.7), so a
+  certificate cannot be held by the program it certifies. Recommended: a
+  formal "no certified Ω" theorem.
+- **Novelty.** Every ingredient has prior art: LP, λ∞, λ□, GLA, quantified
+  LP, Artemov's selector proofs. What appears new is their combination: an
+  arithmetizing calculus with a derivable *quantified* explicit reflection
+  over affine, token-paid certificates, in which D2 and D3 are priced.
+- **R5** (the secondary-literature pass, pending since 2026-09) is now
+  load-bearing for novelty.
+
+## 2026-10-06 — Theorem 4.6, Lemma 4.6a, Corollaries 4.6′/4.6″; F7 refutes Enc46
+
+Branch `f4-theorem46` (worktree `.claude/worktrees/t46`). Design note:
+[`docs-theorem46-design.md`](docs-theorem46-design.md); record in ADR-0006
+(deviations and statement index).
+
+- The phantom model is the standard model over an R-interpretation
+  (`rint.clj`). One generated proof of the fundamental lemma (`ri_*`) covers
+  both models: `lemma46a` is Lemma 4.6a, and `lemma36_via_ri` is the
+  standard Lemma 3.6.
+- Theorem 4.6 (`thm46`, `thm46_types`) takes its encoding fact as an
+  explicit hypothesis, `Enc46`. Large certificates are a hypothesis too,
+  since CheckSpec gives soundness and not completeness. E1 is used only to
+  pass from types to codes.
+- Corollaries 4.6′ and 4.6″ are proved exactly: a term exists at Θₖ iff
+  k ≥ μ(B) (resp. μ(□A)). The upper bounds above μ come from ⋆ absorbing the
+  extra tokens, a step the paper does not argue. "No budget serves every A
+  and B" is `d2_no_uniform`.
+- Finding: F7's checker reads a certificate's padding only through its
+  size, so padding is free (`check_pad`). Large certificates of any one
+  type therefore refute Enc46 at `Check decCert` (`enc46_F7`). Theorem
+  4.6's hypotheses are contradictory there at every budget beyond a
+  constant (`thm46_F7_vacuous`).
+  - So Theorem 4.6 is not established for F7's checker. Whether it holds
+    there is open. It needs another argument, or a certificate format whose
+    size facts are derived from the encoding rather than tested.
+
+## 2026-10-06 — F7's canonical certificate format; Theorem 4.6 at F7's checker
+
+Branch `f7-enc46` (from `f4-theorem46`, worktree `.claude/worktrees/t46`).
+Design note: [`docs-f7-enc46-design.md`](docs-f7-enc46-design.md); record
+in ADR-0006 (F7 section, deviations, statement index).
+
+- **The gap.** F7's padded format let an accepted certificate carry any
+  code, another certificate included, at no cost in its own nodes
+  (`enc46f7.clj`), so Theorem 4.6's encoding fact Enc46 failed there. The
+  padding was not the only free position: the decoder never read the root
+  label, some children, a chain's last tail, or more fuel than needed, and a
+  δ-record stored its raw codes verbatim (a δ-step on a literal certificate
+  put the certificate inside the derivation tree).
+- **The format** (`certcanon.clj`): `sn 96 ⌜(F, m, t, A, T₁, T₂)⌝ (sl 0)`,
+  fuel `F` fixed by the trees, raw codes as literal terms
+  (`encC c = ⌜codeTerm c⌝`, certenc.clj), and a decoder that keeps a
+  decoding only if the code re-encodes to itself (`decCert_canon`). Label 96
+  is on the root only (`nlb 96` for every encoder; F7's E6).
+- **The size facts follow from the encoding** (`encsize.clj`, E3/E4:
+  `tok_encE`, `cnodes_encNat`, `code_enc_gt`; `dtB_le`), so completeness needs
+  no padding (`check_complete`, `check_complete_lbl`, labels below 100). The
+  checker still tests them (check_spec.clj unchanged), redundantly:
+  `budget_canon`, `toksize_canon`, `typesize_canon` derive them from
+  canonicity alone.
+- **Theorem 4.6 at F7** (`thm46f7.clj`): no accepted code nests inside
+  another (`check_nest_free`), so Enc46 holds at `Check decCert` for every
+  measure (`enc46_canon`). Then `thm46_F7`, `thm46_types_F7`, and the
+  corollaries `cor46_prime_F7`, `cor46_prime_iff_F7`, `cor46_dprime_F7`,
+  `cor46_dprime_iff_F7`, `d3_gap_F7` — with the paper's hypotheses only.
+  LargeCert is discharged by taking the constant measure k + 1 (Enc46 holds
+  for every measure), not by completeness: the paper's `(λy. g) N̄` would
+  need weakening of derivation trees. ⌜□A⌝ ≠ ⌜A⌝, closedness and the type
+  codes' labels are derived.
+- **Finding.** The result depends on the encoding (a reserved root label,
+  canonicity, literal raw codes): Theorem 4.6 holds at F7's checker because
+  of how F7 encodes certificates, and failed at its first encoding. It is
+  stronger than the paper's case 3 needs (no nesting at all).
+- **Kept:** the padded format as `encCertPad`/`decCertPad`/`check_complete_pad`,
+  and `enc46f7.clj` restated at `Check decCertPad` (`thm46_F7_vacuous` is now
+  a theorem about the historical format).
+- **Kernel cost.** Checking `cnodes (encDT v) = 1 + (‖f₁‖ + …)` by rfl is
+  exponential in the chain's length under the kernel's Nat reduction (a
+  ten-field constructor did not finish in 20 minutes). Node counts are now
+  built one node at a time (`cn_sn_eq`, `le_cn_b`/`le_cn_u`); a stuck REPL
+  load was aborted without losing state by setting the reducer's
+  `*whnf-fuel*` root to an empty atom.
+- **Axioms.** The new theorems reach only Lean Init's propext,
+  Classical.choice and Quot.sound, as `self_justification` already does.
+- **Process.** The deliverable-0 fresh suite of `f4-theorem46` ran from this
+  worktree while these edits were made; namespaces load lazily, so it died
+  at enc46f7 after 6 h 55 min ("Unknown constant: decCertPad"), having
+  kernel-checked everything before it, its assertions not yet run. Lesson
+  (also in memory): run verification suites from a separate clean
+  worktree.
+
+## 2026-10-07 — Theorem 5.2 proved (branch f5-theorem52)
+
+Continued from cfeecb6 (reflection with the smaller-budget hypothesis). The
+machine had rebooted; one warm server (port 5711) took 2 h 22 min to load,
+because other JVMs shared the CPUs (`er_rt` alone 20 min, `er_len` and
+`adeqE_step` longer).
+- The five uncommitted files of the last session were kept: `s52assembly`
+  (constant dispatch and the context-extension formation lemmas; proved) and
+  the `s52erased` stub, which became the real induction.
+- **Design.** The case lemmas were stated once at `chkf dec encTy cap
+  erasing`. One generator (`rec-term`, s52assembly) builds the minor
+  premises of `Tl.rec`, `Rt.rec` and `Er.rec` from per-rule-family functions
+  that differ only by a mode (flag, premise judgment, environment
+  restriction). evalₙ's environments ignore usages, so its motives quantify
+  over an arbitrary usage vector (only its length is read, by the variable
+  case); evalᴱₙ restricts along `SubU` exactly as theorem4e.
+- **The one real obstacle: `Tl.zBcons` records no formation of its motive
+  `P`** (`Rt.rBcons` does). S's head-of-list clause substitutes a label into
+  `P`, which needs `P` formed, and evalₙ does evaluate type-level arguments
+  (App₀, Pair₀), whose derivations may contain branch lists. Changing the
+  judgment was out of the question (check_dt, derivations, the checker). The
+  type-level induction instead carries `Reg G A` — A is a formed type, or a
+  branch-list type whose motive is formed — and passes it down rule by rule
+  (`s52reg.clj`, 15 small lemmas on skeleton typing). It holds at every root
+  of use, since a type-level argument's type is formed by `hA`. No existing
+  definition was changed.
+- Everything then checked at the first full run, after two typos: a local
+  name `h` clashing with a constructor field (`cases` introduces fields named
+  `h`; use unlikely local names), and `subst` eliminating the other variable
+  than expected (use `Eq.mpr`/`congrArg` instead).
+- Statement and the unproved remainder: `ADR-0006` statement index. In short,
+  `theorem52`, `theorem52e`, `theorem52_both`, `theorem52_concrete` give an
+  `Ok`/`OkE` trace, for every type (the base-type restriction is unused);
+  `Ev` is not proved deterministic, so "the evaluation never enters
+  abort, H₁ or H" is "a safe trace exists".
+- Process: `bin/formal-check` run in the foreground and killed by a client
+  timeout leaves the server evaluating, with the output lost to a closed
+  socket; run it detached into a file under `test-runs/` and wait for the
+  summary line.
+
+## 2026-10-07 — F6.4: the default model, Lemma 6.4 and Corollary 6.5 at the meta level (branch f6-4-default-model)
+
+- **Done, first run:** `code/lcert/formal/lcert/formal/dflt64.clj` (suite
+  `dflt64`, 25 assertions): `riDflt` (print identity, `riPf ≡ false`, laws
+  discharged), `riDflt_phcons` (Corollary 3.7 at every size, from
+  `phcons_of_spec`), `lemma64`, `lemma64_theta`, `cor65_dflt`, and both at
+  `Check decCert` with no hypotheses (`lemma64_concrete`, `cor65_concrete`).
+- **The route needed one observation.** `lemma36_gen` already gives Lemma 3.6
+  at every interpretation, but through `outer_all_ri`, an induction on the
+  budget. Only `refl_pf_ri` and `h1_core_ri` read `OuterIH_ri`, and both are in
+  the phantom-free branch. At `riPf ≡ false` that branch is empty, so the two
+  cases (`F_refl_dfl`, `F_h1_dfl`) are proved without `hout`, and
+  `lemma64_step` — `lemma36_step_ri` with exactly those two case terms
+  replaced, built from its private `case-terms` by string replacement — has no
+  outer hypothesis. No definition was changed; the failure criterion did not
+  trigger.
+- **What replaces the induction** is Corollary 3.7 at every size (BF₀, BF₁).
+  Its proof here (`cor37_*`) is the standard Lemma 3.6, which does induct on
+  budgets; in Int-6.4 BF₀/BF₁ are PA's closed bounded facts (Lemma 6.3), so
+  there is no circularity. This is the sentence P5-hypotheses.md §5 now
+  records.
+- **Corollary 6.5 is stated for `lblOk c`** (`IsSyn`), the `Syn` clause of
+  `V`: the argument of the `Π ω` clause must lie in `V₀(Syn)`. R4's `Con_λ` is
+  the `IsSyn` form; p5.clj's anchor `aL` quantifies over all codes (stronger),
+  recorded in P5-hypotheses.md §5. Not a gap in P5: `cor37_refutation` is
+  the all-codes statement.
+- **Negatives:** `dflt_differs_std_reflect` (reflect at `Nat`, accepted
+  certificate decoding to `succ zero`: standard model 1, default model 0;
+  hypotheses shown satisfiable), `riDflt_ne_std`, and PhCons failing for the
+  accept-all checker at `riDflt`.
+- Process: the warm server took ~3 h to load at the lowest priority under the
+  cgroup; edits to a new namespace then recheck in about a minute
+  (`echo "(lcert.formal-server/recheck!)" | nc -N localhost PORT`).
+
+## 2026-10-07 — Theorem 5.2, universal form (t52u, branch `f5-theorem52-universal`)
+
+Design note: `docs-theorem52-universal.md` (audit of the nondeterminism of Ev/EvE,
+route, definition changes). ADR-0006 deviation closed.
+
+- **Audit first.** Ev is deterministic except for (i) the tag of `eBnil` (a free
+  choice; harmful only through `apBnil`, whose result `rdflt s` depends on the
+  tag: an arrow default is a closure that aborts) and (ii) in `EvE`, the
+  erasure `e2` of a reflected program. Reflect (Ok/No/None), inspect and
+  ite/elimB are pairwise disjoint given the premises; defaults are functions of
+  the skeleton. So "determinism of Ev" is false and not the bridge; "Ok is
+  determined up to tags" is.
+- **Route (b).** The existential `theorem52` gives a reference Ok run;
+  `detOk` (s52det) shows every Ev run of a tag-equal source is Ok with a
+  tag-equal value. Considered and rejected: (a), re-proving S for arbitrary
+  runs, which needs a universal S and new copies of S's structure lemmas
+  (substitution, lift, conversion) — the existing proof is ~3500 lines of
+  dependent denotation reasoning, none reusable.
+- **Tag-equality needs the nested recursor.** `RV` has `clos [rho (List RV)]`;
+  `flV` (every bnil tag → `Sk.unit`) is `RV.rec` with `RV.rec_1` for lists.
+  `cases`/`induction` on `RV` produce a term the kernel rejects (they use the
+  nested recursor with the wrong arity), so inversions are explicit `RV.rec`
+  terms (`rv-elim-term`), with constructor discrimination through a
+  constructor-index projection and `Nat.beq` literals.
+- **Inversion by a function, not by `cases`.** `InvAll n src v` (recursion on
+  the source) states what a derivation consists of; `ev_inv` is one induction
+  (4–9 min); the clauses are generated from the constructor tables (the
+  tables are read from the source files, as safety52 does). `constructor` and
+  `exT` unfold the folded definition; `exact` of an explicit term does not.
+- **Case lemmas generated from the Ok table.** 41 per evaluator; the
+  single-alternative term rules by one generator (premises in order: apply the
+  IH, learn data equalities by `subst`, keep similarity facts for opaque
+  values), ite/elim/inspect/reflect by "wrong-alternative" refutations, the
+  nine application/iteration/recSyn/itR rules by hand. First run: 22 generic
+  rules ×2 + eVar passed at once; the failures were all in my naming (a local
+  `h` shadowing a field, `exT` on a Prop witness → `exP`, `none_ne_some` is
+  `False`, not the goal).
+- **Two definition changes**, both forced (ADR deviation): `apBnil` removed from
+  Ok/OkE; `OkE.eReflOk` gains `hB : isBaseTy D = true`. Each required a full
+  recheck of the 25 dependent namespaces (~80 min, 124 tests, 0 failures).
+- **evalE needs a budget induction with S at base types.** Two erasures of one
+  decoded program can differ; at a base type S pins the value
+  (`s52_base_unique`), so the induction hypothesis `UE_E` carries S there, and
+  `s52_base_sim` moves S along tag-equality.
+- Results: `theorem52_all`, `theorem52e_all`, `theorem52_all_concrete`.
+  Suites `s52sim`, `s52inv`, `s52det`, `s52univ`: has? for every theorem plus
+  negatives (an Ev/EvE run of `abort ⋆` is not Ok; two bnil tags both give Ok
+  runs of a typed program; `Ok.apBnil` no longer exists).
+
+
+## 2026-10-08 — Proposition 4.9: complete depth-zero fragment; general case open
+
+- Read the inherited design (`9d54259`) and recovered the uncommitted
+  depth-zero implementation. Reused the existing single server on 5799.
+  Kernel-checked and committed `prop49_0` and `prop49_0_concrete` (`25ea8dd`):
+  a closed budget-0 inhabitant of the actual bounded consistency type.
+- Added the kernel-recursive bound `p49dl`, the general type `P49`,
+  substitution and head-step lemmas, and all-depth formation (`cd4958c`).
+  `prop49_zero` is the existential depth-zero instance of that family.
+- **Fallback, not completion of the general theorem.** The remaining
+  code-context/telescope substitution bridge and typed Split/peel
+  combinators are described precisely in
+  [the design note, status and stopping point](docs-prop49-design.md#9-status).
+  Neither k = 1 nor general k is claimed. No existing rule or definition
+  changed; no code from the f63 dtgen namespace was copied.
+- Warm checks: p49zero 9 assertions, p49depth 10 assertions, no failures.
+  p49depth was run red before its theorem implementations and green after.
+  Fresh scoped verification passed after stopping the server:
+  `bin/test-formal p49zero p49depth` ran 2 tests with 19 assertions,
+  **0 failures, 0 errors**, exit status 0 (49:21.04, maximum RSS 1330104 KB;
+  `code/lcert/test-runs/p49-fresh.log`, finished 2026-10-08T20:36:32Z).
+  The resumed session verified unchanged formal sources and reran
+  `bin/check-formal-names` successfully. Full suite remains reserved for
+  the supervising thread. The all-deliverables-proved sentinel
+  `p49c.done` is not written because the general theorem remains open.
+
+## 2026-10-12 — Proposition 4.9, all depths
+
+The fuel-recursive witness `t49` and both generic and concrete statements
+`prop49`/`prop49_concrete` are kernel checked for every `k : Nat`. The proof
+keeps depth and hole identifiers separate in the leaf continuation, uses
+`p49pot` to decrease across leaf and node branches, and applies the two live
+child witnesses in the node case. The cold `p49all` suite in branch
+`f4-prop49` passed 1 test with 8 assertions, 0 failures and 0 errors
+(`code/lcert/test-runs/p49-all-v21-20261012.log`). This supersedes the
+2026-10-08 fallback status; no proof rule or checker definition changed.
+
+## 2026-10-12 — ADR-0006 final integration and after-action report
+
+Merged the F6.3 translation branch into the final branch after the all-depth
+Proposition 4.9 merge. The merged statement index now records `pa_lcert`,
+`pa_refutation`, `pa_consistent_via_lcert`, `prop49`, and `prop49_concrete` at
+their actual scope. `bin/check-formal-names` passed after the merge.
+
+Corrected R4's attribution of strict budget descent: `Theorem_1` assumes the
+size clause `m < ‖c‖` through `CheckSpec`; E3 is a sufficient derivation for
+the paper's full-judgment encoding, while E4 charges for the decoded
+program's free token occurrences. A binary budget alone does not compress
+that program. Corrected the Artemov comparison to distinguish the padded
+format's proved `Enc46` counterexample from the current canonical format's
+proved D2/D3 prices (`thm46_F7`, `thm46_types_F7`, `cor46_prime_F7`,
+`cor46_dprime_F7`). The canonical checker enforces tight certificates.
+
+The ADR after-action report evaluates F1–F7 and the original success/failure
+criteria. Proposition 4.9 is proved at every depth, Theorem 5.2 covers every
+run up to the irrelevant `bnil` tag, and the F6.3 and F6.4 results are
+metatheorems. PA and λᶜᵉʳᵗ₀ consistency remain relative to the Ansatz
+metatheory. Phase 2, S1–S3, Int-6.1, Int-6.4, the abstract `EPAw` predicate,
+and the remaining stated scope limits are explicit. Fresh full-suite
+verification follows in `code/lcert/test-runs/final-suite-*`; this entry does
+not claim its result in advance.
+
+## 2026-10-13 — ADR-0006 ultrareview nits
+
+Audited the kernel-name scanner against the formal sources' declaration
+macros, direct installers, and literal-name helper calls. Expanded its
+recognition of those forms, with red/green duplicate-name fixtures in
+`bin/test-check-formal-names` and a clean scan of the real formal tree. The
+survey found no cross-file installed-name clashes; apparent generator
+prefixes and type arguments are not installed constants. Renamed the private
+`check_spec` conjunction helper to avoid shadowing `clojure.core/conj`, and
+made `bin/formal-check` explain a missing warm-server test summary; its mock
+server regression was red before the change and green after it.
+
+Confirmed both `cor46` substitutions were identities: `D2T` contains no
+`k`, and the affected statement already refers to `kk`; replacing `v` with
+itself leaves `D2L` unchanged. Removed the substitutions. Warm recheck of
+the changed namespaces and dependents passed 5 tests and 130 assertions
+with 0 failures and 0 errors. The two affected elaborated theorem statements
+matched their before-edit snapshots byte for byte.
+
+On `review/base`, extended `review-tools/surface.clj` to elide theorem proofs
+installed through local macros, nested forms, and `eval` constructions. Its
+focused regression was red before the fix and green afterward. A projection
+of all 156 formal `.clj` files passed `readcheck`; each original form count
+equaled projected forms plus `‹lemma` markers, and the proof-arity check
+found no retained tactic bodies.
+
+The detached full `bin/test-formal` run in
+`code/lcert/test-runs/nits-suite-20261013T082851Z.log` passed: 187 tests,
+3940 assertions, **0 failures, 0 errors** (2:40:32, maximum RSS 2538244 KB).
+These checks are relative to the Ansatz kernel and its Lean Init trust base;
+they are not an absolute consistency claim.
+
+## 2026-10-13 — ADR-0006 paper-statement audit
+
+Reviewed every numbered R4-metatheory statement and the §0 and §7 claims
+against the formal constants, recording kernel-elaborated types, premise
+satisfiability and focused-suite assertions in
+[`docs-statement-audit.md`](docs-statement-audit.md). Corrected the ADR
+statement index to give each numbered claim a separate status and removed
+stale F7 and erased-evaluator progress rows. The audit separates exact
+statements from semantic analogues, conditional arithmetic theorems, and
+missing claims. It treats Proposition 4.10′ as an exact statement despite a
+different proof construction, and separates Proposition 4.12(2)'s proved
+certificate bound from part (1)'s unformalized size measurements.
+
+The phase-1 checklist records the concrete fixes needed for exchange,
+renaming, print, finite-support universal closure, certificate-growth
+claims, and the typed parser. The E-PA^ω/PA internalizations of §6 remain
+phase 2. The trust review records that Ansatz accepts its bundled Lean Init
+export without rechecking it; formal declarations are kernel checked on
+initial installation. These consistency results remain relative to that
+kernel, Init export and metatheory.
+
+The §7 historical claims received a separate pass. Its six `lcert.verified`
+facts are outside `test-formal`; the implementation-code-to-`CT` measure
+bridge remains test evidence. `dtCheck_agree` is conditional on `AgreeF` for
+two formal checker functions and does not identify the historical pair of
+independent implementation checkers. Both bridges are listed in the audit.
+Proposition 4.10's construction also remains conditional on a selected
+accepted certificate of the closed identity at `0 ⊸ 0`; a named witness and
+fixed-budget specialization are phase-1 work.
+
+## 2026-10-14 — Audit follow-up
+
+Corrected the ADR after-action F5 row: `theorem4`/`Theorem_4` prove
+Theorem 4, while `theorem4e` is the erased-evaluator Theorem 4′.
+
+## 2026-10-14 — Statement audit completed
+
+Printed the remaining formal and six historical §7 kernel types through the
+external warm Ansatz server, then inventoried its 29,306 declarations. Its
+three axioms were `Classical.choice`, `Quot.sound`, and `propext`; each
+sampled headline theorem's transitive declaration closure reaches all three.
+The audit records the exact open statement gaps and phase-2 internalizations.
+Implementation extraction and historical implementation bridges are now
+assigned to ADR-0008, including the reference-encoding size measurements.
+No formal source was changed; no suite was run for this documentation pass.
+See [`docs-statement-audit.md`](docs-statement-audit.md).
+
+## 2026-10-14 — ADR-0008: extract the λᶜᵉʳᵗ₀ trusted core
+
+Accepted [`ADR-0008-extraction.md`](refinement/ADR-0008-extraction.md) on
+`adr-0006-complete` for implementation by `x8` on `adr-0008-extraction`.
+The current `lc/run` evaluates after hand-written typing without checking a
+certificate, and the reference encoding differs from F7. The decision makes
+F7 the one encoding, requires extraction of every acceptance and evaluation
+decision, and gates execution on the caller's type and budget and the decoded
+term. It also requires kernel-checked F7 size measurements and explicit
+resolution of the statement audit's paper/formal gaps. The `p2-strength`
+abstract-machine proposal is deferred to ADR-0009, derived from the extracted
+evaluator. No implementation or formal proof was changed in this task.
+
+## 2026-10-14 — ADR-0008: the typer must eventually be formalized
+The user decided to keep the certificate-producing typer hand-written and untrusted for ADR-0008, but requires that it eventually be formalized: a type-inference function proved sound against `Check` and then extracted. This is recorded in ADR-0008 as a required follow-up ADR, not an option. (Claude, from the session's discussion of typer false positives: within ADR-0008 a wrong typer output can only be rejected; it cannot run.)
+
+## 2026-10-14 — A13: select both certificate minima
+
+Proved `least_cert_nat`, the raw accepted-code minimum `muRaw`, and the
+label-safe runtime minimum `muCert` through the Ansatz kernel at F7. The
+concrete Proposition 4.3 and D3 gap use `muRaw`; the D2/D3 exact budget
+iff statements use `muCert`. Corrected R4's per-instance budget notation to
+`μ_L` where a literal `R` value needs labels in `L`, and recorded the
+distinct hypotheses in ADR-0006 and the statement audit. Focused warm check:
+3 tests, 39 assertions, 0 failures, 0 errors. Next: A10.
+
+## 2026-10-14 — A10: accepted beta-redex witness
+
+Used the existing derivation-tree generator once to propose the fixed
+`sh4_cn 0` tree, then kept that tree literal in `prop411cert.clj` so a
+shared-generator edit would not reload the PA proof family. `dtCheck_sound`
+and `check_complete` kernel-check typing and acceptance. The first attempt
+changed `dtgen.clj`; its warm recheck ran out of heap while rebuilding
+`patransport`. Restoring that generator and rechecking the isolated witness
+succeeded: 2 tests, 105 assertions, 0 failures, 0 errors. A10's size bounds
+remain open.
+
+## 2026-10-14 — A10: normal literal certificate lower bound
+
+`cert_term_size` derives from F7's generated exact `cert_nodes` equation
+that a certificate strictly exceeds its recorded term encoding. Combining
+it with `code_enc_gt` and `prop411_nodes` yields
+`prop411_literal_lower`: any F7 certificate recording the normal literal
+has at least `2^n − 1` internal nodes. Focused warm check: 3 tests, 107
+assertions, 0 failures, 0 errors. The quadratic upper bound for `c_n`
+remains open.
+
+## 2026-10-14 — A10: accepted sharing-chain certificates at every depth
+
+Defined the recursive derivation tree `sh4_open_tree` and its closed wrapper
+`sh4_cn_tree`. A generated table of constructor equations for F7's `dtCheck`
+let Ansatz check the recursive tree by induction, including its usage split.
+`prop411_family_cert` now obtains an accepted certificate for every `c_n`.
+The helper theorem `sh4_open_tree_succ` is checked by reduction. Focused warm
+check: 4 tests, 111 assertions, 0 failures, 0 errors. The quadratic bound
+on these certificates remains the open part of A10.
+
+## 2026-10-15 — A10: name the accepted F7 sharing-chain certificate
+
+The focused `test-formal` test failed first because `sh4_cn_cert` and
+`prop411_explicit_cert` were absent (2 failures, 0 errors). `sh4_cn_cert n`
+now applies F7's canonical `encCert` to the checked sharing-chain derivation;
+`prop411_explicit_cert` proves that `Check decCert` accepts exactly this code
+at every n. The warm kernel checked the theorem, and the focused section4c
+suite passed: 5 tests, 113 assertions, 0 failures, 0 errors. A10 still needs
+an explicit quadratic node bound for these certificates.
+
+## 2026-10-15 — A10: F7 derivation-tree node equations
+
+The new section4c test first failed for seven absent encoding-size constants.
+`prop411poly.clj` now generates the equations for fBase, rVar, rConst, rLam,
+rApp, rSleaf and rSnode from F7's constructor and encoder tables; Ansatz
+kernel-checks every generated proof. The focused suite passed: 6 tests,
+120 assertions, 0 failures, 0 errors. These equations are prerequisites
+for the all-n quadratic upper bound, which is still open.
+
+## 2026-10-15 — A10: exact size of the encoded sharing term
+
+The new test first failed for three absent constants. The F7 encoder's
+constructor clauses and `cnodes` equations now yield
+`sh4_open_enc_linear` and `sh4_cn_enc_linear`: the open and closed terms
+have exactly `7n+1` and `7n+5` internal encoding nodes. A first direct
+`simp` attempt left `encE` opaque to `omega`; the accepted proof constructs
+the exact code shapes from the F7 clauses, proves them by reduction, and
+uses `cnodes-eq` before arithmetic. Warm section4c passed: 7 tests,
+123 assertions, 0 failures, 0 errors. Tree and fuel sizes remain.
+
+## 2026-10-15 — A10: context encoding size
+
+The focused test first failed for five absent constants. `sh4_syns d`
+now names the chain's all-Syn context; F7 encodes that context, the zero
+usage vector, and its omega head with respectively `d`, `d`, and `d+1`
+internal nodes. `sh4_sq_succ` supplies the kernel arithmetic equation for
+the eventual quadratic expression. Warm section4c passed: 8 tests,
+128 assertions, 0 failures, 0 errors. The tree recurrence remains.
+
+## 2026-10-15 — A10: F7 certificate-size proof limit
+
+The next test was red for the absent step-size and polynomial constants. The
+exact F7 successor constructor reduces to an expression with 14 distinct
+opaque node-count atoms. Direct `simp`, `omega` on the expanded expression,
+and an isolated arithmetic normalization all exceeded the practical warm
+Ansatz service envelope; the two earlier proof threads and the latest raw-sum
+attempt continued after their REPL clients timed out. No theorem was accepted
+from those attempts. The kernel-checked accepted certificate family, term
+encoding sizes, and normal-literal lower bound remain. The all-`n` quadratic
+bound is recorded as stated-only under ADR-0006's Ansatz-limitation clause;
+the measured reference-encoding counts belong to ADR-0008. No definition or
+checker was changed. A06 is next in checklist order.
+
+## 2026-10-15 — A06: unary numeral encoding size
+
+The focused test first failed for the absent `sh4_num_enc_step` and
+`sh4_num_enc_linear`. F7 encodes zero as a leaf and each successor as one
+internal node; induction now kernel-checks that the numeral in Proposition
+4.12(1) has exactly `n` nodes in the term field. The warm server reported
+10 tests, 133 assertions, 0 failures, 0 errors for the affected section4c
+suite. The derivation-tree size, hence the certificate bound, remains open.
+
+## 2026-10-15 — A06: accepted F7 certificate family
+
+The red test found six absent constants. The untrusted derivation generator
+showed that the doubler's trees at numerals zero and one differ only at the
+numeral term and its proof subtree. `sh4_num_tree` builds that subtree by
+Nat recursion; `sh4_doubler_tree` inserts it into the fixed recursor tree.
+Ansatz checked both trees through `dtCheck`, then checked acceptance of
+`sh4_doubler_cert n` by `Check decCert` for every `n`. The new theorem is
+`prop412_explicit_cert`; the focused warm suite passed 11 tests and 140
+assertions with 0 failures and 0 errors. The certificate's size bound is
+the remaining A06 obligation.
+
+## 2026-10-15 — A06: quadratic size of the numeral proof subtree
+
+The test was red for the missing F7 successor-tree size equation and bound.
+A constructor-table generator produced `sh4_encDT_rSucc_nodes`; the kernel
+checked its exact equation. `sh4_num_tree_size_step` adds `n+4` nodes at the
+next numeral, and induction proves `sh4_num_tree_bound`:
+`cnodes(encDT(sh4_num_tree n)) ≤ n²+4n+4`. This is the only growing subtree
+of the doubler's derivation. The focused warm suite passed 12 tests and 143
+assertions with 0 failures and 0 errors. The outer tree and certificate
+wrapper still need an all-`n` bound.
+
+## 2026-10-15 — A06: full F7 certificate bound stated only
+
+The red `a06-polynomial-certificate-size` test identified three absent
+constants for the certificate-size recurrence and polynomial theorem. Ansatz
+checked `sh4_num_tree_ht`, `sh4_doubler_term_size_step`, and
+`sh4_doubler_tree_ht_step`, completing the one-step growth facts for the
+numeral, term and derivation height. Whole-tree `simp` remained active for
+minutes without a result; generated direct F7 expansion of the outer tree
+also did not finish in the available proof resources. Neither attempt is a
+counterexample to the bound. The failed whole-size theorem and its red test
+were removed; the checked certificate family and sub-bounds remain. R4 and
+the ADR now identify the polynomial claim as stated-only. ADR-0008 owns the
+reference-encoding measurements and F7 remeasurement.
+
+## 2026-10-15 — A05: finite-support closure operator, bridge pending
+
+The red focused test found the absent support and closure constants.
+`paSupportT` and `paSupportF` now compute a de Bruijn support bound, and
+`paCloseN` and `paCloseF` form the corresponding nested Nat-quantified type.
+The focused warm suite passed 2 tests, 13 assertions, with 0 failures and
+0 errors. This checks the operator and sample support calculations, not the
+typed equivalence or a closed proof translation. The existing `pa_lcert`
+premise `Good D ρ` covers every index, so it cannot be instantiated at a
+finite Nat context; that bridge requires a support-restricted derivation or
+an explicit correction to the paper's closed-line claim.
+
+## 2026-10-15 — A05: close a finite Nat-context derivation
+
+`paNatD n` names the finite Nat context, and `paCloseLam n e` inserts the
+matching omega lambdas. `paClose_intro` is kernel checked for every checker,
+`n`, term, and type: a derivation under `paNatD n` closes to a derivation of
+`paCloseN n A` in the empty context. The warm focused suite passed 3 tests,
+17 assertions, with 0 failures and 0 errors. This is the generic context-to-
+closure direction. A support-bounded version of `pa_lcert` and the converse
+closed-line/open-context bridge remain A05 obligations.
+
+## 2026-10-15 — A05: translation depends only on finite support
+
+The test first failed for absent support-agreement theorems. `paMax_left`
+and `paMax_right` justify both branches of a compound syntax node; the
+kernel then checked `trT_support` and `trF_support` by induction on PA
+syntax. Under a PA forall, `paAgree_up` accounts for the newly bound index
+and `paSupp_pred` lowers the bound. Thus two environments agreeing below
+`paSupportF p` yield definitionally equal translated `Exp` types. A negative
+test rejects equality of translations that assign different values to a
+free variable. The focused warm suite passed 4 tests, 24 assertions, with
+0 failures and 0 errors. The closed-line typed bridge is still open.
+
+## 2026-10-15 — A05: positive-support closed PA proof translation
+
+A red test found the finite-context and closed translation constants absent.
+`paNatD_nth` proves every in-range entry of the Nat context has type Nat.
+`paEnv k` keeps indices below `k` and sends all others to its first entry;
+`paEnv_good` proves it satisfies the existing total `Good` premise for
+`k > 0`. Combining `pa_lcert`, `trF_support`, and `paClose_intro` gives
+`pa_finite_lcert_pos`: for every PA proof and every positive `k` covering
+its support, there is a closed term of `paCloseN k (trF p id)`. The warm
+focused suite passed 6 tests, 30 assertions, with 0 failures and 0 errors.
+The zero-support case and the reverse direction of typed equivalence remain.
+
+## 2026-10-15 — A05: PA substitution has finite support
+
+`paSbT_support` and `paSbF_support` are kernel-checked syntax inductions:
+substitution maps agreeing below a term or formula's computed support
+produce the same PA syntax. `paAgreePT_up` handles the new bound variable
+under `PF.pall`. This is needed to identify a zero-support formula with an
+instance where the otherwise unused free variable is replaced by zero.
+The warm focused suite passed 7 tests, 34 assertions, with 0 failures and
+0 errors. The zero-support typing bridge is still open.
+
+## 2026-10-15 — A05: zero-support type is stable under Nat instantiation
+
+The red test found three absent constants. `paClosed_substPA` uses finite
+substitution support to show that replacing a nonexistent free PA variable
+with zero leaves a zero-support formula unchanged. `paInst0_hyp` supplies
+the term-by-term bridge to `trF_subst`. The kernel then checks
+`paClosed_inst0_type`: substituting object zero for the extra Nat variable
+leaves its translated type unchanged. The warm focused suite passed 8 tests,
+37 assertions, with 0 failures and 0 errors. A typing derivation at that
+exact closed type still needs the required formation premise.
+
+## 2026-10-15 — A05: all PA proofs obtain finite-support closed lines
+
+A red test found the closed-sentence and combined closure theorems absent.
+For support zero, `paClosed_form1` obtains formation in the one-Nat context
+from `trF_form`; `Rt.rApp` applies the positive-bound closed proof to zero.
+`paClosed_inst0_type` identifies the resulting type with the untranslated
+closed sentence. `pa_lcert_closed0_F` gives the exact `paCloseF` type, and
+`pa_lcert_closed` splits zero versus positive support to cover every PA
+proof. This is an external typed object derivation, not PA-internal CHECK
+correctness. The warm focused suite passed 10 tests, 42 assertions, with
+0 failures and 0 errors. The converse link to arbitrary Good contexts is
+the remaining A05 agreement obligation.
+
+## 2026-10-15 — A05 closed: the closed line is the paper's form (Claude)
+
+Claude took over the afix lane while Codex credits were exhausted. Codex's
+uncommitted A05 work contained three theorems. Two are kept:
+`paClose_type_agree` shows that the body of `paCloseF φ` is the open
+translation at the canonical finite environment, and `paClose_zero` that a
+zero-support closure has no binders. The third, `pa_translation_agree`, was
+only the conjunction of `pa_lcert` and `pa_lcert_closed`. Its name claimed an
+equivalence it did not prove, so it was dropped.
+
+The audit asked for a typed equivalence between the closed-line and
+open-context translations. The paper states only the closed-line form, which
+`pa_lcert_closed` proves. The open-to-closed direction is
+`pa_finite_lcert_pos`. The converse, closed line to an open derivation in an
+arbitrary `Good` context, is not a paper claim and is not formalized.
+
+One real difference remained. R4 §6.2 closed a line over exactly its free
+variables, and the implementation (`lcert.pa`) does that. `paCloseF` binds
+every de Bruijn index below the support bound, so it can add vacuous
+binders. R4 now allows the closure to bind variables that do not occur in
+φ, and MP instantiates them at zero, as it does premise variables absent
+from the conclusion. Both closures are instances of the amended definition.
+The A05 tests now check the two kept statements' exact types.
+
+## 2026-10-15 — A01 and A02: Lemmas 2.1 and 2.2 amended to what is proved (Claude)
+
+R4's Lemma 2.1 claimed weakening and exchange of independent entries;
+Lemma 2.2 claimed preservation under any injective renaming. Only weakening
+is formalized (`tl_weaken`, `rt_weaken`). A search of R4 found no result that
+uses exchange or general renaming: Lemma 2.4 and §4.5's proof use weakening,
+and Lemma 2.4's "renamed apart" tokens are, with de Bruijn indices, the
+weakening shift. Under the fidelity directive the paper was amended rather
+than left with an unproved claim: Lemma 2.1 is now weakening only, and
+Lemma 2.2 states the de Bruijn case, which holds by the definition of the
+syntax, as audit item A02 allowed. A formal exchange theorem would need an
+induction over every rule with transport of dependent types; it can be
+added if a later result needs it.
+
+## 2026-10-15 — A07: the typed parser is recorded as outside the formalization (Claude)
+
+R4 §4.7's typed parser is an aside on the draft's method ("parse and then
+apply H"). Its typing and its adequacy (print-back with enough supply) are
+paper arguments, checked by the implementation's tests. No result depends
+on them: Proposition 4.9's case analysis, which is formalized for all
+depths, proves the bounded instances of Con′. Formalizing the parser would
+need the destructor `out`, `roll` and `parse` as object terms, their typing
+derivations, and an adequacy proof through the denotational semantics. R4
+now states the parser's status, and notes that ADR-0008's runner will check
+the parser's certificate with the extracted `Check` before running it.
+
+## 2026-10-15 — prop412poly did not load from a fresh start (Claude)
+
+Restarting the warm server (three A10 proof threads had run for hours at
+200% CPU; JDK 21 cannot stop a thread) exposed a regression: the committed
+`prop412poly` failed to load, "dtgen: no runtime synthesis rule for this
+term", and the 28 namespaces after it were skipped. Its doubler tree came
+from `dtgen/rt`, which has no synthesis rules for `sleaf`, `snode` or label
+constants. A06's commits (e2754af onward) had passed only in a long-lived
+server whose `dtgen` had been extended in the REPL, never in a file.
+
+Fix: the tree is generated once, with a REPL-local extension of `rt-syn` for
+exactly those three rules (restored afterwards), and stored literally as
+`doubler-tree-form`, as `prop411cert` stores its tree. `dtCheck` still checks
+it in the kernel (`sh4_doubler_tree_check`), and editing `dtgen` would have
+reloaded its many dependents. Lesson: a warm server's REPL state is not the
+repository's state, so a phase must end with a load from a fresh JVM.
+
+## 2026-10-15 — Fidelity pass, part 1: results at the concrete checker (Claude)
+
+The audit had classed most of §§2–5 as "weaker". Two causes recur:
+- **Checker premises.** The theorems are proved for any checker meeting
+  `CheckSpec` (plus `ConvCase`, `TokSize`, `TypeSize` where used); R4 states
+  them for λᶜᵉʳᵗ₀, whose `chk′` is one checker. `concrete.clj` restates them at
+  `Check decCert`, with every checker premise discharged by `check_spec`,
+  `check_toksize`, `check_typesize` and `conv_all`: `lemma36_F7`,
+  `theorem3_F7`, `theorem3_tokens_F7`, `prop41_closed_F7`, `prop41_fun_F7`,
+  `lemma46a_F7`, `theorem4_F7`, `corollary51_nodes_F7`, `theorem4e_nodes_F7`,
+  `theorem4e_agree_F7` (kernel-checked in the warm server).
+- **Representation.** `lblOk` is how the formalization, whose labels are
+  natural numbers, says "a code over L"; R4 §1.2 now says `L = {0, …, 99}`
+  and that such premises are about exactly the paper's codes. `nbr` excludes
+  branch lists, which represent `caseLbl`'s branch family and are not paper
+  terms.
+
+Where a premise is real, the paper now states it: Lemma 3.1's typed
+substitution (without it the equation is false), well-formed contexts in
+Lemma 3.6 and T3, T3's cap condition. Where the formal result is stronger,
+the paper now states the stronger form: Lemma 2.6 (formation and the budget
+bound) and Theorem 5.2 (every result type). Thirteen audit verdicts and the
+matching ADR index rows are updated. Still open in the pass: Propositions
+4.4, 4.5, 4.11, 4.12(1) and Theorem 4.6 (being checked), and the phase-2
+items (Proposition 4.8, P5, Lemmas 6.2–6.4, Corollary 6.5).
+
+## 2026-10-15 — A10 and A06 reopened and closed: exact F7 certificate sizes (Claude)
+
+The user reopened the numeric parts of A06 and A10 ("stated-only" is not an
+allowed outcome under the fidelity directive). Both are now kernel-checked:
+- **Proposition 4.11 (A10).** `prop411_cert_size`: the F7 certificate of
+  `c_n` has exactly `16n² + 97n + 73` nodes. It rests on the open tree's
+  size `16n² + 18nd + 67n + 2d + 7` (`sh4_open_tree_nodes`, by induction from
+  one generated layer equation, `sh4_open_tree_nodes_step`) and its height
+  `9n + 1` (F7 stores the decoder's fuel, the trees' node count, in unary).
+  `prop411_cert_2` … `_8` evaluate 331, 717, 1,231 and 1,873 in the kernel;
+  `prop411_lit_cert_*` count the normal form's certificate; `prop411_cert_quadratic`
+  bounds the size by `97(n + 1)²`; `prop411_exponential_gap` shows that from
+  `n = 12` on, `c_n`'s certificate is smaller than every certificate of its
+  normal form.
+- **Proposition 4.12(1) (A06).** `prop412_cert_size`: twice the doubler
+  certificate's size is `n² + 13n + K`; `prop412_cert_4`, `_8`, `_12` give the
+  three counts. R4's tables now show these F7 counts; the reference
+  implementation's counts are recorded beside them as a different encoding.
+
+**Why the earlier attempts stalled, and the method.** Ansatz's omega puts
+each atom in weak head normal form and compares atoms pairwise by
+definitional equality, and it reads every hypothesis in the context. A
+certificate size of a symbolic tree unfolds into a large stuck term, so one
+layer's equation ran for hours (Codex's attempt and Claude's first). sizegen
+now expands one layer with the encoder's own constructor table, rewrites
+every atom to its value (closed atoms are valued by kernel reduction and
+re-checked by `rfl`), generalizes the remaining sizes to variables, clears
+the hypotheses, and only then calls omega: the layer equation checks in
+about 35 seconds. Two further rules: arithmetic over products goes into a
+lemma over plain variables, instantiated with `exact`; and a literal
+multiplier goes second (`Nat.mul x 16`), since `Nat.mul` recurses on its
+second argument and a literal first leaves an opaque atom. Even so, omega's
+proofs with literal coefficients near 100 need about 1 GB of heap, so the
+warm server and the full suite now run with 3 GB (`XMX`, `FORMAL_XMX`).
+
+## 2026-10-15 — Proposition 4.4 and Corollary 4.6′ were vacuous at even budgets (Claude)
+
+`prop434`'s `prop44_1`–`3` and `cor46`'s `d2_no_uniform` used `¬ʲ1` (`negN`)
+for R4's `A_j = 1 ⊸ ⋯ ⊸ 1`. `¬ʲ1` has no certificate for odd `j`: `1 ⊸ 0`
+would refute `1`, against T1. The theorems take a certificate of
+`¬ᵏ⁺¹1` as a hypothesis, so at every even `k` the hypothesis could not be
+met and the theorem said nothing. The formalization had used `¬ʲ1` from the
+start for its size fact (E5), while R4 always used `A_j`.
+
+Fix (prop44paper.clj, arrfamily.clj): `arrN` is R4's `A_j`; `arrN_certifiable`
+gives it a label-safe accepted certificate at every `j`, from an explicit
+derivation tree of `λ(x₁ :₁ 1). ⋯ λ(x_j :₁ 1). ⋆` checked by `dtCheck`.
+`prop44g_1`–`3` restate the proofs for any closed `A` whose code has more
+than `k` nodes, with minimality over label-safe certificates (all the proofs
+use: the certificates they compare with come from the model, whose `R`
+values are label-safe). `prop44_paper_1`–`3` then state Proposition 4.4 as R4
+does, at `Check` and every `k`, and `cor46_prime_no_uniform` gives Corollary
+4.6′'s instance `A = 1`, `B = A_{k+1}`. `prop434` itself is unchanged
+(editing it reloads about 120 namespaces); its theorems are true and are
+superseded for the paper's statements.
+
+## 2026-10-15 — A14: Willard's Definition 3.4 (Claude)
+
+`willard_def34` (willard.clj) proves, at `Check`, clause (i)'s derivations
+(closed budget-0 inhabitants of `H°` and `H₁°`) and clause (ii) in two forms:
+no budget derives `0` (T1), and `Check` accepts no certificate of `0`
+(Corollary 3.7). `Hcirc_reads` shows that `H°`'s type is literally
+`Π(r :₁ R). T(chk′ (print r) ⌜0⌝) ⊸ 0`, with `⌜0⌝` the code of `0`. Definition
+3.4 is informal: that `H°` *states* consistency is a reading of that syntax,
+and R4 §3.9 now says so, while the reading's truth is the formal clause (ii).
+
+## 2026-10-15 — The full suite's list had left out seven suites (Claude)
+
+`bin/test-formal` runs the explicit list `lcert.formal-test/suites`, and seven
+suite files were not on it: `prop410witness` (Codex, 2026-10-14) and today's
+`concrete`, `willard`, `arrfamily`, `prop44paper`, `prop411size` and
+`prop412size`. The warm server's recheck finds suites by file, so they had
+passed there, but a full run would have reported green without loading them.
+Found while answering the user's question about what the full suite contains;
+the full run started at 23:21 was replaced. `bin/check-formal-suites` now
+fails a full run, in seconds, when a suite file is unlisted.
+
+## 2026-10-16 — Phase 1 complete: full suite green (Claude)
+
+Full formal suite on a fresh JVM with `FORMAL_XMX=3g`, all 157 suite
+namespaces listed (`code/lcert/test-runs/afix-suite-20261016T033712Z.log`):
+229 tests containing 4,117 assertions, 0 failures, 0 errors; elapsed
+3:25:12, peak RSS 3.9 GB. ADR-0006's status and its phase-1 after-action
+report are updated. Phase 2 (ADR-0007) continues on `adr-0007-phase2`;
+ADR-0008 (extraction) follows in the main lane.

@@ -554,7 +554,7 @@ The three clauses just given are `Willard2006a` Eq. (4)'s form, and they are
 **one of four inequivalent definitions** the corpus uses: `Willard2001` p. 5
 replaces `φ(0)` with a schema over all fixed numerals, `Willard2002a` Eq. (1)
 omits downward closure, and `Willard2020-LFCS` Definition 4 replaces
-successor-closure with closure under a fast-growing `ω_j`. That is drift
+successor-closure with a conditional on the graph of `ω_j` (§7.3). That is drift
 **D32**, and it is the drift entry a reader enumerating divergence for "cut"
 wants.
 
@@ -1408,8 +1408,22 @@ suffices. This supplies the motivation behind ⊙, not a completed proof
 `ω₀(x) = x²` and `ω_{j+1}(x) = 2^{ω_j(2·log₂(x+1))}`. It also claims
 `ω₁(x) ≥ x^x`. At x = 63 the logarithm is exactly 6, so the recurrence
 gives `2^144 < 2^315 < 63^63`. This refutes the printed lower bound.
-The effect on the deferred proof is unresolved. Do not substitute a
-different growth hierarchy to fix it. See **D82**, **O101**.
+The 2007 checking-proof estimate in contrast uses fixed iterations of
+`p^floor(log₂ p)`. The first LFCS function with floor rounding dominates
+this for p ≥ 2. The numerical comparison needs no `x^x`. See **D82**, **O101**.
+
+**What Theorem 3 supplies (editorial).** As printed, (11) reads
+`∀x∀y ((ψ_J(x,y) ∧ Φ(x)) → Φ(y))`. Set Φ(x) to x = x. The three base
+instances hold and both (11) and (12) have the theorem y = y as consequent.
+This proves the literal Theorem 3 independently of the growth bound.
+Willard supplies no proof there, hence the source status above.
+
+In `Willard2001` Appendix A (pp. 45–47), local totality requires outputs
+within the cut. Its analogue here would require
+`∀x (Φ(x) → ∃y (ψ_J(x,y) ∧ Φ(y)))`. Equation (11) supplies no such y.
+The [follow-up analysis](review/lfcs-growth.txt) separates the two
+conditions by a model and traces the remaining Xtab proof obligation.
+Theorem 2 remains unresolved by this check. **O102**, **G42**.
 
 ### 7.4 The axiomatization line: one theory, opposite properties
 
@@ -1764,14 +1778,14 @@ here can be checked against a known total.
 | [`registry/results.md`](registry/results.md) | 528 numbered items, 24 canonical topics |
 | [`registry/notation.md`](registry/notation.md) | 227 notation rows |
 | [`registry/coverage.md`](registry/coverage.md) | what was actually read, as page ranges — 33 rows, all `complete` |
-| [`registry/gaps.md`](registry/gaps.md) | 41 gaps, including unresolved coverage questions |
+| [`registry/gaps.md`](registry/gaps.md) | 42 gaps, including unresolved coverage questions |
 
 And the two concordance registers this document cites by id:
 
 | Register | Contents |
 | --- | --- |
 | [`concordance/drift-ledger.md`](concordance/drift-ledger.md) | **74 entries under 73 ids.** Ids run **D1–D51, D53–D57, D70–D86**; **D52 and D58–D69 were never issued**, so id continuity may not be assumed. The additional entry is `D1-supplement`, a later corroboration filed against D1 |
-| [`concordance/composition-obligations.md`](concordance/composition-obligations.md) | 92 obligations; ids O1–O80 and O90–O101, with O81–O89 never issued (§10.4) |
+| [`concordance/composition-obligations.md`](concordance/composition-obligations.md) | 93 obligations; ids O1–O80 and O90–O102, with O81–O89 never issued (§10.4) |
 
 ### 10.2.1 Drift by concept: the index
 
@@ -1842,10 +1856,10 @@ read twice, once as text and once as an image.**
 
 ### 10.4 Where the composition obligations stand
 
-The 92 obligations in
+The 93 obligations in
 [`concordance/composition-obligations.md`](concordance/composition-obligations.md)
 are the checklist this document was composed against. Ids run O1–O80 and
-O90–O101; O81–O89 were never issued. See the register for the disposition of each item. The [December review](review/2026-12-22.md)
+O90–O102; O81–O89 were never issued. See the register for the disposition of each item. The [December review](review/2026-12-22.md)
 identifies the limits of this check. Open mathematical and source questions
 remain in the gaps ledger.
 

@@ -1,0 +1,131 @@
+What does LFCS local closure prove?
+Follow-up to D32, D37 and D82, 2026-12-22
+
+Finding
+
+The false lower bound is dispensable for Theorem 3 as printed. In fact
+that theorem follows without any growth estimate. The missing step for
+the proposed Xtab argument concerns what the weak theory can prove
+exists. A numerical bound on a proof code alone cannot provide it.
+
+1. Read the quantifiers
+
+Willard2020-LFCS, Appendix B, printed pp. 283–284 (PDF 16–17), represents
+the growth operation by a relation ψ_J. Equation (10) describes the
+graph on standard numbers. Definition 4 asks the theory α to prove
+
+  A. Φ(0), Φ(1), Φ(2)
+  B. ∀x ∀y ((ψ_J(x,y) ∧ Φ(x)) → Φ(y))                    (11)
+  C. ∀x ∀y < x (Φ(x) → Φ(y))                              (12)
+
+Take Φ(x) to be x = x. Every instance of A is reflexivity. In B and C
+the consequent y = y is already a theorem. This proves the literal
+existence assertion in Theorem 3 for every J, even with an arbitrary
+relation in B. This is an editorial proof. Willard defers his proof.
+
+A stronger statement of local totality for the same predicate would be
+
+  ∀x (Φ(x) → ∃y (ψ_J(x,y) ∧ Φ(y))).
+
+Given B, the extra requirement is exactly the existence of an output
+for each x in the cut. B alone preserves membership whenever an output
+is available. Neither A nor C supplies an output. This matters because
+ω_J is represented by a graph, with no primitive function symbol in L*
+whose interpretation must be total. Requiring Φ to be a proper subset
+would by itself do nothing to supply the missing existential quantifier.
+
+2. A model separating the conditions for the same Φ
+
+This is an independent mathematical check. Use the floor convention
+for the logarithm and assume the bounded graph representation in (10).
+Take a nonstandard elementary extension M of standard arithmetic expanded
+by the intended operations, and an infinite integer a in M. Form the
+initial segment I consisting of elements below 2^(n·a) for some positive
+standard integer n. Exponentiation here is used externally in M.
+
+I contains 0, 1, 2 and is closed under the six non-growth functions,
+addition and doubling listed on LFCS p. 274. Indeed, adding two numbers
+below 2^(n·a) gives a number below 2^((n+1)·a). Every bounded L* formula
+with parameters in I agrees between I and M, by induction on formulas.
+Term values stay inside I and all values below any such bound stay there
+too. Thus I satisfies the true closed bounded sentences and the true
+universal closures of bounded arithmetic laws. In particular it models
+the weak basis consisting of those closed bounded truths and the true
+universal bounded-matrix laws required by regularity.
+
+Take x = 2^a − 1 in I. In M the unique output for J = 1 is 2^(4a²),
+by elementarity applied to the standard graph identity at 2^k − 1.
+That output exceeds 2^(n·a) for every standard n. Bounded absoluteness
+of ψ₁ rules out any other output in I. So I satisfies A–C for Φ(x)
+given by x = x and fails local totality for that very same Φ.
+
+This separates the two formulations. It leaves open whether a suitably
+chosen smaller definable cut supports the desired arithmetic.
+
+3. What growth would cover the earlier checking-proof estimate?
+
+In the LFCS recurrence at x = 63 the logarithm is exactly 6 and the
+result is 2^144, below 32^63 = 2^315 and hence below 63^63. More
+generally the logarithm of the LFCS output grows quadratically in log x.
+The logarithm of x^x grows as x log x. The failure persists for all
+sufficiently large x.
+
+There is a more relevant comparison. Willard2007-APAL, Definition 2
+and §4, PDF pp. 6, 18–19, 21, uses the floor of the binary logarithm.
+His condition (*) describes a proof code p and a code q of a proof
+that p proves its conclusion, with q bounded by K iterations of
+
+  f(p) = p^floor(log₂ p)
+
+for fixed K. This is a comparison he makes for many axiom systems.
+His own Lemma 4 uses a more generous estimate in a different argument.
+
+For a conservative numerical comparison take
+
+  g(p) = 2^(4 · floor(log₂(p+1))²).
+
+For p ≥ 2 put n = floor(log₂ p). Then
+
+  f(p) < 2^(n(n+1)) ≤ 2^(4n²) ≤ g(p).
+
+Both functions are nondecreasing there. Thus K iterations of g dominate
+K iterations of f. If the checking-proof bound (*) holds, the LFCS
+growth rate covers that estimate without x^x. K iterations of the
+first function in a hierarchy must be distinguished from its Kth level.
+
+Applying this comparison inside α would require suitable witnesses and
+formalized bounds there. It would also require verifying the checking
+construction for Xtab and the chosen coding. A bound on the lengths of
+combined proofs alone says nothing about that verification.
+
+4. Where the proposed proof stops
+
+LFCS §6, pp. 279–280 (PDF 12–13), explains how excluded middle lets
+Xtab combine proofs economically. Page 280 explicitly defers the precise
+reduction. Appendix B p. 284, footnote 7 says level 1 suffices. Neither
+passage derives the internal existence claim above or makes an explicit
+use of the false lower bound.
+
+The earlier reference is identifiable. LFCS p. 280 and reference [46]
+on p. 286 point to Willard2001 Appendix A. On pp. 44–48, especially
+p. 45 and (85) on p. 47, the Hilbert argument uses local totality in a
+cut and invokes three derivability conditions for provability restricted
+to that cut. These include reasoning about proofs of provability itself.
+That argument has its own hypotheses. The related 2004 paper [48],
+PDF pp. 10–11, 13–14, separates a graph from its totality assertion
+in (5)–(6) and illustrates why the cost of proving totality matters.
+
+Willard2020, §6 (PDF 17–18), and the annotated JLC manuscript in
+dew-2025-boundary-draft (PDF 18–20) motivate the transfer to Xtab
+by the Linear-Sum Effect and refer to definable-cut machinery. The
+passages give no further construction. The published 2021 article
+(DOI 10.1093/logcom/exaa083) remains unavailable here. Its abstract
+does not establish whether the promised proof appeared there.
+
+Conclusion
+
+Theorem 3 as written is true. Its attribution remains stated-only in the
+source registry. The growth comparison settles the numerical question for
+the 2007 estimate. The stronger transfer to Xtab still needs a derivation
+of the requisite internal proof operations under the stated hypotheses,
+or a different argument. The counterexample does not refute Theorem 2.

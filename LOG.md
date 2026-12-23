@@ -1,5 +1,15 @@
 # Nachlass Log
 
+## 2026-12-22 — LFCS growth and local totality
+
+The [follow-up](codification/review/lfcs-growth.txt) separates the
+literal Theorem 3 from its proposed use in Theorem 2. The printed
+closure condition is satisfied by equality to oneself. The 2001
+argument uses local totality. The 2007 proof-code comparison requires
+no x^x lower bound. O102 and G42 record the distinction and the open
+transfer question. The contents of the published 2021 article remain
+unverified.
+
 ## 2026-12-22 — SJAS migration and correctness review
 
 Integrated both SJAS documentation histories into this collection.

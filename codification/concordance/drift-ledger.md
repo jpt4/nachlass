@@ -731,9 +731,9 @@ Status: resolved 2026-12-22 (§6.1).
 | `Willard2020-LFCS` Definition 4 | `Φ(0)`, `Φ(1)`, `Φ(2)`; closure under **`ω_j`**; downward closure |
 
 - 2002a's omits downward closure; 2001's replaces `Υ(0)` with a schema over all
-  fixed numerals; LFCS's replaces successor-closure with closure under a
-  **fast-growing** function, giving the `Ω_i`-style cut of the Pudlák /
-  Wilkie–Paris tradition inside `L*`.
+  fixed numerals. LFCS uses a conditional on a graph. In contrast,
+  `Willard2001` p. 45 requires local totality for Ω within a cut.
+  See [the model separating the clauses](../review/lfcs-growth.txt) (G42).
 - This matters for obligation **O29**: the claim "tangibility is a definable cut
   minus successor-closure" is stated against `Willard2001`'s definition and must
   be re-checked against whichever definition C13 adopts.
@@ -812,14 +812,12 @@ Status: resolved 2026-12-22 (§6.1).
 | `Willard2020` | contains none of these |
 | `Willard2020-LFCS` p. 16 | "a formal proof of Theorem 3 will be **postponed until a longer version of this article**" |
 
-- **This partially reverses D27's recommendation.** The LFCS chapter is not a
-  deltas-only variant: it is the only place in the corpus that explains how
-  `Willard2020`'s statement ⊙ reaches Hájek–Pudlák's definable-cut machinery —
-  via LEM → Linear-Sum Effect → short proofs of the Locally-J-Closed conditions
-  → the cut diagonalization.
-- The "longer version" that was to carry Theorem 3's proof is **not** the arXiv
-  paper, which drops it. That is direct textual support for the priority raised
-  on **G1** (`Willard2021`), previously inferred only from its title and date.
+- The chapter describes the intended role of the Linear-Sum Effect
+  and graph closure. Its p. 280 explicitly defers the precise reduction.
+  The application needs more than the literal Theorem 3 (G42).
+- The arXiv paper and the annotated manuscript in the archive point to
+  definable-cut machinery. Neither establishes what the 2021 journal
+  text contains. G1 remains open.
 - Status: open — extracted as a first-class record, `willard2020-lfcs.md`.
 
 ## D38 — the boundary has five dials, and no paper relates any two of them
@@ -1386,7 +1384,7 @@ reader should not have to reconstruct why.)*
 This uses an exact logarithm. The LFCS expression grows as
 `2^Θ((log x)^2)`, as does the APAL expression, although the functions
 differ. The claimed lower bound cannot justify an exponential versus
-quasi-polynomial contrast. See §7.3.
+quasi-polynomial contrast. See §7.3 and the [comparison with the 2007 bound](../review/lfcs-growth.txt).
 
 **The concordance the collision hides.** `Willard2007-APAL`'s `ω₁` is not a new
 function: it is the **Wilkie–Paris `ϖ₁`** that `Willard2001` p. 45 already

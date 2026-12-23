@@ -66,10 +66,9 @@ iff α proves **(A)** `Φ(0)`, `Φ(1)`, `Φ(2)`; **(B)** closure under the growt
 operation `ω_j`, i.e. `∀x∀y {[ψ_j(x,y) ∧ Φ(x)] ⇒ Φ(y)}` (11); **(C)** downward
 closure `∀x∀y<x {Φ(x) ⇒ Φ(y)}` (12).
 
-This is a **definable cut closed under a fast-growing function instead of under
-successor** — the `Ω_i`-style cut of the Pudlák / Wilkie–Paris tradition,
-rendered inside `L*`. Compare `Willard2006a` Eq. (4) and `Willard2001` p. 5
-(drift D32): the corpus now has four cut-like conditions.
+**Editorial distinction (G42).** Equation (11) only preserves membership
+given an output. The local totality used in `Willard2001` Appendix A
+requires existence too. See D32 and the [follow-up](../review/lfcs-growth.txt).
 
 **Theorem 3** (p. 16): for each consistent **regular** axiom basis α and each
 fixed `J ≥ 1`, there is a formula `Φ(x)` that α can prove Locally-J-Closed.
@@ -77,10 +76,11 @@ fixed `J ≥ 1`, there is a formula `Φ(x)` that α can prove Locally-J-Closed.
 > Due to a lack of page space, a formal proof of Theorem 3 will be **postponed
 > until a longer version of this article**.
 
-**The arXiv version is not that longer version** — it drops Theorem 3 entirely.
-So the promised proof is in `Willard2021`, and this is direct textual support
-for the priority raised on gap **G1** (previously inferred only from the 2021
-title and date). Recorded as drift **D37**.
+**Source status and logical status.** The always-true Φ(x) given by x = x
+satisfies all three clauses. This editorial observation proves the literal
+existence claim and leaves the application to Xtab open. The arXiv paper
+omits Theorem 3. Whether the promised proof appears in `Willard2021`
+remains unknown (D37, G1).
 
 **Why Theorems 1 and 2 diverge** (p. 17) — the passage `Willard2020` has no
 counterpart for:
@@ -97,10 +97,9 @@ counterpart for:
 with footnote 7 adding that **only "Locally 1-Closure" is needed** to show
 `IS_{Xtab}(β)` cannot be self-justifying.
 
-So the chain behind `Willard2020`'s ⊙ is: **LEM-as-logical-axiom → Linear-Sum
-Effect → short proofs of the Locally-J-Closed conditions (11)/(12) → the
-definable-cut diagonalization of Hájek–Pudlák pp. 172–174.** `Willard2020`
-states the first and last links and omits the middle two. Obligation **O48**.
+The chapter sketches a path from the Linear-Sum Effect through (11)–(12)
+to diagonalization. The required internal proof transformations are not
+derived there. See **O48**, **O102**, **G42**.
 
 ## 4. Provenance corroboration
 

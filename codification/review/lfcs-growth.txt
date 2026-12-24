@@ -59,8 +59,12 @@ That output exceeds 2^(n·a) for every standard n. Bounded absoluteness
 of ψ₁ rules out any other output in I. So I satisfies A–C for Φ(x)
 given by x = x and fails local totality for that very same Φ.
 
-This separates the two formulations. It leaves open whether a suitably
-chosen smaller definable cut supports the desired arithmetic.
+This separates the two formulations. The 2026-12-23 investigation
+settles the question about a smaller cut in this very model. Equations
+(79)–(81) of Willard2001 give J₀ = J₁ = I. The next formula J₂ defines
+precisely the standard integers of I. It has the missing witnesses at
+every one of its inputs and excludes the input x above. See section 2
+of ../../refinement/local-totality/README.txt for both inclusions.
 
 3. What growth would cover the earlier checking-proof estimate?
 
@@ -126,6 +130,32 @@ Conclusion
 
 Theorem 3 as written is true. Its attribution remains stated-only in the
 source registry. The growth comparison settles the numerical question for
-the 2007 estimate. The stronger transfer to Xtab still needs a derivation
-of the requisite internal proof operations under the stated hypotheses,
-or a different argument. The counterexample does not refute Theorem 2.
+the 2007 estimate. The counterexample does not refute Theorem 2.
+
+Further investigation, 2026-12-23 UTC
+
+Under the arithmetic of Successor-Regular systems on Willard2001 p. 45,
+the quotient cut J₂ supports local totality. Its construction works
+with a finite list of universal arithmetic laws. For the explicit graph
+tested, LFCS regularity alone does not ensure that any such cut can
+be proved to work. This is a distinction between hypotheses as well
+as between formulas. If one may choose the representing graph freely,
+one can prove local totality even from closed calculations. The new
+graph can stop at a last verified value. The witnesses need not leave
+room for the checking proof.
+
+A separate investigation tests the actual four groups. For the
+specified choices of Group 1 and proof tests, one sound input has
+an inconsistent image. Another proves the algebraic laws and has a
+consistent image. This separates the two claims on LFCS p. 277 and
+challenges the automatic clause on the unrestricted reading. G42
+retains the narrower question of which restrictions on the arithmetic
+and the proof checker the author's argument needs.
+
+  ../../refinement/local-totality/README.txt       cut and model
+  ../../refinement/local-totality/elementary.txt   proof from binary rules
+  ../../refinement/local-totality/omitted-heights.txt   limit of J₂
+  ../../refinement/local-totality/basis.txt        separation of bases
+  ../../refinement/local-totality/representations.txt  changing the graph
+  ../../refinement/local-totality/proof-codes.txt      Xtab variant
+  ../../refinement/local-totality/fixed-basis.txt      quantifiers in Theorem 2

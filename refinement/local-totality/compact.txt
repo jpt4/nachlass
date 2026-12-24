@@ -1,0 +1,332 @@
+Checking six-bit Xtab trees in the bounded language
+Companion to fixed-basis.txt, 23–24 December 2026 UTC
+
+1. What the encoding fixes
+
+Willard2005, Appendix A, pp. 39–40 and (34), assigns six-bit bytes
+to symbols. The 24 symbols use codes 32 through 55. A variable or
+parameter has its own initial byte followed by base-32 digits for
+the index, each with leading bit zero. Ordinary parentheses belong
+to expressions. A second pair of parentheses encloses each tree
+node and its descendants. An ancestor's interval contains the
+descendant's interval. The first byte of a tree opens the root.
+The appendix gives the format and an example. It does not print
+all the formulas for checking encodings.
+
+Use those conventions for Xtab as described on Willard2020-LFCS
+pp. 275, 282. The following details are choices. Assign the 24 codes
+in the order of the appendix, using the six listed non-growth
+functions on p. 4 followed by addition and Double. Use the most
+significant byte first. In this assignment the ordinary parentheses
+are 38 and 39, the constant 1 is 43 and Double is 51. Write an index
+in its shortest form, no digits for index 0.
+Use parenthesized prefix expressions, with a variable, parameter
+or constant as a bare leaf. For example the expression for a binary
+function has ordinary open, function, two arguments, ordinary close.
+A quantified formula has ordinary open, quantifier, variable,
+matrix, ordinary close. Use the actual universal or existential
+form with its guard for a bounded quantifier. Read ∀v ≤ t with
+v absent from t as the abbreviation on LFCS p. 282, and similarly
+for ∃. Use the syntactic classes with a universal prefix and a
+bounded matrix. Treat ≠, <, iff and binary numerals as abbreviations.
+
+A node is the tree open byte, one formula, the strings of its zero,
+one or two children in order, then tree close. There are no rule
+labels, verification histories or unused high bytes in this code.
+The checker finds the justifications by bounded search. Write a
+numeral from its binary digits, starting at 1 for a positive number,
+using Double on a zero digit and Double followed by adding 1 on a
+one digit. Use 0 for zero. These choices fix the syntactic templates
+for the four groups.
+
+In the ordinary interpretation a positive m-byte word starting
+with a symbol byte has binary length 6m. Its value p lies between
+2^(6m−1) and 2^(6m)−1 inclusive. In the object proof predicate read
+this length as L(p)+1, where L is the primitive floor logarithm.
+Require p > 0, a positive multiple of six for its length, and a
+one at bit L(p). This last test is also forced by the six-bit code
+for the opening parenthesis of the root. The remaining tests take
+the width as an input and omit L.
+
+For the log-free version use D(p,i) from basis.txt §4 and width i+1.
+The two readings agree on ordinary inputs with the intended
+operations. A model may distinguish them. Any overestimate of
+the width fails the top bit test. Both versions reject zero.
+
+2. Bounded string operations
+
+Here are details of one implementation by formulas. The positions in a
+word of m bytes run from 0 to m−1. The six bit offsets for position i
+start at 6(m−1−i) counting from the right. Read bit j of u by
+
+  Count(u,j+1) > Count(u,j).
+
+Use addition by a fixed number of copies for constant multipliers.
+Compare two indicated substrings by their lengths and a bounded
+universal test on corresponding bytes. Most variables below are
+positions, lengths or counts, bounded by a fixed constant times the
+sum of the input widths plus a constant. The other variables and their
+bounds are specified below. All whole words referred to by a test
+are inputs or bounded variables. A substring can be handled as a
+pair of positions without quantifying its integer code.
+
+For a condition E(i) on byte positions, count the positions satisfying
+it in the half-open interval [u,v) as follows. Choose a number w ≤ p
+whose bit i for i < m is one exactly if E(i). Return
+
+  Count(w,v) − Count(w,u).
+
+The test for w uses a bounded universal on positions. A suitable w
+exists on ordinary inputs since m bits suffice, whereas p has 6m
+bits. The count is independent of the higher bits. A fixed finite
+nesting of such definitions expands to a bounded formula. For counting
+positions in a second word use that word as the bound. For a substring
+use positions in the containing word. No mask of the full proof's
+individual bit offsets is needed.
+
+For either kind of parentheses, match an open at i to a close at j by
+equal counts in [i,j+1) and strict excess of opens in every proper
+nonempty prefix of this interval. Check balance of the entire string
+and the absence of a negative prefix. The matched intervals are nested
+or disjoint. Compare containing intervals to identify immediate children.
+A variable or parameter token consumes the maximal following run of
+digit bytes. Check that every digit is so accounted for, and reject
+a leading zero digit. Membership in a grammar category is readable
+at the first symbol of an expression or just after its ordinary
+open. Check each operator's arity and argument categories by requiring
+that its interval contains consecutively just the prescribed tokens
+and argument intervals, with their outer parentheses when needed.
+Require the indicated formula or node to occupy the entire claimed
+interval. Apply the separate node grammar of §1 at every tree open.
+Induction on interval length proves that the local tests give exactly
+the finite parses. This avoids quantifying over a coded parse table.
+
+Binding is tested by enclosing quantifier intervals and matching the
+variable token at the binder. An occurrence to be replaced is a term
+leaf of the indicated name with no intervening binder of that name.
+Check that a formula is closed by testing all variable leaves. To
+test for the universal class, choose an initial chain of universal
+quantifiers by position of the remaining matrix, allowing an empty
+chain. All strictly preceding operators on that path must be these
+universal binders. Every quantifier in the remaining matrix must have
+one of the bounded forms, with the required guard, connective, name
+and absence test. Parameters are disallowed in proper-axiom sentences
+and logical excluded-middle axioms.
+
+For substitution of one term string for free occurrences of one
+variable token, compare the two strings in order. A byte outside
+a replaced token moves by the number of preceding replacements times
+the length change. Use the count above on starts of the eligible
+tokens. Equivalently, for old offset i, new offset j, old token
+length b, replacement length d and count v, check
+
+  i + vd = j + vb.
+
+For example, replacing two one-byte tokens by three-byte terms
+moves the next old offset 8 to new offset 12. In both strings
+the preceding unreplaced material occupies six bytes.
+
+Check the start of each replacement by the same equation, and at that
+position check the entire new term. Check the two end offsets too.
+The products are given by (9), with a polynomial bound on positions
+in the two strings. One can use the sum of their lengths as a bound
+for each product. For a successful comparison the deleted tokens fit
+in the old string and their replacements in the new one. For zero
+replacements compare the strings directly. In a tableau instance
+the replacement term can be taken at the first changed occurrence
+in the proposed output, or at the first replacement position even
+if its spelling is unchanged. Check freeness for substitution at
+every replacement. A vacuous instantiation needs no displayed term.
+One can use capture-free instances, using a fresh parameter in an
+existential step. This fixes the variable convention for the proofs.
+
+Two special comparisons will be needed.
+
+  • The term for a given word's integer can be compared to a displayed
+    term without computing a new large string. From high to low bits,
+    after the initial 1 each zero adds the prefix for Double and its
+    closing parenthesis. A one adds the prefix for addition and Double,
+    then the close of Double, 1 and the close of addition. The prefixes
+    appear in reverse digit order, then the initial 1, then the suffixes
+    in digit order. Offsets are fixed linear combinations of the numbers
+    of the two sorts of preceding or following digits. Use Count on
+    the original word for those bit counts, translating endpoints when
+    the word is an interval in a larger string. The literal term for
+    zero is handled separately. This gives the closed-term comparison
+    needed both in Group 2 and for Subst on pp. 9–10 of Willard2005.
+    For Subst on a general template replace all free variables by
+    that same numeral simultaneously. Count the starts of the free
+    tokens to get v and count bytes inside those tokens to get the
+    deleted length b′ preceding the offset. Use i + vd = j + b′.
+    At starts and at the end this allows tokens of different lengths.
+    The fixed point uses a one-free-variable template.
+
+  • A fixed formula template may have one or more slots for the
+    same closed term. Count the preceding slots, compare each
+    constant piece to the corresponding substring and use the
+    preceding digit comparison at each slot. This works also when
+    the integer whose term is required is an input parameter t.
+    In particular t = 2^k uses the term with k Double operations
+    on 1. The slots are specified by a fixed tuple of string
+    fragments. No slot markers occur in the actual proof.
+
+3. Proof, pair and scheme tests
+
+Pair compares a closed formula of the indicated universal class to
+its syntactic negation using the string tests above. To check a proof
+of a given sentence require a root containing exactly its negation.
+Every path to a leaf must contain opposite formulas. For each leaf
+search its containing node intervals, including itself, for two
+labels with one the negation of the other. For each expansion check
+a single child against a proper axiom, an excluded-middle sentence or
+a unary rule at an ancestor on the path including the parent. Check
+two children jointly against a branching rule. The finite rule list
+on LFCS p. 282 requires subformula comparisons, putting on or removing
+a fixed number of connectives, and the quantifier instances of §2.
+Require a new parameter in an existential step, fresh along the path.
+A convention of globally distinct introductions is also possible by
+renaming separate branches apart. Treat equality by true equality
+and congruence axioms if needed. No appeal to completeness is needed
+for the direction from a proof to semantic consequence. Induction on
+the finite tree shows that a true path can be continued through any
+valid expansion, choosing a value for a fresh parameter as necessary.
+An opposite pair cannot hold on such a path.
+
+Groups 0 and 1 can have a fixed number of displayed axioms. In
+particular take the variable part of Group 1 to be one universally
+closed sentence. Compare each fixed axiom as a string. The Group-2
+scheme has an index t for the input theory β(t) of fixed-basis.txt
+§§3, 7. For a fixed t its varying parts are a closed Π*₁ sentence
+Φ and the term for the integer code of that same Φ. Compare the
+fixed portions, check the class, and use the numeral comparison
+of §2 on the actual substring for Φ. Check the literal term for
+the index in the same way. Use the displayed implication (4) of
+LFCS p. 276 with a fixed variable for the outer proof number. The
+β proof predicate within it is a fixed formula with a slot for t.
+
+The Xtab checker only recognizes the scheme. No Hilbert proof of Φ
+is needed to recognize an instance. Use a log-free bounded Hilbert
+predicate with accepting records as in proof-codes.txt §4, translating
+L by D. This checker takes t as an extra input and verifies histories
+for the uniform axiom recognizer. It can use the record as a bound
+on input codes since it includes all their bits.
+
+For the extra axiom with code h require exact equality of its string
+to a displayed label. The ordinary proof test B and extra-axiom test
+X(h,...) now give S(g,...) of four-groups.txt §2, via (7)–(8) of
+Willard2005. The bound h ≤ p suffices whenever a proof actually uses
+the extra axiom, since its entire word occurs inside the tree. If the
+axiom is unused, B suffices. Likewise a conclusion code a is at most
+the code of the proof of a. On standard inputs these checks accept
+all and only proofs in the specified presentation. In particular
+any genuine proof tree can be written directly using these six-bit
+symbols, without attaching a verification record.
+
+Here is the uniform relation R(r,k,p,q) needed in fixed-basis.txt.
+Let r give the base axioms, the fixed pieces of the Group-2 template
+and the open Group-3 template, with slots for the theory index as
+described in §2. Use numerical codes for the strings, with an explicit
+convention for empty pieces, for example one leading sentinel bit.
+The number of pieces is independent of the sizes of their contents.
+The open template includes the theory index term, because it is used
+to recognize the literal index within a Group-2 instance. The index
+is a term parameter in the checker. It need not be encoded again as
+the code of a longer string.
+
+Let M = max(p,q). Choose t,u,h ≤ M. Require that t is a power of
+two with D(t,k), testing Pow via D, so t = 2^k. Require that u is
+the open template with its index slots filled by the numeral for t
+and one free variable g, and check Subst(u,h). Check both trees
+allowing h as an extra axiom, requiring at least one occurrence of
+it. Use paired conclusions from the roots or explicitly bounded by
+M. Check Group 2 with that same t. Read all widths using D.
+
+All the bounds work for a pair using Group 3. The sentence h occurs
+in a tree. It displays the numeral for u and the numeral for t.
+Each such term has at least one bit per original bit. Thus all three
+codes are at most M. The tree containing h has at least k+1 bits
+because the term for t includes k Double symbols and the initial 1.
+Pairs using only the base are excluded separately by soundness in
+fixed-basis.txt §3.
+
+R is a single bounded formula with r,k,p,q as inputs. It can be
+written before choosing the contents of the base or the open
+template. In particular its syntax is independent of the size of
+Group 1, since it compares that axiom as data. The quantified proof
+numbers p,q in the subsequent diagonal argument are external to R.
+The quantifiers within R are bounded. For each fixed collection of
+templates, PA can prove the correctness statements just described
+by induction on byte positions, intervals, substitutions and trees.
+
+4. Efficient proofs of the checker for the stronger input theory
+
+This section is needed only for the inconsistent instance in
+fixed-basis.txt §7. It adapts proof-codes.txt §§4–6. Work with the
+actual proof predicate P, with L(p)+1 reading width. In its
+ordinary and extra-axiom tests use the position formulas above.
+All large fixed constants, including the base axioms and the
+Group-2 template, have fixed proofs of their bit calculations.
+The conclusion a, open code g and actual extra code h are fixed
+for each verification lemma. In the second branch of S instantiate
+h with this code and use the fixed true fact Subst(g,h). To prove
+h ≤ p and a ≤ p use binary comparison. For fixed h one can take
+the PA theorem that L(p) > L(h) suffices, and the finitely many
+smaller correct cases. There is no enumeration up to a variable p.
+
+The width calculation peels the digits of p as in proof-codes.txt
+§5. Prove the leading bit check by Count at L(p)+1 and L(p). Use
+the actual byte count as a witness, with the PA law that it is ≤ p
+given the width equation. For positions, counts, offsets and small
+products, use bounds by a fixed constant times the sum of the widths
+plus a constant. A small product test by (9) may require division on
+indices. Prove the value on unary numerals by repeated subtraction,
+using the two positive-divisor cases and the zero-divisor convention.
+This takes polynomially many symbols in the largest index. No division
+of the whole word p is needed. The signed bounded calculation of
+proof-codes.txt §5 now applies to the position quantifiers.
+
+The exceptional large witness is the mask w ≤ p used for counting
+positions. It requires a separate argument. Print its actual digits,
+with all positions above the required m set to zero. Its binary length
+is at most m for m ≥ 1. The input word has 6m bits, so the PA comparison
+by logarithms proves w ≤ p. The proof of this comparison uses the
+actual values of the two logarithms via digit peeling. To verify the
+mask prove the defining bit test at each position, then accumulate
+the bounded universal as in proof-codes.txt §3. Compute the returned
+count with the digit rule for Count. In nested uses process the
+inner conditions first. The depth is a fixed feature of the formula.
+
+To clarify the negative cases, implement each counting subroutine
+by a bounded relation saying that a mask as above gives value v.
+Its universally closed functionality implication is a PA theorem
+with bounded matrix. Any two eligible masks agree at every tested
+position, hence give the same count on the interval. Prove the true
+value by one witness, then exclude other proposed values by that
+implication. This handles a negated count test without checking all
+masks. Equivalently, quantify the returned value over the small
+position bound and use this signed evaluation on the relation.
+The same method applies to the finite number of fixed words. There
+are no other variable word-size witnesses in P. In particular R's
+search over u and h is absent from P. The latter uses only the
+fixed-input substitution branch of (7).
+
+For fixed formulas these procedures give proof strings of length
+polynomial in the bit length of p. Each position loop adds only a
+polynomial number of instances and each joining rule uses the
+previous proof once. Binary digits of newly printed terms are
+polynomial in length. Induction over the fixed nesting of the
+loops formalizes correctness and the size bound in PA. All signed
+calculation templates used in the weak theory are logical or Π*₁
+consequences of PA. Proof assembly and the cut-membership calculation
+of proof-codes.txt §3 work directly with the ordinary tree strings.
+For the output code use six bits per byte, including parentheses.
+There is no need for a polynomial-to-linear conversion of proof
+codes. The bound of proof-codes.txt §2 suffices.
+
+These implementation and formalizability arguments are in prose.
+Reported.lean checks the leading bit using Count. Words.lean checks
+mask construction and the interval count, the offset equation for
+variable-length deletions, the length lower bound from the theory
+index term and the positive numeral proof count. FixedBasis.lean
+checks the conditional argument using the resulting size hypothesis.
+These files do not implement a parser or a PA proof compiler.

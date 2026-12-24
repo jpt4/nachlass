@@ -37,7 +37,8 @@ Counting inline mentions also counts numbering ranges and misses
 passages without literal identifiers.
 
 **Numbering note.** C14 issued O1–O80 and O90–O96. The December review
-added O97–O102. **O81–O89 were never issued**. The
+added O97–O102, and the local totality investigation added O103–O105.
+**O81–O89 were never issued**. The
 block is left unallocated rather than renumbered, because the ids are cited
 from `results.md`, the drift ledger and the extraction records.
 
@@ -137,3 +138,6 @@ from `results.md`, the drift ledger and the extraction records.
 | O100 | distinguish | Record the negative tableaux claims for Ax-3 and Ax-4 separately from the Herbrand results. | Willard2009 Lemma 5 and Theorem 5 | discharged:2026-12-22 (codified §8.0) |
 | O101 | two-readings | Give the LFCS recurrence and claimed bound separately with the arithmetic check at 63. | D82 | discharged:2026-12-22 (codified §7.3) |
 | O102 | distinguish | Separate conditional graph closure from local totality. Check Theorem 3 with the always-true predicate and distinguish it from the Xtab application. | Willard2020-LFCS (10)–(12), D32, G42 | discharged:2026-12-22 (codified §7.3) |
+| O103 | side-condition | Distinguish the 2001 Successor-Regular arithmetic from LFCS regularity when discussing J₂. Mark the indexing convention used to supply the missing first step on p. 45. | Willard2001 pp. 45–47, Willard2020-LFCS p. 283, D82, G42 | discharged:2026-12-23 (codified §7.3) |
+| O104 | distinguish | Separate a fixed graph, existence of some standard-correct graph, and the internal growth needed for proof processing. | Willard2020-LFCS (10)–(12), G42 | discharged:2026-12-23 (codified §7.3) |
+| O105 | distinguish | Distinguish a sound input with an inconsistent image from automatic inconsistency for every algebraic input. State the latitude in Group 1 and proof encoding on which the independent counterexample depends. | Willard2020-LFCS pp. 275–277, Willard2020 PDF pp. 11–13, 17, G42 | discharged:2026-12-23 (codified §7.3) |

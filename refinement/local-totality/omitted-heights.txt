@@ -1,0 +1,203 @@
+Can we start on the whole domain with only the binary rules?
+A countermodel for the transported J₂, 24 December 2026 UTC
+
+No. Here is one structure with all the following properties.
+
+  • Addition and multiplication are total. The entire reduct without
+    the primitive logarithm satisfies true arithmetic in that language.
+    Every true closed bounded calculation in the full language holds.
+
+  • The altered logarithm is monotone, non-growing and unbounded.
+    It satisfies the binary rules of elementary.txt, both product
+    estimates (*) and the exact product identity at every jump.
+    The jump locations themselves are unchanged.
+
+  • The transported J₀, J₁ and J₂ all hold everywhere. At an explicit
+    input of J₂ the graph G₁ has no output at all.
+
+  • Starting the very same quotient tests on the region B of
+    elementary.txt gives precisely the standard part. Every input
+    there has its genuine output there at each fixed level.
+
+This isolates the role of R, realization of all smaller heights
+by jumps. It is independent of the elementary rules even with the
+additional product identities. The example in basis.txt §2 breaks
+a binary rule. The construction here needs a nonstandard domain
+because the binary rules determine the logarithm on ordinary inputs.
+
+1. An additive embedding missing some heights
+
+Take a countable proper elementary extension N of the ordinary
+natural numbers in the intended arithmetic language, with the
+ordinary logarithm l, powers and factorials available in the
+background. For example adjoin a constant above every numeral and
+take a countable model by compactness and the countable model
+theorem. Let G be its ordered additive group of signed integers.
+In this argument finite and infinite refer to the external standard
+integers. Write b ≪ a for positive elements when nb < a for every
+positive standard n.
+
+We construct an increasing additive map F from G to G that fixes
+every standard integer. It also fixes a chosen infinite c, yet
+misses 4c². Its range meets every interval of infinite length.
+This last feature allows exact quotient tests to pass.
+
+Use the rational vector space V of G modulo the standard integers.
+Two integers have the same class precisely when they differ by a
+finite amount. The standard integers form a convex subgroup. Thus
+the quotient is ordered and torsion free. It is divisible since
+division by a positive standard n leaves a standard remainder.
+These facts give the unique rational scalar operations on V.
+Write [x] for the class of x.
+
+Choose c infinite and divisible by every positive standard integer,
+for example the factorial of an infinite integer. Let v₀ = c². We
+will use positive infinite vᵢ, each divisible by every positive
+standard integer. Thus qvᵢ is an actual element of G for every
+standard rational q, without rounding.
+
+Enumerate V with [c] first. For i ≥ 1 let Wᵢ be the span of the
+first i entries and the classes of v₀ through vᵢ₋₁. Take W₀ = {0}.
+Choose vᵢ for i ≥ 1 so small that [vᵢ] is infinitesimal relative to the absolute
+value of every nonzero element of Wᵢ. This selection is possible.
+
+  In a finite dimensional ordered rational vector space there
+  are only finitely many orders of magnitude, where positive
+  elements have the same magnitude if each is at most a standard
+  multiple of the other. Representatives of distinct magnitudes
+  are linearly independent. In any finite combination the largest
+  magnitude with nonzero coefficient dominates all the others
+  combined. Take a positive infinite integer b representing a
+  smallest magnitude of Wᵢ. In N choose the largest n with
+  (n!)² ≤ b. Then n is infinite and vᵢ = n! works.
+
+In particular vᵢ₊₁ ≪ vᵢ. For any positive infinite d, vᵢ ≪ d for
+all sufficiently large i, because [d] occurs in the enumeration.
+
+For each i take a rational linear functional λᵢ on V equal to 1
+at [vᵢ] and zero on Wᵢ and on the subspace of classes infinitesimal
+relative to [vᵢ], including zero. The sum of those two subspaces
+does not contain [vᵢ]. A nonzero component from Wᵢ would dominate
+[vᵢ], and the small component alone cannot reach it. Hence the
+prescription is consistent. Extend to V by going through the
+enumeration and assigning zero on any new independent generator.
+
+Write λᵢ(x) for λᵢ([x]). Then λᵢ(vⱼ) is 1 at i = j and 0 otherwise.
+For each fixed x, λᵢ(x) is zero for all sufficiently large i since
+[x] eventually belongs to Wᵢ. Define
+
+  F(x) = x + sum over i of λᵢ(x) vᵢ₊₁.
+
+Each sum is finite. F is additive and fixes all finite x. For an
+infinite x, if any coefficient is nonzero, the first such i has
+[vᵢ] at most a standard multiple of |[x]|. The entire correction
+then has absolute value infinitesimal relative to |x| because it
+starts at vᵢ₊₁. So F preserves positivity and is strictly increasing.
+As c ≪ v₀, λ₀(c) = 0. The enumeration starts with [c],
+so all later functionals vanish on c as well. Thus F(c) = c.
+
+2. The range and the quotient intervals
+
+Define the rational number
+
+  π(x) = sum over i of (−1)^i λᵢ(x).
+
+The image of F is exactly the kernel of π. The forward inclusion
+follows by cancellation. The zeroth coordinate of F(x) is λ₀(x),
+and each subsequent coordinate is λᵢ(x)+λᵢ₋₁(x). In particular
+vᵢ and 4c² = 4v₀ are omitted.
+
+For the converse, start with a y for which π(y) = 0. Choose n
+beyond all its nonzero coordinates. At position i = 0 through n−1,
+subtract F(qvᵢ) with q the current value of coordinate i. This
+subtracts qvᵢ + qvᵢ₊₁, leaving that coordinate and all previous
+ones zero. No coordinate above n changes. The remainder still
+has π equal to zero, so its sole possible coordinate n is zero
+as well. F fixes the remainder. Adding back the subtracted terms
+gives a preimage of y.
+
+Now take a ≥ 0 and any infinite positive d. If π(a) = 0 use a.
+Otherwise choose i arbitrarily far out with sign (−1)^i opposite
+to π(a). With q = |π(a)| we have
+
+  π(a+qvᵢ) = 0,    a ≤ a+qvᵢ < a+d
+
+for all sufficiently large such i. Here q is a standard rational
+and vᵢ ≪ d. This proves the interval claim. For nonnegative values
+the preimages are nonnegative by order preservation.
+
+3. Change one function
+
+On the domain N keep every symbol except the primitive logarithm.
+Interpret that symbol by
+
+  L(x) = F(l(x)).
+
+The construction of F is external. No claim of definability in PA
+is made. The resulting structure interprets the LFCS language.
+It agrees on closed bounded sentences with the standard model.
+All the term values at standard arguments stay standard, and every
+bounded quantifier at a standard bound still has exactly the usual
+finite range. The reduct has all its old elementary properties.
+
+The new L is monotone and unbounded. For infinite x, l(x) is
+infinite and L(x) ≤ 2l(x) ≤ x. At finite x nothing changed. Strict
+order preservation leaves Pow unchanged. Additivity of F and
+F(1) = 1 transport the binary recursions and both inequalities
+
+  l(x)+l(u) ≤ l(xu) ≤ l(x)+l(u)+1  for positive x,u,
+
+including exact equality on the left when x is a jump. All the
+rules of elementary.txt §1 hold.
+
+The new length ℓ(x) is F of the old bit length, also at 0.
+Consequently its image is exactly the nonnegative part of the
+range of F. Every old length b ≥ 1 is obtained at 2^(b−1).
+J₀ and J₁ hold everywhere by ordinary addition and multiplication.
+For J₂ take m = ℓ(x), d = ℓ(u). If d = 0 take z = x. If d is a
+positive standard integer, md belongs to the range by additivity.
+If d is infinite, §2 gives a range value in [md,md+d). In either
+positive case realize the selected length by some z. Then
+ℓ(z) ÷ d = m. This proves J₂ for every x.
+
+Nevertheless x = 2^c−1 has no G₁ output. Its required height is
+
+  (2L(x+1))² = (2F(c))² = 4c².
+
+That number is absent from the range. This also shows that testing
+whether the purported cut itself is closed under the basic arithmetic
+operations cannot resolve the issue here. The cut is the whole domain.
+
+4. The smaller start
+
+For every infinite x, L(x) is infinite, and some omitted vᵢ lies
+below it. Thus R(x) fails. For standard positive x the bounded
+range property holds by finite calculation. The law at jumps holds
+even against nonstandard multipliers, as checked in §3. Consequently
+the predicates A and B of elementary.txt both pick out exactly the
+standard integers. The standard part is closed under ordinary
+products, and every standard height is realized there. All further
+cuts from B remain exactly the standard part. This is one model
+where the change of starting region is indispensable.
+
+The example does not satisfy the whole Π*₁ arithmetic of the old
+positive result, which includes R. Nor does induction for the new
+language transfer from N. The formula A itself witnesses a failure
+of induction. The proofs that used a PA-definable alteration in
+basis.txt and fixed-basis.txt served a different purpose, excluding
+every definable solution for their particular graph and basis.
+
+Verification
+
+Omitted.lean checks the two range arguments using the coordinate
+laws in Columns. For omission it propagates a nonzero coordinate
+indefinitely, contradicting finite support. For an interval it
+eliminates high coordinates first, then moves the remaining correction
+in pairs of steps to obtain the desired sign. These are equivalent
+ways to perform the cancellation in §2. Interpretation.separation
+checks J₂ everywhere and failure for the required square while
+the smaller cut works. Interpretation.startEq identifies the start
+given the finite calculations and coinitial omitted heights.
+The existence and order properties of the nonstandard domain,
+the choice of functionals, and the verification of the displayed
+hypotheses for that domain are the paper arguments above.

@@ -202,6 +202,17 @@ Wilkie–Paris tradition, and it is why `ISREF(A)` — which does not recognise
 Successor as total — cannot view `TangPred` as a definable cut (criterion III),
 while `IS^λ(A)` *can* view `TangRoot` as one. Obligation **O29**.
 
+**Appendix A, pp. 45–47, image check 2026-12-23.** Successor-Regular
+includes provability of PA's Π⁻₁ theorems. Equations (79)–(81) define
+J₀ by subtraction, J₁ by a quotient on J₀ and J₂ by a quotient of the
+bit lengths on J₁. Division by zero returns the numerator (p. 9).
+Footnote 17 illustrates the first step. Equation (85) uses local Ω₁
+for each fixed i ≥ 2. The independent argument verifies this for J₂,
+the printed J₃ of (82) and the repeated-length continuation.
+A.2 remains `sketch`. Page 45 prints i > 0 in
+the Hájek–Pudlák recursion for ωᵢ₊₁, omitting the step defining ω₁.
+See D82, O103 and the [independent calculation](../../refinement/local-totality/README.txt).
+
 ### 3.6 The engine: (k,m)-Affirmative Branches
 
 Notation (pp. 17–18): `VALUE(c_K) = K` if `c_K` is *locally defined* in `y`

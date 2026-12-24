@@ -281,9 +281,10 @@ uniformity pattern, and the earlier assignment to (1) is withdrawn.
 
 ### 2.3b Why the "controls" are not evidence
 
-Two results look as though they confirm the condition-(2) assignment: restoring
-cut via `Xtab` makes `IS_Xtab(β)` inconsistent (`Willard2020` Thm 4.5), and the
-multiplicative naming convention is fatal (`Willard2006a` Thm 4).
+Two claims might seem to support the condition-(2) assignment.
+`Willard2020` Theorem 4.5 attributes an inconsistency to recovery of
+cut via `Xtab`. `Willard2006a` Theorem 4 concerns the multiplicative
+naming convention.
 
 **They confirm nothing.** Both have the form *P ⟹ Q; Q; therefore P*. Neither
 rules out any other assignment, and this document uses both elsewhere for
@@ -294,9 +295,11 @@ the criterion. A fact compatible with three explanations is evidence for none of
 them.
 
 Both also carry hypotheses that must travel with them. `Willard2020` Theorem 4.5
-is **`sketch`**, and holds only "**whenever `β` proves some conventional `Π*₁`
+is **`sketch`**, and asserts automatic inconsistency "**whenever `β` proves some conventional `Π*₁`
 theorems stating that addition and multiplication satisfy their usual
 associative, commutative, distributive and identity properties**".
+The scope of that assertion depends on the arithmetic basis and proof
+predicate. See §3 below and G42.
 `Willard2006a` Theorem 4 requires three: the multiplicative axioms, all of PA's
 `Π⁻₁` theorems, **and** the Concise Encoding property. Its **Theorem 4\***
 (Remark 1) is stronger on both counts — it "will drop Theorem 4's 'Concise
@@ -445,19 +448,40 @@ not an entry in a catalogue of self-verifying systems, and
 
 ## 3. What the cost actually is
 
-Take a proof `p` of length `L`. For the system to certify "`p` is a proof", it
-must exhibit an object that encodes the whole verification. The classical
-bound (`Willard2007-APAL` §4) is that this object has Gödel number below
-`ω₁^K(p)` for some fixed `K`, where `ω₁(x) = x^{Log(x)}` and `ω₁^K` is `K`
-iterations of it.
+For a proof with code p, `Willard2007-APAL` §4, pp. 18–19, describes
+condition (*) for many systems. A second proof checking the first has
+code q below K iterations of `f(p) = p^floor(log₂ p)` for fixed K.
+This is an upper bound. It gives neither a lower bound on the size of
+every checking proof nor a uniform proof in the object theory that
+suitable checking proofs exist. The paper's own Lemma 4 (`sketch`,
+p. 21) invokes a looser estimate.
 
-So the system needs to **name a number substantially larger than `p`**. If it
-can, the diagonalisation closes and G2 applies. If it cannot, the argument
-stalls — not because the fixed point is absent, but because the step from the
-fixed point to the contradiction cannot be taken inside the system.
+The [local totality investigation](local-totality/README.txt) separates
+two requirements. First obtain room for the checking proof inside a
+definable cut. The 2001 quotient cut J₂ supplies it under the arithmetic
+assumed there. In the LFCS formulation a conditional on the growth
+graph alone leaves existence open. The [separating basis](local-totality/basis.txt)
+shows why the chosen representation matters even when the graphs agree
+on all standard numbers. Conversely, a [modified graph](local-totality/representations.txt)
+can have provable local totality from just closed calculations. It can
+return the last verified number when the arithmetic laws fail. This
+does not ensure enough growth for proof checking.
 
-Willard's whole corpus is the exploration of systems too weak to take that step
-while still strong enough to be interesting.
+Then verify the proof transformation with a bound in that arithmetic.
+For restricted provability one also needs a proof of cut membership
+for the original proof number. The [Xtab construction](local-totality/proof-codes.txt)
+does this with verification records and the Π*₁ theorems of PA.
+A numerical growth estimate alone does not justify the diagonal step.
+
+The [fixed-basis example](local-totality/fixed-basis.txt) tests
+`Willard2020` Theorem 4.5 (`sketch`) on the reading allowing any eligible
+finite Group 1 and bounded syntax tests correct on actual proofs. It
+uses a conditional arithmetic law for logarithms, [six-bit proof trees](local-totality/compact.txt)
+and the usual L(p)+1 bit length at positive p. With this same
+choice of Group 1 and coding, one sound input has an inconsistent
+image. The algebraic laws with a sufficiently large finite table of
+sums and products give a sound input with a consistent image. This challenges the stronger clause on that reading. A more
+restrictive intended proof predicate remains an open issue (G42).
 
 ---
 

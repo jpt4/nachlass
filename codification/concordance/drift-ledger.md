@@ -1379,6 +1379,13 @@ reader should not have to reconstruct why.)*
 | `Willard2007-APAL` §4 (printed p. 18) | "Let `ω₁(x)` denote the usual function operator that maps the integer `x` onto the quantity **`x^{Log(x)}`**"; `ω₁^K` is `K` iterations | `ω₁(x) = x^{Log x}` |
 | `Willard2020-LFCS` (printed p. 283, PDF p. 16) | `ω₀(x) = x²`; `ω_{j+1}(x) = 2^{ω_j(2·Log₂(x+1))}` | printed claim `ω₁(x) ≥ x^x` fails at 63 |
 
+**Index check, 2026-12-23.** The image of `Willard2001` p. 45 prints
+`i > 0` for the recursion defining ωᵢ₊₁. Taken literally this leaves ω₁
+unspecified. The table's Hájek–Pudlák estimate uses the additional step
+i = 0, as does the [Ω₁ comparison](../../refinement/local-totality/README.txt)
+in §6 of the independent reconstruction. For the Wilkie–Paris comparison
+use positive x, where ceil(log₂(x+1)) − 1 = floor(log₂ x). **O103**.
+
 **Check of the printed claim, 2026-12-22.** The LFCS recurrence gives
 `ω₁(63) = 2^((2·6)^2) = 2^144`, while `63^63 > 32^63 = 2^315`.
 This uses an exact logarithm. The LFCS expression grows as

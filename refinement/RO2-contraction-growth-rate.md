@@ -30,9 +30,9 @@ number of nodes in `π`":
 So B–S's calculus has cut elimination with a **strict linear-sum size bound**.
 The quantitative statement RO2 was opened to ask for is already there.
 
-## 2. And it is the same bound Willard names as the danger
+## 2. Comparing proof composition with Xtab
 
-`Willard2020` printed p. 279, image-verified:
+`Willard2020-LFCS` printed p. 279, image-verified:
 
 > "modus ponens assures that a proof of a theorem `ψ` from an axiom system `α`
 > has a length **no greater than the sum** of the proof-lengths needed to derive
@@ -40,25 +40,25 @@ The quantitative statement RO2 was opened to ask for is already there.
 > actually, also to *Tab*-deduction because it owns no analog of a modus ponens
 > rule"
 
-`Xtab` recovers it via the `φ ∨ ¬φ` node, and Willard's statement ⊙ then makes
-any `A` using Xtab deduction "automatically inconsistent" given successor
-totality, the ring properties as 3-way relations, and an added self-consistency
-theorem.
+`Xtab` recovers efficient composition via the `φ ∨ ¬φ` node.
+`Willard2020` PDF p. 17, statement ⊙ (`stated-only`), asserts an
+inconsistency given successor totality, the algebraic properties
+for the three-place relations and a theorem affirming the system's
+own Xtab consistency. The proposed transfer is sketched for Theorem
+4.5. LFCS pp. 279–280 explicitly defer the precise reduction.
 
-**The two results are in the same currency after all**, and they point opposite
-ways:
-
-| | linear-sum composition | verdict |
+| Calculus | Composition estimate | Conclusion in the source |
 | --- | --- | --- |
-| **B–S `S`** | Theorem 5: cut elimination is `< ‖π₁‖+‖π₂‖` | formalized G2 **fails**; `S` is consistent |
-| **Willard `Xtab`** | p. 279: `Xtab` recovers the Linear-Sum Effect | with I+II+III of ⊙, **inconsistent** |
+| **B–S `S`** | Theorem 5 gives a strict bound on the number of nodes by the sum of the input counts | Formalized G2 fails and `S` is consistent |
+| **Willard `Xtab`** | LFCS p. 279 describes a bound proportional to the sum of proof lengths | Statement ⊙ asserts inconsistency under I–III |
 
-The difference is arithmetic. ⊙ needs successor totality and the ring
-properties; `S` has no arithmetic at all — it is a modal K4 over a
-contraction-free base. **So linear-sum composition is not by itself fatal;
-linear-sum composition together with enough arithmetic and a self-consistency
-axiom is.** That is the sharpest form this comparison has reached, and it
-relocates the open question.
+These are related estimates in different units. `S` has no arithmetic.
+For `Xtab`, the [local totality investigation](local-totality/README.txt)
+separates proof length, room for the code and internal verification.
+The [fixed-basis example](local-totality/fixed-basis.txt) keeps efficient
+composition and tests which interpretations of the consistency claim
+and arithmetic hypotheses suffice. Transferring the bound alone
+cannot settle that question.
 
 ## 3. What B–S actually lack, in their own words
 

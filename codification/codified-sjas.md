@@ -1380,16 +1380,19 @@ Group-3 reference must change with the extra axiom. **O99**.
 **Multiplication.** `Willard2001`'s `ISMULT(A)`, and `Willard2020`'s
 `IS^M_Tab(β)`.
 
-**LEM as logical axioms.** `Willard2020` Theorem 4.5 (p. 13, `sketch`):
-`IS_Xtab(β)` is **automatically inconsistent** whenever `β` proves the usual
-`Π*₁` associativity, commutativity, distributivity and identity properties. So
-admitting excluded middle as a *logical axiom* — which is exactly what recovers
-the cut (§4.5) — destroys the construction. The *apparatus* (tableaux nodes
-carrying `φ ∨ ¬φ`) is already named in `Willard1993-TR` printed p. 33 as a
-"**tableaux proof with cuts**"; the TR's p. 36 parenthetical about ZF "*can be
-viewed as*" performing Gentzen-style cuts under that definition is a hedge
-about one system, not a general identification of LEM-as-axioms with cuts
-(drift **D42**). Obligation **O55**.
+**LEM as logical axioms.** `Willard2020` Theorem 4.5 (PDF p. 13,
+`sketch`) asserts that `IS_Xtab` fails to preserve consistency. It
+further claims automatic inconsistency whenever β proves the usual
+Π*₁ associativity, commutativity, distributivity and identity properties.
+The proposed explanation is that admitting `φ ∨ ¬φ` as a logical axiom
+allows efficient proof composition (§4.5). See O105 below for the
+qualification on the stronger assertion.
+
+The apparatus already appears under the name **tableaux proof with cuts**
+in `Willard1993-TR` printed p. 33. The TR's p. 36 parenthetical says
+ZF under that definition *can be viewed as* performing Gentzen-style
+cuts. It stops short of a general identification of LEM as axioms
+with cuts (drift **D42**). Obligation **O55**.
 
 **The intervening step for Xtab.** In `Willard2020-LFCS`, Appendix B
 (printed pp. 283–284, PDF pp. 16–17), a regular base is consistent,
@@ -1424,6 +1427,70 @@ within the cut. Its analogue here would require
 The [follow-up analysis](review/lfcs-growth.txt) separates the two
 conditions by a model and traces the remaining Xtab proof obligation.
 Theorem 2 remains unresolved by this check. **O102**, **G42**.
+
+**Which weak basis supplies witnesses?** The 2001 Successor-Regular
+hypotheses on p. 45 include PA's Π⁻₁ theorems. Page 46 gives the cut
+formulas (79)–(81) and illustrates the first step in footnote 17.
+On p. 47, (85) uses local Ω₁ on J₂ in the Hilbert argument (A.2,
+`sketch`). In the Hájek–Pudlák convention the p. 45 recursion prints
+`i > 0`, leaving the step to ω₁ unspecified. The comparison in D82
+explicitly extends that step to i = 0. **O103**.
+
+The independent [reconstruction](../refinement/local-totality/README.txt)
+gives local totality on J₂ under those stronger arithmetic assumptions.
+Its §6a checks J₃ in (82) and the continuation by repeated bit lengths.
+It obtains the arithmetic in (85) at every fixed index ≥ 2 for that
+sequence. In the earlier model J₂ consists exactly of the standard
+integers.
+
+A second [proof with elementary arithmetic](../refinement/local-totality/elementary.txt)
+uses addition, conditional laws for products and the binary logarithm
+recursions. It first shrinks the starting region and then applies the
+quotient tests. At each fixed level the lower-level witness is an
+exponent realized inside the preceding region. Starting on the whole
+domain can [fail even with the product estimates](../refinement/local-totality/omitted-heights.txt).
+A quotient test can succeed over an interval of lengths that omits
+the one height the graph requires.
+
+For a concrete bounded graph satisfying (10), the
+[separating example](../refinement/local-totality/basis.txt) shows that
+the regularity clauses on LFCS p. 283 alone need not yield a provable
+cut with local totality. A different graph can change that conclusion.
+
+**How much freedom does (10) allow?** If one can choose the bounded
+formula subject only to standard correctness, a [different graph](../refinement/local-totality/representations.txt)
+has provable local totality and uniqueness on a definable cut using
+only finitely many true closed calculations. It can return the last
+verified value when the arithmetic checks stop. A refinement ensures
+successor closure of the cut. Even an increasing variant can revert
+to successor. These results do not ensure enough
+room for an actual checking proof. **O104**.
+
+**Test of Theorem 2 and Theorem 4.5 (editorial).** Under Definition 3,
+one sound β with an inconsistent image suffices to disprove consistency
+preservation. The additional automatic-inconsistency clause concerns
+*every* β satisfying the stated algebraic hypothesis. On LFCS p. 276
+any finite Group 1 proving the true closed bounded sentences is
+permitted. The proof and pair tests are specified by boundedness and
+the syntactic relations they indicate.
+
+The independent [fixed-basis argument](../refinement/local-totality/fixed-basis.txt)
+tests the reading that permits every such choice correct on ordinary
+proofs. It fixes a finite Group 1 with a conditional logarithm law,
+uses the [six-bit tree format](../refinement/local-totality/compact.txt)
+of `Willard2005` pp. 39–40, and reads the bit length of a positive
+proof word p by L(p)+1. A finite sound algebraic β with a sufficiently
+large finite table of sums and products gives a standard model of
+all four groups. Its table limit names the input in Group 2. With the same Group 1 and coding,
+the sound input of PA's Π*₁ theorems gives an inconsistent image by
+the [proof-checking argument](../refinement/local-totality/proof-codes.txt)
+and its six-bit version. Thus the first claim holds for this mapping
+and the stronger clause fails on that reading. **O105**.
+
+This construction does not identify a particular historical proof
+checker. The narrower question of what internal arithmetic or coding
+assumptions the contemplated reduction uses remains open here
+(**G42**). The source status of Theorem 4.5 remains `sketch`.
 
 ### 7.4 The axiomatization line: one theory, opposite properties
 
@@ -1553,7 +1620,7 @@ reasons in §8.2.
 | Type-A | Herbrand | λ-reflection extension and Level(1) | **+** | `stated-only` | `Willard2001` Remark 5.6 (p. 34) proposes changing the method inside Group-3. Theorem 5.1 itself treats tableaux at λ = 3/4. `Willard2005` Remark 1 (p. 20) asserts preservation for the Level(1) construction with Herbrand deduction |
 | Type-A | Tableaux | Level(0−) and **Level(1)** | **+** | `full` | `Willard2001` Thm 4.3 (p. 20) for `IS(A)` at Level(0−), assuming regular consistency. At Level(1), `Willard2002c` Thm 2 (p. 11, `full`) for `IS-1(A)`; `Willard2005` Thm 3 (p. 27, `full`) for `IS_D(A)`, from Thm 1 (p. 19) and Thm 2 (p. 26) |
 | Type-A | TabList | **Level(1)** | **+** | `full`; the `ℜ = Π*₁ ∪ Σ*₁` strengthening only `sketch` | `Willard2005` Thm 5 (p. 29, `full`) for `Tab-U*₁-List`, via Thm 4 (p. 28, `full`); `Willard2004` Thm 3 (p. 8, `sketch`) for `Tab₁List` (gap **G35**) |
-| Type-A | Xtab | Level(1) | **−** | `sketch` | `Willard2020` Thm 4.5 (PDF p. 13, `sketch`) under its algebraic hypotheses — §7.3 |
+| Type-A | Xtab | Level(1) | **−** | `sketch` | `Willard2020` Thm 4.5 (PDF p. 13, `sketch`), as asserted in the source. See §7.3, O105 and G42 for scope. |
 | Type-S | Hilbert | Level(0−), Hilbert | **−** | `cited`, unpublished | Solovay `∗` (§2.4). The exclusion is conditional on the other arithmetic hypotheses (§3.1) |
 | Type-NS | Hilbert | Level(0−) | **+** | `full`; `IQFS` conditional | `Willard2001` Thm 3.4 (p. 13, `full`) for `ISREF(A)` under regular consistency; `Willard2006a` Thm 3 (p. 6, `full`); `Willard2016` Thm 6.7 (p. 24, `full`, conditional on Conj. 6.6) — §5.5, §6.9 |
 | Type-Almost-M | Tableaux | Level(0^R) — the `Δ^R₀`-relativised primitive level (§3.3) | **−** | `sketch` | `Willard2009` Thm 5 (p. 29, `sketch`) for `Ax-3`; Lem. 5 (p. 24, `sketch`) for `Ax-4` |
@@ -1785,7 +1852,7 @@ And the two concordance registers this document cites by id:
 | Register | Contents |
 | --- | --- |
 | [`concordance/drift-ledger.md`](concordance/drift-ledger.md) | **74 entries under 73 ids.** Ids run **D1–D51, D53–D57, D70–D86**; **D52 and D58–D69 were never issued**, so id continuity may not be assumed. The additional entry is `D1-supplement`, a later corroboration filed against D1 |
-| [`concordance/composition-obligations.md`](concordance/composition-obligations.md) | 93 obligations; ids O1–O80 and O90–O102, with O81–O89 never issued (§10.4) |
+| [`concordance/composition-obligations.md`](concordance/composition-obligations.md) | 96 obligations; ids O1–O80 and O90–O105, with O81–O89 never issued (§10.4) |
 
 ### 10.2.1 Drift by concept: the index
 
@@ -1856,10 +1923,10 @@ read twice, once as text and once as an image.**
 
 ### 10.4 Where the composition obligations stand
 
-The 93 obligations in
+The 96 obligations in
 [`concordance/composition-obligations.md`](concordance/composition-obligations.md)
 are the checklist this document was composed against. Ids run O1–O80 and
-O90–O102; O81–O89 were never issued. See the register for the disposition of each item. The [December review](review/2026-12-22.md)
+O90–O105; O81–O89 were never issued. See the register for the disposition of each item. The [December review](review/2026-12-22.md)
 identifies the limits of this check. Open mathematical and source questions
 remain in the gaps ledger.
 

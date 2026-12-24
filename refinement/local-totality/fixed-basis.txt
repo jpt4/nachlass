@@ -1,0 +1,465 @@
+A fixed Group 1 and ordinary six-bit proof trees
+Independent test of the quantifiers in G42 and O105
+23–24 December 2026 UTC
+
+Result and scope
+
+Use the following reading of Willard2020-LFCS pp. 275–277 and
+Willard2020 PDF pp. 12–13.
+
+  Allow any finite true Group 1 that proves the true closed bounded
+  sentences. Use bounded proof tests correct on the actual finite
+  proofs, with the substitution construction of Willard2005 (7)–(8).
+  Use one uniform scheme for naming the input theory and the bounded
+  definitions specified below.
+
+Under this reading the algebraic condition on β does not imply
+automatic inconsistency of IS_Xtab(β). One can choose Group 1 before
+choosing β or the Xtab formulas. There is a sound finite β proving
+the algebraic laws for which all four groups have the ordinary
+natural numbers as a model. On holding the same Group 1 and coding
+conventions fixed and changing β to a sufficiently strong sound
+input, the four groups are inconsistent. Thus this particular mapping
+fails to preserve consistency. The two claims have different
+quantifiers.
+
+There is a second model of the first system in which the formula
+for J₂ holds everywhere but no definable cut supplies all the
+witnesses for G₁ of README.txt. This also works simultaneously for
+all fixed positive levels. The bounded test for proof numbers in
+Group 3 can disagree in this model with a test for the same trees
+using Count to compute the length.
+
+The example in four-groups.txt uses feedback from a particular
+proof verifier to Group 1 and verification records for Xtab.
+Here neither feature is needed. There are still deliberate choices.
+Group 1 conditions correctness of the primitive logarithm on a finite
+test for failures of a separate theory's arithmetic predictions.
+The proof predicate reads the bit width of a positive p as L(p)+1.
+The input theory contains a finite table of arithmetic facts. Its
+upper limit occurs as a binary numeral in the formula identifying
+that theory. All variable names can be fixed independently of the
+limit. No extra symbols are appended to proof trees. No claim concerns
+a unique intended arithmetization or any source text unavailable
+for this review. A condition imposing uniform internal correctness
+of the length calculation would change the example.
+
+The idea
+
+Suppose there is a conflicting pair of proofs. Choose one minimizing
+the larger proof number m. We shall arrange that a short proof in an
+auxiliary theory, together with the pair, gives a finite exception
+to the logarithm law at m. In that case interpret the logarithm so
+that it overstates lengths at large inputs. A proof that still
+passes the leading bit test has its real length and a code below m.
+So the sentence forbidding pairs is true in the altered structure.
+The other three groups are true there too. Soundness contradicts the
+original pair of actual proofs.
+
+The subtle point is obtaining the short proof without assuming the
+conclusion. Sections 4–5 use an auxiliary sentence which says that
+a sufficiently short proof of itself implies absence of a pair.
+The descent just described proves this conditional uniformly.
+One then gets an actual short proof by specializing that one theorem.
+There is no step from truth to provability in the auxiliary theory.
+
+1. Choose an auxiliary theory U
+
+Take PA in a finite definitional expansion for the operations of L*,
+with the intended standard definitions. Use binary numeral terms.
+Include one new satisfaction predicate Sat(c,a,s) for formulas of
+the object language L*, with code a and assignment s. A parameter
+c ≥ 4 selects the interpretation
+
+  Lᶜ(z) = l(z)                          for z < c,
+          2 floor((l(z)+1)/2) + 1       for z ≥ c,
+
+where l is the ordinary floor logarithm with l(0) = 0. At c < 4
+use the completely ordinary interpretation. All other symbols
+keep their usual meanings. On the altered part this is the next
+strictly larger odd value. It raises l by one or two, preserves
+monotonicity, and stays ≤ z since l(z)+2 ≤ z for z ≥ 4. For this
+last inequality prove z < 2^(z−1) from the case z = 4 by doubling.
+The descent needs only a strict overestimate. Odd values simplify
+the separate growth argument in §6.
+
+Add compositional satisfaction axioms and full induction in the
+expanded language. Concretely, term evaluation by syntax recursion
+uses the indicated interpretation. The atomic clause compares term
+values, the Boolean clauses use their truth tables, and a quantified
+clause changes one coordinate of the coded finite assignment. Use
+total assignments with finite support, with zero as the default.
+One can express these operations by their PA definitions. Use the
+six-bit grammar of compact.txt for the objects being evaluated.
+There is no Sat clause for a formula containing Sat. The standard
+natural numbers with actual satisfaction for the indicated structures
+are a model, also of every induction instance. This establishes
+soundness externally.
+
+Use an ordinary first-order proof calculus in U. Include true order
+comparisons between canonical binary numerals as a decidable axiom
+scheme, to make one later size estimate immediate. These are already
+theorems of PA. Use explicit line references and substitution data.
+The finite axioms, induction instances, binary comparisons and proof
+rules can be checked by a fixed number of nested scans of the proof
+strings and their positions. In particular, an induction instance
+requires matching a formula and its two displayed substitutions.
+There is no test for the truth of an arbitrary arithmetic sentence.
+
+Let Pr(a,d) check a U proof with conclusion a using an accepting
+computation as in proof-codes.txt §4. Use a fixed code for U syntax,
+ordinary strings with binary numerals. A proof string of length n
+has a record d of bit length polynomial in n. Use minimal sufficient
+tape width when producing such a record. Larger widths may pass too.
+The predicate is bounded and omits primitive L, by substituting D
+from basis.txt §4. The trace machine for U checks only syntax. In
+particular it does not interpret the satisfaction predicate.
+
+The following facts can be used inside U. Syntax recursion on terms
+and formulas proves the substitution law for Sat, including evaluation
+of a binary numeral for any input by induction over its digits. For
+a fixed formula its satisfaction is equivalent to the corresponding
+assertion in the indicated interpretation, by its finitely many
+clauses. For varying formulas use the uniform clauses and induction
+on syntax. In particular, for a set of object axioms true under
+Sat, a Hilbert derivation from them is sound by induction on its
+lines. For Xtab use induction on a tree. Given a true branch, a
+unary expansion keeps the branch true, a binary expansion has a true
+child, and a fresh parameter can be assigned a witness. An opposite
+pair cannot end a true branch. These arguments apply uniformly to
+coded objects because the induction schema includes Sat. They do
+not prove soundness for U itself.
+
+2. A finite choice of arithmetic axioms
+
+Fix a positive integer s. List the finitely many shapes of log-free
+L* sentences of the form
+
+  for every tuple x, B(r,x),
+
+where B is bounded, the entries of r are places for closed binary
+numerals, and the syntax has at most s nodes counting a numeral place
+as one node. Bound variable indices, tuple lengths and the number of
+places by s, using canonical names or listing all names through s.
+Use the expanded syntax of bounded quantifiers. This finite operation
+does not depend on any Xtab checker. For each shape use a deterministic
+writer printing its sentence with the indicated numeral terms. Use
+a log-free bounded test Print(r,a,w) for a record w of this operation
+with output code a. The writer copies a fixed template and the digits
+of the inputs. It admits records of polynomial bit length in their
+total bit length. Uniform correctness and output uniqueness follow
+in PA by induction along the tape rows. Here and below a trace
+certificate includes its input and output.
+
+Define Hₛ(z) by the finite disjunction over these shapes of the tests
+
+  there are entries r, x and numbers a,w,d, all ≤ z, such that
+  Print(r,a,w), Pr(a,d), and B(r,x) is false.
+
+Each disjunct uses the actual bounded matrix, with variables for
+the numeral places. It has a fixed finite number of quantified
+variables. There is no general truth predicate here. All quantifiers
+in Hₛ are bounded. Hₛ omits L and is monotone in z. It never holds
+on the standard numbers, by soundness of U and correctness of the
+writers. This last observation is external.
+
+Take Group 1 to be the finite F₀ of basis.txt §§4–5 with the
+algebraic and equality laws, the two order conditions on L, and
+
+  for every z, if Hₛ(z) fails then D(z,L(z)).                (A)
+
+Choose F₀'s fixed true universal laws as in that construction.
+Their arithmetic proofs are available in PA. For each standard z,
+F₀ proves the closed bounded truth that Hₛ(z) fails and calculates
+the intended log by D. The uniqueness law for D and (A) therefore
+prove the correct equation for that numeral. Finite evaluation now
+proves every true closed bounded sentence in the full language.
+This proves the required qualification independently of any of
+the four-group systems about to be considered.
+
+Use the same finite list of axiom slots for every s. Only (A) varies
+in size. Write this Group 1 as Fₛ. The family has been specified
+using arithmetic and U alone. Below, every sufficiently large fixed
+s works. Its lower bound concerns just the sizes of two finite
+formula shapes, counting constants as numeral places.
+
+3. The object theory Tₖ and its actual proofs
+
+Use one computable family of input theories indexed by t. For t > 0
+take β(t) to consist of a fixed finite set of log-free algebraic
+axioms together with the following finite table. For every i,j ≤ t
+include the true numeral equations for their sum and the true
+instance of M for their product. Each table has a definite last
+index. For the algebraic part use the usual universal laws of a
+commutative semiring expressed relationally, conditional on the
+displayed intermediate products. Include the zero and unit laws
+and uniqueness. One may include further conventional true log-free
+Π*₁ formulations of the algebraic laws provable in PA. The input
+at t = 0 is specified separately in §7.
+
+Use Groups 0 and 2 as on LFCS pp. 275–276. In (4) use a uniform
+log-free Hilbert proof predicate with the index t as a parameter.
+It checks the proof and histories of the axiom recognizer for that
+index. For t > 0 recognition requires only the finite algebraic list
+and the table. Use the canonical binary numeral for t in the formula.
+For every positive t and every interpretation Lᶜ, all axioms of
+β(t) hold. U proves this uniformly by its satisfaction rules for
+the fixed laws, numerals and computed sums and products. Group 2
+then holds by Hilbert soundness, even for Φ containing L. This use
+of soundness concerns the finite object theory β(t).
+
+Choose the six-bit tree test of compact.txt. On positive proof words
+p read the width as L(p)+1. In particular the top bit, at position
+L(p), must be one. Keep the other tests log-free. For the base of
+Groups 0–2 form B, X(h,...) and S(g,...) as in four-groups.txt §2,
+using these trees. The check of a Group-2 label includes checking
+that its theory index is the numeral for t, so the Group-3 template
+itself contains that same term. Its other fixed parts and variable
+names are independent of t. All this is a uniform translation on
+the family of inputs.
+
+For a standard integer k set t = 2^k. Call the resulting open
+formula prohibiting a pair by S the formula Γₖ(g). Put
+
+  uₖ = the code of Γₖ(g),
+  Group 3 = Γₖ(the numeral for uₖ),
+  Tₖ = Groups 0 through 3 for β(2^k).
+
+This is the substitution step of Willard2005 pp. 9–10. The theory
+index has already been inserted, leaving just g free. The object
+checker never asks whether U has proved anything about Tₖ.
+
+Let r be the fixed tuple of template strings in compact.txt §3.
+They have slots for the theory index. R(r,k,p,q) is the log-free
+bounded test for two opposed six-bit proof trees from Tₖ with
+at least one occurrence of Group 3. Write Rₖ(p,q). Use these facts.
+
+  (i) Every pair passing the object tests in the ordinary
+      interpretation gives Rₖ(p,q). If both trees used only
+      Groups 0–2, soundness for those groups would already forbid
+      the pair. Conversely Rₖ trees are genuine proofs of opposite
+      sentences. A model of Tₖ under Sat excludes Rₖ pairs by
+      soundness, even if its L reads proof lengths wrongly.
+
+  (ii) A pair passing the object tests with Lᶜ, c ≥ 4, has p,q < c
+       and gives Rₖ(p,q). At p ≥ c the bit at Lᶜ(p) is beyond the
+       actual word and is zero. At p < c the reported length is
+       correct. The argument for q is identical. All other tests
+       are log-free, so (i) applies.
+
+  (iii) If Rₖ(p,q) then m = max(p,q) ≥ 4 and b(m) > k, where
+        b(n) = l(n)+1. One tree displays the full Group-3 sentence,
+        hence the numeral for 2^k. That numeral alone uses k Double
+        symbols and the initial 1. Each symbol occupies six bits.
+
+U proves these three facts uniformly in k. With ordinary L the
+conclusion of (A) is true for all z regardless of Hₛ, so (i) uses
+no reflection principle for U. The grammar, comparison and
+substitution inductions of compact.txt are arithmetical. Satisfaction
+of Group 2 uses the substitution lemma for the fixed template of (4).
+The large number 2^k need not be a numeral in Rₖ. In any pair
+Rₖ tests, the tree displaying Group 3 already bounds that number.
+This distinction will control the length of the next sentence.
+
+4. A sentence with a length condition
+
+Use a bounded log-free trace test E(v,k,a,t) for substituting the
+numerals for v and k in a two-variable U formula coded by v. The
+result has code a and t is a record of the computation. This is a
+deterministic writer, with a fixed default on invalid inputs. For
+fixed v a canonical successful record has bit length polynomial in
+b(k), and PA proves output uniqueness even for different amounts
+of unused tape space.
+
+Form the two-variable formula W(v,k) with body
+
+  for every a,t,d,p,q,
+    if E(v,k,a,t) and Pr(a,d) and b(d) ≤ k
+    then R(r,k,p,q) fails.                                   (B)
+
+Here r occupies fixed numeral places. Express b by D and a successor.
+Let v₀ be the code of W, and let Θ(k) be W with v replaced by the
+numeral for v₀. At numeral k write aₖ for the code of that instance.
+The E test in it therefore singles out exactly aₖ. A proof of Θ(k)
+with at most k bits in its record would imply absence of raw pairs,
+provided the sentence holds.
+
+There is no dependence of the shape bound s on itself. The syntax
+of R with string arguments left as variables is fixed. It never
+expands the strings of the input axioms. Similarly E, Pr and b have
+fixed syntax. On replacing the numerals for r,v₀,k by places, the
+shape of (B) has a fixed size independent of Fₛ and k. Choose s at
+least that large, including the variables and places, and large
+enough for the simpler sentence in §6. This is the only size
+requirement on s. The actual order of construction can therefore
+be to fix s, then Fₛ, then the template and r, then W and v₀.
+Only the lengths of the resulting constants depend on s.
+
+For each k let tₖ be a canonical witness to E(v₀,k,aₖ,tₖ), and wₖ
+the record printing the same sentence in the corresponding Hₛ
+disjunct. There are fixed constants A,e such that the bit lengths
+of aₖ,tₖ,wₖ and all the parameters of this disjunct are at most
+
+  A b(k)^e.
+
+The parameters include k itself. The bound follows from the two
+fixed writers. It is provable in PA. For large k this quantity is
+≤ k. For example FixedBasis.fits proves the sufficient threshold
+
+  k ≥ 2^(2^(4 + b(A) + 2e)).
+
+For the arithmetic behind this estimate put u = l(k), t = l(u).
+Then b(k) ≤ 2^(t+1), t² ≤ 2^t for t ≥ 4, and
+b(A)+(t+1)e ≤ t² ≤ u at this threshold. This comparison can be
+used for any fixed coefficient and degree.
+
+5. The descent and the actual short proof
+
+First reason in U. Take k beyond the fixed thresholds for the
+writers. We prove Θ(k). Assume its antecedent in (B), so a = aₖ
+by output uniqueness. Suppose some Rₖ pair exists. Choose a pair
+p,q with the least possible m = max(p,q), by arithmetic induction.
+We can choose the pair afresh since the antecedent of (B) does
+not depend on p,q.
+
+By (iii), b(m) > k. The numbers aₖ,tₖ,wₖ, all parameters and d
+have at most k bits. They are ≤ m. In Hₛ(m) use the sentence
+Θ(k), its printing record wₖ, the supposed U proof d, and the
+counterexample tuple aₖ,tₖ,d,p,q. These witnesses give the exact
+failure of the bounded matrix in (B). Use the small canonical tₖ
+here even if the original t was very long. Thus Hₛ(m) holds.
+
+Interpret L by Lᵐ. Groups 0–2 hold. In particular (A) holds below
+m by the usual value of L, and from m on by monotonicity of Hₛ.
+If Group 3 failed, (ii) would give an Rₖ pair with both codes less
+than m. This contradicts minimality. Hence the interpretation models
+all four groups. By (i) the original Rₖ pair is impossible as well.
+This proves the desired conditional. All the arguments were uniform,
+so for a fixed integer K the result has a single U proof of
+
+  for every k ≥ K, Θ(k).                                     (C)
+
+Now work outside U. Instantiate that actual proof at the binary
+numeral for k and use the true numerical comparison k ≥ K. The
+instantiation uses a fixed proof with a fixed number of additional
+lines of length polynomial in b(k). The checker in §1 gives an
+actual U proof record dₖ for Θ(k) of length at most B b(k)^j for
+fixed B,j. The estimate in §4 makes this ≤ k for all sufficiently
+large k. In particular this is a proof of exactly the sentence
+whose code is aₖ. No inference from the mere truth of (C) is used.
+
+For each such standard k the three facts E(v₀,k,aₖ,tₖ),
+Pr(aₖ,dₖ), b(dₖ) ≤ k are true closed arithmetic calculations that
+U proves. Instantiating (B) gives a U proof of absence of Rₖ pairs.
+In the standard numbers the same absence follows by soundness of U.
+Therefore Group 3 holds under the ordinary interpretation by (i).
+Combined with the other three groups this gives the promised
+standard model of Tₖ. Only the final inference to standard truth
+uses external soundness of U in this descent. The proof within U
+has made no assumption of its own soundness.
+
+The choice of k can also be made effectively. Above the explicit
+thresholds for the two writers, enumerate k and
+records d by increasing k+d until Pr(aₖ,d) and b(d) ≤ k hold.
+The argument from (C) guarantees termination without requiring
+a bound on the length of the proof of (C). For the chosen k the
+bounded calculation and the universal implication give the same
+absence of pairs. Thus a finite input can be specified algorithmically
+even though the search is impractical.
+
+6. A model of the same four groups lacking the growth witnesses
+
+Fix such a standard k. The reason to keep the U proof of the
+absence of Rₖ pairs is that this fact will persist in another model.
+
+Use the one-input diagonal writer E₁(v,a,t) analogous to E. Form
+
+  Y(v) = for every a,t,d, if E₁(v,a,t) then Pr(a,d) fails.
+
+Let y be the code of Y, γ the closed instance Y(y), and h its code.
+There is a fixed actual record computing h. If U proved γ, its actual
+proof and that record would falsify γ in the standard model of U.
+Hence U does not prove γ. By first-order completeness there is a
+model N of U with ¬γ. The shape of γ is included in the choice of s
+in §4. In N there are a,t,d with E₁(y,a,t) and Pr(a,d). Uniqueness
+of the computation gives a = h. Thus N sees a U proof of γ and an
+explicit counterexample to its bounded matrix. With the fixed print
+record for γ this gives Hₛ(b) for some b ≥ 4. Every standard instance
+of Hₛ is false and its failure is provable by a finite calculation,
+so b must be nonstandard. Take c = 2^(2b). Then Hₛ(c) holds too.
+
+On the arithmetic domain of N interpret L by Lᶜ. Groups 0–2 hold as
+in §5. The U proof excluding Rₖ pairs still holds in N. By (ii)
+Group 3 holds. This use of an internal syntactic implication makes
+no appeal to external soundness of nonstandard proofs.
+
+There are arbitrarily long raw proofs of a fixed tautology in N.
+For example place any desired number of copies of the same excluded
+middle axiom on a single branch and then close the branch against
+the negated root. To avoid an early closure, repeat a different
+excluded-middle axiom until the last insertion. PA verifies this
+finite string construction by induction on the repetition count.
+A proof code p ≥ c of the tautology passes the log-free test and
+fails the object test. Consequently the theory cannot prove their
+uniform agreement even at this fixed conclusion.
+
+For the growth obstruction take x = 2^c−1. As in four-groups.txt §5,
+every Gⱼ edge at an input ≥ 2 strictly increases its argument.
+At any positive level j an output y at x would therefore need
+z = Lᶜ(y) > 2c. Then y ≥ z > c, so z is odd. But z is a square
+of a doubled number if j = 1, and otherwise a jump above c, hence
+an ordinary power of two. Indeed the altered values at z−1,z
+are the same function of their ordinary logarithms. Thus z must
+be even. No such output exists. Induction in N after replacing L
+by its definition with parameter c forces every definable downward
+closed set containing 2 with local totality to contain x. This is
+impossible. Every even bit length remains available. Zero is
+realized at zero. For a positive even length m with m−1 < 2b
+take 2^(m−1). Otherwise m−2 ≥ 2b, and 2^(m−2) has reported
+logarithm m−1. The exact quotient test therefore gives J₂
+everywhere by the interval argument of four-groups.txt §5. This proves the
+separation for one fixed theory and one model at every fixed positive
+level. It permits parameters in the putative cut.
+
+7. Hold Fₛ and the coding fixed and change the input theory
+
+Use the input β⁺ = β(0), the computably enumerable set of Π*₁
+sentences provable under the intended interpretation in PA. This
+is a sound input. The same axiom recognizer at parameter 0 searches
+PA proofs. As for positive indices, the Hilbert proof predicate
+uses accepting histories of the recognizer. Keep Fₛ, the coding
+rules, the template slots, the variable names and the Group-3
+construction fixed. Only the input index changes.
+
+For every Π*₁ theorem of PA, Group 1 proves the true closed check
+of one actual Hilbert proof from β⁺. Hence Group 2 supplies that
+theorem. The positive cut construction in README.txt and the
+derivability proof in proof-codes.txt now apply, using compact.txt
+§4 for the checker. This supplies restricted provability, its
+three conditions, and the fixed-point implication. In particular
+the Group-3 prohibition rules out a proof of ∀x (0 = 1) by using
+one fixed proof of its negation. The diagonal calculation yields
+a contradiction.
+
+Thus a sound β⁺ has an inconsistent image under this same mapping.
+The consistent image of the algebraic β refutes the stronger
+automatic clause on the reading specified at the start. Conclusions
+about another fixed numbering, a prescribed choice of F, or a
+different internal notion of correct proof test would require
+additional arguments.
+
+What was checked
+
+FixedBasis.lean verifies the finite exception test abstractly, the
+width test, descent, bit-length estimate, placement of the witnesses,
+the conditional in (B), the external implication from short instances
+and the alternative interpretation. Its structures Tests, Family and
+Instance expose the assumptions. In particular the proof of eventual
+modelhood takes specialization of an actual uniform proof as a
+hypothesis. Reported.lean checks the top bit by Count, the changed
+logarithm, the loss of growth outputs and the quotient calculation.
+Words.lean checks the size contribution of the theory index and
+the mask and offset calculations. The choice of U, grammar,
+correctness of proof checking, proof of (C) within U, specialization bound and
+nonstandard model argument are paper proofs. The entire result is
+an independent reconstruction with the stated choices.

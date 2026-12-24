@@ -123,8 +123,12 @@ worth comparing against — the comparison simply comes out differently.
 | **6** | Drift **D81** (`SemPrf^K` strict vs non-strict) was found during R1 and correctly recorded | no action |
 | **7** | Beklemishev–Shamkanov 2016, *Some abstract versions of Gödel's second incompleteness theorem based on non-classical logics*, gives an abstract G2 that **fails** for a contraction-free logic — directly relevant to §2's claim about what G2 needs | **discharged 2026-09-01, not carried.** G38 was raised and closed the same day: the paper was acquired and assessed at [`R2-beklemishev-shamkanov-assessment.md`](R2-beklemishev-shamkanov-assessment.md), and ADR-0002 records R2 as done. This cell said "acquisition target for R5" until 2026-09-02, contradicting two other files in its own commit |
 
-Sections checked and found sound: §3 (the `ω₁^K(p)` verification cost, verified
-against `Willard2007-APAL` §4), §4 (the two sequences and the `Willard2009`
+**Scope correction, 2026-12-23.** The earlier clearance of §3 covers the
+`ω₁^K(p)` upper bound in `Willard2007-APAL` §4. It does not establish
+a necessary cost or internal verification. See [correction 150](VERIFICATION.md)
+and [the investigation](local-totality/README.txt).
+
+Other sections checked include §4 (the two sequences and the `Willard2009`
 Lemma 5 quote, both image-verified during Codification), §6 (the Rosser
 analogue). **§9 was wrongly cleared here** — its first paragraph still carried
 the stale instruction to acquire G7, which §1 of this very document had closed;

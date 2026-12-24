@@ -850,8 +850,8 @@ operation actually missing is therefore **left shift by a variable amount**,
 
 An earlier draft of this section read that additive size increase as harmless
 and located the whole obstruction in the code arithmetic — "the system cannot
-build a number that large". **That is backwards, and `Willard2020` names the
-real mechanism.** Printed p. 279 (imaged):
+build a number that large". `Willard2020-LFCS` explains the role of
+efficient composition on printed p. 279 (imaged):
 
 > "modus ponens assures that a proof of a theorem `ψ` from an axiom system `α`
 > has a length **no greater than the sum** of the proof-lengths needed to derive
@@ -865,14 +865,13 @@ proof for `ψ` to have a length proportional to the sum of the proof lengths for
 the four-step construction of that page, "similar to **the proof compressions**
 resulting from a modus ponens operation".
 
-So the danger is that composed proofs are too **short**, not that their codes
-are too big. **Proof compression is the active ingredient** (Codification
-obligation **O40**), and modus ponens is excluded from `Tab` for that growth
-reason. It is an arithmetic reason too, not an alternative to one: a system in
-which lengths compose additively is a system in which a proof of bounded length
-settles claims about objects far larger than itself, which is precisely the
-capability printed p. 13's consistency argument must deny — "it is impossible in
-`log₂p − 1` bits to encode a number as large as `p`".
+Efficient composition matters for the proposed diagonalization
+(Codification obligation **O40**). The [arithmetic investigation](local-totality/README.txt)
+distinguishes that estimate from internal proofs of the existence
+and correctness of the transformed codes. See [the two-input comparison](local-totality/fixed-basis.txt)
+for the limitations of the Xtab inference (G42). The size issue on
+printed p. 13 remains relevant here — "it is impossible in `log₂p − 1`
+bits to encode a number as large as `p`".
 
 The code product `64·⌜¬⊥⌝·t·p` is therefore not the obstruction *to composing*;
 it is what `IS(PA+)` would have to prove exists in order to **internalise** a

@@ -1,0 +1,391 @@
+A boundary case for the four groups
+Independent investigation, 23 December 2026 UTC
+
+Which claim is being tested?
+
+On printed pp. 275–277 of Willard2020-LFCS, Group 1 can be any finite
+set of Π*₁ sentences proving the true closed bounded sentences. The
+predicates for proof checking and paired formulas are required to
+be bounded and to indicate the specified syntactic relations. The
+second, more specific assertion of Theorem 2 says that inconsistency
+is automatic when β proves the specified algebraic laws. The parallel
+result in Willard2020 is Theorem 4.5 (sketch).
+
+Test the universal reading in which every finite F meeting that
+description is allowed and a proof predicate may be any bounded
+encoding correct on actual finite proofs. Under this reading the
+automatic-inconsistency assertion has a counterexample. The example
+uses a genuine Xtab proof verifier. It deliberately arranges a second
+reference to the axiom recognizer in Group 1. Agreement on standard
+proofs does not ensure that the weak theory proves the various tests
+for proof codes equivalent.
+
+This qualification is essential. The construction does not address a
+version requiring a particular fixed proof numbering or uniform
+internal correctness of the length operation. The separate argument
+in fixed-basis.txt removes this example's dependence of F on the
+particular proof verifier, and uses compact six-bit trees. Neither
+construction identifies its F with any of Willard's examples.
+A consistent instance for one β does not refute the weaker
+assertion that some sound β has an inconsistent image.
+
+Sections 1–4 suffice for the counterexample. Section 5 shows that
+the failure of provable local totality from basis.txt can persist
+even after adding Groups 2 and 3. Section 6 specifies how to obtain
+the needed bounded syntax tests.
+
+1. Two ways to read a proof record
+
+Work in exactly the LFCS function vocabulary. Write L for the primitive
+logarithm. Use D from basis.txt §4 to express its intended value by
+a bounded formula without L. In ordinary arithmetic D(n,v) holds
+exactly for v = floor(log₂ n), with zero at n = 0. Every occurrence
+of L in a bounded formula can be eliminated using D, since v ≤ n.
+Do this for the formula pair test Pair, the syntactic substitution test
+Subst and the Hilbert proof predicate for β. All have their intended
+truth values in every expansion of the ordinary numbers in which
+only L varies. In particular a proof of a sentence mentioning L
+can be checked syntactically without consulting its interpretation.
+
+Use the Xtab proof records of proof-codes.txt §4, with an even number
+of bits per tape cell. The high sentinel bit is followed downwards by
+the data bits. The number of data bits in a valid record is positive
+and even. Keep the primitive L at precisely one place, to read that
+length. For a sentence code a and record p the common form is
+
+  P(a,p) iff a ≤ p and there is t ≤ p with
+             t > 0, 2t = L(p) and C(a,p,t).                 (1)
+
+Here t is half the number of data bits. C uses 2t where the checker
+needs the data length and checks a full accepting grid, including
+the input and the verification of every proper-axiom history. All
+other length queries use D. In particular C is bounded and omits L.
+The tape input includes the actual bits of the conclusion code, so
+a ≤ p is harmless. Axiom histories concern the fixed recognizer
+of the allowed axioms. They certify actual membership. There is no
+test for consistency in the proof verifier.
+
+Define R(a,p) by replacing 2t = L(p) in (1) by D(p,2t).
+Both predicates recognize precisely the same finite records in the
+intended interpretation. R continues to recognize actual records on
+the ordinary numbers no matter what the primitive L means.
+
+2. The four groups and the fixed reference
+
+Choose β to have a finite set of true log-free axioms giving the
+usual Π*₁ algebraic laws for addition and relational multiplication
+(9). For instance use the universally quantified equations for
+addition and the corresponding implications about supplied product
+witnesses, with both orders of the arguments where needed. One may
+include any further fixed true log-free versions of those laws.
+Every expansion of the ordinary numbers changing only L models β.
+
+Group 0 gives the ordinary constants, addition and doubling.
+Group 2 is exactly the scheme (4) with the log-free Hilbert predicate
+just described. In every such expansion, each instance is true.
+Any antecedent with a standard witness gives a genuine β proof.
+By first-order soundness its conclusion holds in that expansion,
+even when the conclusion contains L.
+
+For Group 1 start with the finite F₀ of basis.txt §§4–5. Include
+monotonicity of L and L(n) ≤ n. There will be one more sentence.
+
+Use the substitution pattern of Willard2005 pp. 9–10, (7)–(8).
+The following construction specifies the dependence on an index e
+before choosing its value. Let U mean the axioms of Groups 0–2.
+Use program e as recognizer of U. Build bounded tests Bₑ for an Xtab
+proof from U, and Xₑ(h,...) for an Xtab proof from U with the one
+additional axiom coded by h. Both use form (1), with the corresponding
+test for proper axioms. Extra-axiom steps are explicitly tagged and
+display the extra axiom. Proofs using it have codes at least h.
+One can use a single verifier with two modes and the same even cell
+width. Define
+
+  Sₑ(g,a,p) iff Bₑ(a,p) or there is h ≤ p with
+                Subst(g,h) and Xₑ(h,a,p).
+
+Let Γₑ(g) say universally for a,b,p,q that there is no conjunction
+
+  Pair(a,b) and Sₑ(g,a,p) and Sₑ(g,b,q).
+
+Set nₑ equal to the code of the one-free-variable formula Γₑ.
+Group 3 is Γₑ(the numeral for nₑ). Subst(nₑ,h) selects exactly the
+code of this last sentence on ordinary integers. The full proof
+predicate Pₑ is Sₑ(nₑ,...). It still has form (1), because the shared
+length test factors out of the disjunction and the bounded existential.
+Rₑ denotes its log-free counterpart.
+
+The second reference enters here. Write Badₑ(z) for the bounded test
+
+  there are a,b,p,q ≤ z with
+  Pair(a,b) and Rₑ(a,p) and Rₑ(b,q).
+
+It is log-free. In the basic example let H(z) be the always false
+formula 0 = 1. More generally allow any fixed log-free bounded H.
+Complete Group 1 with the single Π*₁ sentence
+
+  for every z, if neither Badₑ(z) nor H(z) holds,
+  then D(z,L(z)).                                            (2)
+
+This sentence allows the calculation of each fixed logarithm once
+the corresponding two finite searches have been ruled out. Their
+failure will be proved below. No consistency assumption about the
+system under construction is needed.
+
+There is no circular definition of a program or an infinitely long
+formula. Given any integer e, the displayed formulas, nₑ, (2) and
+the list or enumeration of Groups 0–2 are computable syntactically.
+Checking a proposed history of program e needs only the transition
+rules of the universal machine. Constructing the formula never runs e.
+
+For explicit self-reference let q(v) be the index of a one-input
+wrapper that, on input s, runs the two-input program v on (v,s).
+Producing this wrapper from v is a finite string operation. Let d
+be the index of the following two-input program. On (v,s), compute
+e = q(v), generate the above Groups 0–2 for this index, and accept
+s if it occurs among them. Now take e = q(d). On input s the wrapper
+runs d on (d,s), hence it recognizes exactly these Groups 0–2 for
+its own index. This is the elementary program fixed-point construction.
+It is uniform in H. Only Group 3 is supplied through Subst as an extra
+axiom. Denote the complete system by T.
+
+Consequently, on ordinary numbers, Rₑ(a,p) implies that p decodes to
+a genuine Xtab proof from T of the sentence coded by a. Conversely
+every such tree has an Rₑ record. For a tree using Group 3 include
+its extra-axiom tag, and for an ordinary axiom include an accepting
+history of e. This argument concerns finite trees and programs only.
+
+3. Verify the model before asserting the ground completeness of F
+
+Keep the ordinary natural numbers and all intended functions except
+possibly L. Write l(z) for the ordinary floor logarithm with l(0)=0.
+Give L the following temporary interpretation.
+
+  If Badₑ(z) fails, use l(z).
+  If Badₑ(z) holds, round l(z) up to the nearest odd integer,
+  leaving an already odd value unchanged.
+
+This definition makes sense without knowing whether Badₑ ever holds.
+The test is log-free. It is monotone in z because an exhibited
+quadruple remains available under a larger bound. The altered L
+is monotone since upward rounding to odd integers is monotone and
+never decreases a value. It is at most z. Indeed Badₑ(0) is false
+because the records require positive length, and l(z) < z at every
+positive z. The change, if any, is at most one.
+
+All of Groups 0–2 are true in this structure. For Group 1 the reduct
+satisfies F₀, the two order conditions have just been checked and (2)
+holds by construction. For Group 2 use soundness for β as in section 2.
+
+Group 3 holds as well. If Pₑ(a,p) holds, L(p) is even and positive.
+Thus Badₑ(p) fails, so L(p) has its ordinary value and Rₑ(a,p) is
+true. Now suppose that a prohibited Pₑ pair exists with codes p,q.
+It would be an Rₑ pair, giving Badₑ(max(p,q)), since a ≤ p and
+b ≤ q. But the maximum is one of p,q and both passed the length
+test. This is a contradiction.
+
+We now have a model of T. In that model two actual Xtab proofs from
+T of opposite sentences are impossible by soundness of the tableau
+rules. Therefore no Rₑ pair exists. In particular Badₑ(z) fails for
+every ordinary z. The temporary interpretation was the ordinary one
+everywhere. T is consistent and has the intended standard model.
+
+The order of this reasoning matters. The prohibition of Pₑ pairs
+in the temporary model was proved first, using parity alone. Only
+after verifying all four groups did we use soundness for T to rule
+out actual proof pairs. This avoids presupposing the conclusion or
+appealing to reflection by T.
+
+4. Check the Group-1 qualification
+
+Take H false on all ordinary integers. For each numeral m,
+the two sentences denying Badₑ(m) and H(m) are true closed
+log-free bounded sentences. F₀ alone proves each, by the elementary
+calculation argument in basis.txt §5. Hence (2) gives D(m,L(m)).
+The bounded uniqueness of D gives the correct numeral for L(m).
+Evaluation of ground terms and finite expansion of bounded quantifiers
+therefore prove every true closed bounded sentence from F alone.
+This metatheoretic argument does not use Group 3 as an axiom of F.
+
+Thus F is finite, true and has exactly the ground completeness
+property required on LFCS p. 276. The selected β proves the algebraic
+laws. Pₑ is a bounded checker for real proofs and Group 3 is the
+specified prohibition of proof pairs, applied to that checker. The
+example contradicts the universal automatic-inconsistency reading
+described at the beginning. This is a test of the latitude in the
+specification. The choice of F is tailored to this one instance.
+Once constructed it is a fixed finite set of sentences.
+
+Compare the stronger variant of proof-codes.txt. That argument imports
+universal facts about proof processing from PA. Here Group 1 certifies
+each standard computation separately. It would be a mistake to infer
+that T proves uniform interchangeability of its two proof predicates.
+
+5. Keep the obstruction to local totality in the full system
+
+This additional step is optional for the counterexample above. It
+answers whether adding Groups 2 and 3 can force the specific missing
+growth witnesses from basis.txt. One can arrange that they do not.
+
+Use all polynomial equations over the nonnegative integers as an
+effective family indexed by i. For each i let Hᵢ(z) mean that a
+solution and its intermediate calculations are bounded by z, as in
+basis.txt §4. Construct the program eᵢ and Tᵢ of section 2 uniformly
+for each Hᵢ. The argument in section 3 holds for every i. It did
+not require Hᵢ to be false. Thus all the log-free sentences
+
+  for every z, Bad indexed by eᵢ fails at z
+
+are true and can be enumerated, even for those i for which we have
+made no claim that Fᵢ proves the full ground theory.
+
+Build an auxiliary theory A from definitional PA and F₀, adding all
+of those sentences. For c ≥ 2 write Lᶜ for the function that agrees
+with l below c and rounds l up to odd values from c onwards, just as
+in section 3. Make two more effective additions to A.
+
+  • For each standard Group-2 axiom add its interpretation with L
+    replaced by Lᶜ, universally quantified over c ≥ 2. These are true
+    by the Group-2 argument in section 2.
+
+  • Fix a tautology S of the form A ∨ ¬A, with code s. For each i
+    add the sentence saying that for all n some p ≥ n passes the
+    R test for s at index eᵢ. These are true. The root ¬S can be
+    closed by inserting the logical axiom S. The accepting run for
+    this proof admits arbitrarily many extra blank tape cells without
+    changing any transition. The verifier is the one-way tape machine
+    of proof-codes.txt, with the right wall beyond all cells visited.
+    Only the certificate is padded.
+
+The first addition avoids assuming that a model of PA satisfies
+arbitrary reflection schemes. The second lets us exhibit disagreement
+between the proof predicates on a fixed sentence. A is sound and
+effectively axiomatized. Its description uses the entire family,
+before any i is selected.
+
+As in basis.txt §4, choose i for which Hᵢ never holds on ordinary
+numbers and A cannot prove its universal failure. Such an i exists
+by the undecidability of Diophantine solvability. Now Fᵢ qualifies by
+section 4, and Tᵢ has the intended standard model. There is also a
+model N of A with Hᵢ(c) for a nonstandard c. Interpret L by Lᶜ.
+
+  • Groups 0 and 1 hold. Below c the replacement agrees with D.
+    From c onward Hᵢ holds. Monotonicity and non-growth are preserved.
+
+  • All Group-2 instances hold by the uniform axioms included in A.
+
+  • At and above c, all Pₑ records fail since the reported length
+    is odd. Below c the two tests agree. Thus Group 3 holds by the
+    sentence for eᵢ ruling out any Rₑ pair. This last sentence was
+    justified on standard integers before selecting the model.
+    No soundness principle for nonstandard proofs is being assumed.
+
+Take p ≥ c passing the Rₑ test for s. The Pₑ test for the same s,p
+fails. Consequently Tᵢ cannot even prove the two checkers equivalent
+on all records of this particular tautology. They agree on every
+standard input.
+
+The same model obstructs local totality at every fixed j = k+1.
+Every edge of every level with input ≥ 2 has strictly larger output,
+by the monotonicity argument in basis.txt §2(a). Take x = 2^c − 1.
+An output y would give an edge at level k from t = 2 Lᶜ(2^c) to
+z = Lᶜ(y). Thus z > t ≥ 2c. Since y ≥ z > c, z must be odd.
+
+But z must also be even. If k = 0 then z = t². If k > 0 there is a
+jump in Lᶜ at z. Both z−1 and z are in the rounded region. Rounding
+equal logarithms cannot create a jump, so l jumps at z as well.
+Hence z is a power of two greater than 1. This proves the contradiction.
+
+These are PA arguments for each fixed number of levels. Replace L
+by its definition with parameter c in any proposed formula for a cut.
+PA induction in N forces a downward closed set containing 2 with local
+totality to include x. Since x has no output, Tᵢ cannot prove such a
+cut works. F₀ still supplies the positive result at level one for the
+graph obtained with D.
+
+Finally the transported J₂ formula holds throughout this model.
+Every even bit length remains available since a positive even length
+m is realized at 2^(m−1), whose logarithm is odd. Length zero is
+realized at zero. A quotient test with divisor at least 2 gives an
+interval containing an even length. Divisors 0 and 1 use z = x as
+in basis.txt §3. Thus a single model separates all these assertions,
+even with monotone unbounded L and every standard calculation correct.
+
+6. Bounded syntax and encoding details
+
+One may start with a computable syntax coding having the bounded
+Pair and Subst tests used on Willard2005 pp. 9–10, translating any
+occurrences of L to D. Here is a separate existence argument if one
+wants to implement these tests without a representability theorem.
+
+Represent a raw formula string by fixed-width symbols, a finite
+alphabet with delimiters, and a high sentinel bit. Use an explicit
+prefix grammar, distinguished free variable and indexed bound
+variables. Call its integer u and the number of data bits m. Give
+it the unique formula code
+
+  a = 2^P(m) + u,
+
+where P is a fixed polynomial with positive coefficients chosen
+sufficiently large below. In particular P(m) > m+1. These codes
+are padded solely to make the following bounded tests transparent.
+Use the ordinary short additive binary numeral for every integer,
+including a padded code. A proof displaying a particular axiom as
+extra input includes its actual code as well as its formula.
+
+The conditions for decoding are bounded. Choose 1 ≤ u ≤ a, find m
+using D(u,m), evaluate the fixed polynomial at m by (9) and addition
+with all intermediate values bounded by a, and test that a−u is a
+power of two with D-value P(m). Use the power test of README.txt via
+D. Require u < a−u. These tests force a−u to be the leading power
+of two of a, hence the decoding is unique. Horner evaluation with
+nonnegative coefficients fits at valid inputs m ≥ 1. An empty string
+is rejected.
+
+Parsing, deciding the syntactic class Π*₁ and comparing a string to
+the literal negation of another are polynomial time in the lengths
+of the raw strings. Their accepting grids can be described by the
+bounded local tests in proof-codes.txt §4, replacing L by D. To decide
+Subst(a,b), test whether the raw string of b is the required result
+of simultaneously replacing all free variables of the formula
+coded by a with the numeral for a. If there is no free occurrence,
+compare the strings directly. Otherwise the output must have at
+least L(a) bits, because the binary term has at least that
+many bits in the symbol encoding. Reject a shorter proposed output
+before constructing the term. When there is sufficient room, the
+padded input bits can be reconstructed from the raw input and its
+leading position, now at most the raw output length. The remaining
+substitution test is polynomial in the maximum raw string length.
+The program needs only that position as a small additional input,
+and no polynomial evaluator as part of its code. Bound variables
+are distinguished from free ones, so closed-term insertion requires
+no new free-variable choices.
+
+For the finitely many parsers and comparison programs fix P(m) large
+enough to exceed the bit length of every required accepting grid
+when the maximum raw length is m. Their computational tasks above
+are independent of the particular padding polynomial. In choosing
+P include the tapes needed for their inputs, blank space, transition
+records and the sentinel. A verification record is then bounded by
+the greater of the two formula codes. Existential quantification
+over that record is bounded in the original language. Checking the
+program inputs uses bit comparisons by Count. This constructs the
+log-free syntax predicates on all ordinary integers. For a proof
+predicate the record itself is supplied as p, so its length needs no
+bound from the conclusion. A finite β has Hilbert proof records by
+the same method, with its own verification rules.
+
+What was checked
+
+Guarded.lean verifies (1), the factoring of the two branches of the
+substitution test, the temporary interpretation, the argument from
+modelhood and soundness to no actual pair, and the effects of rounding
+from a threshold, including loss of growth outputs, disagreement of
+the checkers given long records, and membership everywhere in J₂.
+The generic interpretation theorem takes Xtab soundness,
+complementarity of paired sentences and the stated sufficiency
+of the group checks as hypotheses. The construction
+of the syntax, the program fixed point, the finite arithmetic basis,
+the undecidability argument and the nonstandard model are paper
+proofs. There is no claim of a machine-checked implementation of a
+historical proof predicate or of a reading of the unavailable JLC text.

@@ -6,7 +6,7 @@
 # Codification's machinery exists to prevent. These checks extend that
 # machinery across the stage boundary. Contract: refinement/VERIFICATION.md.
 #
-#   R-A  every paper key cited in refinement/*.md resolves in corpus.md
+#   R-A  every paper key cited in Refinement prose resolves in corpus.md
 #   R-B  every row of VERIFICATION.md's quotation register is `img`.
 #        Standing instruction 2026-09-02: extracted text is not a source. It
 #        may locate a passage; it may never be quoted from. The former `txt`
@@ -28,7 +28,7 @@ OBL="concordance/composition-obligations.md"
 # record ABOUT those documents: it quotes retracted claims and invents test keys
 # by design, so it is evidence, not a claim.
 r_docs() {
-  ls "$REF"/*.md | grep -v -e '/VERIFICATION\.md$' -e '/REVIEW-[0-9-]*\.md$'
+  printf '%s\n' "$REF"/*.md "$REF"/local-totality/*.txt | grep -v -e '/VERIFICATION\.md$' -e '/REVIEW-[0-9-]*\.md$'
 }
 
 r_paper_keys() {

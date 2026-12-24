@@ -69,6 +69,11 @@ closure `∀x∀y<x {Φ(x) ⇒ Φ(y)}` (12).
 **Editorial distinction (G42).** Equation (11) only preserves membership
 given an output. The local totality used in `Willard2001` Appendix A
 requires existence too. See D32 and the [follow-up](../review/lfcs-growth.txt).
+The [independent reconstruction](../../refinement/local-totality/README.txt)
+tracks the different arithmetic assumptions. If the formula for (10)
+can be chosen freely, [local totality is attainable](../../refinement/local-totality/representations.txt)
+even with very few arithmetic assumptions. That formula can stop
+growing where arithmetic checks fail (O104).
 
 **Theorem 3** (p. 16): for each consistent **regular** axiom basis α and each
 fixed `J ≥ 1`, there is a formula `Φ(x)` that α can prove Locally-J-Closed.
@@ -100,6 +105,13 @@ with footnote 7 adding that **only "Locally 1-Closure" is needed** to show
 The chapter sketches a path from the Linear-Sum Effect through (11)–(12)
 to diagonalization. The required internal proof transformations are not
 derived there. See **O48**, **O102**, **G42**.
+
+**Quantifiers in Theorem 2 (editorial).** Definition 3 on p. 276
+makes one sound input with inconsistent image sufficient for failure
+of preservation. The second clause of Theorem 2 on p. 277 applies to
+every input proving the indicated laws. See the [independent test](../../refinement/local-totality/fixed-basis.txt)
+for an interpretation of the permitted F and proof tests on which
+these have different truth values. **O105**.
 
 ## 4. Provenance corroboration
 

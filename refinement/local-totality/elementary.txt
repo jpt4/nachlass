@@ -1,0 +1,229 @@
+What can the binary rules prove without the extraction law?
+Independent proof for G42 and O103, 24 December 2026 UTC
+
+Conclusion
+
+A finite set of elementary rules suffices for every fixed growth
+level. No rule in the set mentions the graph G, powers, a cut, or
+existence of a number of a specified logarithmic height. Multiplication
+is still a relation. The proof defines a smaller starting region,
+then applies the successive quotient tests of Willard2001 (80)–(82).
+It obtains genuine G outputs, with uniqueness, and closure under
+successor, addition and multiplication.
+
+Two more bounded arithmetic facts allow the whole domain as the
+starting region when addition is available. This gives exactly the
+transported 2001 cuts. Omitting the change of starting region in the
+first result can fail, even with the usual product estimates. See
+omitted-heights.txt for a model where J₂ holds everywhere.
+
+This is an alternative to the chain estimates in README.txt §§3–6a.
+It uses addition as in LFCS p. 274. The earlier argument also covers
+the 2001 language with only successor totality. Neither proof reads
+extra universal arithmetic axioms into LFCS regularity on p. 283.
+
+1. Assumptions
+
+Use 0, 1, Sx = x+1, 2 = S1, Double(x) = x+x, predecessor x−1 and
+the usual discrete linear order and ordered additive commutative
+monoid laws. Include the elementary predecessor identities, the fact
+that numbers are zero or positive, the split at 1 for positives,
+and the following half rule. When a ≥ 1 there is q between 1 and a
+such that a+1 is 2q or 2q+1. In particular
+
+  (2q)−1 = 2(q−1)+1  for q ≥ 2.
+
+As elsewhere use M from (9). Require functionality, the unit law,
+commutativity and positivity of a supplied product of positives.
+The following three laws specify the needed existence implications.
+
+  If M(y,u,p) and x ≤ y, some v ≤ p satisfies M(x,u,v).
+  If M(x,u,p) and M(y,u,q), then M(x+y,u,p+q).
+  If M(x,y,t), M(y,u,v) and M(x,v,w), then M(t,u,w).
+
+For the floor logarithm L require only
+
+  L(1) = 0,   L(x) ≤ x,   L is nondecreasing,
+  L(2x) = L(2x+1) = L(x)+1  for x ≥ 1.
+
+In particular L(0) = 0. The full finite list used for the proof
+is Data.Rules in Elementary.lean. Data.t, Data.o and Data.z denote
+2, 1 and 0. All premises have universal closure with bounded matrix.
+Each is an elementary PA consequence. The quotient comparison in
+§5 uses a few additional ordinary division and predecessor facts.
+
+2. Recover exact heights in a definable initial segment
+
+Write Pow(y) as in README.txt §1. At positive x consider the two
+properties
+
+  R(x)    For every e ≤ L(x) there is a y ≤ x with Pow(y) and L(y) = e.
+  E(x)    If Pow(x), then for every u ≥ 1 and p with M(x,u,p),
+          L(p) = L(x)+L(u).
+
+The letter E here refers only to products at jumps. It has no
+connection with extraction from a chain of squarings in README.txt.
+
+Let A(a) require both properties at all positive x ≤ a. It is
+downward closed and holds at zero. We can prove A(a) implies A(a+1).
+First observe that
+
+  L(a+1) ≤ L(a)+1.
+
+At zero this is immediate. Otherwise a+1 ≤ 2a suffices. At x = 1,
+R uses the witness 1 and E uses the unit law. For x = a+1 ≥ 2, the
+old witnesses cover all e ≤ L(a). If a new e occurs then e = L(x)
+and x is itself the required jump. This proves R(x).
+
+Suppose Pow(x) for x = a+1 ≥ 2. Take the q from the half rule.
+The odd case would give L(x) = L(x−1), so x = 2q. Also Pow(q).
+For q = 1 this is immediate. Otherwise compare L(2q) to L(2q−1)
+using the two binary rules. Their strict inequality forces
+L(q) > L(q−1). Now if M(x,u,p) with u positive, take v ≤ p with
+M(q,u,v). Distribution and functionality give p = 2v. Since v ≥ 1,
+
+  L(p) = L(v)+1 = L(q)+L(u)+1 = L(x)+L(u).
+
+The middle equality uses A(a) at q. This proves the successor step.
+There is no inference to A(a) for arbitrary a by induction.
+
+For x positive with A(x), use R(x) at e = L(x) to get a jump y ≤ x
+of the same height. Then x < 2y because L(2y) = L(x)+1. If u is
+positive and p is a supplied product xu, we now obtain
+
+  L(x)+L(u) ≤ L(p) ≤ L(x)+L(u)+1.                           (*)
+
+Indeed obtain v = yu ≤ p by shortening the first factor. The law
+at a jump gives L(v) = L(x)+L(u). The doubled product 2v bounds p
+by shortening 2y to x, using functionality. Take logarithms.
+
+3. Two elementary ways to shrink a set
+
+The first operation gives a starting region B. Require A(x) and
+
+  for all u with A(u), A(x+u).
+
+This B is downward closed by monotonicity. It contains 1 by the
+successor step. If x,y are in B, then A(x+y), and from A(u) infer
+A(y+u), then A(x+(y+u)). Thus B is closed under addition.
+
+Call any downward closed set containing 1 and closed under addition
+an additive region. For one such region D put
+
+  K(D)(x) iff x is in D and for every u in D
+                there is p in D with M(x,u,p).
+
+K(D) is again additive. Shorten a factor for downward closure,
+use the unit law for 1, and distribute for sums. It is also closed
+under products. Given x,y in K(D), obtain p = xy in D. For u in D,
+obtain v = yu in D, then w = xv in D. The last law for M in §1
+gives M(p,u,w). This places p in K(D). In particular products
+needed during the proof have actual witnesses. The notation xy
+always refers to such a witness.
+
+4. Recurse on the logarithm values
+
+Start with any additive D contained in A, for example B. Write
+P = K(D) and form the image
+
+  T(P) = {L(x) | x ≥ 1 and x is in P}.
+
+This image is downward closed by R. It contains 1 by L(2) = 1.
+Two members L(x), L(u) have their sum in the image by the lower
+bound in (*) and downward closure, using a product xu in P. Thus
+T(P) is additive. It is contained in P since L is non-growing,
+so also in A. It is a valid input to the same construction.
+
+For each fixed external j use the following formulas.
+
+  C₀(D)     = K(D)
+  Cⱼ₊₁(D)   = {x in P | L(x) belongs to Cⱼ(T(P))}.
+
+At level zero existence of x² in the cut was proved in §3. Suppose
+the level j assertion holds for every admissible starting region.
+Write Q = Cⱼ(T(P)). It is additive by the preceding level. The
+new cut contains 1 and is downward closed. It is closed under sums
+because for x ≤ u with u positive, L(x+u) ≤ L(u)+1. When u = 0
+both summands vanish. Products stay inside by the upper bound in
+(*) for positive factors. With a zero factor one can shorten the
+unit product, so the result is no larger than the other factor.
+
+Given x in the new cut, L(x) lies in Q, so L(x+1) and hence
+d = 2 L(x+1) both lie in Q. Obtain e in Q with Gⱼ(d,e).
+Crucially Q is a subset of T(P). Thus there is a positive w in P
+with L(w) = e. Apply R(w) to find y ≤ w with Pow(y) and L(y) = e.
+Now y belongs to P, its logarithm e belongs to Q, and
+
+  Gⱼ₊₁(x,y) holds.
+
+This answers the existence question at the next level. Pow picks
+at most one positive argument of a given height. If y < z were
+two, then y ≤ z−1 and L(y) < L(z). Functionality of M therefore
+gives uniqueness at every level, including for possible outputs
+outside the cut. This proves (11) as well as (T).
+
+The recursion over j is an instruction for constructing one finite
+formula and proof per index. The reasoning above uses no induction
+axiom in the object theory. Closure under addition includes successor,
+and every fixed numeral is obtained externally from 0 by finitely
+many steps.
+
+5. Compare the actual quotient tests
+
+Use the transported bit length ℓ(0) = 0 and ℓ(x) = L(x)+1 for x ≥ 1.
+Require x÷0 = x, M(x,0,0), and these two laws at a positive divisor u.
+
+  M(x,u,p) implies x = p÷u.
+  x = z÷u implies there is p ≤ z with M(x,u,p).
+
+Use S(pred(x)) = x at positive x. All are ordinary universal
+bounded-matrix facts. The length notation is eliminable by cases.
+
+Starting at D, the first quotient test (80) gives K(D) exactly.
+A product supplies an exact quotient when the divisor is positive.
+In reverse, shorten the quotient witness by the second division law.
+When the divisor is zero use x for the quotient witness and 0 for
+the product. The true zero-divisor convention is essential here.
+
+For a set P as in §4 the image of P under ℓ equals T(P). One
+inclusion follows from closure of T(P) under successor, with zero
+available. Conversely if e in T(P) is positive then e−1 is there
+too, hence is L(w) for a positive w in P. This gives ℓ(w) = e.
+Use input 0 for e = 0. In any additive Q, membership of ℓ(x) is
+equivalent to membership of L(x) by successor and downward closure.
+
+Finally suppose f maps P onto Q. For any relation E on triples the
+test “x in P and for every u in P some z in P has E(f(x),f(u),f(z))”
+is equivalent to
+
+  x in P and f(x) in Thin(Q,E).
+
+Every argument and every witness in Q can be lifted to P, which
+proves both directions. Moreover f still maps the new set onto
+Thin(Q,E). Apply this observation with f = ℓ. The first test after
+(80) is the plain quotient test one level down, on T(P). Each
+further test adds one more length operation. Inducting externally
+gives the exact identification with Cⱼ(D) for (80)–(82) and the
+repeated-length continuation of README.txt §6a. This includes the
+otherwise unused existential in the printed implication, for which
+a fixed default suffices.
+
+If the theory proves both R and E everywhere on positive inputs,
+take D to be the whole domain. With (x+u)−u = x it is precisely
+J₀. Hence Cⱼ(D) is Jⱼ₊₁. In PA the required R uses the witness
+2^e. For E a jump is a power of two and multiplication by 2^k
+adds k to the logarithm of a positive argument. Both conclusions
+have universal closure with bounded matrix. Otherwise B remains
+available, and one must distinguish the resulting cut from Jⱼ₊₁.
+
+Verification
+
+Elementary.lean checks the arbitrary-domain argument through §4.
+Data.Rules.elementary gives the cut built from B. BinaryQuotients.lean
+checks §5 with the printed quantifier order using Iterated.tests.
+Quo.localOn works for each admissible D, and Quo.unrestricted uses
+the two global jump facts. Numbers.rules, Numbers.instanceCheck
+and Numbers.full verify all the premises and the identification
+with the earlier standard definitions. These are first-order proof
+templates with an external natural-number index. As elsewhere Lean
+does not certify a derivation in the historical arithmetization.

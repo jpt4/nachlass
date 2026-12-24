@@ -410,7 +410,9 @@ they are not identified.
 *everything* — automatically inconsistent, under a hypothesis on `β` that must
 be carried. It is consistent with the direction claimed here. It does not
 *confirm* it: an inconsistency at the extreme setting has several available
-explanations, and §4 records the withdrawal.
+explanations, and §4 records the withdrawal. The [fixed-basis test](local-totality/fixed-basis.txt)
+also distinguishes the two claims of Theorem 4.5 and gives the scope
+of an independent counterexample to its automatic clause (G42).
 
 ### 3.3 The level dial — the case fails, and is retracted
 

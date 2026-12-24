@@ -21,6 +21,13 @@ the particular result beside it. A cell can contain more than one result.
 | **Type-S** (S total only) | **−** Solovay `∗` · *cited, never published* | *not studied* | — | — | — |
 | **Type-NS** (no successor totality) | **+** — see §2 for the naming-convention split | — | — | — | — |
 
+**Type-A with Xtab.** The negative entry records Willard's assertion.
+Failure of consistency preservation needs a single sound input with
+an inconsistent image. For the scope of the additional automatic
+inconsistency clause see [§7.3](../codified-sjas.md#73-the-negative-controls)
+and the [independent comparison](../../refinement/local-totality/fixed-basis.txt)
+of two inputs using the same Group 1 (O105, G42).
+
 **Type-Almost-M is not a point on the totality lattice.** `Willard2011`
 defines it as proving addition- and multiplication-totality **as theorems while
 treating none of the totality sentences as axioms**, with genuine `+` and `·`

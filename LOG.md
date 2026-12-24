@@ -1,5 +1,40 @@
 # Nachlass Log
 
+## 2026-12-24 UTC — An elementary proof and a limit of the quotient test
+
+[Derived the missing heights](refinement/local-totality/elementary.txt)
+from the binary rules on a definable region. The same finite arithmetic
+works at every fixed level. The quotient formulas then give local
+totality starting from that region. In the [second model](refinement/local-totality/omitted-heights.txt)
+even the usual product estimates and binary rules leave J₂ too large.
+The proof checker now discovers all sibling Lean modules when checking
+axiom dependencies.
+
+## 2026-12-23 UTC — Local totality in Willard's quotient cut
+
+[Reconstructed the proof](refinement/local-totality/README.txt) from
+(79)–(81), including the successor-only start, the two versions of Ω₁
+and the index gap on p. 45 (O103). Extended the comparison to (82)
+and checked (85) for the repeated-length continuation. In the earlier
+initial segment, J₂ is exactly the standard part. [The separating basis](refinement/local-totality/basis.txt)
+shows how local totality for a specific bounded graph can fail to be
+provable from LFCS regularity. [The Xtab argument](refinement/local-totality/proof-codes.txt)
+works with additional Π*₁ theorems of PA and verification records.
+
+Distinguished the existence of a [different bounded graph](refinement/local-totality/representations.txt)
+from progress of its outputs (O104). The [four-group example](refinement/local-totality/four-groups.txt)
+and the [fixed-basis construction](refinement/local-totality/fixed-basis.txt)
+test automatic inconsistency separately from failure of consistency
+preservation (O105). The latter construction uses the
+[six-bit conventions](refinement/local-totality/compact.txt). The
+version completed on 24 December uses the standard L(p)+1 width and
+a finite input table. The universal claim fails on the reading
+allowing these choices. G42 retains the question for a narrower specification.
+Corrected the Xtab axiom in the systems register and the source key for
+printed p. 279 in the Refinement.
+The [Lean checks](refinement/local-totality/check.sh) and their limits
+are recorded in [Verification](refinement/VERIFICATION.md).
+
 ## 2026-12-22 — LFCS growth and local totality
 
 The [follow-up](codification/review/lfcs-growth.txt) separates the

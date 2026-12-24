@@ -1,0 +1,419 @@
+From local totality to proof checking
+Independent reconstruction for G42, 23 December 2026 UTC
+
+Scope
+
+The cut supplies numerical witnesses. A further argument must turn
+them into proofs. Sections 1–3 isolate exactly what is needed from
+the coding. Sections 4–6 give one way to meet those requirements for
+an explicitly stronger variant. This variant takes all Π*₁ theorems
+of PA in the intended language and uses proofs accompanied by records
+of their verification. The extra hypotheses matter.
+
+Willard2001, Appendix A, pp. 44–48, uses restricted provability for a
+Hilbert predicate (A.1 stated-only, A.2 sketch). Willard2020-LFCS
+pp. 279–280 sketches a transfer to Xtab and on p. 284 singles out
+local level 1. The arXiv version, Willard2020 §6, also sketches this
+step for Theorem 4.5 (sketch). The construction below is mine. It does not
+establish that the concrete assumptions below follow from those of
+the printed Theorem 2 on p. 277.
+
+1. The exact arithmetic interface
+
+Fix a theory α, a bounded proof predicate Prf(a,p), and a cut C
+containing 2, downward closed and locally total for G₁. Use C₁ or J₂
+from README.txt with the requisite arithmetic laws. For a sentence A,
+let a be its code, and let □A abbreviate the sentence
+
+  there is p such that C(p) and Prf(a,p).
+
+Use numerals for fixed codes. A proof of A and a proof of □A are
+different objects. We seek the following three conditions.
+
+  (i)    If α proves A, then α proves □A.
+  (ii)   α proves that □A and □(A implies B) imply □B.
+  (iii)  α proves that □A implies □□A.
+
+For (i) choose the actual proof code p. Its verification is a true
+closed bounded sentence and C holds provably at every fixed numeral.
+This gives the two conjuncts and hence their existential closure.
+
+Write Chain(K,t,w) for K successive G₁ steps from t to w, K fixed.
+When this occurs as a premise, quantify each link universally. For
+(ii) it suffices to prove the following bounded extraction law for
+each fixed A,B. For proof codes p of A and r of A implies B, given
+
+  Chain(K,max(2,p,r),w),
+
+there is q ≤ w with Prf(code of B,q). The maximum belongs to C if p
+and r do. Obtain the chain inside C and descend to q. This argument
+occurs inside the arithmetic and uses no induction there.
+
+For (iii) the corresponding law is
+
+  Prf(a,p) and Chain(K,max(2,p),w)
+  imply there is q ≤ w with Prf(code of □A,q).                (V)
+
+This is a universal bounded-matrix statement. The code of □A is a
+fixed numeral even though C itself has unbounded quantifiers. It
+suffices to prove (V) without any premise C(p). One way to do this
+is to build proofs of C(the numeral for p) and of Prf(a,the numeral
+for p), then combine them and introduce the existential. The two
+subproofs have different jobs. A proof of unrestricted provability
+does not supply the first one. ProofCodes.internalCheck also checks
+the alternative of lifting these three constructions separately,
+provided each is certified by its own bounded law.
+
+2. The bit-length calculation
+
+For a code p use b(p) = L(p)+1, assigning one bit even to 0. For
+p ≥ 2, b(p) ≤ 2 L(p+1). It follows that
+
+  b(g₁(p)) ≥ b(p)²,   b(g₁ iterated K times on p) ≥ b(p)^(2^K).
+
+If b(q) ≤ a b(p)^d for fixed natural a,d, take
+
+  K = L(d + L(a) + 1) + 1.
+
+Then 2^K ≥ d + L(a) + 1 and b(p)^(L(a)+1) > a. The final length is
+strictly greater than b(q), which bounds the value of q even at the
+smallest inputs. Multiple inputs are handled by their maximum together
+with 2. Thus a PA-verifiable proof transformation with polynomial
+output bit length yields the indicated Π*₁ law in PA. The weak
+theory has to prove that law or obtain it from its basis. Comparing
+growth rates externally supplies no internal proof by itself.
+
+3. What the Xtab rules buy
+
+Use the rules on LFCS pp. 275, 279 and 282. A proof of B starts
+with the assumption ¬B. Split by excluded middle on A. Under ¬A
+reuse the proof of A, keeping its original root. Under A split again
+on A implies B. The negative child is exactly the root needed by
+the proof of A implies B. On the positive child the implication rule
+gives two branches, ¬A and B. Both close against their ancestors.
+
+This variant uses an extra split so no substitution for the root of
+the implication proof is needed. Count nodes below the root. Each
+excluded-middle insertion plus split costs three nodes and the last
+implication split costs two. With input counts n and m the new count
+is n + m + 8. Each tree is used once. All split formulas are sentences.
+Extra closed ancestors preserve the validity of previous rules.
+Rename fresh parameters apart if required by the tableau convention.
+
+Likewise, to use a proved universal sentence at a specific closed
+term, split on the sentence. Its negative child takes the given proof.
+Its positive child admits the required instance, closing against the
+negated goal. The cost is four additional nodes per instantiation.
+
+For the cut C fix proofs of C(0) and the two universal rules
+
+  C(x) implies C(Double(x)),
+  C(x) implies C(Double(x)+1).
+
+They follow from the arithmetic in README.txt. Use the established
+identities for + and Double, functionality of addition and successor
+closure. For the second rule apply successor to the double. All are
+available under the stronger assumptions used below.
+
+Build a numeral for p from the most significant digit down, starting
+at 0. Instantiate the relevant rule and apply the preceding composition
+once per digit. If the three initial proofs have counts at most s for
+the base and h for each rule, the result has at most
+
+  s + (L(p)+1)(h+12)
+
+nodes below the root. The numeral at each stage has length linear in
+the number of digits, because a Double symbol uses its argument once.
+C is fixed, so the new formulas have length at most linear in b(p),
+up to fixed syntactic overhead. This yields polynomial symbol length.
+It is a construction of ordinary proofs of membership for standard
+numerals, even though C is not a bounded formula. When the coding
+uses canonical positive numerals as in compact.txt, begin with
+a fixed proof of C(1) and use only the remaining L(p) digits.
+Words.positive checks this version of the count.
+
+When building proofs of true bounded universals, the analogous
+count is also additive. Let A(i) be an instance and U(i) its universal
+closure up to i. Use proofs of A(0) implies U(0) and
+
+  U(i) implies (A(i+1) implies U(i+1)).
+
+If all instantiated rules and individual instances cost at most h
+nodes each, the count up to n is at most (n+1)(2h+16). The previous
+universal proof is used only once. This will matter for verifying
+a proof of length polynomial in b(p).
+
+4. A concrete variant where verification can be done
+
+Here is a sufficient version, with its coding choices specified.
+Let α be a computably enumerable L* theory using classical Xtab that
+proves every Π*₁ theorem of PA in the intended definitional expansion.
+Use the certificate encoding below. If α is consistent it cannot prove
+that there is no certified Xtab proof from α of B = ∀x (0 = 1).
+In particular it cannot consistently assert the corresponding Group-3
+prohibition of proof pairs. The proof is given in sections 4–6.
+
+The only role of computable enumerability here is to have a fixed
+machine for recognizing axioms. A proof has two parts.
+
+  The core is the ordinary finite Xtab tree with its formula strings,
+  parsing delimiters, rule labels, cited ancestors, instantiating
+  terms and parameter names. Use literal strings over a fixed finite
+  alphabet, with delimiters and doubled escapes, no compressed macros.
+  Attach an accepting computation of the fixed axiom recognizer at
+  every proper-axiom insertion. These computations are finite lists
+  of configurations written out as strings, with delimiters. A
+  logical axiom of the form A ∨ ¬A needs only its label and formula.
+
+  The outer record is a complete accepting computation of a fixed
+  deterministic machine V checking that core for the named conclusion.
+  It includes the input on the initial tape. Encode this record as
+  one integer p. A composition operates on the cores. It does not
+  repeatedly embed the outer records of all earlier proofs.
+
+An ordinary finite proof admits certificates because every actual
+axiom insertion admits a finite accepting history. Conversely, erasing
+a valid record and the proper-axiom histories leaves a valid proof.
+There is no time bound on recognizing the axioms themselves.
+
+For clarity, V can be a single-tape scanner with work tracks. Parse
+a fully delimited tree, checking each proper prefix of a formula and
+the arity of its outer symbol by a stack. Verify the displayed root,
+every rule, ancestry, the freshness tests and each terminal pair.
+A proof can include both the source and target strings of substitutions.
+Check them by scanning for free occurrences, respecting binder scopes
+and the free-for-substitution condition. Choose a fixed variable
+convention, with any needed bound-variable renamings explicitly
+recorded and checked. Check each proper-axiom history by matching its
+input string and comparing consecutive configurations cell by cell.
+These checks need only a fixed number of nested scans of the input
+and work strings of polynomial length. For example one can check
+each node separately by rescanning its ancestor path, and at each
+substitution compare each occurrence against its enclosing binders
+and the supplied term. Addresses are checked against actual positions.
+The checker never executes a submitted proof program or waits for an
+axiom search. The histories already appear in the core. One can use
+the same checks with global freshness by renumbering the finitely many
+eigenparameters in the assembled tree.
+
+These choices give a polynomial bound on V's running time and space
+in core length. A one-tape implementation can replace indexed access
+by whole-string scans. Its overhead is still polynomial. Parsing,
+scanning and comparison use inductions on finite strings that PA can
+verify. The arithmetic below needs a bound on V's whole recorded run,
+which is at most a polynomial number of rows of polynomial width.
+Whenever new proofs are assembled, fixed proofs contribute fixed
+proper-axiom histories. Transplanted proofs retain the histories of
+their closed axioms. No new unbounded axiom search occurs.
+
+Here is the bounded definition of Prf(a,p). Encode a rectangular
+record of the run row by row. Each cell uses a fixed number e of bits,
+including a tape symbol and, at the head, the state. Use distinguished
+left and right walls. A high sentinel bit follows all the data bits.
+Read the data from least significant to most significant. Bit j is
+one just when Count(p,j+1) > Count(p,j). This test also reads a.
+The following finite instructions expand into a single formula.
+
+  • Require p > 0. Choose a cell count N and width W at most L(p)
+    with eN = L(p) and 3 ≤ W ≤ N. Products by e are repeated sums.
+    Require each cell to carry an allowed label. Its bit offsets
+    are ei + h with h fixed, 0 ≤ h < e.
+
+  • Require a left wall at cell zero. For each left wall i require
+    i+W ≤ N, a right wall at i+W−1, no walls in the interior, and
+    either i+W = N or another left wall at i+W. Require exactly one
+    head per row. These conditions partition the string into rows
+    without using a variable product to compute row offsets.
+
+  • In the first row check the initial state, the b(a) bits of a
+    followed by a separator, the core input and blank padding.
+    Require enough room for all those entries. Use a tape alphabet
+    distinguishing input symbols, delimiters and blanks. The head
+    starts on the first input cell.
+
+  • For every nonfinal row and each interior cell j, check the label
+    at j+W against the three labels at j−1, j, j+1. Use the finite
+    transition table of V, forbidding a move through a wall. Require
+    a halting accepting state in the last row and allow no transition
+    from a halting state.
+
+All indices and comparison terms here are bounded by a constant times
+1 + L(p) + L(a). The large inputs appear only as arguments of L and
+as first arguments of Count, apart from positivity which can also
+be tested by the bit representation or directly. All quantifiers
+are bounded in L*. The grid determines a genuine run by induction
+on successive rows. In the other direction every accepting run fits
+a grid by choosing sufficient blank space. There is no need for a
+unique certificate. The use of padded records is a deliberate choice
+of proof representation.
+
+5. Constructing the verification proof
+
+Fix a and regard p as variable. For every successful check there is
+an Xtab proof in α of the closed sentence Prf(the numeral for a,
+the numeral for p), of core length polynomial in b(p). The following
+details explain both the length bound and its formalization.
+
+First prepare fixed proofs of finitely many arithmetic templates.
+All templates with bounded matrices can be taken with universal
+closures, proved in PA and hence proved in α. Proving a true closed
+bounded sentence separately for each p would give no size bound.
+
+  • Use binary terms for a,p and unary numerals for small indices.
+    Count(0,j) = Count(t,0) = 0. For a fixed digit d equal to 0 or 1,
+
+      Count(Double(t)+d,j+1) = Count(t,j)+d.
+
+    For t positive, L(Double(t)+d) = L(t)+1. Use the two base
+    logarithm values at 0 and 1, plus the rules for positivity of
+    prefixes. These identities peel one digit at a time. Where the
+    binary constructor for zero uses just Double, drop the +0.
+    Thus values of Count and L on the large terms can be proved with
+    polynomially many symbols, including the input zero.
+
+  • Addition, subtraction and order on unary indices of size O(b(p))
+    are settled by their elementary successor recursions. Unwind one
+    argument at a time, using each previous equality once. For example
+    from u+v = w infer u+(v+1) = w+1. Comparison cancels one successor
+    on each side until one side is zero. Count's recursion only adds
+    a fixed digit. With a fixed finite nesting of terms, congruence
+    and substitution of the computed values cost polynomial size.
+
+  • For a Boolean connective, combine proofs of the relevant signed
+    subformulas using its finite truth table. A signed proof proves
+    the instance when true and its negation when false. For a bounded
+    universal, first prove the value of the bound. In the true case
+    use the accumulation argument in section 3, with the actual
+    bounded subformula in the fixed joining rules. In the false
+    case use one counterexample. Treat a bounded existential dually.
+    The substitution and joining rules have bounded matrices after
+    fixing the subformula and taking universal closure of its free
+    variables. They therefore have fixed proofs in α.
+
+Each quantifier contributes at most a linear number of instances in
+b(p) for fixed a. The nesting depth is fixed by the verifier. The
+construction combines proofs by addition of node counts with fixed
+overhead, and only polynomial-size closed terms occur. Induction over
+this fixed syntax gives a polynomial bound for the core, including
+the histories of the fixed proofs. In particular no enumeration of
+all integers below p is involved.
+
+The construction is verifiable in PA. A direct formalization uses
+finite strings and loop counters. The digit loop maintains the value
+and the proof of the value at the current prefix. The universal loop
+maintains the proof through the current index, or a counterexample
+and its signed proof. In both cases the invariant includes correctness
+of the assembled core, obtained by the local tableau rules of section
+3, and the running additive size bound. Induction on the loop index
+proves the invariant. Each fixed template is checked by a specific
+accepting record, a closed calculation which PA proves. This argument
+does not require PA to certify that all axioms of α are true.
+
+The final step takes the proofs of C and Prf at the same numeral,
+introduces conjunction and then the existential for □A. This uses
+fixed first-order proof templates with a closed term substituted,
+or a fixed proof of the universal closure of the corresponding logical
+implication followed by instantiation. Assemble one core and generate
+its V record. This gives a PA-verifiable polynomial bound on bit
+length. Reusing the two original cores in section 3 gives the same
+kind of bound for composition. The constants may depend on A,B,
+α and the finitely many fixed proofs, which is sufficient.
+
+By section 2 these constructions prove the bounded laws of section 1
+in PA. Only the final proofs of fixed sentences need appear in those
+laws. Intermediate strings can be handled in PA and dropped from the
+conclusions. In particular the proof of (V) need not contain the
+proof of (V) itself as a template. The fixed arithmetic proofs, the
+proofs about C and the logical templates were obtained independently.
+The hypothesis on α imports both laws. This proves (ii) and (iii).
+
+6. Diagonalization and the endpoint
+
+Let B be ∀x (0 = 1), a Π*₁ sentence whose negation α proves. Write
+Box(y) for the formula asserting restricted provability of the
+sentence coded by y. Obtain a sentence D such that α proves
+
+  D iff (□D implies B).                                      (F)
+
+Here it suffices to have the diagonal calculation at one fixed input.
+Use a bounded predicate Diag(x,y,u) saying u records a computation
+of the deterministic syntactic operation substituting the numeral
+for x into the one-free-variable formula coded by x, with output y.
+Use the same local trace tests as in section 4, with the input and
+output fields checked. Take a fixed default on invalid syntax. The
+machine is a parser and string copier. PA proves that any two
+successful records for a fixed input agree on the output, by induction
+on the common run, ignoring unused blank padding.
+
+Take the formula
+
+  F(x) = for every y,u, Diag(x,y,u) implies (Box(y) implies B).
+
+Let f be its code, D the result of applying F to the numeral for f,
+and d the code of D. A particular successful calculation gives the
+closed bounded fact Diag(f,d,u₀). PA proves the Π*₁ implication
+“for every y,u, Diag(f,y,u) implies y = d”. Both facts are available
+in α, giving (F) by logic alone. There is no appeal to global
+totality of substitution inside the weak theory.
+
+Apply (i) and (ii) to the forward implication of (F). Inside α,
+
+  □D implies □(□D implies B).
+  □D implies (□□D implies □B), by (ii).
+  □D implies □□D, by (iii).
+  Therefore □D implies □B.
+
+If α proves the absence of an unrestricted proof of B then it proves
+the absence of □B, hence □B implies B. It follows that □D implies B.
+By (F), α proves D. By (i), α proves □D. Thus α proves B, against
+consistency. The same reasoning applies to a Group-3 axiom forbidding
+a proof pair for this certified encoding. Fix a proof of ¬B and use
+the true closed bounded pair and proof checks to instantiate that
+axiom. This rules out all proofs of B.
+
+7. Consequences and limits
+
+For example, Group 2 over a base giving all the indicated Π*₁
+theorems of PA, together with Group 1 for the true closed bounded
+antecedents, supplies the arithmetic import in this variant. The
+coding result also transfers to another bounded predicate R for
+ordinary Xtab proofs if α can prove the following erasure law for B,
+
+  for every p, Prf(code of B,p) implies
+               there is r ≤ p with R(code of B,r).
+
+One can reserve space for the ordinary code in the certified record,
+or replace p here by a fixed chain bound as in section 1. An external
+observation that two systems prove the same standard theorems does
+not in itself give this internal law.
+
+The LFCS Theorem 2 assumes specific algebraic theorems of β. The
+above argument uses additional universal facts about numerical
+operations, digit proofs, proof processing and a diagonal calculation.
+The finite example in basis.txt shows how the arithmetic transfer can
+already fail for a graph satisfying (10). Changing the graph as in
+representations.txt can recover local totality without giving the
+needed bounds on proof outputs.
+
+The two model arguments in four-groups.txt and fixed-basis.txt address
+the complete self-referential construction. On a reading allowing the
+stated choices they give a consistent system even for a β proving
+the algebraic laws. The second argument also gives an inconsistent
+instance with the same fixed Group 1, changing β to the Π*₁ theorems
+of PA. See compact.txt §4 for the verification lemma for those six-bit
+trees. Thus the failure of consistency preservation and automatic
+inconsistency on every algebraic input must be considered separately.
+G42 remains open for any narrower specification intended by the
+author. The same distinction applies when interpreting statement ⊙.
+
+Verification scope
+
+Xtab.lean checks tree composition, instantiation, printing the member
+numeral and the accumulation count in an abstract presentation with
+the listed Xtab rules and weakening under closed ancestors.
+ProofCodes.lean checks the length estimate for every a,d, the
+arbitrary-domain lifting of bounded laws for (ii) and (iii), and the
+final implication argument given the three conditions and (F).
+The detailed construction of a verifier, PA formalizability of the
+procedures and the fixed-point calculation are paper arguments.
+Neither Lean file certifies an implementation of a historical checker.

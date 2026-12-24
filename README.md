@@ -18,6 +18,16 @@ The [synthesis proposal](prose/sjas_synthesis.txt) motivates two projects.
    The [certificate calculus](refinement/R4-certificate-calculus.md) and
    [metatheory](refinement/R4-metatheory.md) have a separate [formalization audit](docs-statement-audit.md).
 
+The [local totality investigation](refinement/local-totality/README.txt)
+works out the smaller cut in the [LFCS countermodel](codification/review/lfcs-growth.txt).
+It separates [the arithmetic assumptions](refinement/local-totality/basis.txt)
+from [the choice of graph](refinement/local-totality/representations.txt).
+The [Xtab analysis](refinement/local-totality/fixed-basis.txt) tests the
+two assertions in Theorem 2 with a fixed Group 1 and six-bit proof trees.
+These are independent arguments. The source proof statuses stand.
+With Lean 4.16.0 on PATH, run `bash refinement/local-totality/check.sh` to
+check the formal parts separately from the collection audit.
+
 ## Checking the collection
 
 From the repository root, run the following commands with Bash, Python 3,

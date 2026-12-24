@@ -1,0 +1,318 @@
+What if the representing formula can be chosen?
+Independent extension of the local totality investigation
+23 December 2026 UTC
+
+Three different assertions
+
+1. For the explicit bounded graph G in README.txt, must some
+   definable cut support provable local totality under bare LFCS
+   regularity? No. See basis.txt. Even J₂ holding everywhere can
+   be insufficient.
+
+2. If the graph can be chosen subject only to (10), can one prove
+   local totality on a definable cut? Yes. The construction below
+   gives a single bounded formula per level that works over every
+   basis proving the true closed bounded sentences. Its outputs
+   are unique on the cut, even in the weak theory. Section 6 makes the
+   domain successor closed in the sense of Willard2001 p. 5. No algebraic
+   axioms beyond the finite closed calculations are required for
+   that conclusion.
+
+3. Does that answer supply the arithmetic needed for checking proofs?
+   No. The alternative graph can stop at a last element. Under the
+   literal regularity clauses, there is even a basis over which no
+   relation can be proved to give larger members at every input
+   in such a cut from 2 onwards. This last example permits arbitrary
+   total interpretations of operations outside the calculations and
+   universal laws actually stipulated. In particular it would fail
+   a separate universal non-growth requirement for division.
+
+The difference between 1 and 2 is the order of the quantifiers.
+Equation (10) fixes the graph on standard numbers. It leaves room for
+other behavior in a model of the axioms. The calculations below make
+this freedom precise.
+
+1. A finite list of bounded tests
+
+Fix j ≥ 1. Use G = Gⱼ and the relations Bᵢ and Sᵢ of README.txt §3.
+Write s(x) = x+1, t(x) = max(2,x). Define Check(w) to be the
+conjunction of these tests. Each list indexed by i is a fixed
+finite conjunction. All ordinary variables indicated as below w
+include w itself.
+
+  • Require w ≤ w, w ≤ s(w), and comparability of w with 2.
+    For x ≤ w require that y ≤ x implies y ≤ w, with y bounded
+    by x. Require x = w if w ≤ x, and s(x) ≤ w if x differs from
+    w. Require any two elements ≤ w to be comparable.
+
+  • Check 2+w = s(s(w)), t(w) equal to w or 2, and
+    B₀(2,w,t(w)+t(w)). For x,y,u ≤ w check monotonicity
+    y ≤ x implies y+u ≤ x+u, and (x+x)+u = x+(x+u).
+
+  • Check weakening, trimming, composition, and the change of
+    height from README.txt for the appropriate indices through j.
+    Restrict all universal input variables to ≤ w. Retain the
+    explicit witness bound in trimming.
+
+  • For a chain of 2j+2 relations Sⱼ with all its entries ≤ w
+    require an output of G bounded by its last entry. Also check
+    for x,y,z ≤ w that G(x,y) implies x ≤ y and, when 2 ≤ x,
+    x differs from y. If G(x,z) holds as well, require y = z.
+
+Output terms such as x+u may exceed w. This causes no problem for
+a bounded formula. Only the variables need quantifier bounds.
+Define
+
+  Safe(w) iff Check(w) and every u ≤ w passes Check.
+  Last(w) iff Safe(w) and Safe(s(w)) fails.
+
+Check is true at every ordinary w by the arithmetic of README.txt.
+Consequently Safe(2), 0 ≤ 2 and 1 ≤ 2 are true closed bounded
+sentences. These are the only special arithmetic inputs to the proof
+below. Safe is downward closed by the transitivity test at w.
+
+2. The new graph and its standard meaning
+
+Define the bounded formula Q(x,y) by requiring Safe(y), x ≤ y, and
+at least one of the following.
+
+  G(x,y) holds.
+  Last(y) holds and no z ≤ y satisfies G(x,z).
+
+On the ordinary natural numbers every number is safe, none is last,
+and G(x,y) always implies x ≤ y. Thus Q has exactly the standard
+graph required by (10). In other structures a last safe element
+can supply a value when the genuine result is unavailable.
+
+Two Q outputs for the same input, if comparable, must be equal.
+Suppose y ≤ z. The true-graph case at both outputs is covered by
+uniqueness from Check(z). A last output y has no strictly larger
+safe element above it, because s(y) would then lie below that safe
+element and would be safe. A last output z using the second clause
+cannot have a genuine output at y ≤ z. This exhausts the cases.
+
+3. Find the right domain
+
+Global linearity of ≤ is not a printed axiom of regularity. Define
+Z to consist of the safe x comparable with every safe element.
+Then 2 belongs to Z. If x is in Z and y ≤ x, then y is safe. For
+any safe u, either u ≤ x, in which case Check(x) compares y and u,
+or x ≤ u, in which case Check(u) yields y ≤ u. This proves downward
+closure of Z. Every finite nonempty tuple in Z has a largest member,
+so the local tests suffice for any listed law on such a tuple.
+
+First suppose some v in Z is last. Then every member of Z is ≤ v.
+For any x in Z, if G(x,y) holds for some y ≤ v, Check(v) gives
+x ≤ y, and y lies in Z by downward closure. Otherwise Q(x,v) holds.
+Take P = Z in this case.
+
+Now suppose there is no last member of Z in the sense of Last.
+For x in Z, s(x) must be safe. Every safe u below x lies below
+s(x). For x ≤ u with x different from u the test at u implies
+s(x) ≤ u. So s(x) belongs to Z. One cannot assume Z closed under
+all additions. Use the smaller region
+
+  A(x) iff x belongs to Z and x+u belongs to Z for every u in Z.
+
+It contains 2 by two successor steps. Monotonicity of addition on
+tuples in Z makes A downward closed. For u in A take v = t(u) in A.
+Then v+v is in Z, and for every r in Z,
+
+  (v+v)+r = v+(v+r)
+
+is in Z by two applications of the defining condition at v. Hence
+v+v belongs to A. It witnesses B₀(2,u,v+v), the starting condition
+of README.txt §3.
+
+Apply that section's thinning construction from A through level j.
+In those steps all the arguments of Bᵢ and Sᵢ are in Z. Use their
+maximum to obtain each law from Check. In a trimming step the witness
+is below a known member of Z, hence in Z. In the final extraction
+use the maximum of all entries of the fixed finite chain. This gives
+a downward closed cut P containing 2 with a genuine G output inside
+P at each input. The output is safe, and Check at a common bound
+shows it is at least its input. Thus it also satisfies Q.
+
+Take the disjunction of these two definitions of P, each guarded
+by its stated case. This is one first-order formula for each j.
+The graph Q is bounded. P may have unbounded quantifiers. Every
+Q output we constructed is in Z and is therefore comparable with
+every other possible output at that input. Section 2 proves uniqueness
+on P and (11). Downward closure gives the base cases 0 and 1 too.
+All steps unroll into first-order arguments for the fixed level.
+Moreover each standard numeral belongs provably to P. From 2 onwards
+one can use the individual true closed graph calculations, (11)
+and downward closure to reach the next numeral.
+
+This proves assertion 2 with the base and downward-closure clauses
+of LFCS. If a last element is used, this first P need not be closed
+under successor. Section 6 takes care of that point.
+The graph has been chosen for this purpose.
+There is no suggestion that Willard used this formula. It cannot be
+used to infer the existence of a genuine G value in the second case
+of §2.
+
+4. A limit on any change of graph
+
+Take the basis of true closed bounded sentences and the ordinary true
+universal algebraic laws about addition and relational multiplication.
+Even include linear order with 0 least, and any true laws about the
+reduct consisting of ordinary addition, doubling, equality, constants
+and M. In these last laws expand M by (9), and keep the order out of
+the other parts of the laws. The standard numbers witness consistency.
+Use just the finite conventional algebraic list if an effective theory
+is wanted.
+
+Here is a structure for each finite fragment. Work on the ordinary
+natural numbers. Choose c ≥ 3 beyond every value of every subterm and
+every bound reached in evaluating the fragment's closed bounded truths
+in their ordinary interpretation. Order the numbers as follows.
+
+  0, 1, ..., c−1 first in ordinary order,
+  then all numbers ≥ c in reverse order, with c greatest.
+
+Use this order for ≤ and Max. Leave addition, doubling, logarithm,
+Root and Count unchanged. For a first argument z < c keep the
+usual truncated subtraction and division. For z ≥ c put
+
+  z − x = 0,
+  z ÷ 0 = z,
+  z ÷ x = the ordinary exact quotient if x > 0 divides z,
+          and 0 otherwise.
+
+The order and operations below c agree with the old calculations,
+and every bound < c still has exactly its old initial segment.
+Structural induction preserves the finite fragment.
+
+Crucially, (9) still gives exactly ordinary multiplication. The
+zero-factor case is built into (9). For positive factors x,y and
+z < c the two quotients and the order comparison are the ordinary
+ones whenever the equality z ÷ x = y holds. For z ≥ c the equality
+with y > 0 is already equivalent to z = xy, and the second quotient
+is zero. Zero precedes y in the altered order. Thus all the stipulated
+algebraic laws, even totality of this multiplication, hold.
+
+Every nonempty subset of this structure has a greatest element. If
+it meets the reversed part take the ordinary least element there.
+Otherwise take the maximum in the finite first part. In particular
+no subset P containing 2, and no relation whatsoever, can give
+
+  for each x in P with 2 ≤ x, some y in P with x < y.         (I)
+
+Apply this requirement at the greatest element of P. Downward
+closure is not even needed. A finite proof would be sound in the
+structure protecting its closed axioms, a contradiction. The argument
+rules out a provable strict result for every choice of representation
+under the listed hypotheses. It also explains why some allowance for
+stopping is necessary in assertion 2 at that strength.
+
+This is a test of the literal list on LFCS p. 283. It violates
+uniform laws such as x < x+1 and the universal non-growth bound
+for division in the altered order. For example with z = 2c and
+divisor 2 the exact quotient c is greater in this order than
+both arguments. The example in basis.txt, which keeps the ordinary
+order and monotone non-growing logarithm, should be used for the
+negative result about the specific G.
+
+5. The strict obstruction can occur with a finite Group 1
+
+Use an unsolvable polynomial equation whose nonsolvability is
+unprovable in the auxiliary PA theory of basis.txt §4. Write H(b)
+for the log-free bounded solution test there. Take the following
+finite true Π*₁ basis.
+
+  • Use the arithmetic recursion and equality laws for addition,
+    doubling, 0, 1 and injective successor, with 0 outside the
+    range of successor. Use the algebraic laws and functionality
+    of M. Include M(x,0,0) and the universal implication from
+    M(x,y,z) to M(x,y+1,z+x). Include linear order with 0 least.
+
+  • Include the universal law that if H(x) fails then, for every u,
+
+      u ≤ x+1 iff u ≤ x or u = x+1.
+
+    The two unrestricted variables can both be universally prefixed.
+
+  • Take the remaining finite ground calculation rules of basis.txt
+    §5, including the root certificates. Include the two logarithm
+    base values and the usual positive-prefix binary recursions.
+    For each such universal law with bounded matrix B(v), include
+
+      for every z, if H(z) fails then for all entries v ≤ z, B(v).
+
+To see ground completeness, first prove the finite enumeration of
+the predecessors of numeral n together with failure of H(n), by
+external induction on n. The order law at zero starts the enumeration.
+Given the enumeration, checking H(n) uses only finite sums, equations
+and exact M on numerals, all settled by the unguarded rules. Failure
+of H(n) then gives the next enumeration. Thus every fixed numerical
+instance needed from the remaining rules is available by increasing
+z. The ordinary ground calculation proof now goes through. This
+argument avoids assuming that the guarded rules prove their own
+guards.
+
+In a model of the auxiliary PA theory with a nonstandard solution
+let b bound all its variables and intermediate computations. Carry
+out the reversal of §4 inside the model at a c much larger than b.
+Choose c so that every subterm and quantifier bound in the fixed
+remaining rules, for argument tuples ≤ b in the original order,
+stays below c. Such a bound exists in PA by finite maxima over
+bounded evaluations. Require c > b+2 as well.
+
+The relation M is still the exact PA product. Every z ≥ b in the
+original order still bounds the exhibited solution in the new
+order, since all its entries are ≤ b < c. Therefore the guards that
+require any of the remaining rules can hold only below b, where
+the calculations and predecessor enumerations agree with ordinary
+arithmetic. The unguarded laws hold throughout. This gives a model
+of the finite basis. For each definable subset, translate the altered
+operations to their PA definitions with parameter c. PA induction
+gives an ordinary least member in the reversed part if that part
+is met, or a maximum below c otherwise. Hence (I) fails for every
+definable candidate in this one model.
+
+6. Obtain the full successor condition as well
+
+For a definition meeting Willard2001 p. 5, use this second graph Q⁺.
+
+  Use Q(x,y) if both x and s(x) are safe.
+  Otherwise use y = s(x).
+
+With a last element v in Z take the whole domain. Every safe x
+is comparable to v, so x ≤ v by the last-element argument of §2.
+It follows by downward closure that every safe x belongs to Z.
+The preceding argument therefore supplies a unique Q value at
+every interior input. At the other inputs the second rule supplies
+a unique successor. Closure under either graph or successor is
+automatic on the whole domain.
+
+Without such a v use the thinned cut of §3. Every input in that
+cut is interior, so existence, closure and uniqueness follow from
+the earlier proof. To see successor closure take x ≥ 2 in the cut
+and a Q output y there. The second clause cannot give y = x,
+since s(x) is safe. A genuine G output is strictly greater by
+Check(y). In either case x ≤ y and x differs from y, so s(x) ≤ y.
+Downward closure gives s(x) in the cut. Every other x in the cut
+is comparable with 2. Use the true closed bounded fact that if
+x ≤ 2 and x differs from 2 then s(x) ≤ 2. This proves successor
+closure, hence membership of every fixed numeral starting at zero.
+
+Thus the new graph and domain work with no additional universal
+order or arithmetic axioms. If the theory also proves x < s(x)
+universally then Q⁺ strictly increases every input ≥ 2 wherever
+defined. The genuine-growth branch used the local arithmetic tests.
+The remaining branch is successor. Section 4 shows why successor
+closure alone does not imply strict increase in the literal basis.
+A successor step still need not leave room for a checking proof.
+For that application one needs the bounded extraction laws for
+actual proof codes in proof-codes.txt, or another internal argument.
+
+Verification
+
+Capped.lean makes the entire finite list explicit in Data.Packet.
+Data.localTotal checks the proof for an arbitrary domain from Safe(2).
+trueSafe and intended check the closed premises and standard graph.
+Data.strictLocal and strictIntended check §6. Reversed.lean checks
+the order, exact multiplication, existence of greatest elements,
+and stability of finite bounded evaluations in §4. The finite
+Group-1 construction and nonstandard model in §5 are paper arguments.

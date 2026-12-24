@@ -1,0 +1,277 @@
+How much of the basis is needed?
+Independent companion to README.txt
+
+1. A positive result at a specified strength
+
+In the LFCS language take any consistent basis proving the finite
+arithmetic laws in README.txt for the chosen fixed j. They are true
+Π*₁ sentences. The thinning proof gives a definable Cⱼ with the three
+printed clauses and local totality. For j = 1, the comparison laws
+identify C₁ with the transported J₂. If a different bounded ψⱼ has the
+same standard graph, its own extraction law and uniqueness are true
+too. To use it one must have proofs of those laws or a provable
+equivalence to the graph already handled.
+
+LFCS p. 276 permits a finite Group 1 proving every true closed bounded
+sentence. A sound choice can include the extra finite list. Changing
+Group 1 changes the basis and its proof predicate. Alternatively Group 2
+can supply each law if β proves it and the stated bounded proof predicate
+recognizes the actual standard proof. Instantiate (4) at that proof's
+numeral. Group 1 proves the true closed bounded antecedent. For example,
+the PA proofs described in README.txt suffice under the corresponding
+definitional interpretation. The algebraic laws on p. 277 alone do not
+stipulate those PA proofs.
+
+For one fixed list that works at every level without an extraction
+axiom, see elementary.txt. It proves local totality for G after
+shrinking the starting region. The example of §2 below violates
+the binary logarithm rules in that list. In omitted-heights.txt
+all those rules hold, yet the unmodified J₂ is too large.
+
+2. A regular basis where no cut can be proved to work for G
+
+Use the reading of regularity printed on p. 283. Take T to consist of
+all true closed bounded L* sentences and the usual true universal
+algebraic laws for addition and relational multiplication (9).
+Use the total function symbols of L*. One can include the ordinary
+order laws, the non-growth bounds, logarithm monotonicity and even
+all true sentences omitting the logarithm for the following argument.
+For an effective basis use just the closed bounded truths and the finite
+laws. Their standard model witnesses consistency. In the algebraic
+laws use the conventional addition graph and (9), which do not use L.
+
+Fix any positive level j = k+1. Suppose T proves that a particular
+formula P contains 2, is downward closed and satisfies (T) for Gⱼ.
+A proof uses only finitely many closed bounded axioms. Evaluate them
+in the standard natural numbers. Even quantifier bounds involving L
+require only finitely many evaluations. Pick an ordinary c ≥ 2 larger
+than every argument at which the proof's closed axioms evaluate L.
+Put
+
+  r = gₖ(2c),    so r ≥ 4c² > c.
+  L'(n) = r − 1 if L(n) = r, and L(n) otherwise.
+
+Keep the domain and every other operation standard. This changes L
+by one on [2^r, 2^(r+1)), exactly one missing value in its range.
+L' is total, monotone, unbounded and at most its input. All the closed
+axioms used in the proof still hold. This follows by structural
+induction, first on terms, then on formulas, evaluating every possible
+value of each bounded variable. The unchanged bound gives exactly the
+old finite range at every quantifier. Every log-free law still holds.
+
+Denote by G' the very same formula evaluated with L'. Three facts
+give the contradiction.
+
+  a. For x ≥ 2 every edge G'ᵢ(x,y) has y > x. At level zero this
+     is x² > x. For the next level, 2 L'(x+1) ≥ 2. The preceding
+     level forces L'(y) > 2 L'(x+1). Monotonicity gives y > x.
+
+  b. Every G'ᵢ is single-valued where defined. At a higher level
+     the lower graph fixes L'(y), and Pow selects at most one y of
+     that height. If 1 ≤ y < z and Pow(z), then L'(y) ≤ L'(z−1)
+     < L'(z). A missing jump can remove an output.
+
+  c. G'ₖ(2c,r) still holds. More generally every standard output
+     gᵢ(x) < 2^r survives. Induct on i. At level zero the graph is
+     unchanged. At a positive level x+1, the output and its predecessor,
+     and the smaller output inside the exponent are below 2^r. For
+     x ≥ 2 use gᵢ(x) ≥ x². For x = 0,1 use r ≥ 2. Here r < 2^r.
+
+Now choose x = 2^c − 1. Since L'(x+1) = c, an edge G'ⱼ(x,y) would
+give G'ₖ(2c,L'(y)). By b and c it would force L'(y) = r, impossible.
+At level 1 a concrete example is c = 2. The input 3 needs exponent
+16, and this example removes just 16. Larger c protects any desired
+finite set of closed computations.
+
+By a, a downward closed subset containing 2 and satisfying (T) would
+contain the successor of each of its elements ≥ 2. Ordinary induction
+on the standard domain would put 2^c − 1 in the set. Thus no subset
+of this structure works, even allowing arbitrary predicates and
+parameters. Soundness rules out the supposed finite proof for P.
+
+No single ordinary c preserves all true closed bounded sentences.
+The order of the quantifiers is important. For each finite fragment
+we produced a structure satisfying it in which every candidate fails.
+By compactness one may also obtain a single model of T in which every
+definable candidate fails. Add, for each formula P(x,b), the universal
+closure over b of the negation of the conjunction above. Every finite
+part is satisfiable by the same argument. The compactness conclusion
+concerns definable sets. It says nothing about all external subsets
+of a nonstandard model.
+
+3. The quotient cut itself still passes
+
+In each altered standard structure J₀ and J₁ hold everywhere. In the
+transported J₂ let V(0) = 0 and V(x) = L'(x)+1 for x > 0. Every
+length except r+1 is available. For m = V(x), d = V(u), a quotient
+witness requires V(z) ÷ d = m. If d is 0 or 1 choose z = x. Otherwise
+the interval from md through md+d−1 contains at least two values,
+so at least one is available. Thus J₂ holds everywhere as well.
+
+The loss of the output comes from the graph's exact height test. It
+cannot be blamed on an ill-behaved order, a bounded logarithm, a small
+J₂, failure of the algebraic laws, or lack of multiplication in the
+model. In particular, adding the 2001 cut conditions for this J₂ to T
+would still leave this example available for every finite proof.
+
+At level one we can identify a specific lost premise. Take c ≥ 3
+odd, r = 4c² and x = 2^c − 1. Then H₁(x) = max(2,c−1) = c−1. Four
+successive squarings have heights (c−1)^2, (c−1)^4, (c−1)^8,
+(c−1)^16. For odd c ≥ 3 none equals 4c², since c is coprime to c−1.
+Each is realized by an ordinary power of two in the altered structure.
+This is an actual antecedent of (E) with no possible conclusion.
+Yet every fixed closed instance used in a proposed proof can be
+protected by increasing c.
+
+4. A finite Group 1 with the same problem
+
+The finite-fragment argument already resolves the regular-basis
+question. The following refinement addresses the additional finiteness
+condition on Group 1 on p. 276. This is a constructed example, with
+the other operations standard in ordinary arithmetic. No claim is made
+about a particular historical choice of Group 1.
+
+First define L without the primitive logarithm. Let D(x,v) say
+
+  x = 0 and v = 0, or
+  x > 0 and v is the maximum of Count(t,t) for t ≤ x−1.
+
+Spell out the maximum with one bounded witness and one bounded universal
+test. Then D(x,v) iff v = L(x). Indeed a number with m one-bits is at
+least 2^m − 1. For x > 0 take t = 2^L(x) − 1. It is at most x−1,
+has L(x) ones, and t positions suffice to see them, also when t = 0.
+CountLog.lean verifies the formula and v ≤ x.
+
+Choose a finite true log-free Π*₁ basis F₀ proving all true closed
+bounded sentences of the reduct. A direct construction follows in
+section 5. Include the algebraic laws and the bounded uniqueness and
+existence law for D. Include the finite positive arithmetic laws for
+level 1 translated to D. Each occurrence of L(t) is evaluated by a
+unique v ≤ t satisfying D(t,v), innermost terms first. This replacement
+preserves boundedness, including when t occurs in a quantifier bound.
+Thus F₀ proves the positive result for the translated graph, with the
+translated cut. Equivalently, introduce the function defined by D by
+conservative definitional extension and eliminate it after the proof.
+
+Let A be PA with the log-free operations defined in the usual way,
+together with F₀. This is an effectively axiomatized sound theory.
+Choose a polynomial equation over the nonnegative integers having no
+standard solution whose nonsolvability A does not prove. This uses
+the negative solution to Hilbert's tenth problem. If A proved every
+such nonsolvability statement, dovetailing searches for solutions and
+A-proofs would decide solvability. Equations over integers reduce to
+this form by writing an integer as a difference of naturals and moving
+negative terms across the equality. See the Stanford Encyclopedia of
+Philosophy, Gödel's Incompleteness Theorems, §4.4, MRDP theorem and
+corollary, https://plato.stanford.edu/entries/goedel-incompleteness/#HilTenProMRDThe
+
+Let Bad(b) mean that a solution and all intermediate values of the two
+polynomials are ≤ b. Use a bounded variable for each input and gate,
+addition for sums and (9) for products. This is log-free and bounded.
+PA proves monotonicity of Bad and the equivalence between existence
+of a solution and existence of such a bound.
+
+Form F from F₀ by adding the single Π*₁ law
+
+  for every x, if not Bad(x) then D(x,L(x)).
+
+One may also include monotonicity and the non-growth bound for L.
+F is finite and true. For each standard n, F₀ proves the closed
+bounded truth that Bad(n) fails. Thus F proves each correct numerical
+logarithm equation. Evaluating terms and expanding bounded quantifiers
+at standard numerals now proves every true closed bounded sentence in
+the full language. F meets the stated Group-1 condition.
+
+There is a model N of A with a solution of the chosen equation. If
+there were none, completeness would give the excluded A-proof.
+Choose a bound c with Bad(c). It is nonstandard. For any fixed positive
+j = k+1 interpret the primitive logarithm by L' from section 2, with
+r = gₖ(2c) computed internally in N using the original PA logarithm.
+Nothing log-free changes. Below c the new operation agrees with D,
+and from c onward Bad holds. N with this interpretation satisfies F.
+
+The proof of a–c in section 2 uses ordinary PA arithmetic with a fixed
+number of levels. It applies in N. For any definable candidate, replace
+the altered logarithm by its PA definition with parameter c. PA
+induction now applies to the resulting formula, including parameters,
+and forces membership of 2^c − 1, the same contradiction. This time
+we have one model of the entire finite basis at each fixed level.
+The model may depend on j. F itself need not.
+
+Consequently the same F proves the strengthened result for the
+level-one graph translated to D, yet cannot prove it for G₁ with
+the primitive L. The two graphs agree on all standard numbers in
+the intended interpretation. Equation (10) alone cannot select
+between them. This is why the negative conclusion is about a fixed
+graph and a class of bases. It does not rule out every possible
+choice of representation. See representations.txt for a single
+alternative graph per level working over every basis with the true
+closed calculations. For a version of the negative result about G
+with all four groups present see fixed-basis.txt §6.
+
+5. Existence of the finite log-free basis used in section 4
+
+Here are details to avoid assuming an unspecified completeness
+property of the auxiliary theory. All axioms below are true and have
+universal closure with bounded matrix. Use Sx = x+1, numerals Sⁿ0,
+S0 = 1, successor injectivity and Sx ≠ 0. Use the usual recursion for
+addition in the second argument, Double(x) = x+x and the equations
+
+  u ≤ 0 iff u = 0
+  u ≤ Sx iff u ≤ x or u = Sx.
+
+They prove each true numerical order or equality comparison and the
+finite enumeration of the predecessors of each fixed numeral. Include
+the usual linear order and the two cases for maximum. For truncated
+subtraction use x−0 = x, 0−u = 0 and Sx−Su = x−u. For division use
+x÷0 = x, quotient zero for x < u with u positive, and
+x÷u = S((x−u)÷u) for x ≥ u > 0. Count(t,0) = 0 and
+
+  Count(t,Sj) = Count(t÷2,j) + (t − Double(t÷2))
+
+give all fixed bit counts. These rules prove each standard ground
+calculation by finitely many applications. All relational products of
+fixed numerals can now be checked by (9).
+
+For completeness also handle the ceiling Root of the 2005 language.
+Use Root(x,0) = x and Root(0,y) = 0 for y > 0. For x,y,r positive it
+suffices to give one universal implication. If two certificates show
+
+  (r−1)^y < x ≤ r^y,
+
+conclude Root(x,y) = r. The powers in this display abbreviate the
+following bounded tests, so there is no exponentiation term.
+
+For a base d use universal parameters w,B,H. At row i ≤ y read
+entry t ≤ B if there is p ≤ H with M(i,B+1,p) and
+
+  Count(w,p+t+1) > Count(w,p+t).
+
+Require a unique entry in each row, entry 1 at row zero and, for
+each i < y, M(t,d,t') for consecutive entries. Compare the final
+entries of the two certificates with x as displayed. Every test is
+bounded, including uniqueness and the final comparisons. The truth
+of the universal implication follows by induction on the rows in
+ordinary arithmetic. For every correct ground root equation there
+are standard certificates. Choose B at least all entries, H at least
+y(B+1), and give w a one exactly at positions i(B+1)+d^i. These
+positions are distinct because the rows occupy disjoint intervals.
+The ground antecedent can be verified using the earlier rules alone.
+No uniform assertion of certificate existence enters F₀.
+
+Finally, a closed bounded sentence can be evaluated from the outside
+in. Reduce a closed bound to its numeral, use the proved enumeration,
+and repeat with the resulting finitely many closed instances. At
+atoms the ground rules decide the terms. This is a metatheoretic proof
+of the required completeness for closed bounded sentences. It makes
+no claim that F₀ proves a uniform induction or truth principle.
+
+Verification scope
+
+MissingValue.lean checks a–c, the obstruction for any subset of the
+standard domain, and J₂ membership everywhere. FiniteFragment.lean
+checks bounded evaluation, including nested logarithms in bounds,
+and the simultaneous finite-fragment separation. CountLog.lean checks
+the arithmetic behind D. Compactness, the undecidability application,
+the certificate construction and the use of PA in nonstandard models
+are mathematical arguments here, outside those Lean theorems.

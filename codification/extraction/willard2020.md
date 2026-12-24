@@ -239,6 +239,15 @@ modify … ++ to justify Theorem 4.5." §5 and §6 supply intuition and a summar
 respectively. **Theorem 4.4's Tab case is not separately sourced** — [50]
 covers `Tab-1` — which leaves a small attribution gap (**G20**).
 
+**Editorial qualification, 2026-12-23.** Definition 4.3 and the
+second clause of Theorem 4.5 use different quantifiers. The
+[fixed-basis comparison](../../refinement/local-totality/fixed-basis.txt)
+tests a reading allowing every eligible F and ordinary-proof-correct
+bounded tests. One sound input has an inconsistent image. A different
+sound input proves the indicated algebraic laws and has a consistent
+image. The comparison states its coding conventions. It leaves the
+paper's proof status at `sketch` (O105, G42).
+
 Footnote 5 records the precise form and its epistemic caveat: [50] shows
 **Peano Arithmetic proves that β's consistency implies both the consistency and
 the self-justifying property of `IS_{Tab-1}(β)`** — but PA cannot know whether

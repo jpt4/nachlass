@@ -1,5 +1,35 @@
 # Nachlass Log
 
+## 2026-12-24 UTC — Corrections to the Codification, and missing records restored
+
+A review of the migration against its request found gaps in both the records
+and the unified statement.
+
+**Codification.**
+
+- The statement now presents Willard's own 2011 unification
+  ([§6.10](codification/codified-sjas.md#610-the-2011-unification-one-engine-for-every-configuration),
+  obligation O106). It gives the four stability conditions, Theorems 5.9,
+  5.11, 6.3, 6.6 and 6.12, the limit in Theorem E.1, and Table I. The paper
+  proves stability for `ξ*` only.
+- The 2011 Hilbert configuration `ξ⁻` is `ISCE` in new notation. It had been
+  filed with `ISREF`, which names constants differently. The three sources
+  give it three consistency levels (D87).
+- The matrix records the Hilbert line at Level(1) as well as Level(0−). It
+  separates `Ax-3` at Level(0−) from `ξ^R` at Level(0^R).
+- `Willard2006a` Theorem 4 and `Willard2002c` Theorem 2 are stated with their
+  hypotheses.
+- Two lemmas recorded as fully proved are sketches: `Willard2006a` Lemma 1
+  and `Willard2011` Lemma 6.1.
+- 32 page references in the results register were corrected, with their
+  copies elsewhere. Two quotations that were not verbatim were replaced.
+
+**Records.** The 23 entries of 16–17 October below, and the implementation
+record in [ADR-0008](refinement/ADR-0008-extraction.md), came from a branch
+that the migration had missed. The notes and the checker that this log links
+to are now in `docs/log/` and `code/tabt/`. [Migration notes](MIGRATION.md)
+give the sources and the shortened filenames.
+
 ## 2026-12-24 UTC — An elementary proof and a limit of the quotient test
 
 [Derived the missing heights](refinement/local-totality/elementary.txt)

@@ -64,9 +64,9 @@ is called instead **'Tab₁List'** deduction". Drift **D33**, **D46**.
 
 | Frozen name | Papers and their notations | Naming convention |
 | --- | --- | --- |
-| **`SJAS-NoAddition-Hilbert`** | `Willard2001` `ISREF(A)`; `Willard1998` `ISREF(A)`; `Willard2011` `ξ⁻` | incremental `C_i = C_{i−1}+1` |
+| **`SJAS-NoAddition-Hilbert`** | `Willard2001` `ISREF(A)`; `Willard1998` `ISREF(A)` | incremental `C_i = C_{i−1}+1` |
 | **`SJAS-BitwiseOr-Hilbert`** | `Willard2001` `ISTR(A)`; `Willard1998` `ISTR(A)` | incremental |
-| **`ISCE`** | `Willard2006a` `ISCE(A)` | **additive** `C_i = C_{i−1}+C_{i−1}` |
+| **`ISCE`** | `Willard2006a` `ISCE(A)`; `Willard2011` `ξ⁻` | **additive** `C_i = C_{i−1}+C_{i−1}` |
 | **`ISINF`** | `Willard2006a` `ISINF(A)` | additive; Infinitely Far-Reaching |
 | **`SJAS-Hybrid-H`** | `Willard2006a` `Hybrid(H)` | `C_i = ⌈2^{[Log i]^H}⌉·C_{i−1}` |
 | **`SJAS-Extender`** | `Willard2006a` `IS.Extender(A)` | additive |
@@ -74,11 +74,18 @@ is called instead **'Tab₁List'** deduction". Drift **D33**, **D46**.
 | **`IQFS-star`** | `Willard2016` `IQFS*` | as IQFS, Dag-oriented ground terms |
 | **`IQFS-R`** | `Willard2016` `IQFS^R`, `IQFS*^R` | as IQFS plus `S_j` as axioms |
 
-**`ISCE` is `ISREF` with the naming convention upgraded.** `Willard2006a`
-states it: `Willard2001`'s Theorem 3.4 (`ISREF(A)`) "is the degenerate
-incremental-naming version; `ISCE(A)` upgrades it to additive naming and
-thereby gains the **Continuous Expansion** property." So the Hilbert line has
-one system and three naming conventions, and the conventions are the variable.
+**`ISCE` is `ISREF` with the naming convention upgraded.** `Willard2006a` p. 8
+states it: "A degenerate version of Theorem 3 — with the incremental naming
+convention replacing the additive method — was established by the Theorem 3.4 of
+[46]", which is `Willard2001`'s theorem on `ISREF(A)`. Additive naming adds the
+**Continuous Expansion** property. So the Hilbert line has one system and three
+naming conventions, and the conventions are the variable.
+
+**`ξ⁻` belongs with `ISCE`** (corrected 2026-12-24; it was filed with `ISREF`).
+Its base axioms are `Add(K_i, K_i, K_{i+1})` (`Willard2011` Eq. 49, printed
+p. 46), the additive convention, and Willard calls the resulting system "a new
+way of proving [66]'s Theorem 3", which is `ISCE`'s theorem. The two differ in
+the consistency level claimed (drift **D87**).
 
 ### 2.3 Herbrand line and the axiomatization line
 

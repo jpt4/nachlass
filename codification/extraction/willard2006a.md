@@ -80,7 +80,7 @@ Classes are `Δ⁻₀`, `Π⁻₁` (as `Willard2001`), not the starred forms.
 | **Theorem 3** | 6 | For consistent `A` with all `Π⁻₁` theorems standard-model-valid and `HilbPrf_A` `Δ⁻₀`-encodable, there is a consistent **`ISCE(A)`** using the **additive** naming convention that (i) proves all `A`'s `Π⁻₁` theorems and (ii) recognises the non-existence of a **Hilbert-style** proof of `0=1` from itself | full (§4) |
 | **Theorem 4** | 7 | No consistent α can prove its own Hilbert consistency when it (1) contains all the **multiplicative** naming convention's axioms, (2) proves all PA's `Π⁻₁` theorems, and (3) has the **Concise Encoding** property (Definition 1, §5) | full (§5) |
 | Remark 1 / **Theorem 4\*** | 7, 40 | Drops Concise Encoding and isolates a `Π⁻₁` theorem `W` of PA such that no consistent r.e. `α ⊃ W` using the multiplicative convention can verify its own Hilbert consistency | sketch (Appendix C) |
-| Lemma 1 | 17 | A `Δ⁻₀` encoding result underlying `ISCE(A)` | full |
+| Lemma 1 | 17 | A `Δ⁻₀` encoding result underlying `ISCE(A)` | sketch ("Proof Sketch"; corrected 2026-12-23) |
 | Remark 2 | 19 | On the `Δ⁻₀` assignment to `HilbPrf_{ISCE(A)}(x,y)` | n/a |
 | Theorem 3\* | 22 | Strengthened form of Theorem 3 | full |
 | Definition 1 | 23 | **Concise Encoding** property: `HilbPrf_α(x,y)` is `Δ⁻₀` **and** for some constant `R > 0` and finite `F ⊂ α`, (I) any proof `p` of `t` from `α` has **`∃q < 2^{p^R}`** an `F`-proof of Eq. (31), and (II) PA proves `(α,F,R)` satisfies (I). **Image-verified 2026-09-01 (Q21)** — previously recorded as `q < 2^p`, dropping the exponent `R`. Willard: the bound "is somewhat excessive because `q` will typically have a much smaller magnitude" | n/a |
@@ -112,8 +112,8 @@ which Willard notes "one's first intuition would be" impossible given Theorems
 
 | 2006a's content | Carried by `Willard2011`? |
 | --- | --- |
-| `ISCE(A)`: a **Hilbert-apparatus** self-justifying system | **Yes** — 2011's `SJAS-NoAddition-Hilbert` configuration |
-| The **naming-convention axis** (incremental / additive / multiplicative) | **No.** 2011's generic configuration ξ parameterises language, base and coding `g`, but has no component for how constant symbols are *named*, and the Continuous Expansion property has no 2011 counterpart |
+| `ISCE(A)`: a **Hilbert-apparatus** self-justifying system | **Yes** — 2011's `ξ⁻`, which uses the same additive naming (canonical name `ISCE`; corrected 2026-12-24). Its EA-stability is asserted, not proved |
+| The **naming-convention axis** (incremental / additive / multiplicative) | **No.** 2011's generic configuration ξ parameterises language, base and coding `g`, but has no component for how constant symbols are *named*. Page 47 does contrast the additive and multiplicative schemas, without proof. The Continuous Expansion property has no 2011 counterpart |
 | **Continuously Expanding** as a desideratum | **No** |
 | **Infinitely Far-Reaching** / `ISINF(A)` | **No** |
 | Theorem 4/4\*/7's Hilbert negative results | **Partially** — 2011 cites the negative line but does not reproduce Theorem 7 |

@@ -88,6 +88,7 @@ Rem. 1 (adds `Tab-Q*₁-List` and a `Q*₁`-restricted **Hilbert** variant);
 | Level | Asserts | Origin |
 | --- | --- | --- |
 | **primitive / Level(0−)** | there is no proof of `0=1` from me | `SJAS-Origin`, `SJAS-Tableaux-Level0` |
+| **Level(0)** | for no `Δ₀`-class sentence are there proofs of both it and its negation | `Willard2011` Def. 5.6; `ξ^R` at Level(0^R) |
 | **Level(1)** | for no `Π*₁` sentence `Ψ` are there proofs of both `Ψ` and `¬Ψ` | `Willard2002c` |
 | **Level(n)** | as Level(1), over `Π*ₙ` | `Willard2004` §1 |
 | **Level(n+)** | as Level(n), over `Q*ₙ` (Boolean combinations) | `Willard2004` §1 |
@@ -130,12 +131,14 @@ free, and the codified statement must say what each costs.
 ## Axis 5 — Base-theory assumptions: the admission condition
 
 Every preservation theorem has the shape *if the base theory is good, the
-constructed system is consistent*. "Good" means three different things.
+constructed system is consistent*. "Good" means several different things.
 
 | Hypothesis | Where | Systems |
 | --- | --- | --- |
 | all of `A`'s **`Π*₁` theorems** are valid in the standard model | `Willard2005` Def. 1 | `SJAS-Add-Level1`, `SJAS-TabList-Level1` |
 | **β together with Groups 0 and 1** is consistent | `Willard2016` Def. 5.2 | `ISCE`, `IQFS` |
+| **`A` together with the Group-1 schema** is consistent | `Willard2002c` Thm 2 | `IS-1(A)` |
+| all `Π^ξ₁` theorems of the input are true, **and** the configuration `ξ` is stable | `Willard2011` Thm 6.6 | `ξ*`, `ξ**`, `ξ⁻`, `ξ^R` |
 | **all β's axioms** hold in the standard model | `Willard2020` Def. 4.3 | `SJAS-Tableaux-Level1`, `SJAS-Tab1-Level1` |
 
 For a fixed interpretation and sound deduction, truth of all axioms

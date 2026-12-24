@@ -22,7 +22,7 @@
 ## 2. Role in corpus — the claim to be audited
 
 The title states three claims: **unifying**, **simplifying**, **extending**.
-Willard makes the unification claim precisely (printed p. 3):
+Willard makes the unification claim precisely (printed p. 2):
 
 > The proofs in our prior papers were challenging primarily because they
 > required one to separate the local combinatorial methods employed in
@@ -50,7 +50,7 @@ alternative to conventional reflection principles**" — i.e. Theorem 6.12
 | --- | --- | --- |
 | **Self Justifying** (of the *pair* `(α,d)`) | (i) one of α's theorems states d applied to α yields a consistent set; (ii) α is in fact consistent | **`Willard2005`'s "Introspectively Unified Logic"** — *not* its "Self-Justifying", which was a property of α alone (∃d). Drift D18 |
 | `SelfRef(α,d)` | the "no proof of 0=1 from α + this sentence" axiom | 1993's Group-3 sentence; 2005's Eq. (6) |
-| **Type-M / Type-A / Type-S / Type-NS** | contains axioms (1)+(2)+(3) / (1)+(2) / (1) only / none, where (1) successor-total, (2) addition-total, (3) multiplication-total | The 2011 taxonomy of the growth axis; supersedes 1993's informal "three categories" (printed p. 3) |
+| **Type-M / Type-A / Type-S / Type-NS** | contains axioms (1)+(2)+(3) / (1)+(2) / (1) only / none, where (1) successor-total, (2) addition-total, (3) multiplication-total | The 2011 taxonomy of the growth axis; supersedes 1993's informal "three categories" (printed p. 2) |
 | **Type-Almost-M** | proves (4) `∀x∀y∃z x+y=z` and (5) `∀x∀y∃z x∗y=z` as *theorems* while treating none of (1)–(5) as axioms | New in 2011; captures systems using function symbols for `+`, `∗` |
 
 ### 3.2 Generic Configurations — the unification device (§3)
@@ -183,6 +183,19 @@ total function". *This is the mechanism behind composition obligation O11*:
 the totality axiom is `Π*₁` rather than `Π₂` exactly because the function
 symbol `+` makes the bound `x+y` expressible.
 
+**Table I** (printed p. 50, image-verified 2026-12-24; first recorded then):
+
+| ξ | Method | Type-A | Almost-M | Type-M | Stability | Level |
+| --- | --- | --- | --- | --- | --- | --- |
+| ξ^R | Resolution / Herbrandized | Yes (caveat, fn. 35) | Yes | No | E-stable | Level(0^R) |
+| ξ\* | semantic tableaux | Yes | No | No | EA-stable | Level(1\*) |
+| ξ\*\* | Tab−U\*₁ | Yes | No | No | EA-stable | Level(1\*) |
+| ξ⁻ | Hilbert | No | No | No | EA-stable | **Level(∞⁻)** |
+
+The text and Theorem G.3 give Level(1) for ξ⁻. "Level(∞⁻)" occurs only in
+the table and is not explained (drift **D87**). EA-stability is proved only
+for ξ\*. It is asserted for ξ\*\* (p. 45), ξ⁻ (p. 46) and ξ^R (fn. 33, p. 49).
+
 **The coding condition** (Definition D.1 part iv + footnote 23, printed p. 39):
 
 > The **Conventional Tableaux Encoding Criteria** requires that the Gödel
@@ -282,7 +295,7 @@ Verification: `V` = read from the page image; `T` = text layer only.
 | Definition 6.2 | 20 | `G^ξ_k(θ)`; **Consistency Preserving** | n/a | T |
 | Theorem 6.3 | 21 | `G^ξ_1` preserving when EA-stable; `G^ξ_0` when A-/E-/0-stable | **full** (via Lemma 6.1 + Thms. 5.9/5.11) | T |
 | Remark 6.4 | 21 | Most ξ fail the hypothesis; footnote 11 ties failure to the Hilbert–Bernays conditions | n/a | T |
-| Definition 6.5 | 22 | **Group-2 Schema** for `(B,D)` | n/a | T |
+| Definition 6.5 | 21 | **Group-2 Schema** for `(B,D)` | n/a | T |
 | Theorem 6.6 | 22 | Self-justifying system proving all of `(B,D)`'s `Π^ξ_1` theorems | **full** | T |
 | Example 6.7 | 23 | `Test^ξ_0 =def ¬NegPrf^ξ` | n/a | T |
 | Definition 6.8 | 23 | `TestList^ξ`, `GlobSim^D_B(ξ,j)` | n/a | T |
@@ -297,12 +310,12 @@ Verification: `V` = read from the page image; `T` = text layer only.
 | Facts B.1–B.3 | 33 | Interim facts for Lemma 6.1 | full | T |
 | Lemmas C.1, C.2 | 35–36 | Modifications carrying Theorem 5.9's proof to Theorem 5.11 | full | T |
 | Definition D.1 | 38 | The configuration ξ\*, incl. Eq. (46) and the **Conventional Tableaux Encoding Requirement** | n/a | **V** |
-| Definition D.2, Fact D.3 | 41–43 | `Normed{a,b}`-style machinery imported from [64] | full | T |
-| Theorem D.4 | 44 | **ξ\* is EA-stable** | **full** (the per-configuration work, ≈4 pp.) | T |
+| Definition D.2, Fact D.3 | 41–42 | `Normed{a,b}`-style machinery imported from [64] | full | T |
+| Theorem D.4 | 43 | **ξ\* is EA-stable** | **full** (the per-configuration work, ≈4 pp.) | T |
 | Remark D.5 | 45 | Multiplication-totality as the trigger-point | n/a | T |
-| Theorem E.1, Remark E.2 | 50–51 | The translational reflection principle is **inoperative** for conventional logics satisfying G2 | full | T |
+| Theorem E.1, Remark E.2 | 51–52 | The translational reflection principle is **inoperative** for conventional logics satisfying G2 | full | T |
 | Definition G.1 | 55 | **`Braced^ξ(Φ,j)`** | n/a | T |
-| Theorem G.2 | 56 | Three added sentences give pure knowledge of the Braced subset + self-consistency | **full** | T |
+| Theorem G.2 | 55 | Three added sentences give pure knowledge of the Braced subset + self-consistency | **full** | T |
 | Theorem G.3 | 57 | For any `c`, all `Size^ξ(c)` theorems provable purely, for each of the four ξ | **sketch** ("Proof Sketch") | T |
 | Remark G.4 | 58 | Closing commentary | n/a | T |
 
@@ -374,7 +387,7 @@ Verification: `V` = read from the page image; `T` = text layer only.
 | --- | --- | --- | --- | --- |
 | 1 | 2026-08-21 | Full text-layer read of all 64 pp.; permissive label sweep across both `N.M` and `A.N` numbering; bibliography resolution for [59]–[68] | 47 numbered items | Inventory complete |
 | 1v | 2026-08-21 | **Visual control** of printed pp. 14, 16, 18, 32, 39 (Tight; A-/E-Stable; Theorem 5.9; Appendix A Eqs. 35–37; the coding condition) | 0 new | All confirmed; pagination offset established |
-| 2 | *pending* | Saturation re-pass; visual verification of Appendix D's Theorem D.4 proof and Appendix E | — | — |
+| 2 | 2026-12-24 | **Visual control** of printed pp. 1–3, 9, 13, 15–22, 24, 26–27, 33–36, 42–43, 45–47, 49–51 and 55 | Table I | See the pass below. No separate saturation re-pass was made |
 
 
 ## Verification pass, 2026-08-27
@@ -389,7 +402,7 @@ a re-read of §§1, 4 and Appendices A–C). Three corrections:
 2. **Lemma C.1's statement**, previously paraphrased loosely: every generic
    configuration that is E-stable or A-stable **automatically satisfies
    0-stability**, since `Scope_E(Υ,N) ≡ Υ` for `Δ^ξ₀` `Υ`.
-3. **Type-Almost-M is the theorem-versus-axiom distinction** (p. 3), not a
+3. **Type-Almost-M is the theorem-versus-axiom distinction** (p. 2), not a
    totality-strength one: α proves `∀x∀y∃z x+y=z` and `∀x∀y∃z x*y=z` **as
    theorems while treating none of (1)–(5) as axioms**, with those two written
    using genuine `+` and `*` function symbols. **That is the same axis
@@ -406,3 +419,17 @@ Level(2+) and `Willard2005` calls `K = 2`.
 | --- | --- |
 | Claim * | Starred claim citation / display label, not a free-standing numbered item beyond existing Claim rows |
 | Theorem 7.2 | Citation of an earlier paper's Theorem 7.2, not a 2011 numbered item |
+
+## Correction pass, 2026-12-24
+
+Checked against page images for the statement's new §6.10.
+
+1. Table I was missing from this record. It is added in §3.6.
+2. ξ⁻ uses the **additive** naming convention (Eq. 49, p. 46), so its canonical
+   name is `ISCE` and not `SJAS-NoAddition-Hilbert`.
+3. Lemma 6.1 is `sketch` in the registry, not `full`. Appendix B proves claim
+   (i) and says that it "has omitted proving (ii)-(iv) for the sake of
+   brevity" (p. 34). The EA-stable half of Theorem 6.3 needs claim (iv).
+4. Page numbers corrected: Definition 6.5 (21), Definition D.2 (41), Fact D.3
+   (42), Theorem D.4 (43), Theorem E.1 (51), Remark E.2 (52), Theorem G.2 (55),
+   Remark G.4 (58), and the unification passage (2).

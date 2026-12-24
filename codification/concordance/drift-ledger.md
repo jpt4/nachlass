@@ -19,11 +19,11 @@ back.
 
 **Reading order.** Entries are in the order they were written, not in numeric
 order: D1, D7–D14, D2–D6, D15–D48, D51, D49, D1-supplement, D50, D53–D57,
-D70–D86. Two consequences a reader should not have to reconstruct (finding
+D70–D87. Two consequences a reader should not have to reconstruct (finding
 F-L5, stated 2026-09-05):
 
 - **Ids 52 and 58–69 were never issued.** Their absence is a deliberate gap in
-  the numbering, not a misfiled or deleted entry. Every other id from D1 to D86
+  the numbering, not a misfiled or deleted entry. Every other id from D1 to D87
   is present exactly once.
 - **`D1-supplement`** is a distinct entry, not a second D1. It corroborates
   D1's Solovay dating from `Willard2016` and is filed next to the entries it
@@ -511,7 +511,7 @@ result.
 
 ## D21 — The four paradigms and the four configurations do not correspond element-wise
 
-- `Willard2011` p. 3 says Theorems 5.9, 5.11 and 6.6 "unite these four
+- `Willard2011` p. 2 says Theorems 5.9, 5.11 and 6.6 "unite these four
   paradigms", citing **[59, 64, 66, 68]** = `Willard1993`, `Willard2005`,
   `Willard2006a`, `Willard2009`.
 - Appendix D supplies **four configurations** ξ\*, ξ\*\*, ξ⁻, ξ^R.
@@ -662,7 +662,7 @@ Status: resolved 2026-12-22 (§6.1).
   (1)–(3) a system proves, which admits exactly four possibilities in the
   nested reading. **Type-Almost-M is not a point on that lattice** — and the
   reason is sharper than "an intermediate condition on multiplication"
-  (corrected 2026-08-27 after reading `Willard2011` p. 3). Its definition is:
+  (corrected 2026-08-27 after reading `Willard2011` p. 2). Its definition is:
   α proves `∀x∀y∃z x+y=z` and `∀x∀y∃z x*y=z` **as theorems while treating none
   of (1)–(5) as axioms**, with those two written using genuine `+` and `*`
   **function symbols** where (1)–(3) use the 3-way predicates. So Type-Almost-M
@@ -803,6 +803,12 @@ Status: resolved 2026-12-22 (§6.1).
 - 2011 absorbs 2006a's positive *system* and drops its *boundary axis*. This is
   the second element-wise failure of the unification claim, alongside **D21**.
 - Status: **resolved 2026-09-05** — discharged — the entry guards against a claim that `Willard2011` subsumes `Willard2006a`, and `../codified-sjas.md` makes no such claim (C16 R6 walk, dispositioned `resolved` 2026-09-01; the ledger was never written back). Prior status: open — closes the C6-deferred `Willard2006a` subsumption check.
+- **Amended 2026-12-24.** The 2011 system in the first row is `ξ⁻`, whose naming
+  is additive, so its canonical name is `ISCE`. The second row is too strong as
+  worded. 2011 has no naming *parameter*, but p. 47 item 2 does contrast the
+  additive schema (49) with the multiplicative one (50) and says that the
+  latter leaves the configuration "not even 0-stable". `../codified-sjas.md`
+  §6.10 now presents the 2011 unification and lists these omissions.
 
 ## D37 — the LFCS chapter is not superseded by the arXiv expansion
 
@@ -1067,7 +1073,7 @@ Status: resolved 2026-12-22 (§6.1).
 | Source | Statement |
 | --- | --- |
 | `Willard1993-TR` p. 2 | Solovay's theorem forbids Gentzen-with-cut and Addition-totality *together*; **Proposition 1** relaxes the apparatus (→ the tableaux line), **Proposition 7** relaxes totality (→ the Hilbert line) |
-| `Willard2016` Example 3.3, item b (p. 6) | "[51, 54, 55] developed two methods for generalized arithmetics to confirm their own consistency, **whose natural hybridizations are precluded by ++**": either a **Type-NS** system verifying its consistency under a Hilbert-style method, or a **Type-A** system verifying it under `d_F`'s tableaux apparatus |
+| `Willard2016` Example 3.3, item b (p. 7) | "[51, 54, 55] developed two methods for generalized arithmetics to confirm their own consistency, **whose natural hybridizations are precluded by ++**": either a **Type-NS** system verifying its consistency under a Hilbert-style method, or a **Type-A** system verifying it under `d_F`'s tableaux apparatus |
 
 - Same derivation, same forbidding theorem, entirely different vocabulary. The
   1993 text names the two branches by proposition number; the 2016 text names
@@ -1082,7 +1088,7 @@ Status: resolved 2026-12-22 (§6.1).
 
 ## D1-supplement — `Willard2016` corroborates the 1994 Solovay communication
 
-`Willard2016` Example 3.3 (p. 6): "**Solovay [44] privately communicated to us
+`Willard2016` Example 3.3 (p. 7): "**Solovay [44] privately communicated to us
 in 1994 an analog of theorem ++.** Many authors have noted Solovay has been
 reluctant to publish his nice privately communicated results on many occasions
 [11, 25, 35, 37, 39, 49]." Independent confirmation, twenty-two years later, of
@@ -1512,3 +1518,23 @@ to x. The functions disagree already at x = 1. Both conventions obey
 the same non-growth bound, so that bound alone cannot identify a language.
 
 Status: resolved 2026-12-22 in §3.2. Both conventions retained.
+
+## D87 — The consistency level of the additive Hilbert system
+
+| Source | Level |
+| --- | --- |
+| `Willard2006a` Theorem 3 (pp. 6–7) | `ISCE(A)` recognizes that `0=1` has no Hilbert proof from its axioms: Level(0−) |
+| `Willard2011` Theorems 5.9 and 6.6 with p. 46, and Theorem G.3 (p. 57) | `ξ⁻` is EA-stable, so its extensions recognize Level(1) consistency |
+| `Willard2011` Table I (p. 50) | `ξ⁻` is entered at **Level(∞⁻)** |
+
+All three were read from page images. Willard calls the 2011 result "a new way
+of proving [66]'s Theorem 3" apart from "minor changes in notation" (p. 46),
+although the axiom it uses says more. Table I's entry occurs nowhere else in
+the paper and is neither defined nor proved. Under unrestricted modus ponens
+two opposing proofs at any level combine into a proof of `0=1`. That may be
+what the entry reflects, but the paper does not say so. The EA-stability of
+`ξ⁻` is itself asserted by analogy with `ξ*` and not proved.
+
+Status: resolved 2026-12-24 in §§5.5, 6.10 and 8.0. The statement claims
+Level(0−) as `full` from 2006a and Level(1) as `stated-only` from 2011, and
+records Level(∞⁻) without claiming it.

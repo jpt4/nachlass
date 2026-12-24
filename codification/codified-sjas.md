@@ -48,8 +48,8 @@ statements appear in §1.4 and are referred back to throughout.
 **Quotation is marked.** A `>` block in **quotation marks** is verbatim Willard.
 A `>` block **without** quotation marks is an editorial restatement of a
 numbered result in this document's own notation — faithful in substance, but
-not his words. §2.4's Solovay theorem, §6.4–§6.5's Theorems and Lemmas, §7.1's
-and §7.5's theorem statements are restatements; §1.2, §1.4, §5.3, §6.7 and §9.2
+not his words. §2.4's Solovay theorem, §6.4–§6.5's Theorems and Lemmas, §6.10's
+Theorems, §7.1's and §7.5's theorem statements are restatements; §1.2, §1.4, §5.3, §6.7 and §9.2
 are verbatim.
 
 **Names are frozen.** System names follow
@@ -71,7 +71,7 @@ Hilbert's Second Problem asked for a consistency proof of arithmetic by
 finitary means. Gödel's Theorem XI of 1931, generalised in the second edition
 of Hilbert–Bernays (1939), is normally read as closing it.
 
-`Willard2016` Remark 4.9 (p. 13) observes that the question was never one question, and
+`Willard2016` Remark 4.9 (p. 14) observes that the question was never one question, and
 splits it:
 
 > **Q-1** Are any axiom systems able to prove theorems verifying their own
@@ -748,8 +748,9 @@ Group-3 can say more or less, and how much it says is an independent axis.
 
 | Level | The axiom asserts | Introduced | Systems at this level |
 | --- | --- | --- | --- |
-| **primitive / Level(0−)** | there is no `D`-proof of `0=1` from me | `Willard1993-TR`; `Willard2001` Thm 3.4 (p. 13, `full`), Thm 4.3 (p. 20, `full`) | tableaux `IS(A)` (2001 Eq. 8), Hilbert `ISREF(A)` (reflection implies consistency), `ISCE(A)` (`Willard2006a` Thm 3, p. 6 — "the non-existence of a **Hilbert-style** proof of `0=1` from itself"), `IQFS(β)` (`Willard2016` Thm 6.7, p. 24, whose minimal-proof argument is over proofs of `0=1`); and `Willard2011`'s `ξ^R` at the `Δ^R₀`-relativised **Level(0^R)** (App. D, pp. 47–48) |
-| **Level(1)** | for no `Π*₁` sentence `Ψ` do proofs of both `Ψ` and `¬Ψ` exist | `Willard2002c` Thm 2 (p. 11, `full`) | `IS-1(A)`; `Willard2005`'s `IS_D(A)` (Eq. 6) |
+| **primitive / Level(0−)** | there is no `D`-proof of `0=1` from me | `Willard1993-TR`; `Willard2001` Thm 3.4 (p. 13, `full`), Thm 4.3 (p. 20, `full`) | tableaux `IS(A)` (2001 Eq. 8), Hilbert `ISREF(A)` (reflection implies consistency), `ISCE(A)` (`Willard2006a` Thm 3, p. 6 — "the non-existence of a **Hilbert-style** proof of `0=1` from itself"), `IQFS(β)` (`Willard2016` Thm 6.7, p. 24, whose minimal-proof argument is over proofs of `0=1`), and `Willard2009`'s `Ax-3*` (Thm 4, p. 14, `full`), whose added axiom denies a Herbrand proof of `⊥` |
+| **Level(0)** | no `Δ₀`-class sentence and its negation both have proofs | `Willard2011` Def. 5.6 (p. 17) | `ξ^R`, at the `Δ^R₀`-relativised **Level(0^R)** (App. D, pp. 48–50; stability `stated-only`, §6.10). Footnote 33 (p. 49) calls this "stronger than [68]'s main theorem", that is, than `Ax-3*` in the row above |
+| **Level(1)** | for no `Π*₁` sentence `Ψ` do proofs of both `Ψ` and `¬Ψ` exist | `Willard2002c` Thm 2 (p. 11, `full`) | `IS-1(A)`, provided `A` together with the Group-1 schema is consistent; `Willard2005`'s `IS_D(A)` (Eq. 6); `Willard2011`'s `ξ*`, `ξ**` and the Hilbert configuration `ξ⁻`, provided each is EA-stable (Thm 5.9, p. 18, `full`; stability proved only for `ξ*`, §6.10) |
 | **Level(n)** | as Level(1), over `Π*ₙ` | `Willard2004` §1 (p. 3) | none constructed — the dial's negative half (§7.5) |
 | **Level(n+)** | as Level(n), over `Q*ₙ` | `Willard2004` §1 (p. 3) | none constructed — Thm 1 (p. 6, `full`) closes Level(2+) |
 
@@ -834,7 +835,7 @@ threshold when `D` is `Tab-U*₁-List` (Theorem 6, §7.3). Willard asserts the
 same "for most inputs `(k, m, D, A)`" (p. 32), and the rest of that claim is
 Remark 8, `stated-only`.
 
-`Willard2007-APAL` p. 29 states the distinction most sharply, of
+`Willard2007-APAL` p. 30 states the distinction most sharply, of
 `Willard2009`'s system:
 
 > **One of these systems** is even able to prove the theorem that
@@ -843,7 +844,7 @@ Remark 8, `stated-only`.
 > statement about multiplication's totality property was merely changed from
 > being a **theorem** into becoming an **axiom**.
 
-And `Willard2016` Remark 7.4 (p. 26) uses the same lever in the benign direction:
+And `Willard2016` Remark 7.4 (p. 27) uses the same lever in the benign direction:
 `IQFS^R` adds sentences already provable from Groups 0–1 **as axioms**, purely
 to shorten proofs, with no effect on consistency.
 
@@ -857,14 +858,39 @@ is Group-0's naming convention — that is, the growth rate of §5.3.
 | Convention | `C_i` | System | Source | Verdict |
 | --- | --- | --- | --- | --- |
 | incremental | `C_{i−1} + 1` | `ISREF(A)` | `Willard2001` Thm 3.4 (p. 13, `full`) | **works**, not Continuously Expanding |
-| **additive** | `C_{i−1} + C_{i−1}` | `ISCE(A)` | `Willard2006a` Thm 3 (p. 6, `full`) | **works**, Continuously Expanding |
+| **additive** | `C_{i−1} + C_{i−1}` | `ISCE(A)`; `Willard2011`'s `ξ⁻` | `Willard2006a` Thm 3 (p. 6, `full`); for `ξ⁻`, App. D-3 (p. 46, stability `stated-only`) | **works**, Continuously Expanding |
 | Hybrid(H) | `⌈2^{[Log i]^H}⌉·C_{i−1}` | — | `Willard2006a` p. 30 (`stated-only`) | `H=1` works, `H>1` fails |
-| multiplicative | `C_{i−1}·C_{i−1}` | — | `Willard2006a` Thm 4 (p. 7, `full`) | **fails** |
+| multiplicative | `C_{i−1}·C_{i−1}` | — | `Willard2006a` Thm 4 (p. 7, `full`) | **fails**, under the three hypotheses stated below |
 | θ Up-Walking | three constants only | `IQFS` | `Willard2016` Thm 6.7 (p. 24, `full`, **conditional** on Conj. 6.6, p. 24, `stated-only`) | works, *conditionally* |
 
-`ISCE` **is** `ISREF` with the convention upgraded — `Willard2006a` says so:
-`Willard2001`'s Theorem 3.4 "is the degenerate incremental-naming version".
-Obligation **O47**.
+`ISCE` **is** `ISREF` with the convention upgraded. `Willard2006a` p. 8 says
+so: "A degenerate version of Theorem 3 — with the incremental naming convention
+replacing the additive method — was established by the Theorem 3.4 of [46]",
+where [46] is `Willard2001`. Obligation **O47**.
+
+**What the multiplicative exclusion assumes.** Theorem 4 does not say that the
+naming convention alone causes failure. It says that no consistent `α` proves
+its own Hilbert consistency when `α`
+
+1. contains all the multiplicative convention's axioms,
+2. proves every `Π⁻₁` theorem of Peano Arithmetic, and
+3. has the **Concise Encoding** property (Definition 1, p. 23), which p. 7
+   calls "slightly stronger than a requirement that a `Δ⁻₀` predicate identify
+   all `α`'s axioms".
+
+Theorem 4\* (Remark 1, p. 7; proof p. 40, `sketch`) keeps the first hypothesis
+and replaces the other two by a single `Π⁻₁` theorem `W` of PA. No consistent
+r.e. `α ⊃ W` using this convention can verify its own Hilbert consistency.
+
+**`ξ⁻` is this line in the 2011 vocabulary.** It names constants by
+`Add(K_i, K_i, K_{i+1})` (Eq. 49, p. 46). That is the additive convention, so
+`ξ⁻` belongs with `ISCE` and not with `ISREF`. Willard says of the resulting
+self-justifying system: "Except for minor changes in notation, this result
+represents a new way of proving [66]'s Theorem 3" (p. 46), where [66] is
+`Willard2006a`. Page 47 adds, without proof there, that the multiplicative
+schema (Eq. 50) leaves a configuration that "*is not even 0-stable*". The
+consistency level claimed for `ξ⁻` is higher than `ISCE`'s. See §6.10 and
+**D87**.
 
 `IQFS` is the line's endpoint and its most radical member. Its Group-0 replaces
 the naming schema entirely with four **Up-Walking axioms** governing an
@@ -888,7 +914,7 @@ alone gives the weak base no derivation of Ψ from that sentence.
 Appendix G adds **three sentences** to the base. They are Φ, the global
 simulation sentence and the self-consistency sentence for the construction.
 A theorem is *Braced* when the base with Φ proves the implication from
-its Test form to Ψ. Theorem G.2 (p. 56, `full`) gives these theorems
+its Test form to Ψ. Theorem G.2 (p. 55, `full`) gives these theorems
 in their original form. Theorem G.3 (p. 57, `sketch`) allows any fixed
 `c > 0`, counting both bounded and unbounded quantifiers, and covers all
 `Π^ξ₁` theorems with at most c quantifiers. The level is 1 for `ξ*`, `ξ**` and
@@ -905,7 +931,7 @@ of `A` but their kernel images `∀x Test_i(⌜Ψ⌝,x)`, and Example 2 notes th
 equates the two while a weak system may not. `Willard2014` is a corpus item
 ruled `motivation`, and this is the only place it is used here.
 
-**`Willard2016` Remark 7.3** (p. 26) — the same reduction "will routinely
+**`Willard2016` Remark 7.3** (p. 27) — the same reduction "will routinely
 generalize" to `ISCE`, `IQFS` and `IQFS*`. *Status:* `cited`, not proved.
 
 ---
@@ -928,7 +954,7 @@ it is what "consistency preserving" names.
 to a system is **consistency preserving** iff `ℑ(A)` is consistent whenever
 `A`'s `Π*₁` theorems are valid in the standard model.
 
-Five conditions on inputs and bases appear
+Six conditions on inputs and bases appear
 below. Read the first row as the convention for §§6.2–6.8. The last row
 constrains a component of a generic configuration.
 
@@ -936,6 +962,7 @@ constrains a component of a generic configuration.
 | --- | --- |
 | `A`'s **`Π*₁` theorems** are valid in the standard model | `Willard2005` Def. 1 |
 | **`β` together with Groups 0 and 1** is consistent | `Willard2016` Def. 5.2 |
+| **`A` together with the Group-1 schema** is consistent | `Willard2002c` Thm 2, p. 11 |
 | **all `β`'s axioms** hold in the standard model | `Willard2020` Def. 4.3 |
 | **regular consistency** requires a Δ⁻₀ proof predicate and valid Group-2 instances for every Π⁻₁ sentence | `Willard2001` p. 12 |
 | the fixed base B^ξ has true axioms and proves every true Σ^ξ₁ sentence | `Willard2011` Def. 3.4, p. 9 |
@@ -1018,7 +1045,8 @@ consistency preservation property… **It did not exist in our prior papers**".
 The conclusion is conditional on the input theory’s `Π*₁` theorems being
 true in the standard model. The hypothesis quantifies over proof **codes**
 for a particular deduction method and numbering. It must be checked afresh
-when those change.
+when those change. §6.10 gives Willard's 2011 form of this engine, stated for
+an arbitrary configuration.
 
 **Checking the last inequality (editorial, O1).** On p. 20 choose the
 opposing pair minimizing the maximum m of its two proof codes. Norming at
@@ -1231,6 +1259,139 @@ proof of a conditional statement; Conjecture 6.6 is `stated-only`; and
 `Willard2020` §8 nevertheless draws a strong consequence from it. §9.2 states
 what the appendix's evidence does and does not establish.
 
+### 6.10 The 2011 unification: one engine for every configuration
+
+`Willard2011` p. 2 says that its Theorems 5.9, 5.11 and 6.6 identify "common
+components that unite these four paradigms", meaning those of `Willard1993`,
+`Willard2005`, `Willard2006a` and `Willard2009`. This is Willard's own single
+statement of the subject. It replaces the separate preservation theorems of
+§6.5 and §6.8 by one theorem with a condition on the configuration.
+Obligation **O106**.
+
+**The parameters.** A **generic configuration** is a 5-tuple
+`ξ = (L^ξ, Δ^ξ₀, B^ξ, d, G)` (Definition 3.4, p. 9). Its parts are a language,
+its bounded-formula class, a base axiom system, a deduction method and a
+method of encoding proofs. An **R-View** `θ` is any r.e. set of `Π^ξ₁`
+sentences, true or not, and `RE-Class(ξ)` is the set of all of them (p. 15).
+Good(N) is that of §6.2. For a set `θ` the measure `♯(θ)` is the largest `N`
+at which every sentence of `θ` is Good(N), and `∞` if there is no largest
+(Definition 4.4, p. 13).
+
+**The stability conditions.** Each limits what a short proof can establish,
+even from false assumptions. Let `θ` be any member of `RE-Class(ξ)`, and let
+`p` prove `Υ` from `θ ∪ B^ξ` with `Log(p) ≤ ♯(θ) + 1`.
+
+| Property of `ξ` | If `Υ` is | then | Source |
+| --- | --- | --- | --- |
+| **A-stable** | `Π^ξ₁` | `Υ` is Good(½·`♯(θ)`) | Def. 5.1, p. 16 |
+| **E-stable** | `Σ^ξ₁` | `Υ` is Good(½·`⌊Log(p)⌋` − 1), hence also Good(½·`♯(θ)`) | Def. 5.3, p. 16 |
+| **EA-stable** | either | both conditions hold | Def. 5.5, p. 17 |
+| **0-stable** | `Δ^ξ₀` | `Υ` is true in the standard model | Def. 5.10, p. 19 |
+
+A-stability implies 0-stability, and so does E-stability (Lemma C.1, p. 35,
+`full`).
+
+**The self-referential axiom.** `SelfCons^k(β, d)` is a `Π^ξ₁` sentence. It
+says that `β` with this very sentence added has no proofs of both a `Π^ξ_k`
+sentence and the `Σ^ξ_k` sentence that is its negation (Definitions 5.6–5.7,
+p. 17). For `k ≥ 2` it is typically too strong to support an evasion. Already
+at `k = 1` it says more than that `0=1` has no proof (Remark 5.8, p. 17).
+
+> **`Willard2011` Theorem 5.9** (p. 18, `full`). If `ξ` is EA-stable, then
+> `B^ξ + SelfCons¹(B^ξ, d)` is self-justifying.
+
+> **Theorem 5.11** (p. 19, `full`, proved in Appendix C, pp. 35–36). If `ξ` is
+> 0-stable, then `B^ξ + SelfCons⁰(B^ξ, d)` is self-justifying. By Lemma C.1
+> this covers A-stable and E-stable configurations.
+
+*How 5.9 is proved.* Let `Φ` be the `SelfCons¹` sentence and suppose the
+system is inconsistent. Take the opposing proofs of some `Υ` and `¬Υ` that
+minimize the largest of the four codes involved. The logarithm of that maximum
+is exactly `♯(Φ) + 1` (Eq. 24, p. 19). Both proofs are therefore short enough
+for the A- and E-conditions with `θ = {Φ}`, which make both `Υ` and `¬Υ`
+Good(½·`♯(Φ)`). A sentence and its negation cannot both satisfy the same
+goodness condition. This is the minimal-pair argument of §6.4 with one measure
+in place of two envelope sizes, so the comparison at small `m` discussed there
+(**O1**) does not arise.
+
+**From one base to every true input.** Lemma 6.1 (p. 20) says that adding an
+r.e. set of *true* `Π^ξ₁` sentences to `B^ξ` preserves each of the four
+properties. Its status is `sketch`. Appendix B (pp. 33–34) proves the 0-stable
+case and "has omitted proving" the other three "for the sake of brevity",
+indicating the changes. The next two theorems have complete printed proofs,
+but their EA-stable halves use one of the omitted cases. Write
+`G^ξ_k(θ) = θ ∪ B^ξ ∪ SelfCons^k([θ ∪ B^ξ], d)` (Definition 6.2, p. 20).
+
+> **Theorem 6.3** (p. 21, `full`). `G^ξ_k(θ)` is consistent whenever every
+> sentence of `θ` is true in the standard model, for `k = 1` when `ξ` is
+> EA-stable, and for `k = 0` when `ξ` is A-stable, E-stable or 0-stable.
+
+> **Theorem 6.6** (p. 22, `full`). Let `(B, D)` be an axiom system and
+> deduction method whose `Π^ξ₁` theorems are all true in the standard model.
+> If `ξ` is EA-stable, some r.e. self-justifying system proves all those
+> theorems and recognizes its own Level(1^ξ) consistency. If `ξ` is A-stable,
+> E-stable or 0-stable, the same holds with Level(0^ξ).
+
+`B` and `D` need not be the base or the method of `ξ`. Their theorems enter
+through the Group-2 schema of §5.1 (Definition 6.5, p. 21). Theorem 6.10
+(p. 24, `full`) replaces that schema by one sentence, at the price described
+in §5.6.
+
+**What still has to be proved for each system.** These theorems relocate the
+combinatorial work of §6.5 and do not remove it. Someone must show that the
+given configuration is stable. Appendix D gives four examples. The totality,
+stability and level columns below are those of its Table I (p. 50).
+
+| Configuration | Deduction method | Type-A | Almost-M | Stability | Level | Evidence for the stability claim | Earlier system |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ξ^R` | Herbrand-style, or resolution | yes, with a caveat (fn. 35) | yes | E-stable | Level(0^R) | `stated-only`: "can be proven … by a generalization of [68]'s analysis techniques" (fn. 33, p. 49) | `Ax-3`, `Willard2009` |
+| `ξ*` | semantic tableaux | yes | no | EA-stable | Level(1\*) | `full`: Theorem D.4 (p. 43), using Fact D.3 (p. 42) and so `Willard2005` Lemmas 1–2 | `Willard2005` §5 |
+| `ξ**` | `Tab-U*₁` | yes | no | EA-stable | Level(1\*) | `stated-only`: by "natural generalization" of the `ξ*` proof (p. 45) | `Willard2005` §5.3 |
+| `ξ⁻` | Hilbert, unrestricted modus ponens | no | no | EA-stable | Level(∞⁻) | `stated-only`: "via an analog of Section D-2's treatment of `ξ*`" (p. 46) | `ISCE`, `Willard2006a` Thm 3 |
+
+None of the four is Type-M. So the paper proves the unifying theorems, given
+Lemma 6.1, and proves their stability premise only for `ξ*`. For `ξ**` and
+`ξ⁻` the earlier papers prove results of their own (§6.8, §6.9). Do not carry
+the `full` of Theorem 6.6 over to a configuration whose stability is only
+asserted.
+
+Willard reads the table as a trade-off: as the "deduction methods increase in
+strength, these configurations have their ability reduced to recognize the
+totality of the addition and multiplication operations" (p. 49). The paper
+calls the rows `ξ^R`, `ξ**` and `ξ⁻` maximal. An alternative can improve on one
+of them in one column only by being weaker in another. The row `ξ*` is
+"strictly weaker" than `ξ**` (p. 50).
+
+**The level of `ξ⁻`.** Theorems 5.9, 6.6 and G.3 give Level(1) for it. Table I
+enters Level(∞⁻), and the paper neither defines that entry nor proves it. This
+document claims only Level(1). Drift **D87**.
+
+**Translational reflection.** By Löb's Theorem and its analogues for weak
+systems, `α` cannot prove `∀p [Prf_{α,d}(⌜Ψ⌝, p) ⇒ Ψ]` for all `Π^ξ₁`
+sentences `Ψ` at once. The abstract calls the following substitute the paper's
+"perhaps single most surprising new result".
+
+> **Theorem 6.12** (p. 26, `full`). Let `ξ` be EA-stable and let
+> `α = B^ξ + SelfCons¹(B^ξ, d)`. There is a translation `T`, sending each
+> `Π^ξ₁` sentence `Ψ` to a `Π^ξ₁` sentence `Ψ^T` equivalent to it in the
+> standard model, such that `α` proves `∀p [Prf_{α,d}(⌜Ψ⌝, p) ⇒ Ψ^T]` for
+> every such `Ψ`.
+
+Here `Ψ^T` says that `¬Ψ` has no proof from `B^ξ`. The equivalence with `Ψ`
+holds in the standard model but, as fn. 15 (p. 27) says, "not also equivalent
+from the perspective of the system" `α`. So this is not the ordinary reflection
+principle. Theorem E.1 (p. 51, `full`) marks its limit. An extension of `B^ξ`
+that cannot verify its own consistency under `d` cannot prove the principle
+for any such translation.
+
+**What the unification leaves out.** The four paradigms and the four
+configurations do not match one to one. `Willard2005` supplies two of them,
+and `Willard1993` has none of its own (**D21**). The paper imports the
+`Normed` lemmas and the definition of `Tab-U*₁` from 2005 without repeating
+them. It omits the Continuous Expansion and Infinitely Far-Reaching properties
+of `Willard2006a` (**D36**). It gives no configuration for the simulated-real
+systems of §8.2, and `IQFS` came later (§9.2).
+
 ---
 
 ## 7. The boundary and the negative side
@@ -1356,8 +1517,10 @@ above a threshold. It differs from the consistent `IS_D(PA+)` only in holding
 `Υ(k,m)` as an axiom rather than proving it (§5.4). The proof exhibits an
 explicit **seven-step `Tab-U*₁-List` proof `W`** of the Gödel sentence
 `℧(k−1,m)`, short enough that its own existence is precluded by what
-`℧(k−1,m)` asserts. Remark 8 lists three strengthenings; the "generalizes to
-all cut-free methods" clause is `stated-only`.
+`℧(k−1,m)` asserts. Remark 8 lists three strengthenings. The theorem's
+parenthetical claim that it "will actually generalize for all cut-free
+deduction methods such as semantic tableaux or Herbrand deduction" (p. 34) is
+`stated-only`.
 
 **One printed step does not follow** (drift **D85**). Step (31) is derived from
 the Group-3 instance (30) because `CheckProof(⌈℧(k−1, m)⌉, p, q)` "is logically
@@ -1548,6 +1711,8 @@ Fix Type-A and tableaux; vary what Group-3 quantifies over (§5.2).
 With `Willard2002c`'s Level(1) positive result — **Theorem 2 (p. 11, `full`)**:
 `IS-1(·)` is consistency preserving, the corpus's first Level(1) system — this
 brackets the boundary in what `Willard2004` §1 calls a "**very narrow** gap".
+Theorem 2 there assumes that `A` together with the Group-1 schema is
+consistent, and "consistency preserving" has that sense.
 Remark 1 trades the finite-cardinality hypothesis for the Conventional
 Deciphering Property (`stated-only`). Theorem 2 (p. 8, `sketch`) gives the
 companion `Π*₂`/`Σ*₂` negative at Level(0−) under `Tab-ℜ-List`.
@@ -1599,8 +1764,8 @@ grid with its per-cell derivations. The shape is:
 | **Type-M** | **−** Pudlák/Solovay | **−** `sketch` / `full` | — | **−** *not a Willard result* (§7.4) | — |
 | **Type-A** | **−** by Solovay `∗` | **+** Level(0−) and Level(1) `full` | **+** Level(1) `full` | **+** extensions `stated-only` | **−** `sketch` |
 | **Type-S** | **−** Solovay `∗`, *cited, unpublished* | not studied | — | — | — |
-| **Type-NS** | **+** — by naming convention, §5.5 | — | — | — | — |
-| **Type-Almost-M** *(off-lattice, §3.1)* | — | **−** `Ax-3`, `sketch` | — | **+** Level(0^R) `Willard2011` `ξ^R`; **+** `Ax-3` `full` | — |
+| **Type-NS** | **+** Level(0−) by naming convention, §5.5; **+** Level(1) `Willard2011` `ξ⁻`, `stated-only` | — | — | — | — |
+| **Type-Almost-M** *(off-lattice, §3.1)* | — | **−** `Ax-3`, `sketch` | — | **+** Level(0−) `Ax-3` `full`; **+** Level(0^R) `Willard2011` `ξ^R`, `stated-only` | — |
 
 ### 8.0 The twelve populated cells, with their third coordinate and source
 
@@ -1618,13 +1783,13 @@ reasons in §8.2.
 | Type-M | Herbrand | Herbrand consistency | **−** | **no status recorded** — see right | **Not a Willard result.** `Willard2009` p. 18 credits Adamowicz–Zbierski [1,3] and Salehi [33]; the corpus supplies no Willard proof (§7.4), and this document assigns statuses only to Willard's own witnesses. The systems concerned are `Ax-1`/`Ax-2` |
 | Type-A | Hilbert | Level(0−) and above | **−** | `cited` | Solovay `∗` (§2.4) a fortiori: Type-A proves successor totality, giving hypothesis (A). The theorem still requires (B) and the ambient assumptions |
 | Type-A | Herbrand | λ-reflection extension and Level(1) | **+** | `stated-only` | `Willard2001` Remark 5.6 (p. 34) proposes changing the method inside Group-3. Theorem 5.1 itself treats tableaux at λ = 3/4. `Willard2005` Remark 1 (p. 20) asserts preservation for the Level(1) construction with Herbrand deduction |
-| Type-A | Tableaux | Level(0−) and **Level(1)** | **+** | `full` | `Willard2001` Thm 4.3 (p. 20) for `IS(A)` at Level(0−), assuming regular consistency. At Level(1), `Willard2002c` Thm 2 (p. 11, `full`) for `IS-1(A)`; `Willard2005` Thm 3 (p. 27, `full`) for `IS_D(A)`, from Thm 1 (p. 19) and Thm 2 (p. 26) |
+| Type-A | Tableaux | Level(0−) and **Level(1)** | **+** | `full` | `Willard2001` Thm 4.3 (p. 20) for `IS(A)` at Level(0−), assuming regular consistency. At Level(1), `Willard2002c` Thm 2 (p. 11, `full`) for `IS-1(A)`, assuming `A` with the Group-1 schema is consistent; `Willard2005` Thm 3 (p. 27, `full`) for `IS_D(A)`, from Thm 1 (p. 19) and Thm 2 (p. 26); `Willard2011` Thm 6.6 (p. 22, `full`) for `ξ*`, from Thm D.4 (p. 43, `full`), §6.10 |
 | Type-A | TabList | **Level(1)** | **+** | `full`; the `ℜ = Π*₁ ∪ Σ*₁` strengthening only `sketch` | `Willard2005` Thm 5 (p. 29, `full`) for `Tab-U*₁-List`, via Thm 4 (p. 28, `full`); `Willard2004` Thm 3 (p. 8, `sketch`) for `Tab₁List` (gap **G35**) |
 | Type-A | Xtab | Level(1) | **−** | `sketch` | `Willard2020` Thm 4.5 (PDF p. 13, `sketch`), as asserted in the source. See §7.3, O105 and G42 for scope. |
 | Type-S | Hilbert | Level(0−), Hilbert | **−** | `cited`, unpublished | Solovay `∗` (§2.4). The exclusion is conditional on the other arithmetic hypotheses (§3.1) |
-| Type-NS | Hilbert | Level(0−) | **+** | `full`; `IQFS` conditional | `Willard2001` Thm 3.4 (p. 13, `full`) for `ISREF(A)` under regular consistency; `Willard2006a` Thm 3 (p. 6, `full`); `Willard2016` Thm 6.7 (p. 24, `full`, conditional on Conj. 6.6) — §5.5, §6.9 |
-| Type-Almost-M | Tableaux | Level(0^R) — the `Δ^R₀`-relativised primitive level (§3.3) | **−** | `sketch` | `Willard2009` Thm 5 (p. 29, `sketch`) for `Ax-3`; Lem. 5 (p. 24, `sketch`) for `Ax-4` |
-| Type-Almost-M | Herbrand | Level(0^R) | **+** | `full` for `Ax-3`; `sketch` for `Ax-4` | `Willard2009` Thm 4 (p. 14, `full`) for `Ax-3`; Lem. 6 (p. 26, `sketch`) for `Ax-4`; `Willard2011`'s `ξ^R`, App. D pp. 47–48 |
+| Type-NS | Hilbert | Level(0−) and Level(1) | **+** | Level(0−) `full`, `IQFS` conditional; Level(1) `stated-only` | `Willard2001` Thm 3.4 (p. 13, `full`) for `ISREF(A)` under regular consistency; `Willard2006a` Thm 3 (p. 6, `full`); `Willard2016` Thm 6.7 (p. 24, `full`, conditional on Conj. 6.6) — §5.5, §6.9. At Level(1), `Willard2011`'s `ξ⁻` by Thm 6.6 (p. 22, `full`) from an EA-stability asserted without proof (p. 46, `stated-only`) — §6.10, **D87** |
+| Type-Almost-M | Tableaux | Level(0−): no proof of `⊥`, stated as a `Π^R₁` sentence (§3.3) | **−** | `sketch` | `Willard2009` Thm 5 (p. 29, `sketch`) for `Ax-3`; Lem. 5 (p. 24, `sketch`) for `Ax-4` |
+| Type-Almost-M | Herbrand | Level(0−) and Level(0^R) | **+** | Level(0−) `full` for `Ax-3`, `sketch` for `Ax-4`; Level(0^R) `stated-only` | `Willard2009` Thm 4 (p. 14, `full`) for `Ax-3`; Lem. 6 (p. 26, `sketch`) for `Ax-4`; at Level(0^R), `Willard2011`'s `ξ^R` by Thm 5.11 (p. 19, `full`) from an E-stability asserted without proof (fn. 33, p. 49, `stated-only`), §6.10 |
 
 For Ax-3 and Ax-4 the sign changes with the apparatus (§7.4, **O100**).
 This comparison gives no negative conclusion for every other member of
@@ -1821,7 +1986,7 @@ unabridged `Willard2000-TAB` (**G30**) and `Willard2004`'s longer version
 Provenance is inline, and the standard is exact in this form: **every numbered
 item cited above — theorem, lemma, definition, remark or conjecture — names its
 paper, its numbered item and its page where it is introduced.** That holds in
-the block quotes of §§6–7, in the tables of §5.2, §5.5, §5.6, §6.9 and §7.4,
+the block quotes of §§6–7, in the tables of §5.2, §5.5, §5.6, §6.9, §6.10 and §7.4,
 and in §8.0's cell table. Two qualifications, both deliberate. A result
 restated at the point of *use* (§7.6's status roll-up, §6.7's back-reference)
 carries the status and the item but not a second copy of the page; the page is
@@ -1829,6 +1994,10 @@ at the introduction. And where a claim is cited to a section or a bare page
 without a numbered item — `Willard2002a` p. 5, `Willard2004` §7, `Willard2020`
 §8 — it is because Willard states it there without numbering it, and every such
 claim is `stated-only` and marked as such (§4.6).
+
+Page numbers follow the convention of each extraction record. `Willard2016` is
+cited by PDF page, which is the printed number plus 1. `Willard2011` is cited by
+printed page, which is the PDF page minus 1.
 
 Proof statuses are `registry/results.md`'s and are restated at the
 point of *use*, not only at introduction — §6.9, §8.0 and §8.2 exist for that
@@ -1851,14 +2020,14 @@ And the two concordance registers this document cites by id:
 
 | Register | Contents |
 | --- | --- |
-| [`concordance/drift-ledger.md`](concordance/drift-ledger.md) | **74 entries under 73 ids.** Ids run **D1–D51, D53–D57, D70–D86**; **D52 and D58–D69 were never issued**, so id continuity may not be assumed. The additional entry is `D1-supplement`, a later corroboration filed against D1 |
-| [`concordance/composition-obligations.md`](concordance/composition-obligations.md) | 96 obligations; ids O1–O80 and O90–O105, with O81–O89 never issued (§10.4) |
+| [`concordance/drift-ledger.md`](concordance/drift-ledger.md) | **75 entries under 74 ids.** Ids run **D1–D51, D53–D57, D70–D87**; **D52 and D58–D69 were never issued**, so id continuity may not be assumed. The additional entry is `D1-supplement`, a later corroboration filed against D1 |
+| [`concordance/composition-obligations.md`](concordance/composition-obligations.md) | 97 obligations; ids O1–O80 and O90–O106, with O81–O89 never issued (§10.4) |
 
 ### 10.2.1 Drift by concept: the index
 
 The ledger's own order is chronological, by the extraction pass that found each
 entry, so it cannot be read by subject. This index supplies the subject order,
-and it is **exhaustive**: every one of the 73 ids appears below exactly once,
+and it is **exhaustive**: every one of the 74 ids appears below exactly once,
 under the concept it primarily concerns. A reader asked to enumerate all known
 drift for a concept should read the row, then read those entries in the ledger.
 
@@ -1866,16 +2035,16 @@ drift for a concept should read the row, then read those entries in the ledger.
 | --- | --- |
 | **Bibliographic and witness identity** — which artifact is which, and what the page actually shows | D1 (+ `D1-supplement`), D2, D20, D22, D27, D37, D57, D70, D71, D72, D73, **D77**, D78 |
 | **The Solovay communication** and its formulations | D4, D19 |
-| **System identity and naming** | D5, **D8**, D18, D21, D33, D51, D75, **D76** |
+| **System identity and naming** | D5, **D8**, D18, **D21**, D33, D51, D75, **D76** |
 | **Language: grounding functions and signature** | D10, **D11**, **D23**, **D35**, **D53**, **D80**, D83, D84, **D86** |
 | **Formula classes** | D9, **D50**, D74 |
 | **Deductive apparatus, tableaux rules, and "cut"** | D7, D17, **D30**, **D32**, **D42**, D48, **D54** |
 | **Totality, growth, and axiom-versus-theorem** | D12, D15, D16, **D29**, **D82** |
 | **The envelope and its constants** | **D3**, **D6**, **D25**, D26, **D41**, D45, **D56** |
-| **Consistency notion, reflection, and admission conditions** | **D24**, **D31**, **D55**, **D79** |
+| **Consistency notion, reflection, and admission conditions** | **D24**, **D31**, **D55**, **D79**, **D87** |
 | **Arithmetization and the diagonal step** — bounded proof predicates and the checking proof | D81, **D85** |
 | **Boundary dials, the two branches, and the frontier** | **D34**, **D38**, **D39**, D43, D44, **D46**, **D47**, **D49** |
-| **Corpus architecture and the downstream lines** (§10.5) | D13, D14, D28, D36, **D40** |
+| **Corpus architecture and the downstream lines** (§10.5) | D13, D14, D28, **D36**, **D40** |
 
 Ids in **bold** have explicit citations in §§1–9 or §10.5. Five
 entries bear on a second concept and should be read from both rows: **D29**
@@ -1923,10 +2092,10 @@ read twice, once as text and once as an image.**
 
 ### 10.4 Where the composition obligations stand
 
-The 96 obligations in
+The 97 obligations in
 [`concordance/composition-obligations.md`](concordance/composition-obligations.md)
 are the checklist this document was composed against. Ids run O1–O80 and
-O90–O105; O81–O89 were never issued. See the register for the disposition of each item. The [December review](review/2026-12-22.md)
+O90–O106; O81–O89 were never issued. See the register for the disposition of each item. The [December review](review/2026-12-22.md)
 identifies the limits of this check. Open mathematical and source questions
 remain in the gaps ledger.
 

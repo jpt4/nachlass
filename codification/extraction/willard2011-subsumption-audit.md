@@ -12,6 +12,9 @@ Every claim touching those two is therefore marked **deferred**, with the
 check specified so C9/C10 can discharge it. Auditing what cannot yet be
 checked would be exactly the assumption the charter forbids.
 
+**Update, 2026-12-24.** Both papers have since been extracted, and the two
+deferred checks are now closed in §2.3.
+
 ---
 
 ## 1. The claim
@@ -22,7 +25,7 @@ checked would be exactly the assumption the charter forbids.
 > underlied behind all these works. Our **Theorems 5.9, 5.11 and 6.6** will
 > rectify this problem by identifying common components that unite these four
 > paradigms. (Theorems 6.3, 6.10, 6.12, E.1, G.2 and G.3 will then carry on in
-> further directions.) — printed p. 3
+> further directions.) — printed p. 2
 
 Three separate assertions, audited separately: **unification** (§2),
 **simplification** (§3), **extension** (§4).
@@ -70,8 +73,8 @@ four-to-four correspondence.
 | ξ\*'s apparatus | 2011's tableau rules 1–8 (printed p. 40) versus 2005 §2's rules 1–8 | ✅ **identical, in the same order** |
 | The fixed point | 2011 Eq. (35) versus 2005 Eq. (7); 2011 Eq. (36) versus 2005 Eq. (8) | ✅ **identical**, with `Neg^k` for `Pair` and the level parameter `k` added |
 | Group-2 | 2011 Def. 6.5 versus 2005 Eq. (5), 1993-TR Eq. (2.1) | ✅ same schema; Willard says so explicitly |
-| ξ⁻ ↔ `Willard2006a` Theorem 3 | — | ⏸ **deferred to C9** |
-| ξ^R ↔ `Willard2009`'s `Ax-3` | — | ⏸ **deferred to C10** |
+| ξ⁻ ↔ `Willard2006a` Theorem 3 | 2011 Eq. (49), p. 46, versus `ISCE`'s naming axioms; the two self-consistency axioms | ✅ same **additive** naming convention and the same deduction method, so ξ⁻ is `ISCE` in 2011's vocabulary. ⚠️ Not identical: six grounding functions against seven (**D23**), and Level(1) against no proof of `0=1` (**D87**). EA-stability is asserted, not proved |
+| ξ^R ↔ `Willard2009`'s `Ax-3` | 2011 fn. 33, p. 49, versus 2009 Theorems 3 and 4, pp. 12–14 | ✅ same axiomatization of `IΣ₀` and the same Herbrand-style method. ⚠️ The levels differ: 2009 excludes a proof of `⊥`, while ξ^R is at Level(0^R), which fn. 33 calls "stronger than [68]'s main theorem". E-stability is asserted, not proved |
 
 ### 2.4 What is *not* carried over
 
@@ -191,7 +194,7 @@ bound `c` fixed in advance (Theorem G.3). Recorded as composition obligation
 | **Unifying** | ✅ verified for the two extracted paradigms; the mechanism (Definition 3.4) is real and load-bearing. ⚠️ the four-paradigms/four-configurations correspondence is not element-wise (D21), and 2011 is not self-contained — it defers `Tab−U*₁` and the `Normed`/Fact D.3 machinery to 2005 |
 | **Simplifying** | ✅ verified: the engine proof shrinks to a page and the two-part θ-compactification splits into two fixed-constant stability properties. ⚠️ partly relocation — the per-configuration combinatorics moves to Appendix D-2 |
 | **Extending** | ✅ verified: Theorem 6.12, the Global Simulation Sentence, Appendix G's three-axiom result, and Theorem E.1 are new |
-| Subsumption of `Willard2006a`, `Willard2009` | ⏸ **deferred to C9 / C10**, with the specific checks named in §2.3 |
+| Subsumption of `Willard2006a`, `Willard2009` | ⚠️ **partial** (closed 2026-12-24). The positive systems are covered, at higher claimed levels, but their stability is only asserted. Continuous Expansion, Infinite Far-Reach and the general negative theorems are not carried over (**D36**) |
 
 The charter's instruction not to assume subsumption was warranted: the naive
 four-to-four reading is wrong, and 2011 turns out to depend on 2005 for

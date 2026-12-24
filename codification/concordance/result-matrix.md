@@ -6,6 +6,10 @@ entry records an exclusion under its own hypotheses. A question mark
 indicates an open case. For levels, hypotheses and proof status by
 result see [§8.0 of the statement](../codified-sjas.md).
 
+For the 2011 theorems that unify four of these paradigms see
+[§6.10](../codified-sjas.md#610-the-2011-unification-one-engine-for-every-configuration).
+They are `full`, but each needs a stability premise that is proved only for `ξ*`.
+
 Statuses are `full`, `sketch`, `cited` and `stated-only`. Each applies to
 the particular result beside it. A cell can contain more than one result.
 
@@ -17,9 +21,9 @@ the particular result beside it. A cell can contain more than one result.
 | --- | --- | --- | --- | --- | --- |
 | **Type-M** (×, +, S total) | **−** Pudlák 1985 / Solovay `∗` | **−** `Willard2002a` Thm 6.4 · *sketch*; `Willard2007-APAL` Thm 6 · *full* | — | **−** Adamowicz–Zbierski, Salehi — **not a Willard result**; see §3 | — |
 | **Type-A** (+, S total) | **−** by Solovay `∗` a fortiori | **+** Level(0−) · `Willard2001` Thm 4.3 · *full* under regular consistency, and Level(1) · `Willard2005` Thm 3 · *full* | **+** Level(1) · `Willard2005` Thm 5 · *full*; `Willard2004` Thm 3 · *sketch* | **+** λ-reflection extension · `Willard2001` Rem. 5.6 · *stated-only* and Level(1) · `Willard2005` Rem. 1 · *stated-only* | **−** `Willard2020` Thm 4.5 · *sketch* |
-| **Type-Almost-M** *(off-lattice — see below)* | — | **−** `Ax-3` · `Willard2009` Thm 5 · *sketch* | — | **+** Level(0^R) · `Willard2011` `ξ^R`; **+** `Ax-3` · `Willard2009` Thm 4 · *full* | — |
+| **Type-Almost-M** *(off-lattice — see below)* | — | **−** `Ax-3` · `Willard2009` Thm 5 · *sketch* | — | **+** Level(0−) `Ax-3` · `Willard2009` Thm 4 · *full*; **+** Level(0^R) · `Willard2011` `ξ^R` · stability *stated-only* (fn. 33, p. 49) | — |
 | **Type-S** (S total only) | **−** Solovay `∗` · *cited, never published* | *not studied* | — | — | — |
-| **Type-NS** (no successor totality) | **+** — see §2 for the naming-convention split | — | — | — | — |
+| **Type-NS** (no successor totality) | **+** Level(0−) — see §2 for the naming-convention split; **+** Level(1) · `Willard2011` `ξ⁻` · stability *stated-only* (p. 46) | — | — | — | — |
 
 **Type-A with Xtab.** The negative entry records Willard's assertion.
 Failure of consistency preservation needs a single sound input with
@@ -59,9 +63,9 @@ fast the system's integers grow.
 | Naming convention | `C_i` | Verdict | Source | Status |
 | --- | --- | --- | --- | --- |
 | **incremental** | `C_{i−1} + 1` | **+**, but *not* Continuously Expanding | `Willard2001` Thm 3.4 (`ISREF`) | *full* |
-| **additive** | `C_{i−1} + C_{i−1}` | **+** and Continuously Expanding | `Willard2006a` Thm 3 (`ISCE`) | *full* |
+| **additive** | `C_{i−1} + C_{i−1}` | **+** and Continuously Expanding | `Willard2006a` Thm 3 (`ISCE`) · *full*; `Willard2011` App. D-3 (`ξ⁻`) · stability *stated-only* | |
 | **Hybrid(H)** | `⌈2^{[Log i]^H}⌉·C_{i−1}` | **+** at `H = 1`; **−** for `H > 1` | `Willard2006a` p. 30 | *stated-only* |
-| **multiplicative** | `C_{i−1}·C_{i−1}` | **−** | `Willard2006a` Thm 4 · *full*; Thm 4\* · *sketch* | |
+| **multiplicative** | `C_{i−1}·C_{i−1}` | **−** for systems that prove all PA's `Π⁻₁` theorems and have Concise Encoding (Thm 4), or that contain one fixed `Π⁻₁` theorem `W` of PA (Thm 4\*) | `Willard2006a` Thm 4 · *full*; Thm 4\* · *sketch* | |
 | **θ Up-Walking** | three constants only | **+** *conditionally* | `Willard2016` Thm 6.7 · *full* — **conditional on Conjecture 6.6**, which is *stated-only* | |
 
 **Three dials name their transition point** rather than bracketing it:
@@ -70,7 +74,7 @@ Hybrid(H) at `H = 1`, `Herb−k` at `k = 1`, and — most finely —
 fails, of which `Willard2004`'s `ℜ` is a one-index projection (drift **D46**).
 All three are `stated-only` on both halves.
 
-**`Willard2006a` p. 7 says why the ordering is what it is**: the incremental
+**`Willard2006a` pp. 7–8 says why the ordering is what it is**: the incremental
 convention "grows too slowly" to be Continuously Expanding; the multiplicative
 one is too fast to be self-justifying; the additive one is "simultaneously
 *sufficiently slow* to satisfy Theorem 3's self-justification property while
@@ -111,7 +115,7 @@ Fix Type-A and tableaux; vary what the Group-3 axiom quantifies over.
 | Level | Verdict | Source | Status |
 | --- | --- | --- | --- |
 | Level(0−) | **+** | `Willard2001` `IS(A)`, `SJAS-Origin` | *full* |
-| **Level(1)** | **+** | `Willard2002c` `IS-1(A)`; `Willard2005` Thm 3 | *full* |
+| **Level(1)** | **+** | `Willard2002c` `IS-1(A)`, if `A` with the Group-1 schema is consistent; `Willard2005` Thm 3; `Willard2011` `ξ*` (Thms 6.6, D.4) | *full* |
 | Level(2) / **Level(2+)** | **−** | `Willard2004` Thm 1 | *full*, modulo gap **G35** |
 | `Π*₂`, `Σ*₂` as TabList intermediates | **−** | `Willard2004` Thm 2 | *sketch* |
 

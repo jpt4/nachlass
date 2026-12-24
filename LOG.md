@@ -103,7 +103,7 @@ when this item was committed.
 
 At the user's request, preserved the question about a constructive Willard-style
 SJAS and the full response in the
-[constructive SJAS conversation record](../docs/log/2026-09-06-constructive-sjas-and-tableaux.md).
+[constructive SJAS conversation record](docs/log/2026-09-06-constructive-sjas-and-tableaux.md).
 The response proposes an intuitionistic restriction of a Hilbert-self-justifying
 source, with an explicit inclusion of proof predicates, a derived own-consistency
 statement, and a realizability interpretation of the retained true bounded
@@ -122,13 +122,13 @@ terms, and an internally certified proof-expansion procedure.
 ## 2026-09-05 - Lowering obligations logged; a concrete obstruction
 
 At the user's request, preserved the
-[conversation about establishing lower](../docs/log/2026-09-05-lower-obligations-conversation.md),
+[conversation about establishing lower](docs/log/2026-09-05-lower-obligations-conversation.md),
 including the uniform internal conservativity statement, checker and compiler
 obligations, conditional proof-composition obstruction, and bounded-lowering
 alternative. The user then requested completion of the missing work. The
 continuation fixes a Type-A tableaux source and a PTS certificate checker
 accepting explicit typing derivations plus Hilbert macros, in the
-[lowering resolution](../docs/log/2026-09-05-lower-resolution.md).
+[lowering resolution](docs/log/2026-09-05-lower-resolution.md).
 
 For this checker, a direct internal injection of Hilbert proofs needs only
 the source's existing doubling function. Lowering at the single formula
@@ -151,10 +151,10 @@ implementation lines are unchanged.
 
 Implemented Willard's Tab / Xtab inductive families as an explicit
 proof-term checker in
-[`code/tabt/`](../code/tabt/)
-([ADR-0001](../code/tabt/ADR-0001-tab-xtab-prolog.md),
-[`tabt.pl`](../code/tabt/tabt.pl),
-[`tabt_test.pl`](../code/tabt/tabt_test.pl)).
+[`code/tabt/`](code/tabt/)
+([ADR-0001](code/tabt/ADR-0001-tab-xtab-prolog.md),
+[`tabt.pl`](code/tabt/tabt.pl),
+[`tabt_test.pl`](code/tabt/tabt_test.pl)).
 `tab/3` checks Tab constructors (2020 Appendix Rules 1–6 + bounded
 hybrids); `xtab/3` adds `lem/2`. plunit: 21/21 green via `swipl:stable`
 Docker (no host SWI-Prolog). Paper note left as the type-theoretic
@@ -164,8 +164,8 @@ spec; Proflog arithmeticization untouched.
 
 At the user's request, wrote Willard's Tab and Xtab as dependent-type
 inductive families indexed by branch contexts:
-[docs/log/2026-09-05-tab-xtab-dependent-types.md](../docs/log/2026-09-05-tab-xtab-dependent-types.md)
-([CLI edition](../docs/log/2026-09-05-tab-xtab-dependent-types-cli.txt)).
+[docs/log/2026-09-05-tab-xtab-dependent-types.md](docs/log/2026-09-05-tab-xtab-dependent-types.md)
+([CLI edition](docs/log/2026-09-05-tab-xtab-dependent-types-cli.txt)).
 Constructors match the 2020 six-rule Appendix (with bounded hybrids) and
 the 2001/2018 eight-rule partition; Xtab is Tab plus a LEM/cut constructor;
 Z-enrichments restrict the cut formula. Separates encoded `Prf`, Tab/Xtab
@@ -175,7 +175,7 @@ mechanized; Codification registries and Proflog left untouched.
 ## 2026-09-05 - CLI-readable PTS notation
 
 At the user's request, rendered the PTS response as a
-[plain ASCII text edition](../docs/log/2026-09-05-sjas-pure-type-systems-cli.txt),
+[plain ASCII text edition](docs/log/2026-09-05-sjas-pure-type-systems-cli.txt),
 using named sorts, `Pi`, `lambda`, and `->`. Linked it from the mathematical
 note. This is a notation conversion, not a change to the construction or its
 validation status.
@@ -183,9 +183,9 @@ validation status.
 ## 2026-09-05 - Certificate-gate log and SJAS in a pure type system
 
 At the user's request, retained and explicitly indexed the
-[stateless certificate-gate construction](../docs/log/2026-09-04-self-justification-and-rsi-motivation.md#follow-up-a-stateless-certificate-gate-and-its-exact-consistency-requirement)
+[stateless certificate-gate construction](docs/log/2026-09-04-self-justification-and-rsi-motivation.md#follow-up-a-stateless-certificate-gate-and-its-exact-consistency-requirement)
 and developed
-[a conservative negative translation of SJAS into lambda P](../docs/log/2026-09-05-sjas-pure-type-systems.md).
+[a conservative negative translation of SJAS into lambda P](docs/log/2026-09-05-sjas-pure-type-systems.md).
 The note specifies the PTS and arithmetic signature, translates the original
 fixed-point/checker formulas, gives a paper-level inhabitation-equivalence
 argument, and constructs typed rejection and certificate-separation terms.
@@ -330,7 +330,7 @@ audit.sh green.
 
 Recorded the user's account of the broader research programme verbatim, with
 the response, in
-[Self-justification and reflective self-improvement](../docs/log/2026-09-04-self-justification-and-rsi-motivation.md).
+[Self-justification and reflective self-improvement](docs/log/2026-09-04-self-justification-and-rsi-motivation.md).
 
 The proposed success criterion is an operational benefit: a useful modification
 or delegation that a restricted reflective guarantee helps the agent justify.
@@ -6700,7 +6700,7 @@ two-tape reading (free `Syn`, bounded notarized `R`), attacked it, and
 repaired it to "unary resource declaration (E3) is the operative fact". The
 user predicted an imperative implementation of self-justification and asked
 for an adversarial review by Opus 5.5 at X-High effort (headless `claude -p`,
-read-only). Record: [review and brief](../docs/log/2026-10-04-two-tape-model-review.md).
+read-only). Record: [review and brief](docs/log/2026-10-04-two-tape-model-review.md).
 
 **What the review established** (I checked the central points):
 - **The repair is misidentified.** Unary declaration carries no weight: the
@@ -6857,7 +6857,7 @@ corrected.
 The user asked for an assessment of a ChatGPT conversation on the
 computational reading of the HBL conditions (Artemov's m(s,t), c(t); LP's
 `·`, `!`, lifting) and a critical comparison with λᶜᵉʳᵗ₀. Record:
-[assessment](../docs/log/2026-10-06-artemov-lp-and-lambda-cert.md).
+[assessment](docs/log/2026-10-06-artemov-lp-and-lambda-cert.md).
 - **The conversation assessed the wrong system.** It read `jpt4/proflog`'s
   Willard tableau code, not λᶜᵉʳᵗ, which it could not access. Its
   "no typed proofs, no proof application" verdict does not apply to
@@ -6880,7 +6880,7 @@ The user set aside the shared conversation's assessment of proflog, and asked
 for a detailed comparison of Artemov's computational interpretation of
 provability with λᶜᵉʳᵗ₀. The aim: to establish that λᶜᵉʳᵗ₀ is correct and
 novel, and that it gives self-justification a computational meaning. The
-[assessment](../docs/log/2026-10-06-artemov-lp-and-lambda-cert.md) was
+[assessment](docs/log/2026-10-06-artemov-lp-and-lambda-cert.md) was
 rewritten. Artemov 2019 (held in `works-citing-dew/`) was read in full;
 Artemov 2001, Alt–Artemov 2001, Artemov 2024, Gadsby 2025 and Kavvos 2020 in
 part.

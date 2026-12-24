@@ -7665,6 +7665,429 @@ namespaces listed (`code/lcert/test-runs/afix-suite-20261016T033712Z.log`):
 report are updated. Phase 2 (ADR-0007) continues on `adr-0007-phase2`;
 ADR-0008 (extraction) follows in the main lane.
 
+## 2026-10-16 — ADR-0008 step 1: the trusted-line baseline (Claude)
+
+Branch `adr-0008-extraction`, from `adr-0006-complete` at `77c1400`. During
+Codex's credit wait Claude added `bin/trusted-inventory`, its fixture test
+(red before the script existed, green after; wired into `bin/test-fast`) and
+the registry `code/lcert/trusted-core.txt`. Baseline: 1,185 hand-written
+lines that can decide certificate acceptance or program behavior, 991 shell
+lines (parser, typer, PA translation, printing, examples). ADR-0008 records
+the per-file table; extraction targets zero trusted lines.
+
+## 2026-10-16 — ADR-0008 step 2: the code-generation spike (x8, Claude)
+
+Codex (x8) built the build-time extraction bridge `formal/lcert/formal/extract.clj` in
+five commits (`f1fcca5`–`655cabd`). It extracts kernel-checked definitions
+through Ansatz's own emitter, each tested against kernel reduction: the F7
+expression encoder, `cnodes`, the checker fuel `chkN`, `Check` on a fixed
+decoder, and the polymorphic `ob`/`om`. Claude then committed the pending
+unit (`bafbce8`): the well-founded helpers `nthE`/`nthU`/`nthS` are
+rebuilt as standalone functions. A canonical F7 certificate now runs
+through the extracted `encCert`, `decCert` and `Check`.
+- Red, on the committed extractor: 2 failures.
+- Green: the extract namespace has 8 tests / 30 assertions, 0 failures,
+  0 errors.
+
+Claude also fixed a `defonce` with a docstring that had stopped the warm
+server's load.
+
+Claude confirmed three Ansatz code-generation defects with reproducers that
+use only `ansatz.core`. All three reproduce on 0.2.115 and 0.2.116, and are
+filed upstream:
+- [#113](https://github.com/replikativ/ansatz/issues/113): a recursor minor
+  that is not syntactically a lambda compiles to a silently wrong value. The
+  kernel proves `some 6`; the generated code returns `5`.
+- [#114](https://github.com/replikativ/ansatz/issues/114): `Code`'s
+  two-constructor shape has no runtime representation.
+- [#115](https://github.com/replikativ/ansatz/issues/115): a match nested
+  three levels deep gets ill-typed equation lemmas, which are skipped. This
+  explains the full suite's 271 warnings. The issue also asks the
+  maintainers to confirm that a skipped lemma admits nothing.
+
+The reproducers are in the main checkout under
+`code/lcert/test-runs/claude-held/ansatz-issues/`.
+
+The consequence for ADR-0008: the code generator is unverified and can be
+silently wrong, so differential tests against kernel reduction are the
+check on every extracted function, and the after-action report counts the
+generator as trusted. The ADR's step-2 record has the details.
+
+## 2026-10-16 — ADR-0008: the extracted core as a source file (Claude)
+
+`3b58bc6` writes the generated code of the 124 checked definitions behind
+`Check`, `decCert`, `encCert` and `encE` to `src/lcert/extracted/runtime.clj`.
+The file loads on plain Clojure, without Ansatz. Writing it surfaced a
+leak: one generated function called `lcert.formal.conv/nthS`, a formal
+namespace, because `nthS` resolved through its `a/defn` registration. The
+extractor now generates such callees too.
+
+Determinism needed one change: the generator's gensym locals are renamed in
+order of appearance. With that, the formal test can require the committed
+file to equal a fresh generation. Verdicts on the canonical F7 certificate
+are checked three ways: against kernel `rfl`, through the loaded file in
+the formal suite, and on plain Clojure in the fast suite (54 tests / 474
+assertions, 0 failures, 0 errors).
+
+The file is 1.3 MB pretty-printed, and `decDT` is 0.8 MB of it. The
+generator expands the decoder's nested matches, which is worth a look before
+performance work. Next for ADR-0008: route `lc/run` through the artifact,
+with the runner gates (caller type, `Θₙ` budget, decoded term, checked
+erasure) red first.
+
+## 2026-10-16 — ADR-0008: the shell-to-F7 expression bridge (x8)
+
+Step 3 began with red tests for every parser expression constructor: the
+bridge namespace was absent. Its implementation now rejects malformed ASTs
+and maps parsed expressions to the extracted `Exp` constructor order. The
+tests compare constructor tags and check `decE(encE(e)) = some(e)` for every
+surface constructor, all three usages and canonical label positions. This
+translation is untrusted shell work; the runner must still compare it with
+the certificate's decoded term and call extracted `Check` before execution.
+
+Those tests exposed another silent Ansatz code-generation error: bare `U.u0`
+emits as `nil` although the generated U recursor represents it as `0`. The
+extracted `decU` and `decE` thus changed usage-zero decoded values. The
+build-time extraction bridge makes `U` tagged at every constructor and
+recursor site, and the generated artifact was refreshed.
+The exact reproducer and evidence
+are in `code/lcert/test-runs/ansatz-codegen-issue.txt`. The kernel's `rtU`
+roundtrip and the parser bridge's differential tests guard the repair; they
+do not make Ansatz's generator verified.
+
+## 2026-10-16 — ADR-0008: extracted F7 count differential (x8)
+
+The formal count test now builds the checked Proposition 4.11 and 4.12(1)
+fixtures through Ansatz extraction and passes their data to the extracted
+`encCert` and `cnodes`. It reproduces all four sharing and four literal
+certificate counts (331/152, 717/780, 1231/3772, 1873/17660) and the
+three doubler counts (400, 450, 516). The source size namespaces still
+kernel-check these values and the size theorems. `codeTree` moved unchanged
+to `prop411poly` so the differential fixture can load without the heavier
+`prop411size` proofs.
+
+The tests also exposed a second code-generation mismatch: a bare reference
+to a zero-argument checked definition was emitted as a function object in a
+data field. The build-time bridge now calls such nullary dependencies in
+value position. The extraction namespace, count differential and shell
+bridge passed their focused checks (10/42, 2/11 and 1/83); this does not
+verify the generator in general. A warm-server attempt to load the full
+`prop411size` namespace alone exhausted its 2 GB heap, so its already
+recorded kernel count proofs were not rerun in this focused check. The full
+suite uses a 3 GB heap and remains the final gate.
+
+## 2026-10-16 — ADR-0008: first F7 shell certificates (x8)
+
+The untrusted shell bridge now translates closed base-type formation and
+runtime-constant derivations to F7 `DT` data, then uses the extracted
+`encCert`. A red test found the missing certificate constructor; the green
+focused test checks `Check decCert` acceptance for `star`, `tt`, `ff`, `zero`
+and a label, plus rejection at the wrong caller type and after a forged
+root label (2 tests / 105 assertions, no failures or errors). Other typing
+rules still raise explicitly in this bridge. The public runner has not yet
+been routed through it; it must reject any unhandled derivation and check
+the resulting certificate before execution.
+
+## 2026-10-16 — ADR-0008: F7 variable and lambda derivations (x8)
+
+The shell DT bridge now translates `Var`, `Lam` and `PiF` as well as base
+rules. It reverses the parser's outermost-first context into F7's de Bruijn
+list order, preserving usage indices; an empty context becomes F7's `nil`
+list. The red focused test rejected lambdas as unsupported; after adding
+these rules the extracted checker accepts usage-0, usage-1 and usage-ω
+lambdas and a two-binder term using the outer variable. The focused result
+is 3 tests / 119 assertions, 0 failures and 0 errors. Applications,
+conversion and the remaining rule families are still unsupported by this
+bridge, so the runner is not yet switched to it.
+
+## 2026-10-16 — ADR-0008: F7 application derivations (x8)
+
+The shell DT bridge now translates runtime `App` with usage 1 or ω to
+`DT.rApp`, using the two premise usage vectors and rebuilding the domain
+and codomain formation trees. The red focused test rejected applications;
+the green test checks identity applications and an application returning a
+lambda through the extracted F7 checker, including wrong-type rejection.
+The focused result is 4 tests / 128 assertions, 0 failures and 0 errors.
+Usage-0 applications use F7's separate `rApp0` rule and remain to be added.
+
+## 2026-10-16 — ADR-0008: F7 usage-zero application (x8)
+
+The separate `DT.rApp0` rule now translates an erased argument's type-level
+constant derivation (`DT.zConst`) and keeps only the function's runtime
+usage vector. A red test rejected the application as unsupported; the
+green focused test checks an erased application at the caller's Unit type
+and rejects Bool. The focused shell suite reports 5 tests / 133 assertions,
+0 failures and 0 errors. Type-level variables and conversions are still
+outside this bridge's supported rules.
+
+## 2026-10-16 — ADR-0008: F7 Sigma and pair derivations (x8)
+
+The shell bridge now translates `SigmaF`, `rPair0` and `rPair`. It takes the
+formation premises from the typer's Sigma derivation, and the two runtime
+premise usage vectors from the pair derivation; the usage-zero first
+component is translated as a type-level premise. Red tests rejected pairs
+as unsupported, then the extracted checker accepted Unit pairs at usage
+0, 1 and ω and rejected each at the wrong caller type. Focused result:
+6 tests / 145 assertions, 0 failures and 0 errors.
+
+## 2026-10-16 — ADR-0008: F7 successor and conditional (x8)
+
+The shell bridge now translates runtime `Succ` and `If` to their F7 DT
+constructors. The conditional carries the test's usage vector and the
+shared branch usage vector, as recorded by the typer's raised premises.
+The red test rejected the new terms as unsupported; after translation,
+the extracted checker accepts a successor and a conditional with different
+branches at Nat, and rejects both at Bool. Focused shell suite: 7 tests /
+153 assertions, 0 failures and 0 errors.
+
+## 2026-10-16 — ADR-0008: F7 code and certificate constructors (x8)
+
+The shell bridge now translates `SLeaf`, `SNode`, `Leaf`, `Node`, `Print`
+and `Chk`. It admits Θₙ roots whose recorded context has exactly n
+usage-1 `Dia` entries. The first nonzero-budget test exposed a distinct
+formation context: F7's `Check` checks the runtime tree at Θₙ but the type
+formation tree at the empty context. After correcting that root, the
+extracted checker accepts a one-token certificate node and the closed
+code/certificate examples, rejecting each at the wrong type. Focused
+shell suite: 8 tests / 177 assertions, 0 failures and 0 errors.
+
+## 2026-10-16 — ADR-0008: F7 truth-type formation (x8)
+
+The shell bridge now translates `TF` to F7's `fT`, preserving the Bool
+premise that establishes `T(b)` as a type. A red test rejected the
+formation; after the new constructor, the extracted checker accepts the
+closed identity at `T(tt)` and rejects a wrong claimed type. Focused shell
+suite: 9 tests / 181 assertions, 0 failures and 0 errors.
+
+## 2026-10-16 — ADR-0008: type-level variables (x8)
+
+The shell bridge now translates type-level `Var` to F7's `zVar`. A red
+dependent formation test rejected `Π₀ Bool. T(var 0)`; after the change,
+`dtCheck` accepts its generated formation tree, including the bound Bool
+premise at index 0. Focused shell suite: 10 tests / 185 assertions,
+0 failures and 0 errors.
+
+## 2026-10-16 — ADR-0008: F7 pair elimination (x8)
+
+The shell bridge now translates runtime `Let` over a Sigma pair to F7's
+`rLet`. It takes the pair and body usage vectors from their derivations,
+strips the two bound entries from the body's outer usage vector, and
+supplies the separate result/domain/codomain formation trees required by
+F7. Red tests rejected the rule; the extracted checker now accepts a
+closed pair elimination returning Unit and rejects Bool. Focused shell
+suite: 11 tests / 189 assertions, 0 failures and 0 errors.
+
+## 2026-10-17 — ADR-0008: strict acceptance boundary (Claude, from x8's draft)
+
+Codex ran out of credits mid-step; Claude finished and committed its
+uncommitted draft. `f7/accept-certificate` gates a certificate at the
+caller's budget, closed type and parsed term. The extracted `Check`
+accepts the code, and the judgment is then read from the decoded
+certificate: the extracted `concl` gives the runtime tree's root, and
+`djEq` compares it with `Θₙ ⊢ term : type`. `expEq` compares the decoded
+term and type with the caller's. So the typer's claims are never taken as
+authority. `concl` joins the runtime roots, and the extracted runtime is
+regenerated.
+
+Evidence:
+- the new shell test rejects a wrong type, a wrong budget, a different
+  term and a corrupted code;
+- fast suite, cold: 75 tests / 703 assertions, 0 failures, 0 errors
+  (`x8-accept-fast-20261017T061122Z.log`);
+- the `extract` formal suite on the lane's warm server, with the new root:
+  10 tests / 44 assertions, 0 failures, 0 errors, including the comparison
+  of the committed runtime with a fresh extraction
+  (`x8-accept-extract-warm-20261017T061232Z.log`).
+
+The red step was not observed: the shell test was written with the
+function, which HEAD lacks, so it cannot pass there. No kernel definition
+changed. The fresh-JVM formal run is left for the end of the step, as in
+x8's earlier entries.
+
+## 2026-10-17 — ADR-0008: extracted Check could not run a conversion step (Claude)
+
+Starting the shell's conversion translation, Claude found that the
+extracted step checker was a stub. Ansatz lowers a recursor on a type with
+one constructor with fields (here StepDT) to a function that throws
+"unsupported rec pattern". `extract.clj` caught that only on its fallback
+path, so `stepDTCheck`, `stepDTSrc`, `stepDTTgt`, `stepDTB` and `encSt`
+were stubs in the committed runtime. Extracted `Check` would have thrown on
+any certificate with a Conv node, and no test had one.
+
+Fix: StepDT takes Ansatz's tagged lowering, like Code's two-constructor
+shape (`single-constructor-types` in `extract.clj`). The step checker's
+closure then compiles for the first time. Two of its helpers, `instL` and
+`nthB`, are checked by well-founded recursion, so they are compiled from
+their surface definitions, like `nthE`. The runtime grows by about 1,600
+lines.
+
+Evidence:
+- red on the lane's warm server: 4 errors from the stub and 1 failure of
+  the new no-stub guard (`x8-stepdt-red-20261017T062047Z.log`);
+- green there: the `extract` suite, 11 tests / 51 assertions, 0 failures,
+  0 errors (`x8-stepdt-green3-20261017T062245Z.log`), including the
+  differential test against kernel reduction and the runtime-source
+  comparison;
+- fast suite, cold: 75 tests / 703 assertions, 0 failures, 0 errors
+  (`x8-stepdt-fast-20261017T062435Z.log`).
+
+The shell's Conv translation is next, and it can now be checked end to end.
+
+## 2026-10-17 — ADR-0008: extracted recursions were exponential (Claude)
+
+With conversion steps extractable, the first certificate holding a Conv
+chain did not finish: extracted `Check` ran over 5 minutes in `decT` and
+was stopped (`x8-conv-green1-20261017T062746Z.log`, interrupted). Ansatz
+lowers a recursor to `(letfn [(rec [t] body)] (rec major))` and writes every
+use of an induction hypothesis as a fresh `(rec child)` call. A recursion
+that returns a tuple uses a child several times per node, so `decT`,
+`dtCheck` and others were exponential in a tree's depth. The earlier tests
+used trees only a few nodes deep.
+
+`memoize-recursions` (`extract.clj`) memoizes each generated recursion per
+call, keyed by the identity of its argument. Each induction hypothesis is
+then computed once per node, as in the kernel's recursor. The functions
+are pure, so their results are unchanged.
+
+Evidence:
+- the `extract` suite on the lane's warm server: 11 tests / 53 assertions,
+  0 failures, 0 errors (`x8-memo-guard-20261017T063715Z.log`). It includes
+  the differential tests against kernel reduction, and a new guard that
+  every generated `letfn` recursion is memoized;
+- the conversion certificate, which did not finish before, is decided in
+  the shell test (next entry);
+- fast suite, cold: 76 tests / 712 assertions, 0 failures, 0 errors, in
+  26.6 s against 45 s before (`x8-conv-fast-20261017T063808Z.log`).
+
+## 2026-10-17 — ADR-0008: Conv derivations become F7 conversion chains (Claude)
+
+The shell bridge now translates the typer's Conv node, the last rule it
+did not translate, to F7: `rConv` at runtime and `zConv` at type level.
+The typer's chain `[A … B]` becomes `cvRefl` at A, then one `cvFwd` or
+`cvBwd` per link. Each link carries:
+- the skeleton tree of the type it reaches (`skeleton-type`), built by the
+  40 rules of check_skj.clj, syntax-directed;
+- a StepDT (`find-step`): it tries each subterm with a head record
+  (`head-record`, check_hd.clj's 18 rules) and keeps the first that the
+  extracted `stepDTCheck` accepts.
+
+All of this is untrusted search; extracted `Check` decides the
+certificate. δ-steps are contracted with the whole checker, while `Check`
+consults a node-bounded restriction; where the two differ, `Check`
+rejects.
+
+Evidence:
+- red: the shell test did not compile without the new functions
+  (`x8-conv-red-20261017T062622Z.log`);
+- green: 23 tests / 247 assertions in `lcert.f7-shell-test`
+  (`x8-conv-heads-20261017T063906Z.log`). They cover:
+  - a one-step and a two-step chain, each accepted by extracted `Check`;
+  - `accept-certificate` at the codomain type;
+  - a tampered chain, rejected;
+  - a skeleton tree checked exactly, and an ill-typed one rejected;
+  - five head rules located by `find-step`, a step in the wrong direction,
+    and a pair two steps apart.
+
+  The head-rule cases were added after the code and passed at once; each
+  pairs an expected tag with a rejection (nil for the wrong direction and
+  for two steps apart).
+- fast suite, cold, with the code: 76 tests / 712 assertions
+  (`x8-conv-fast-20261017T063808Z.log`).
+
+## 2026-10-17 — ADR-0008: extracted Check recounted the certificate per δ-step (Claude)
+
+Run on a large stack, extracted `Check` accepted the tutorial's bounded
+consistency statement at budget 0, but took 268 s. Stack samples put every
+frame under `cnodes`, called through `restrC`. At every δ-step, `restrC`
+compares the call's node count with that of the whole certificate, and
+`stepCheck` computes each step's target three times. Instrumented, one
+`Check` made 2,107 `cnodes` calls, which took 277 s of the run.
+
+`cache-across-calls` (`extract.clj`) caches `cnodes` results across calls
+in a weak map keyed by the argument; the function is pure. The `extract`
+suite stays green on the lane's warm server (11 tests / 53 assertions,
+`x8-cache-extract-20261017T065849Z.log`). The shell test that checks the
+statement now takes 23 s for all 24 shell tests
+(`x8-zrules-green2-20261017T070034Z.log`, next entry).
+
+## 2026-10-17 — ADR-0008: type-level rules, and Check on a large stack (Claude)
+
+**Correction.** The entry "Conv derivations become F7 conversion chains"
+called Conv the last rule the bridge did not translate. It was the last
+rule *name*. Most rules occur at type level (`:has0`) as well, and only
+six of those were translated. A probe found this: of seven example
+programs, extracted `Check` accepted six, and `(bounded-con 0)` failed at a
+type-level application.
+
+**Rules.** The bridge now translates the type-level rules to F7's z*
+rules: zLam, zApp, zPair, zLet, zAbort, zElimB, zSucc, zRecN, zCaseL with
+zBcons/zBnil, zSnode, zRecS, zLeaf, zNode, zItR, zH1, zRefl and zInsp.
+Where F7 needs a formation premise the typer does not record (zApp's
+domain and codomain, zLet's A and B), the bridge rebuilds it with
+`typing/tf`, as the runtime rules do.
+
+**Stack.** Extracted recursions are as deep as a certificate's Code tree.
+The bounded consistency statement overflowed the default stack. So
+`f7/on-large-stack` runs certificate building, `Check` (`f7/check`),
+decoding and `concl` on a thread with a 1 GB stack, which is reserved
+address space rather than committed memory.
+
+**Evidence.** Red: both new cases threw "invalid F7 derivation"
+(`x8-zrules-red-20261017T064206Z.log`). Green: shell suite, 24 tests /
+249 assertions, 0 failures, 0 errors, in 23 s
+(`x8-zrules-green2-20261017T070034Z.log`). It covers a type-level β-redex
+inside T, reached by a two-step chain, and the bounded consistency
+statement at budget 0. Fast suite, cold: 78 tests / 723 assertions, 0
+failures, 0 errors, in 27 s (`x8-zrules-fast-20261017T070103Z.log`).
+
+**Untested.** Most new z* rules (zPair, zLet, zH1, zRefl, zInsp, …) are
+reached by no test program yet. Extracted `Check` decides each tree, so a
+wrong translation is rejected, never accepted. A test program per rule is
+still to come.
+
+## 2026-10-17 — ADR-0008: every F7 rule reached by extracted Check (Claude)
+
+The type-level F7 rules added in fe5d1c4 were reached by two test programs
+only. A new shell test, `every-f7-rule-is-reached-and-decided-by-extracted-check`,
+certifies one closed program per F7 rule. Each type-level rule is reached
+through an erased argument, under erased binders where it needs hypotheses
+(zVar, zConv, zAbort, zNode, zH1, zRefl). Extracted `Check` must accept
+each certificate at the program's type and reject it at another. The test
+wraps `f7/dt` to record every DT node built, including the formation
+premises the bridge rebuilds, plus the conversion and branch chains built
+without a recursive call. The union must be all 61 rules of `dt-rules`;
+the names are written out in the test, independently of the bridge.
+
+The test passed on its first run, so per LESSONS it was checked for
+failure before being counted:
+- Swapping zH1's two proof premises in a copy of the bridge makes extracted
+  `Check` reject the zH1 program (`x8-coverage-mutA-20261017T080722Z.log`).
+- Removing the zRefl program from a copy of the corpus leaves tag 28
+  unreached (`x8-coverage-mutB-20261017T080854Z.log`).
+
+A first attempt at the second mutation silently ran the unmutated test:
+the `:test` alias's extra path precedes `-Sdeps` `:paths` on the
+classpath. Running without the alias fixed that.
+
+**Evidence.** Shell suite: 25 tests, 391 assertions, 0 failures, 0 errors,
+in 48 s (`x8-coverage-first-20261017T080612Z.log`). Fast suite: 79 tests,
+865 assertions, 0 failures, 0 errors, in 25 s
+(`x8-coverage-fast-20261017T080923Z.log`).
+
+## 2026-10-17 — ADR-0008: two code-generation defects filed upstream (Claude)
+
+Both are reproduced by `test-runs/claude-held/ansatz-issues/repro2.clj`
+(main checkout), which uses only `ansatz.core`, on Ansatz 0.2.115 and 0.2.116:
+- [#117](https://github.com/replikativ/ansatz/issues/117): a
+  single-constructor inductive with fields (our `StepDT`) lowers its
+  recursor and `match` to the "unsupported rec pattern" stub.
+- [#118](https://github.com/replikativ/ansatz/issues/118): an induction
+  hypothesis used twice is compiled as two recursive calls. On a left
+  spine, time doubles per level: 2.19, 4.12, 8.86 s at depths 26, 27, 28.
+
+The local fixes in `extract.clj` (`single-constructor-types`,
+`memoize-recursions`) stay until upstream fixes land.
+
 ## 2026-12-22 — Establish Codification and Refinement in jpt4/nachlass
 
 See [migration notes](MIGRATION.md). Rebased witness paths, repaired symlinks, linked external implementations and adjusted the audit for the new root and mawk. Registry audit passed and all 13 mutation and baseline checks passed in an isolated copy.

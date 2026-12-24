@@ -1,6 +1,6 @@
 # ADR-0008 — Extract the λᶜᵉʳᵗ₀ trusted core
 
-**Status.** Accepted 2026-10-14. Implementation and after-action report pending.
+**Status.** Accepted 2026-10-14. Implementation in progress on [adr-0008-extraction](https://github.com/jpt4/sjas/commits/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678) in jpt4/sjas (step 1's baseline and step 2's spike recorded 2026-10-16); after-action report pending.
 
 **Branch.** This decision is recorded on `adr-0006-complete`. Task `x8` implements it on a new `adr-0008-extraction` branch.
 
@@ -42,9 +42,141 @@ The formalization has a concrete canonical F7 checker, but the reference program
 The 2026-10-14 code-generation probe found four concrete obstacles: most formal functions use `b/kdef!`, which kernel-checks **without generating Clojure**; `encE` has reducibility hints `-1`, so `compile-store-def!` skips it; forcing compilation raised an undiagnosed Clojure `CompilerException`; and `ansatz->clj` on `(encE Exp.tBool)` emitted `(encE [2])`, calling a function never generated.
 
 1. **Red tests first:** add failing differential tests for a few F7 certificates, accepted and rejected, and for the expected type, budget, decoded-term and checked-erasure gates. Record the current function-level inventory and nonblank, noncomment line count of hand-written Clojure that decides acceptance or program behavior.
-2. **Spike:** diagnose those four obstacles; add a code-generating variant of `kdef!`, or use <code>a/defn</code> when it can express the definition. Extract `encE`, `decCert` and `Check`, then run the red certificates through them. If Ansatz cannot compile a function, save a minimal reproducer and exact error in <code>code/lcert/test-runs/ansatz-codegen-issue.txt</code> (missing from the source snapshot) for Claude to file upstream; do not post to GitHub from this task. Kernel reduction of that definition is the fallback: slow, but it adds no trust component.
+2. **Spike:** diagnose those four obstacles; add a code-generating variant of `kdef!`, or use <code>a/defn</code> when it can express the definition. Extract `encE`, `decCert` and `Check`, then run the red certificates through them. If Ansatz cannot compile a function, save a minimal reproducer and exact error in [code/lcert/test-runs/ansatz-codegen-issue.txt](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/test-runs/ansatz-codegen-issue.txt) for Claude to file upstream; do not post to GitHub from this task. Kernel reduction of that definition is the fallback: slow, but it adds no trust component.
 3. Functionalize and prove the evaluator/erasure obligations, extract the rest of the core, route the runner through it, and turn the differential tests green. Resolve the paper/formal verdicts, establish F7 as R4's concrete encoding, and kernel-check every replacement measurement before updating the paper and tutorial. Finish with the entire lcert test suite green.
 4. Record the before/after trusted-line counts with the same inventory rule, targeting **zero hand-written trusted Clojure lines** in the acceptance and execution core. Record any remaining line and why it is trusted. Write an after-action report here and a dated `LOG.md` entry with the evidence.
+
+**Step 1 record: the trusted-line baseline (2026-10-16).** [bin/trusted-inventory](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/bin/trusted-inventory)
+counts, per top-level form of <code>src/lcert</code>, the nonblank lines that are not
+`;`-comments (docstrings count), and classifies each form by the registry
+[code/lcert/trusted-core.txt](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/trusted-core.txt): *trusted* if it can decide certificate
+acceptance or program behavior, *shell* otherwise. Every source file must be
+registered; the classification is conservative (a helper counts as trusted
+unless it plainly serves only the shell; in `syntax.clj` every data operation
+counts and only the parser is shell). [bin/test-trusted-inventory](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/bin/test-trusted-inventory) checks the
+rule on fixtures and runs in [bin/test-fast](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/bin/test-fast). Baseline, before extraction:
+
+| File | Trusted lines | Shell lines |
+| --- | --- | --- |
+| `check.clj` | 342 (21 forms) | 13 (1 form: `certificate-literal`) |
+| `core.clj` | 27 (5 forms: `ns`, `type-code`, `check-code`, `check`, `run`) | 30 (7 forms) |
+| `encode.clj` | 239 (30 forms) | 0 |
+| `eval.clj` | 197 (14 forms) | 4 (`print-value`) |
+| `kernel.clj` | 63 (11 forms) | 0 |
+| `reduce.clj` | 136 (15 forms) | 0 |
+| `syntax.clj` | 181 (27 forms) | 133 (11 forms: the parser) |
+| `typing.clj` | 0 | 320 (23 forms) |
+| `pa.clj` | 0 | 335 (33 forms) |
+| `examples.clj` | 0 | 156 (22 forms) |
+| **Total** | **1,185** | **991** |
+
+The target is zero trusted lines; the after-action report reruns the same
+script against the same registry rule.
+
+**Step 2 record: the code-generation spike (2026-10-16).** The four
+obstacles are diagnosed and worked around, without changing any checked
+definition:
+
+- `kdef!` adds definitions with <code>env/mk-def</code>'s default reducibility hint,
+  opaque (`-1`). Ansatz's `ansatz->clj` inlines only abbreviations and
+  `compile-store-def!` compiles only regular definitions, so no `kdef!`
+  function was ever generated, and a call to one was emitted as a bare
+  symbol (`(encE [2])`).
+- The undiagnosed `CompilerException` was the emitter evaluating a generated
+  form whose callees (`uLbl`, `encNat`) were registered by arity with no
+  qualified symbol: `Unable to resolve symbol: uLbl`.
+  `compile-store-def!` swallows such exceptions and caches the failure.
+- `Code` (`sl Nat | sn Nat Code Code`) has two constructors, the first with
+  fields. Ansatz gives that shape no runtime representation: its constructors
+  become indistinguishable field vectors and its recursor lowers to
+  `unsupported rec pattern` (upstream
+  [replikativ/ansatz#114](https://github.com/replikativ/ansatz/issues/114)).
+- Found while extracting: a recursor minor premise that is not syntactically
+  a lambda (the eta-reduced `f` in `ob`'s `Option.rec`) is compiled in the
+  wrong scope and returns a **wrong value without error**
+  ([#113](https://github.com/replikativ/ansatz/issues/113)).
+
+The build-time bridge is [formal/lcert/formal/extract.clj](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/formal/lcert/formal/extract.clj). It compiles each
+checked definition's *stored value* with Ansatz's own emitter
+(<code>storedef/emit-direct-recursion</code>, or the generic lowering when that emitter
+cannot peel the binders), dependencies first, into `lcert.extracted.runtime`.
+It widens `tagged-inductive?` to `Code`'s shape. It replaces `ob`'s minor
+by its eta-expansion only after the kernel checks that the two are
+definitionally equal. And it rebuilds `nthE`, `nthU` and `nthS`, which the
+kernel checks by well-founded recursion, from their <code>a/defn</code> surface bodies,
+as <code>a/defn</code> itself does. Extracted so far, each compared with the kernel's
+own reduction (`rfl`) in [test-formal/lcert/formal_test/extract.clj](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/test-formal/lcert/formal_test/extract.clj):
+`uLbl`, `encNat`, `encE`, `cnodes`, `chkN`, `ob`, `om`, `nthE`, `nthU`,
+`Check` on a fixed decoder, and a canonical F7 certificate through the
+extracted `encCert`, `decCert`, `Check` and `encE`. On the warm server the
+extract namespace passes 8 tests / 30 assertions, 0 failures, 0 errors.
+
+**The standalone artifact (2026-10-16).** [src/lcert/extracted/runtime.clj](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/src/lcert/extracted/runtime.clj)
+is the generated code of the 124 checked definitions in the closure of
+`Check`, `decCert`, `encCert` and `encE`, written by
+`lcert.formal.extract/write-runtime!`. It is 1.3 MB pretty-printed;
+`decDT` alone is 0.8 MB. It loads on plain Clojure without Ansatz. Three
+tests guard it:
+- the formal test `standalone-runtime-source` fails when the file differs
+  from a fresh, deterministic generation, or when its code names Ansatz or a
+  formal namespace;
+- the same test checks the canonical F7 certificate's verdicts against
+  kernel `rfl`;
+- the fast suite runs those verdicts on plain Clojure
+  (`lcert.extracted-runtime-test`).
+
+The inventory's rule counts only `src/lcert/*.clj`, so the generated file
+is not hand-written trusted code. It is the generator's output, trusted as
+the next paragraph says.
+
+**What extraction trusts.** Ansatz's code generator is not verified: an
+extracted function is its translation of a kernel-checked term, and #113
+shows the translation can be silently wrong. The differential tests against
+kernel reduction are the check on it. Each extracted function in the
+production path therefore needs differential cases that exercise every
+branch, and the after-action report counts the generator as trusted code.
+
+Three related upstream reports were filed with standalone reproducers. All
+reproduce on Ansatz 0.2.115 and 0.2.116: #113, #114, and
+[#115](https://github.com/replikativ/ansatz/issues/115). #115 covers the
+skipped equation lemmas. As far as we can tell from Ansatz's source, a
+skipped lemma is simply absent and admits nothing; the issue asks the
+maintainers to confirm.
+
+**A silent stub, 2026-10-17.** Ansatz lowers a recursor (or `casesOn`) on
+a type with one constructor with fields to a function that throws
+"unsupported rec pattern". `extract.clj` checked for that only on its
+fallback path, so five such stubs reached the artifact: `stepDTCheck`,
+`stepDTSrc`, `stepDTTgt`, `stepDTB` and `encSt`. Extracted `Check` would
+have thrown on every certificate with a conversion step, and because the
+stubs cut the closure short, the step checker's dependencies were never
+extracted. StepDT now takes the tagged lowering (`single-constructor-types`).
+`instL` and `nthB`, reached for the first time, are compiled from their
+surface definitions as `nthE` is. A differential test compares extracted
+and kernel step checks, and the standalone-runtime test rejects any stub.
+This is another instance of #113's class: generated code that passes
+loading but is wrong. Filed upstream as
+[#117](https://github.com/replikativ/ansatz/issues/117).
+
+The same day, the first conversion certificate showed the generated
+recursions to be exponential: Ansatz writes each use of an induction
+hypothesis as a fresh recursive call, and tuple-valued decoders use a child
+several times per node. `memoize-recursions` memoizes every generated
+recursion by argument identity, so results are unchanged and each node is
+decoded once. Filed upstream as
+[#118](https://github.com/replikativ/ansatz/issues/118). A guard in the standalone-runtime test requires it.
+`cnodes` is also cached across calls (`cache-across-calls`): `restrC`
+compares the whole certificate's node count at every δ-step.
+
+**Rule coverage, 2026-10-17.** `every-f7-rule-is-reached-and-decided-by-extracted-check`
+([test/lcert/f7_shell_test.clj](https://github.com/jpt4/sjas/blob/09b80ca8cc2fa1c7562cc3b4444c4fddcb9fe678/code/lcert/test/lcert/f7_shell_test.clj)) certifies one closed program per F7
+rule. Type-level rules are reached through an erased argument. Extracted
+`Check` must accept each certificate at its type and reject it at another
+type. Together the programs reach all 61 rules of `check_dt.clj`'s
+`dt-rules`. The test records every node `dt` builds, and the conversion
+and label-branch chains built beside it. Two mutations confirm the test
+can fail: swapping zH1's two proof premises in the bridge, and removing
+the zRefl program from the corpus.
 
 **Success.** Every production acceptance and execution decision comes from extracted, kernel-checked definitions (or the documented kernel-reduction fallback); the strict runner checks caller type and `Θₙ`, executes the decoded term, and gates erasure; all existing examples and tests pass; all translated differential cases agree; each published F7 count has a kernel check; paper/formal differences are resolved or explicitly amended; and the measured hand-written trusted core reaches zero.
 
